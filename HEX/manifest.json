@@ -3,10 +3,10 @@
   "files": [
     {
       "model": "ETH0606T",
-      "version": "37",
+      "version": "38",
       "kind": "application",
       "asset": "ETH0606T-firmware.hex",
-      "sha256": "2e848581e2704dbb1448c25e7217ce5033f1f199ff35752f053e64dc60651433",
+      "sha256": "fd85cd514d075a4e9f44c812d37f26187d8171debeba901b62fa79b5d948726a",
       "mcu": "atmega2560",
       "clock_hz": 16000000
     },
@@ -21,10 +21,10 @@
     },
     {
       "model": "R0806T",
-      "version": "39",
+      "version": "40",
       "kind": "application",
       "asset": "R0806T-firmware.hex",
-      "sha256": "49a061aecf1cb6959cb53a4989100eb886e5e96b79617cbc0aba8de1e601dbab",
+      "sha256": "efc7f2c438e4612a0c73c460d2b663c3b4ebdae3c082be115fe04d66ab5a57af",
       "mcu": "atmega1284p",
       "clock_hz": 18432000
     },
@@ -144,10 +144,10 @@
       "model": "R0808-STM",
       "mcu": "stm32f103re",
       "clock_hz": 12000000,
-      "version": "1",
+      "version": "4",
       "kind": "application",
       "asset": "R0808-STM-firmware.hex",
-      "sha256": "b8f59dfb683580c9ccca675fcd0a440f3023ceb9ec8ef963736dc4e6b2c1c814"
+      "sha256": "50477e384f3bd12405bf9460a1dec148c878521395670a079e07e2753e6f208b"
     },
     {
       "model": "R0808-STM",

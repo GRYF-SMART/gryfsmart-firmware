@@ -1,13 +1,13 @@
-# Zgodność HA 0.3.16 / RTI 2.23 / GRYFEXPERT 0.5.87
+# Zgodność HA 0.3.16 / RTI 2.29 / GRYFEXPERT 0.5.87
 
-Aktualizacja integracji nie wymaga nowego HEX, jeśli moduły mają już poniższe wersje. Nie zmieniono firmware. Wersje odczytaj z urządzeń; numer zapisany w projekcie może być nieaktualny.
+Odczyt temperatury przy starcie RTI 2.29 wymaga firmware R0806T 40 oraz ETH0606T 38. Pozostałe firmware pozostają bez zmian. Wersje odczytaj z urządzeń; numer zapisany w projekcie może być nieaktualny.
 
 | Model | Zweryfikowane firmware |
 |---|---|
-| R0806T | 39 |
+| R0806T | 40 |
 | R0808 | 38 |
 | S0804 | 39 |
-| ETH0606T | 37 |
+| ETH0606T | 38 |
 | R0806T-OLD | 11 |
 | S0804-OLD | 2 |
 | R0808-STM | 4 |
@@ -74,7 +74,7 @@ S0804-OLD ma jeden slot zdalny i nie ma procentowego pozycjonowania ani RolTimed
 | Defaults | brak | sum | RuleOK | R0806T, R0808, S0804, ETH0606T, R0806T-OLD, S0804-OLD, R0808-STM |
 | SetFlag | flaga,akcja_0_nic_1_set_2_clear_3_toggle | sum | RuleOK | R0806T, R0808, S0804, ETH0606T, R0808-STM |
 | GetFlags | brak | sum | Flags | R0806T, R0808, S0804, ETH0606T, R0808-STM |
-| ReadTemp | czujnik | sum | T | R0808, R0808-STM |
+| ReadTemp | czujnik | sum | T | R0806T, R0808, ETH0606T, R0808-STM |
 | TempScan | brak | sum | RuleOK | R0808, R0808-STM |
 | SetTemp | termostat,tryb,chłodzenie,źródło,czujnik,zadana_0.1C,histereza_0.1C,liczba_wyjść,[ID,typ,nr_wyjścia]… | sum | RuleOK | R0806T, R0808, R0808-STM |
 | GetTemp | termostat | sum | THERM | R0806T, R0808, R0808-STM |
@@ -93,7 +93,7 @@ S0804-OLD ma jeden slot zdalny i nie ma procentowego pozycjonowania ani RolTimed
 
 ## Operacje w osobnej sesji
 
-Search, Discovery, ModuleInfo, Chain, BOOT oraz Net/NetFind/NetSet/NetMAC/NetPorts/NetSave należą do adresowania, konfiguracji sieci i serwisu. Pozostają w obsłudze GRYFEXPERT (HA używa Discovery i Find podczas wykrywania). Nie są zwykłymi poleceniami adresowanymi z dowolnego makra. Flash przez most RTI nadal dotyczy R0806T, R0808 i S0804; pozostałe modele zachowują własne metody aktualizacji.
+Search, Discovery, ModuleInfo, Chain, BOOT oraz Net/NetFind/NetSet/NetMAC/NetPorts/NetSave należą do adresowania, konfiguracji sieci i serwisu. Pozostają w obsłudze GRYFEXPERT (HA używa Discovery i Find podczas wykrywania). Nie są zwykłymi poleceniami adresowanymi z dowolnego makra. Flash przez most RTI dotyczy R0806T, R0808 i S0804 od drivera 2.22 oraz S0804-OLD od drivera 2.24 z GRYFEXPERT 0.5.88. Pozostałe modele zachowują własne metody aktualizacji.
 
 ## Wdrożenie
 
@@ -101,3 +101,8 @@ Search, Discovery, ModuleInfo, Chain, BOOT oraz Net/NetFind/NetSet/NetMAC/NetPor
 2. W RTI Integration Designer użyj Driver Utilities → Update Driver dla GRYF 2.23, sprawdź modele i prześlij zapisany projekt do procesora.
 3. Uruchom GRYFEXPERT 0.5.87 po zapisaniu bieżącego projektu. Odczytaj identyfikację modułów. Aktualizuj tylko moduły ze starszym firmware; nie zmieniaj samego numeru wersji w pliku projektu.
 4. Na sprzęcie sprawdź reprezentatywne wyjścia, rolety, flagi i reguły między odległymi modułami. Testy programowe nie zastępują sprawdzenia okablowania ani rzeczywistych wersji urządzeń.
+
+
+## Aktualizacja S0804-OLD przez RTI (30.11.2026)
+
+GRYFEXPERT 0.5.88 i GRYF Driver 2.24 umożliwiają aktualizację S0804-OLD z firmware 1 do 2 przez RTI, także w środku mieszanej linii. Wymagany bootloader v1-s0804-old. Istniejące pliki HEX aplikacji 2 i bootloadera pozostają bez zmian. Zaktualizuj driver w Integration Designer i prześlij projekt do procesora. Starszy driver zostanie wykryty przed rozpoczęciem zapisu. Testy programowe obejmują pełny obraz, utratę potwierdzenia, zerwanie TCP, odzyskiwanie i ochronę bootloadera; test fizycznej instalacji pozostaje do wykonania.

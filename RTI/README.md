@@ -1,16 +1,29 @@
 # 4. Driver RTI
 
-**[Pobierz najnowszą wersję 2.28](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.11.30-rti-2.28/GRYF.rtidriver)**
+<!-- RTI-METADATA:BEGIN -->
+**GRYF Driver v2.29** · Copyright: 30/11/2026 GRYF
+<!-- RTI-METADATA:END -->
 
-GRYF Driver 2.28 udostępnia czytelny wskaźnik trybu programisty i zdarzenia sesji GRYFEXPERT. Zmienna bool: GRYF Driver → Bramka GRYFEXPERT → Tryb programisty: GRYFEXPERT połączony. true oznacza aktywną sesję, false jej brak. Identyfikator ExpertBridgeActive pozostaje zgodny z wcześniejszymi przypisaniami. W Tag Editor przypisz bool do Visible ikony… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.11.30-rti-2.28).
+**[Pobierz najnowszy GRYF Driver 2.29](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.11.30-rti-2.29/GRYF.rtidriver)**
 
-## Trzy ostatnie wersje
+Aktualna paczka ma nazwę **GRYF Driver**. Numer wersji w polu Version i nagłówku pomocy oraz data Copyright są synchronizowane przy budowaniu wydania. Zachowano poprawkę importu z wersji 2.17 oraz dotychczasowe funkcje i identyfikatory. W Integration Designer wybierz istniejącą instancję **GRYF → Driver Utilities → Update Driver** i wskaż nowy `GRYF.rtidriver`. Nie usuwaj istniejącej instancji. Nazwa instancji zapisana wcześniej w projekcie może wymagać osobnej zmiany na **GRYF Driver**.
 
-| Wersja | Data publikacji | Pobieranie | Zmiany |
-|---|---|---|---|
-| **2.28** | 2026-11-30 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.11.30-rti-2.28/GRYF.rtidriver) | GRYF Driver 2.28 udostępnia czytelny wskaźnik trybu programisty i zdarzenia sesji GRYFEXPERT. Zmienna bool: GRYF Driver → Bramka GRYFEXPERT → Tryb programisty: GRYFEXPERT połączony. true oznacza aktywną sesję, false jej brak. Identyfikator ExpertBridgeActive pozostaje zgodny z wcześniejszymi przypisaniami. W Tag Editor przypisz bool do Visible ikony… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.11.30-rti-2.28) |
-| **2.27** | 2026-11-30 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.11.30-rti-2.27/GRYF.rtidriver) | GRYF Driver 2.27 dodaje PRZEŁĄCZ (TOGGLE) do wszystkich 20 regulatorów temperatury. W makrze przycisku: Command → GRYF Driver → Reg. Temp. N → Regulator: ON / OFF / TOGGLE → OFF / ON / PRZEŁĄCZ (TOGGLE). OFF i TOGGLE przechodzący na OFF automatycznie wyłączają wyjście przypisane do regulatora. Działa również przed pierwszym pomiarem temperatury. Nie jest… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.11.30-rti-2.27) |
-| **2.26** | 2026-11-30 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.11.30-rti-2.26/GRYF.rtidriver) | GRYF Driver 2.26 porządkuje podstawowe akcje wyjść i poprawia dostępność timerów w modułach przekaźnikowych. Naprawiono znikanie funkcji sterowania wyjściami: kompilator RTI 1.2 przestawiał operatory w złożonych warunkach widoczności. Jawne nawiasy wokół porównań usuwają błąd. Poprawiono warunki menu, pól, zdarzeń i zmiennych zależnych od modelu;… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.11.30-rti-2.26) |
+## Odczyt temperatury przy starcie
+
+Od **GRYF Driver 2.29** synchronizacja przy starcie procesora oraz po zakończeniu sesji GRYFEXPERT odpytuje **wszystkie obsługiwane kanały temperatury**, również nieprzypisane do regulatorów. Zapytania są wysyłane co **0,1 s**, od ostatniego skonfigurowanego modułu do ID 1, po odczycie wyjść, rolet, PWM, wejść i flag.
+
+| Moduł | Kanały temperatury | Firmware obsługujący odczyt |
+|---|---|---|
+| R0806T | 1–2 | **40 lub nowszy** |
+| R0808 | 1–2 | 38 lub nowszy |
+| R0808-STM | 1–2 | 4 lub nowszy |
+| ETH0606T | 1–5 | **38 lub nowszy** |
+
+Komenda `AT+ReadTemp=ID,czujnik,suma<CR>` zwraca `T=ID,czujnik,temperatura<CR>`, gdzie temperatura jest liczbą całkowitą w dziesiątych częściach °C, np. `231` oznacza **23,1 °C**, a `-5` oznacza **−0,5 °C**. Suma to ID + numer czujnika. Odpowiedź jest wysyłana także wtedy, gdy temperatura się nie zmieniła. Automatyczne raportowanie zmian pozostaje aktywne. Brak prawidłowego pomiaru nie jest zastępowany zerem.
+
+S0804, S0804-OLD, R0806T-OLD i ETH-Mini-GATE nie udostępniają lokalnego pomiaru temperatury w obecnym firmware i są pomijane. Historyczne typy 2/3 oraz mapowanie STM jako R0808 zachowują odczyt dwóch kanałów. Liczba modułów i ich typy muszą odpowiadać instalacji.
+
+W **Driver Properties → Regulator temperatury N** przypisz właściwy **moduł pomiaru** i **numer czujnika**. Na stronie OGRZEWANIE połącz pole tekstowe z **Regulatory temperatury → Regulator N → Temperatura mierzona** (`TemperaturaMierzona_RegN`). Aktualizacja drivera nie zmienia przypisania czujników w projekcie. Samo wgranie drivera 2.29 nie dodaje obsługi zapytania do starszego firmware R0806T ani ETH0606T — wymagają wskazanej aktualizacji.
 
 ## Ikona trybu programisty — GRYFEXPERT
 
@@ -84,7 +97,7 @@ Użyj istniejącego ekranu **Aktualizacja firmware**. Połączenie jest zapisane
 4. Dla całej linii wybierz **Sprawdź całą sieć i pobierz najnowsze wsady**, a następnie **Aktualizuj wszystkie wymagające aktualizacji**. Moduły aktualizują się pojedynczo, od najdalszej fizycznej pozycji. Pozycja w przewodzie i ID modułu to odrębne wartości, obie w zakresie 1–35.
 5. Po zakończeniu odczytaj konfigurację i zapisz projekt. Rozłącz GRYFEXPERT, aby RTI wznowiło sterowanie i synchronizację stanów.
 
-Przez RTI obsługiwane są **R0806T, R0808 i S0804** z bootloaderem **v11-chain1 lub v13-chain1-jtag-off**, a S0804 także **v12-chain1-led-on**. Od GRYFEXPERT **0.5.88** i drivera **2.24** obsługiwany jest również **S0804-OLD**, ATmega644PA, z bootloaderem **v1-s0804-old**. Firmware 1 można zaktualizować do istniejącej wersji 2; nowy HEX ani bootloader nie są potrzebne. Pierwsza instalacja brakującego bootloadera nadal wymaga ISP/USBasp. ETH0606T, ETH Mini, R0806T-OLD i R0808-STM zachowują dotychczasowe sposoby aktualizacji.
+Przez RTI obsługiwane są **R0806T, R0808 i S0804** z bootloaderem **v11-chain1 lub v13-chain1-jtag-off**, a S0804 także **v12-chain1-led-on**. Pierwsza instalacja bootloadera nadal wymaga ISP/USBasp. Od GRYFEXPERT **0.5.88** i drivera **2.24** obsługiwany jest także **S0804-OLD**, ATmega644PA, z bootloaderem **v1-s0804-old**. Firmware 1 można zaktualizować do istniejącej wersji 2 bez zmiany HEX-a ani bootloadera. Aplikacja zajmuje obszar 0x0000–0xDFFF; obszar bootloadera od 0xE000 pozostaje chroniony. Moduł OLD może być w środku mieszanej linii: program odnawia wyciszenie dalszych raportów przez odczyt jednego bajtu EEPROM, bez zapisu konfiguracji. Wymiana pliku drivera na PC nie aktualizuje procesora — wykonaj Update Driver i prześlij projekt. ETH0606T, ETH Mini, R0806T-OLD i R0808-STM nadal wymagają swoich dotychczasowych sposobów aktualizacji.
 
 **Podczas zapisu zapewnij ciągłe zasilanie.** Driver wstrzymuje swoje komendy i odpytywanie. Potwierdzenie CRC całego obrazu, uruchomienie aplikacji i odczyt jej tożsamości są wymagane do zakończenia sesji. Utracone potwierdzenie zapisu strony jest sprawdzane przez odczyt tej strony.
 
@@ -116,17 +129,21 @@ Dla **OTWIERAJ PRZEZ** i **ZAMYKAJ PRZEZ** wpisz czas w sekundach co **0,1 s**, 
 
 W funkcji **Steruj roletą (czas / procent)** wspólne pole wartości przyjmuje tekst. Wpis `10` nadal oznacza 10 sekund. Po aktualizacji istniejącego projektu sprawdź wartości parametrów zapisanych makr.
 
-## Konfiguracja przez GRYFEXPERT — driver RTI 2.28 / GRYFEXPERT 0.5.76 lub nowszy
+## Trzy ostatnie wersje
 
-<!-- RTI-METADATA:BEGIN -->
-**GRYF Driver v2.28** · Copyright: 30/11/2026 GRYF
-<!-- RTI-METADATA:END -->
+| Wersja | Data | Pobieranie | Zmiany |
+|---|---|---|---|
+| **2.28** | 2026-11-30 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.11.30-rti-2.29/GRYF.rtidriver) | Wskaźnik bool trybu programisty i zdarzenia połączenia/rozłączenia GRYFEXPERT. |
+| **2.27** | 2026-11-30 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.11.30-rti-2.27/GRYF.rtidriver) | TOGGLE regulatorów i automatyczne wyłączenie przypisanego wyjścia po OFF. |
+| **2.26** | 2026-11-30 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.11.30-rti-2.26/GRYF.rtidriver) | Poprawione warunki widoczności komend, zmiennych i ustawień modułów. |
+
+## Konfiguracja przez GRYFEXPERT — driver RTI 2.29 / GRYFEXPERT 0.5.76
 
 Połączenie: **GRYFEXPERT → adres IP procesora RTI + port TCP → RS232 → port 0 pierwszego modułu GRYF**. Odpowiedzi wracają tą samą drogą. Moduł ETH nie jest wymagany. RTI działa jako serwer ze stałym adresem IP; GRYFEXPERT inicjuje połączenie jako klient.
 
 ### Ustawienia drivera RTI
 
-W Integration Designer zaktualizuj driver do **2.28**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
+W Integration Designer zaktualizuj driver do **2.29**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
 
 - włącz konfigurację przez GRYFEXPERT;
 - ustaw **Port TCP konfiguracji GRYFEXPERT**: domyślnie **4211**, z możliwością zmiany na wolny port w zakresie 1024–65535;
@@ -142,15 +159,15 @@ Port służy do konfiguracji i aktualizacji obsługiwanych modułów przez GRYFE
 4. Kliknij **Połącz**. Program łączy się do RTI — nie uruchamia serwera na komputerze. Następnie rozpoznaj moduły i odczytaj konfigurację jak przy bezpośrednim COM.
 5. Po zakończeniu kliknij **Rozłącz**. RTI wraca do normalnej pracy i odczytuje stany modułów. Po zmianie ID lub modeli w GRYFEXPERT dostosuj także konfigurację drivera w Integration Designer.
 
+### Wyszukiwanie RTI w sieci
+
+W menu **Narzędzia → Wyszukaj sterowniki RTI** uruchom skanowanie. Program sprawdza lokalne podsieci IPv4 /24 na wskazanym porcie TCP (domyślnie 4211). Driver RTI 2.16 odpowiada skonfigurowanym identyfikatorem i portem, jeśli **Konfiguracja przez GRYFEXPERT** jest włączona. Wynik pokazuje IP procesora RTI i jego identyfikator; **Użyj** przenosi te dane do ustawień połączenia GRYFEXPERT. Klucz parowania nie jest odczytywany ani przesyłany przez skaner. Wykrywanie nie przejmuje sesji, nie zatrzymuje pracy drivera i nie wysyła żadnych komend do modułów. Wyszukiwanie nie wymaga flashowania firmware GRYF.
+
 Most obsługuje konfigurację, nazwy, reguły, wykrywanie modułów i diagnostykę. Od GRYF Driver 2.22 i GRYFEXPERT 0.5.76 obsługuje również aktualizację Flash R0806T/R0808/S0804 opisaną powyżej. Podczas sesji wstrzymane są komendy i odpytywanie tego drivera RTI; moduły nadal wykonują własny program. Drugi klient nie może przejąć aktywnej sesji. Po zwykłej konfiguracji zerwanie połączenia lub brak heartbeat przez ponad 10 s zwalnia most i uruchamia synchronizację. Przy niedokończonym zapisie Flash sterowanie pozostaje zablokowane do skutecznego ponowienia aktualizacji. Odrzucone polecenia RTI nie są odtwarzane. Nie używaj drugiej instancji drivera na tym samym COM.
 
 Zmienne **Status bramki** oraz **Tryb programisty: GRYFEXPERT połączony** można umieścić na panelu RTI. Port i klucz są ustawieniami konkretnej instalacji. Używaj mostu w zaufanym LAN; transmisja nie jest szyfrowana i portu nie należy przekierowywać z Internetu.
 
 **Zmiana względem 0.5.51 / 2.13:** kierunek zestawiania połączenia został odwrócony na GRYFEXPERT → RTI. Zaktualizuj obie strony. Stary klucz i numer portu można zachować, ale w projekcie GRYFEXPERT trzeba podać adres RTI i ponownie potwierdzić przypisanie modułów do połączenia. Testy obejmują symulację RTI i rzeczywiste połączenia TCP na komputerze; test instalacyjny na fizycznym RTI pozostaje do wykonania.
-
-## Akcje rolet S0804 — RTI 2.28
-
-Driver RTI oferuje dziewięć wspólnych akcji: OTWÓRZ, STOP, ZAMKNIJ, ZAMKNIJ-STOP, OTWÓRZ-STOP, STEP (OTWÓRZ → STOP → ZAMKNIJ → STOP), OTWIERAJ PRZEZ, ZAMYKAJ PRZEZ oraz USTAW POZYCJĘ %. Czas obu akcji czasowych podaje się w sekundach co 0,1 s (0,1–655,3 s). Pełny przejazd i STEP zatrzymują się po czasie ustawionym w S0804; STOP i ponowne wywołanie kierunku podczas ruchu zatrzymują napęd. Kod 6 jest zachowany jako zgodny alias STEP.
 
 ## Synchronizacja stanów — wersja 2.12
 
@@ -161,7 +178,7 @@ Po starcie driver wysyła zapytania co **0,1 s**. Każdy etap przechodzi od najw
 3. PWM modułów R0806T (`GetPWM`).
 4. Wejścia (`GetInputs`).
 5. Flagi wirtualne (`GetFlags`) w obsługujących je modułach.
-6. Temperatury R0808: oba kanały (`ReadTemp`). R0806T i ETH0606T wysyłają pomiary temperatury automatycznie; driver odbiera te raporty, ponieważ ich firmware nie obsługuje lokalnego zapytania `ReadTemp`.
+6. Temperatury wszystkich wyposażonych modułów (`ReadTemp`): R0806T / R0808 / R0808-STM — kanały 1–2, ETH0606T — kanały 1–5. Wymagane wersje firmware podano w tabeli odczytu temperatury.
 
 Sekwencja korzysta z liczby i modeli modułów ustawionych w Driver Properties; nie wykrywa samoczynnie nowych ID. Dotyczy TCP i RS-232. Odczyty nie zmieniają wyjść. Polecenia użytkownika mają pierwszeństwo i mogą wydłużyć synchronizację. Odpytywanie w tle nie wtrąca zapytań do sekwencji startowej.
 
@@ -175,9 +192,6 @@ Brak odpowiedzi lub błąd pojedynczej transmisji nie blokuje następnych moduł
 
 ## Instalacja sterownika
 
-Aktualna paczka ma nazwę **GRYF Driver**. Numer wersji w polu Version i nagłówku pomocy oraz data Copyright są synchronizowane przy budowaniu wydania. Zachowano poprawkę importu z wersji 2.17 oraz dotychczasowe funkcje i identyfikatory. W Integration Designer wybierz istniejącą instancję **GRYF → Driver Utilities → Update Driver** i wskaż nowy `GRYF.rtidriver`. Nie usuwaj istniejącej instancji. Nazwa instancji zapisana wcześniej w projekcie może wymagać osobnej zmiany na **GRYF Driver**.
-
-
 Stały adres bieżącej paczki: **[GRYF.rtidriver](https://raw.githubusercontent.com/GRYF-SMART/gryfsmart-firmware/main/RTI/GRYF.rtidriver)**.
 
 1. Pobierz driver z linku na górze.
@@ -185,11 +199,11 @@ Stały adres bieżącej paczki: **[GRYF.rtidriver](https://raw.githubusercontent
 3. W **Driver Properties** wybierz TCP/IP lub RS-232, parametry połączenia, liczbę modułów, ID i modele.
 4. Przypisz funkcje i zmienne do panelu. Zapisz projekt i prześlij go do procesora RTI.
 
-Obsługiwane moduły: R0806T, R0808, ETH0606T i S0804. Dostępne są osobne funkcje wyjść, flag i PWM; akcje czasowe co 0,1 s; rampa PWM; diagnostyka modułów; sterowanie i stany rolet, dziewięć akcji z parametrami czasu/pozycji, cel, ruch, pozostały czas oraz ważność danych.
+Obsługiwane moduły: R0806T, R0808, ETH0606T i S0804. Dostępne są osobne funkcje wyjść, flag i PWM; akcje czasowe co 0,1 s; rampa PWM; diagnostyka modułów; sterowanie i stany rolet, pozycja, cel, ruch, pozostały czas oraz ważność danych.
 
 ## Gotowy komponent rolety
 
-**[Pobierz komponent](https://raw.githubusercontent.com/GRYF-SMART/gryfsmart-firmware/main/RTI/GRYF-Komponent-Rolety.zip)** — jeden Viewport z przyciskami GÓRA, STOP, DÓŁ, NA PROCENT i STEP, procentem i stanem. Widoczność poszczególnych przycisków jest konfigurowalna. Przycisk procentowy wywołuje ustawiony preset. [Instrukcja komponentu](KOMPONENT-ROLETY.md).
+**[Pobierz komponent](https://raw.githubusercontent.com/GRYF-SMART/gryfsmart-firmware/main/RTI/GRYF-Komponent-Rolety.zip)** — jeden Viewport z przyciskami OTWÓRZ, STOP, ZAMKNIJ, oba kierunkowe STEP, cykliczny STEP, ruch na czas i pozycję procentową, a także procentem i stanem. Widoczność poszczególnych przycisków jest konfigurowalna. Przycisk procentowy wywołuje ustawiony preset. [Instrukcja komponentu](KOMPONENT-ROLETY.md).
 
 ## Import nazw z GRYFEXPERT
 
@@ -201,16 +215,8 @@ Obsługiwane moduły: R0806T, R0808, ETH0606T i S0804. Dostępne są osobne funk
 [Pełna instrukcja: nazwy, stany S0804, komunikacja i diagnostyka](INSTRUKCJA.md).
 
 
-
-
-## Zgodność integracji — 2026-11-28
-
-RTI 2.23, HA 0.3.16 i GRYFEXPERT 0.5.87 obsługują osiem modeli i adresy 1–35. Poprawiono RulePulse w HA, odczyt histerezy 0 i walidację mieszanej magistrali. Firmware pozostaje bez zmian. [Pełna tabela komend, ograniczenia i instrukcja aktualizacji](https://github.com/GRYF-SMART/gryfsmart-firmware/blob/main/PROTOKOL/COMPATIBILITY.md).
-
-
-## Aktualizacja S0804-OLD przez RTI (30.11.2026)
-
-GRYFEXPERT 0.5.88 i GRYF Driver 2.24 umożliwiają aktualizację S0804-OLD z firmware 1 do 2 przez RTI, także w środku mieszanej linii. Wymagany bootloader v1-s0804-old. Istniejące pliki HEX aplikacji 2 i bootloadera pozostają bez zmian. Zaktualizuj driver w Integration Designer i prześlij projekt do procesora. Starszy driver zostanie wykryty przed rozpoczęciem zapisu. Testy programowe obejmują pełny obraz, utratę potwierdzenia, zerwanie TCP, odzyskiwanie i ochronę bootloadera; test fizycznej instalacji pozostaje do wykonania.
-
-
 [1. Aplikacja GRYFSMART](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/GRYFSMART) · [2. GRYFSMART-Programator](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/AKTUALIZATOR) · [3. Driver Home Assistant](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/HOME-ASSISTANT) · [4. Driver RTI](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/RTI) · [5. Instalator Bootloader](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/BOOTLOADER) · [6. Protokół GRYFSMART](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/PROTOKOL) · [7. System i moduły GRYFSMART](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/SYSTEM)
+
+
+
+Zgodność 2026-11-28: GRYF Driver 2.23 / HA 0.3.16 / GRYFEXPERT 0.5.87. Obsługa modeli OLD, STM, Mini i ID 1–35. Szczegóły ograniczeń i komend: RTI/COMPATIBILITY.md oraz command_catalog.json. Firmware modułów pozostaje bez zmian.
