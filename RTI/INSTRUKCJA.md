@@ -31,7 +31,11 @@ W **Driver Properties → Ilość regulatorów temperatury** wybierz od 0 do 20 
 
 Wartości są osobne dla każdego regulatora. Można wpisać przecinek lub kropkę, np. `20,5` albo `20.5`. Zakres nastawy wynosi −55,0…125,0 °C, z krokiem 0,1 °C; dobierz temperaturę do instalacji. Wpis z większą liczbą miejsc dziesiętnych jest odrzucany podczas wywołania presetu.
 
-W makrze przycisku wybierz **Reg. Temp. N → Ustaw temperaturę zadaną**, a następnie **Zwiększ o 0,1 °C**, **Zmniejsz o 0,1 °C**, **ECO**, **COMFORT** lub **NOC**. Trzy przyciski z presetami pozwalają natychmiast wybrać temperaturę z konfiguracji drivera. Preset zmienia nastawę; stan ON/OFF regulatora ustawia osobna funkcja **Regulator: On/Off**.
+W makrze przycisku wybierz **Reg. Temp. N → Ustaw temperaturę zadaną**, a następnie **Zwiększ o 0,1 °C**, **Zmniejsz o 0,1 °C**, **ECO**, **COMFORT** lub **NOC**. Trzy przyciski z presetami pozwalają natychmiast wybrać temperaturę z konfiguracji drivera. Preset zmienia nastawę; stan regulatora ustawia osobna funkcja **Regulator: ON / OFF / TOGGLE**.
+
+Od wersji **2.27** w **Reg. Temp. N → Regulator: ON / OFF / TOGGLE** dostępne są **OFF**, **ON** oraz **PRZEŁĄCZ (TOGGLE)**. TOGGLE zmienia stan danego regulatora na przeciwny, więc jeden przycisk może go włączać i wyłączać. **OFF oraz TOGGLE przechodzący na OFF automatycznie wysyłają wyłączenie wyjścia przypisanego do regulatora**, także bez odczytu temperatury. ON przelicza regulację na podstawie ostatniego prawidłowego pomiaru; przed pierwszym pomiarem czeka na dane z czujnika. Podczas konfiguracji lub Flash przez GRYFEXPERT żądanie wyłączenia jest zapamiętywane i wysyłane po zwolnieniu połączenia.
+
+Do podświetlenia przycisku przypisz **Variable → Reversed → GRYF Driver → Reg. Temp. N → Stan regulatora On/Off**. Jest to stan pracy regulatora; rzeczywisty stan przekaźnika pokazuje osobna zmienna **Stan Wy** odpowiedniego modułu. Zachowano dotychczasowe identyfikatory funkcji oraz kody OFF=`0` i ON=`1`; TOGGLE ma kod `2`.
 
 Na panelu można wyświetlić **Temperaturę mierzoną**, **Temperaturę zadaną**, **Stan regulatora On/Off** oraz **Tryb temperatury** (`ECO`, `COMFORT`, `NOC`, `RĘCZNY`). Nastawa jest prezentowana z jednym miejscem po przecinku. Zmiana przyciskiem plus/minus ustawia tryb RĘCZNY. Obliczenia odbywają się w dziesiątych częściach stopnia, bez narastającego błędu zaokrągleń.
 
@@ -41,7 +45,7 @@ Regulator działa w procesorze RTI. Zachowano dotychczasową regulację ON/OFF b
 
 Aktualizacja zachowuje identyfikatory funkcji i zmiennych oraz działanie zapisanych akcji ±1/±2 °C i ECO. Po **Driver Utilities → Update Driver** sprawdź wcześniejsze wartości ECO — pole przyjmuje teraz również część dziesiętną — oraz ustaw COMFORT i NOC. Następnie zapisz projekt i prześlij go do procesora RTI.
 
-## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.88 / GRYF Driver 2.26
+## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.88 / GRYF Driver 2.27
 
 Użyj istniejącego ekranu **Aktualizacja firmware**. Połączenie jest zapisane w projekcie; odczyt wersji, pobranie najnowszego HEX, kontrola SHA-256, zapis i weryfikacja mają ten sam przebieg dla obsługiwanych połączeń COM, Ethernet ETH i bramki RTI.
 
@@ -83,21 +87,21 @@ Dla **OTWIERAJ PRZEZ** i **ZAMYKAJ PRZEZ** wpisz czas w sekundach co **0,1 s**, 
 
 W funkcji **Steruj roletą (czas / procent)** wspólne pole wartości przyjmuje tekst. Wpis `10` nadal oznacza 10 sekund. Po aktualizacji istniejącego projektu sprawdź wartości parametrów zapisanych makr.
 
-## Aktualizacja drivera 2.26
+## Aktualizacja drivera 2.27
 
 <!-- RTI-METADATA:BEGIN -->
-**GRYF Driver v2.26** · Copyright: 30/11/2026 GRYF
+**GRYF Driver v2.27** · Copyright: 30/11/2026 GRYF
 <!-- RTI-METADATA:END -->
 
 Aktualna paczka ma nazwę **GRYF Driver**. Numer wersji w polu Version i nagłówku pomocy oraz data Copyright są synchronizowane przy budowaniu wydania. Zachowano poprawkę importu z wersji 2.17 oraz dotychczasowe funkcje i identyfikatory. W Integration Designer wybierz istniejącą instancję **GRYF → Driver Utilities → Update Driver** i wskaż nowy `GRYF.rtidriver`. Nie usuwaj istniejącej instancji. Nazwa instancji zapisana wcześniej w projekcie może wymagać osobnej zmiany na **GRYF Driver**.
 
-## Konfiguracja przez GRYFEXPERT — driver RTI 2.26 / GRYFEXPERT 0.5.76
+## Konfiguracja przez GRYFEXPERT — driver RTI 2.27 / GRYFEXPERT 0.5.76
 
 Połączenie: **GRYFEXPERT → adres IP procesora RTI + port TCP → RS232 → port 0 pierwszego modułu GRYF**. Odpowiedzi wracają tą samą drogą. Moduł ETH nie jest wymagany. RTI działa jako serwer ze stałym adresem IP; GRYFEXPERT inicjuje połączenie jako klient.
 
 ### Ustawienia drivera RTI
 
-W Integration Designer zaktualizuj driver do **2.26**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
+W Integration Designer zaktualizuj driver do **2.27**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
 
 - włącz konfigurację przez GRYFEXPERT;
 - ustaw **Port TCP konfiguracji GRYFEXPERT**: domyślnie **4211**, z możliwością zmiany na wolny port w zakresie 1024–65535;
@@ -191,7 +195,7 @@ Dopasowanie odbywa się według ID i typu modułu oraz numeru kanału. Ustawieni
 Aktualna wersja i SHA-256 paczki: [manifest drivera](https://github.com/GRYF-SMART/gryfsmart-firmware/blob/main/RTI/manifest.json).
 
 
-## Akcje rolet S0804 w RTI 2.26
+## Akcje rolet S0804 w RTI 2.27
 
 **Steruj roletą**: OTWÓRZ (1), STOP (3), ZAMKNIJ (2), ZAMKNIJ-STOP (9), OTWÓRZ-STOP (4), STEP (5). **Steruj roletą (czas / procent)**: OTWIERAJ PRZEZ (8), ZAMYKAJ PRZEZ (10), USTAW POZYCJĘ % (7). Liczby w nawiasach są kodami protokołu. Kod 6 pozostaje zgodnym aliasem STEP w starszych wywołaniach, ale nie występuje na liście wyboru.
 
