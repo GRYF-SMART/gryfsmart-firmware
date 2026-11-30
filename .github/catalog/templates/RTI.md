@@ -1,3 +1,18 @@
+## Ikona trybu programisty — GRYFEXPERT
+
+Od wersji **2.28** wybierz w zmiennych drivera **GRYF Driver → Bramka GRYFEXPERT → Tryb programisty: GRYFEXPERT połączony**. Jest to zmienna bool `ExpertBridgeActive`: **true** oznacza aktywne, uwierzytelnione połączenie GRYFEXPERT; **false** — brak sesji.
+
+W Integration Designer dodaj na stronie telefonu ikonę serwisową (np. klucz) lub przycisk z napisem **TRYB PROGRAMISTY**. W **Tag Editor → Variable → Global** przypisz tę zmienną do **Visible**, aby pokazywać ikonę tylko podczas sesji, albo do **Reversed**, aby przełączać jej wygląd Normal/Active. Dla stanu Active ustaw wyraźne podświetlenie i napis **GRYFEXPERT połączony — sterowanie wstrzymane**. To wskaźnik stanu; nie przypisuj mu komendy do modułu. Sam driver udostępnia zmienną, a położenie i grafikę ikony wybiera się w projekcie panelu.
+
+W **Driver Events → Bramka GRYFEXPERT** są dostępne:
+
+- **GRYFEXPERT połączony — włączono tryb programisty** (`ExpertBridgeConnected`);
+- **GRYFEXPERT rozłączony — zakończono sesję programisty** (`ExpertBridgeDisconnected`).
+
+Zdarzenia uruchamiają makro raz przy zmianie sesji. Bool jest aktualizowany przed zdarzeniem. Sam start drivera, wykrywanie RTI w sieci, błędny klucz i odrzucony drugi klient nie generują zdarzenia połączenia. Rozłączenie TCP albo brak heartbeat przez ponad 10 sekund ustawia false i generuje zdarzenie rozłączenia. Dotychczasowe przypisania zmiennej **Trwa konfiguracja GRYFEXPERT** nadal działają — jej identyfikator nie zmienił się.
+
+**Podczas połączenia GRYFEXPERT sterowanie z panelu RTI jest wstrzymane.** Po zakończeniu konfiguracji kliknij **Rozłącz** w GRYFEXPERT. Wygaśnięcie ikony oznacza koniec sesji; po przerwanej aktualizacji Flash blokada sterowania może pozostać aktywna. Jej przyczynę pokazuje zmienna tekstowa **Status bramki** i trzeba dokończyć aktualizację. Nie używaj zdarzenia rozłączenia do wymuszania ruchu ani omijania tej blokady.
+
 ## Sterowanie wyjściami przekaźnikowymi z przycisku
 
 W makrze przycisku wybierz **Command → GRYF Driver → ID modułu: nazwa → Sterowanie wyjściami**. Następnie wybierz wyjście (lub wszystkie wyjścia) i akcję:
@@ -45,7 +60,7 @@ Regulator działa w procesorze RTI. Zachowano dotychczasową regulację ON/OFF b
 
 Aktualizacja zachowuje identyfikatory funkcji i zmiennych oraz działanie zapisanych akcji ±1/±2 °C i ECO. Po **Driver Utilities → Update Driver** sprawdź wcześniejsze wartości ECO — pole przyjmuje teraz również część dziesiętną — oraz ustaw COMFORT i NOC. Następnie zapisz projekt i prześlij go do procesora RTI.
 
-## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.88 / GRYF Driver 2.27
+## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.89 / GRYF Driver 2.28
 
 Użyj istniejącego ekranu **Aktualizacja firmware**. Połączenie jest zapisane w projekcie; odczyt wersji, pobranie najnowszego HEX, kontrola SHA-256, zapis i weryfikacja mają ten sam przebieg dla obsługiwanych połączeń COM, Ethernet ETH i bramki RTI.
 
@@ -87,17 +102,17 @@ Dla **OTWIERAJ PRZEZ** i **ZAMYKAJ PRZEZ** wpisz czas w sekundach co **0,1 s**, 
 
 W funkcji **Steruj roletą (czas / procent)** wspólne pole wartości przyjmuje tekst. Wpis `10` nadal oznacza 10 sekund. Po aktualizacji istniejącego projektu sprawdź wartości parametrów zapisanych makr.
 
-## Konfiguracja przez GRYFEXPERT — driver RTI 2.27 / GRYFEXPERT 0.5.76 lub nowszy
+## Konfiguracja przez GRYFEXPERT — driver RTI 2.28 / GRYFEXPERT 0.5.76 lub nowszy
 
 <!-- RTI-METADATA:BEGIN -->
-**GRYF Driver v2.27** · Copyright: 30/11/2026 GRYF
+**GRYF Driver v2.28** · Copyright: 30/11/2026 GRYF
 <!-- RTI-METADATA:END -->
 
 Połączenie: **GRYFEXPERT → adres IP procesora RTI + port TCP → RS232 → port 0 pierwszego modułu GRYF**. Odpowiedzi wracają tą samą drogą. Moduł ETH nie jest wymagany. RTI działa jako serwer ze stałym adresem IP; GRYFEXPERT inicjuje połączenie jako klient.
 
 ### Ustawienia drivera RTI
 
-W Integration Designer zaktualizuj driver do **2.27**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
+W Integration Designer zaktualizuj driver do **2.28**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
 
 - włącz konfigurację przez GRYFEXPERT;
 - ustaw **Port TCP konfiguracji GRYFEXPERT**: domyślnie **4211**, z możliwością zmiany na wolny port w zakresie 1024–65535;
@@ -115,11 +130,11 @@ Port służy do konfiguracji i aktualizacji obsługiwanych modułów przez GRYFE
 
 Most obsługuje konfigurację, nazwy, reguły, wykrywanie modułów i diagnostykę. Od GRYF Driver 2.22 i GRYFEXPERT 0.5.76 obsługuje również aktualizację Flash R0806T/R0808/S0804 opisaną powyżej. Podczas sesji wstrzymane są komendy i odpytywanie tego drivera RTI; moduły nadal wykonują własny program. Drugi klient nie może przejąć aktywnej sesji. Po zwykłej konfiguracji zerwanie połączenia lub brak heartbeat przez ponad 10 s zwalnia most i uruchamia synchronizację. Przy niedokończonym zapisie Flash sterowanie pozostaje zablokowane do skutecznego ponowienia aktualizacji. Odrzucone polecenia RTI nie są odtwarzane. Nie używaj drugiej instancji drivera na tym samym COM.
 
-Zmienne **Status bramki** oraz **Trwa konfiguracja GRYFEXPERT** można umieścić na panelu RTI. Port i klucz są ustawieniami konkretnej instalacji. Używaj mostu w zaufanym LAN; transmisja nie jest szyfrowana i portu nie należy przekierowywać z Internetu.
+Zmienne **Status bramki** oraz **Tryb programisty: GRYFEXPERT połączony** można umieścić na panelu RTI. Port i klucz są ustawieniami konkretnej instalacji. Używaj mostu w zaufanym LAN; transmisja nie jest szyfrowana i portu nie należy przekierowywać z Internetu.
 
 **Zmiana względem 0.5.51 / 2.13:** kierunek zestawiania połączenia został odwrócony na GRYFEXPERT → RTI. Zaktualizuj obie strony. Stary klucz i numer portu można zachować, ale w projekcie GRYFEXPERT trzeba podać adres RTI i ponownie potwierdzić przypisanie modułów do połączenia. Testy obejmują symulację RTI i rzeczywiste połączenia TCP na komputerze; test instalacyjny na fizycznym RTI pozostaje do wykonania.
 
-## Akcje rolet S0804 — RTI 2.27
+## Akcje rolet S0804 — RTI 2.28
 
 Driver RTI oferuje dziewięć wspólnych akcji: OTWÓRZ, STOP, ZAMKNIJ, ZAMKNIJ-STOP, OTWÓRZ-STOP, STEP (OTWÓRZ → STOP → ZAMKNIJ → STOP), OTWIERAJ PRZEZ, ZAMYKAJ PRZEZ oraz USTAW POZYCJĘ %. Czas obu akcji czasowych podaje się w sekundach co 0,1 s (0,1–655,3 s). Pełny przejazd i STEP zatrzymują się po czasie ustawionym w S0804; STOP i ponowne wywołanie kierunku podczas ruchu zatrzymują napęd. Kod 6 jest zachowany jako zgodny alias STEP.
 
