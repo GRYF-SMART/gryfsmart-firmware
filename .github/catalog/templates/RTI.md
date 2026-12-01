@@ -15,6 +15,36 @@ S0804, S0804-OLD, R0806T-OLD i ETH-Mini-GATE nie udostępniają lokalnego pomiar
 
 W **Driver Properties → Regulator temperatury N** przypisz właściwy **moduł pomiaru** i **numer czujnika**. Na stronie OGRZEWANIE połącz pole tekstowe z **Regulatory temperatury → Regulator N → Temperatura mierzona** (`TemperaturaMierzona_RegN`). Aktualizacja drivera nie zmienia przypisania czujników w projekcie. Samo wgranie drivera 2.29 nie dodaje obsługi zapytania do starszego firmware R0806T ani ETH0606T — wymagają wskazanej aktualizacji.
 
+## Samodzielne czujniki temperatury — opcjonalny podgląd
+
+Od wersji 2.30 można wyświetlać do **35 nazwanych pomiarów** bez tworzenia regulatorów i bez przypisywania wyjść. Domyślna liczba wynosi **0**, a każda pozycja jest domyślnie nieaktywna, więc aktualizacja istniejącego projektu nie dodaje pomiarów automatycznie.
+
+1. W **Driver Properties → Czujniki temperatury** ustaw liczbę potrzebnych pozycji.
+2. W **Czujnik temperatury N** ustaw **Czujnik aktywny: Tak**, wpisz nazwę i opcjonalny opis.
+3. W **Moduł pomiarowy** wybierz ID i nazwę skonfigurowanego modułu, np. **ID 5: Garaż**, a w **Numer czujnika** wybierz kanał. Lista ID jest stała 1–35; wybierz R0806T, R0808, R0808-STM lub ETH0606T. Kanały 3–5 są opisane jako dostępne tylko w ETH0606T. Driver sprawdza typ, ID i kanał; błędne przypisanie pozostawia **—** i **Pomiar dostępny = false**.
+4. Na panelu powiąż pole tekstowe przez **Variable → GRYF Driver → Czujniki temperatury / N: nazwa → Temperatura**. Tekst zawiera jednostkę, np. **23,1 °C**; nie dopisuj drugiego °C.
+
+| Zmienna | Znaczenie |
+|---|---|
+| `DisplayTempValueN` | Temperatura z jednym miejscem po przecinku i jednostką, np. −0,1 °C; przed poprawnym odczytem **—**. |
+| `DisplayTempLabelN` | Nazwa nadana czujnikowi. |
+| `DisplayTempInfoN` | Opcjonalny opis czujnika. |
+| `DisplayTempValidN` | Bool: otrzymano poprawny pomiar od startu drivera lub ostatniej synchronizacji po sesji GRYFEXPERT. Nie jest testem ciągłej łączności z czujnikiem. |
+
+Źródła: R0806T/R0808/R0808-STM — kanały **1–2**, ETH0606T — **1–5**. Ten sam kanał może obsługiwać samodzielny wskaźnik i regulator. Przy starcie drivera oraz po sesji GRYFEXPERT odczytywane są wszystkie kanały obsługiwanych modułów. Dalej wskazania aktualizują raporty **T=** wysyłane przez moduły przy zmianach; nie dodano okresowego odpytywania temperatur. Brak wiadomości o zmianie pozostawia ostatni poprawny pomiar. Nieprawidłowe źródło lub wartość poza zakresem −55,0…125,0 °C nie daje pozornego zera.
+
+Odczyt przy starcie wymaga firmware z ReadTemp: **R0806T 40+, R0808 38+, R0808-STM 4+, ETH0606T 38+**. S0804, S0804-OLD, R0806T-OLD i ETH-Mini-GATE nie udostępniają lokalnego pomiaru w obecnym firmware.
+
+## Zakres aktualizacji Flash przez bramkę RTI
+
+| Model | Aktualizacja Flash przez RTI |
+|---|---|
+| R0806T, R0808, S0804 | Obsługiwana ze zgodnym bootloaderem CHAIN1. |
+| S0804-OLD | Obsługiwana od drivera 2.24, ze zgodnym bootloaderem CHAIN1 i GRYFEXPERT 0.5.88+. |
+| ETH0606T, R0806T-OLD, R0808-STM, ETH-Mini-GATE | Nieobsługiwana przez obecną ścieżkę Flash RTI; program odrzuca ten wybór przed zapisem. Obsługa sterowania danym modelem nie oznacza obsługi jego aktualizacji tą drogą. |
+
+Testy wydania 2.30 obejmują rzeczywisty kod drivera i programatora połączone przez lokalny symulator TCP/RS232: pełny obraz, utratę potwierdzenia zapisu strony, zerwanie sesji i wznowienie, weryfikację CRC, ochronę bootloadera oraz blokadę innego celu. Wyniki symulacji nie stanowią potwierdzenia konkretnej instalacji: potrzebne są właściwe połączenie, bootloader i ciągłe zasilanie.
+
 ## Ikona trybu programisty — GRYFEXPERT
 
 Od wersji **2.28** wybierz w zmiennych drivera **GRYF Driver → Bramka GRYFEXPERT → Tryb programisty: GRYFEXPERT połączony**. Jest to zmienna bool `ExpertBridgeActive`: **true** oznacza aktywne, uwierzytelnione połączenie GRYFEXPERT; **false** — brak sesji.
@@ -77,7 +107,7 @@ Regulator działa w procesorze RTI. Zachowano dotychczasową regulację ON/OFF b
 
 Aktualizacja zachowuje identyfikatory funkcji i zmiennych oraz działanie zapisanych akcji ±1/±2 °C i ECO. Po **Driver Utilities → Update Driver** sprawdź wcześniejsze wartości ECO — pole przyjmuje teraz również część dziesiętną — oraz ustaw COMFORT i NOC. Następnie zapisz projekt i prześlij go do procesora RTI.
 
-## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.89 / GRYF Driver 2.28
+## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.89 / GRYF Driver 2.30
 
 Użyj istniejącego ekranu **Aktualizacja firmware**. Połączenie jest zapisane w projekcie; odczyt wersji, pobranie najnowszego HEX, kontrola SHA-256, zapis i weryfikacja mają ten sam przebieg dla obsługiwanych połączeń COM, Ethernet ETH i bramki RTI.
 
@@ -119,17 +149,17 @@ Dla **OTWIERAJ PRZEZ** i **ZAMYKAJ PRZEZ** wpisz czas w sekundach co **0,1 s**, 
 
 W funkcji **Steruj roletą (czas / procent)** wspólne pole wartości przyjmuje tekst. Wpis `10` nadal oznacza 10 sekund. Po aktualizacji istniejącego projektu sprawdź wartości parametrów zapisanych makr.
 
-## Konfiguracja przez GRYFEXPERT — driver RTI 2.29 / GRYFEXPERT 0.5.76 lub nowszy
+## Konfiguracja przez GRYFEXPERT — driver RTI 2.30 / GRYFEXPERT 0.5.89 lub nowszy
 
 <!-- RTI-METADATA:BEGIN -->
-**GRYF Driver v2.29** · Copyright: 30/11/2026 GRYF
+**GRYF Driver v2.30** · Copyright: 01/12/2026 GRYF
 <!-- RTI-METADATA:END -->
 
 Połączenie: **GRYFEXPERT → adres IP procesora RTI + port TCP → RS232 → port 0 pierwszego modułu GRYF**. Odpowiedzi wracają tą samą drogą. Moduł ETH nie jest wymagany. RTI działa jako serwer ze stałym adresem IP; GRYFEXPERT inicjuje połączenie jako klient.
 
 ### Ustawienia drivera RTI
 
-W Integration Designer zaktualizuj driver do **2.29**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
+W Integration Designer zaktualizuj driver do **2.30**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
 
 - włącz konfigurację przez GRYFEXPERT;
 - ustaw **Port TCP konfiguracji GRYFEXPERT**: domyślnie **4211**, z możliwością zmiany na wolny port w zakresie 1024–65535;
@@ -151,7 +181,7 @@ Zmienne **Status bramki** oraz **Tryb programisty: GRYFEXPERT połączony** moż
 
 **Zmiana względem 0.5.51 / 2.13:** kierunek zestawiania połączenia został odwrócony na GRYFEXPERT → RTI. Zaktualizuj obie strony. Stary klucz i numer portu można zachować, ale w projekcie GRYFEXPERT trzeba podać adres RTI i ponownie potwierdzić przypisanie modułów do połączenia. Testy obejmują symulację RTI i rzeczywiste połączenia TCP na komputerze; test instalacyjny na fizycznym RTI pozostaje do wykonania.
 
-## Akcje rolet S0804 — RTI 2.29
+## Akcje rolet S0804 — RTI 2.30
 
 Driver RTI oferuje dziewięć wspólnych akcji: OTWÓRZ, STOP, ZAMKNIJ, ZAMKNIJ-STOP, OTWÓRZ-STOP, STEP (OTWÓRZ → STOP → ZAMKNIJ → STOP), OTWIERAJ PRZEZ, ZAMYKAJ PRZEZ oraz USTAW POZYCJĘ %. Czas obu akcji czasowych podaje się w sekundach co 0,1 s (0,1–655,3 s). Pełny przejazd i STEP zatrzymują się po czasie ustawionym w S0804; STOP i ponowne wywołanie kierunku podczas ruchu zatrzymują napęd. Kod 6 jest zachowany jako zgodny alias STEP.
 
