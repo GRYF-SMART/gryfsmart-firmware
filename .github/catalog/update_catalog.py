@@ -9,7 +9,7 @@ import urllib.request
 
 ORG = 'GRYF-SMART'
 BASE = 'https://github.com/GRYF-SMART/gryfsmart-firmware'
-SECTIONS = [('GRYFSMART', '1. Aplikacja GRYFSMART'), ('AKTUALIZATOR', '2. GRYFSMART-Programator'),
+SECTIONS = [('GRYFSMART', '1. Aplikacja GRYFEXPERT'), ('AKTUALIZATOR', '2. GRYFSMART-Programator'),
             ('HOME-ASSISTANT', '3. Driver Home Assistant'), ('RTI', '4. Driver RTI'),
             ('BOOTLOADER', '5. Instalator Bootloader'), ('PROTOKOL', '6. Protokół GRYFSMART'),
             ('SYSTEM', '7. System i moduły GRYFSMART')]

@@ -1,4 +1,4 @@
-## 1. Aplikacja GRYFSMART
+## 1. Aplikacja GRYFEXPERT
 
 Program do konfiguracji sieci sterowników GRYFSMART. Pozwala tworzyć zależności przyczynowo-skutkowe między różnymi modułami oraz nadawać nazwy wejściom, wyjściom i flagom. Nazwy można następnie przenieść do integracji Home Assistant lub drivera RTI. System może pracować samodzielnie, bez Home Assistant i RTI.
 
