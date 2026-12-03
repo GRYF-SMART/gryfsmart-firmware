@@ -1,16 +1,16 @@
 # 1. Aplikacja GRYFEXPERT
 
-**[Pobierz najnowszą wersję 0.5.90](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.01-gryfexpert-0.5.90/GRYFEXPERT-0.5.90-win-x64.zip)**
+**[Pobierz najnowszą wersję 0.5.91](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.03-rti-2.31/GRYFEXPERT-0.5.91-win-x64.zip)**
 
-GRYFEXPERT 0.5.90 — napięcie R0808 STM i sygnalizacja zbyt niskiego zasilania. Napięcie obok wersji firmware w drzewie instalacji. Wartość poniżej 11 V jest czerwona i pogrubiona, z oznaczeniem błędu. Przy 11 V i powyżej standardowy kolor. W zakładce Informacje przy zbyt niskim napięciu czerwone są napięcie i temperatura płytki PCB, z opisem błędu… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.01-gryfexpert-0.5.90).
+Aktualizacja Flash R0806T-OLD przez RTI oraz nowy transport RTI w samodzielnym GRYFSMART-Programatorze. GRYF Driver 2.31: jawne potwierdzenie obsługi R0806T-OLD, 240 stron aplikacji (0x0000–0xEFFF), ochrona bootloadera od 0xF000. Trwała blokada celu, CRC obrazu, potwierdzenie aplikacji i ponowne rozpoznanie modułu przed zakończeniem sesji. Zachowane GUID i… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.03-rti-2.31).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **0.5.91** | 2026-12-03 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.03-rti-2.31/GRYFEXPERT-0.5.91-win-x64.zip) | Aktualizacja Flash R0806T-OLD przez RTI oraz nowy transport RTI w samodzielnym GRYFSMART-Programatorze. GRYF Driver 2.31: jawne potwierdzenie obsługi R0806T-OLD, 240 stron aplikacji (0x0000–0xEFFF), ochrona bootloadera od 0xF000. Trwała blokada celu, CRC obrazu, potwierdzenie aplikacji i ponowne rozpoznanie modułu przed zakończeniem sesji. Zachowane GUID i… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.03-rti-2.31) |
 | **0.5.90** | 2026-12-01 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.01-gryfexpert-0.5.90/GRYFEXPERT-0.5.90-win-x64.zip) | GRYFEXPERT 0.5.90 — napięcie R0808 STM i sygnalizacja zbyt niskiego zasilania. Napięcie obok wersji firmware w drzewie instalacji. Wartość poniżej 11 V jest czerwona i pogrubiona, z oznaczeniem błędu. Przy 11 V i powyżej standardowy kolor. W zakładce Informacje przy zbyt niskim napięciu czerwone są napięcie i temperatura płytki PCB, z opisem błędu… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.01-gryfexpert-0.5.90) |
 | **0.5.89** | 2026-11-30 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.01-rti-2.30/GRYFEXPERT-0.5.89-win-x64.zip) | GRYFEXPERT 0.5.89 dodaje przycisk „Aktualizuj moduł” bezpośrednio za komunikatem „Dostępna aktualizacja” w tabeli firmware. Przycisk aktualizuje tylko sterownik z wybranego wiersza. Potwierdzenie pokazuje jego nazwę, model, ID, pozycję i zmianę wersji. Po udanej aktualizacji i weryfikacji przycisk znika z tego wiersza, a pozostałe wymagające aktualizacji… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.11.30-gryfexpert-0.5.89) |
-| **0.5.88** | 2026-11-30 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.11.30-rti-2.27/GRYFEXPERT-0.5.88-win-x64.zip) | GRYFEXPERT 0.5.88 / GRYF Driver 2.24 — aktualizacja S0804-OLD przez RTI Dodano aktualizację S0804-OLD (ATmega644PA) przez bramkę RTI, pojedynczo i w serii od końca linii. Program sprawdza obsługę modelu przed rozpoczęciem zapisu; driver 2.23 i starszy wyświetli wymóg aktualizacji do 2.24. Zwykły odczyt wersji ze starszym driverem pozostaje dostępny. Driver… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.11.30-rti-2.24) |
 
 ## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.76 / GRYF Driver 2.22
 
