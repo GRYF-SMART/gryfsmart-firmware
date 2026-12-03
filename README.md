@@ -2,7 +2,7 @@
 
 | Program / integracja | Najnowsza wersja — pobierz | Instrukcja |
 |---|---|---|
-| 1. Aplikacja GRYFEXPERT | [**0.5.92 — pobierz**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.03-gryfexpert-0.5.92/GRYFEXPERT-0.5.92-win-x64.zip) | [Otwórz](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/GRYFSMART) |
+| 1. Aplikacja GRYFEXPERT | [**0.5.93 — pobierz**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.03-gryfexpert-0.5.93/GRYFEXPERT-0.5.93-win-x64.zip) | [Otwórz](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/GRYFSMART) |
 | 2. GRYFSMART-Programator | [**2.0.33 — pobierz**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.03-rti-2.31/GRYFSMART-Programator.exe) | [Otwórz](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/AKTUALIZATOR) |
 | 3. Driver Home Assistant | [**0.3.16 — pobierz**](https://github.com/GRYF-SMART/ha-gryfsmart/releases/download/v0.3.16/GRYFSMART-HomeAssistant-0.3.16.zip) | [Otwórz](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/HOME-ASSISTANT) |
 | 4. Driver RTI | [**2.31 — pobierz**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.03-rti-2.31/GRYF.rtidriver) | [Otwórz](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/RTI) |

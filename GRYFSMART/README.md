@@ -1,20 +1,24 @@
 # 1. Aplikacja GRYFEXPERT
 
-**[Pobierz najnowszą wersję 0.5.92](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.03-gryfexpert-0.5.92/GRYFEXPERT-0.5.92-win-x64.zip)**
+**[Pobierz najnowszą wersję 0.5.93](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.03-gryfexpert-0.5.93/GRYFEXPERT-0.5.93-win-x64.zip)**
 
-GRYFEXPERT 0.5.92 â€” edytor GRYF BASIC dla moduĹ‚Ăłw R0808 STM. Osobna zakĹ‚adka GRYF BASIC, takĹĽe w trybie offline. Kod kaĹĽdego moduĹ‚u jest zapisywany w projekcie na dysku lub w chmurze oraz w eksporcie JSON. Starsze projekty otwierajÄ… siÄ™ z pustym edytorem; odczyt konfiguracji sprzÄ™tu zachowuje kod. Kolorowanie podczas pisania: pogrubione warunki,… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.03-gryfexpert-0.5.92).
+GRYFEXPERT 0.5.93 — składnia GRYF BASIC: średniki, StanOut i zbocza wejść. Średniki wyłącznie po prostych komendach, np. SetOut(...); LET jasnosc = 70; WAIT 1;. Szablony IF / THEN, ELSE, WHILE, REPEAT, WAIT UNTIL oraz END / ENDWHILE / ENDREPEAT są bez średników. Nowa podpowiedź StanOut(ID,nr_wyjścia), porównywana z ON lub OFF. Nazwa funkcji i wartości są… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.03-gryfexpert-0.5.93).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **0.5.93** | 2026-12-03 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.03-gryfexpert-0.5.93/GRYFEXPERT-0.5.93-win-x64.zip) | GRYFEXPERT 0.5.93 — składnia GRYF BASIC: średniki, StanOut i zbocza wejść. Średniki wyłącznie po prostych komendach, np. SetOut(...); LET jasnosc = 70; WAIT 1;. Szablony IF / THEN, ELSE, WHILE, REPEAT, WAIT UNTIL oraz END / ENDWHILE / ENDREPEAT są bez średników. Nowa podpowiedź StanOut(ID,nr_wyjścia), porównywana z ON lub OFF. Nazwa funkcji i wartości są… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.03-gryfexpert-0.5.93) |
 | **0.5.92** | 2026-12-03 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.03-gryfexpert-0.5.92/GRYFEXPERT-0.5.92-win-x64.zip) | GRYFEXPERT 0.5.92 â€” edytor GRYF BASIC dla moduĹ‚Ăłw R0808 STM. Osobna zakĹ‚adka GRYF BASIC, takĹĽe w trybie offline. Kod kaĹĽdego moduĹ‚u jest zapisywany w projekcie na dysku lub w chmurze oraz w eksporcie JSON. Starsze projekty otwierajÄ… siÄ™ z pustym edytorem; odczyt konfiguracji sprzÄ™tu zachowuje kod. Kolorowanie podczas pisania: pogrubione warunki,… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.03-gryfexpert-0.5.92) |
 | **0.5.91** | 2026-12-03 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.03-rti-2.31/GRYFEXPERT-0.5.91-win-x64.zip) | Aktualizacja Flash R0806T-OLD przez RTI oraz nowy transport RTI w samodzielnym GRYFSMART-Programatorze. GRYF Driver 2.31: jawne potwierdzenie obsługi R0806T-OLD, 240 stron aplikacji (0x0000–0xEFFF), ochrona bootloadera od 0xF000. Trwała blokada celu, CRC obrazu, potwierdzenie aplikacji i ponowne rozpoznanie modułu przed zakończeniem sesji. Zachowane GUID i… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.03-rti-2.31) |
-| **0.5.90** | 2026-12-01 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.01-gryfexpert-0.5.90/GRYFEXPERT-0.5.90-win-x64.zip) | GRYFEXPERT 0.5.90 — napięcie R0808 STM i sygnalizacja zbyt niskiego zasilania. Napięcie obok wersji firmware w drzewie instalacji. Wartość poniżej 11 V jest czerwona i pogrubiona, z oznaczeniem błędu. Przy 11 V i powyżej standardowy kolor. W zakładce Informacje przy zbyt niskim napięciu czerwone są napięcie i temperatura płytki PCB, z opisem błędu… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.01-gryfexpert-0.5.90) |
 
-## Edytor GRYF BASIC — GRYFEXPERT 0.5.92
+## Edytor GRYF BASIC — GRYFEXPERT 0.5.93
 
-Wybierz **R0808 STM → GRYF BASIC**. Edytor koloruje kod podczas pisania: warunki są pogrubione, zmienne niebieskie, funkcje zielone, liczby pomarańczowe, a akcje różowe. Przyciski obok edytora wstawiają IF / ELSE / END, WHILE, REPEAT, WAIT, LET oraz SetOut, SetShutter, SetLED, StanIn i T w miejscu kursora. Instrukcje kończą się średnikiem; przykładowe ID i parametry dostosuj do instalacji.
+Wybierz **R0808 STM → GRYF BASIC**. Edytor koloruje kod podczas pisania: warunki są pogrubione, zmienne niebieskie, funkcje zielone, liczby pomarańczowe, a akcje różowe. Przyciski obok edytora wstawiają IF / ELSE / END, WHILE, REPEAT, WAIT, WAIT UNTIL, LET oraz SetOut, SetShutter, SetLED, StanOut, StanIn i T w miejscu kursora. Przykładowe ID i parametry dostosuj do instalacji.
+
+**Średniki tylko po prostych komendach**, np. `SetOut(8,1,ON);`, `LET jasnosc = 70;` i `WAIT 1;`. Instrukcje `IF (...) THEN`, `ELSE`, `WHILE (...)`, `REPEAT`, `WAIT UNTIL (...)`, `END`, `ENDIF`, `ENDWHILE` i `ENDREPEAT` zapisuj bez średnika.
+
+`StanOut(ID,nr_wyjścia)` odczytuje stan ON lub OFF. `StanIn(ID,nr_wejścia)`: **1 — zwarte, 0 — rozwarte, / — moment zwarcia (0 → 1), \ — moment rozwarcia (1 → 0)**. Symbole zboczy oznaczają pojedynczą zmianę. Przyciski **Zwarcie /** i **Rozwarcie \** wstawiają gotowe warunki, a symbole w warunkach są wyróżnione kolorem. Wcześniej zapisany kod pozostaje niezmieniony; starsze szkice można poprawić ręcznie.
 
 Każdy R0808 STM ma własny kod zapisany w projekcie. **Zapisz projekt** zachowuje go na dysku lub w chmurze; obejmują go także eksport i import JSON. Edytor działa offline, przechowuje niedokończone szkice i mieści do 16 000 znaków na moduł. Starsze projekty otwierają się z pustym edytorem.
 
