@@ -1,6 +1,10 @@
-## Edytor GRYF BASIC — GRYFEXPERT 0.5.92
+## Edytor GRYF BASIC — GRYFEXPERT 0.5.93
 
-Wybierz **R0808 STM → GRYF BASIC**. Edytor koloruje kod podczas pisania: warunki są pogrubione, zmienne niebieskie, funkcje zielone, liczby pomarańczowe, a akcje różowe. Przyciski obok edytora wstawiają IF / ELSE / END, WHILE, REPEAT, WAIT, LET oraz SetOut, SetShutter, SetLED, StanIn i T w miejscu kursora. Instrukcje kończą się średnikiem; przykładowe ID i parametry dostosuj do instalacji.
+Wybierz **R0808 STM → GRYF BASIC**. Edytor koloruje kod podczas pisania: warunki są pogrubione, zmienne niebieskie, funkcje zielone, liczby pomarańczowe, a akcje różowe. Przyciski obok edytora wstawiają IF / ELSE / END, WHILE, REPEAT, WAIT, WAIT UNTIL, LET oraz SetOut, SetShutter, SetLED, StanOut, StanIn i T w miejscu kursora. Przykładowe ID i parametry dostosuj do instalacji.
+
+**Średniki tylko po prostych komendach**, np. `SetOut(8,1,ON);`, `LET jasnosc = 70;` i `WAIT 1;`. Instrukcje `IF (...) THEN`, `ELSE`, `WHILE (...)`, `REPEAT`, `WAIT UNTIL (...)`, `END`, `ENDIF`, `ENDWHILE` i `ENDREPEAT` zapisuj bez średnika.
+
+`StanOut(ID,nr_wyjścia)` odczytuje stan ON lub OFF. `StanIn(ID,nr_wejścia)`: **1 — zwarte, 0 — rozwarte, / — moment zwarcia (0 → 1), \ — moment rozwarcia (1 → 0)**. Symbole zboczy oznaczają pojedynczą zmianę. Przyciski **Zwarcie /** i **Rozwarcie \** wstawiają gotowe warunki, a symbole w warunkach są wyróżnione kolorem. Wcześniej zapisany kod pozostaje niezmieniony; starsze szkice można poprawić ręcznie.
 
 Każdy R0808 STM ma własny kod zapisany w projekcie. **Zapisz projekt** zachowuje go na dysku lub w chmurze; obejmują go także eksport i import JSON. Edytor działa offline, przechowuje niedokończone szkice i mieści do 16 000 znaków na moduł. Starsze projekty otwierają się z pustym edytorem.
 
