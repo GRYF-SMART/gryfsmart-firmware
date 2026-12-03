@@ -35,13 +35,27 @@ Od wersji 2.30 można wyświetlać do **35 nazwanych pomiarów** bez tworzenia r
 
 Odczyt przy starcie wymaga firmware z ReadTemp: **R0806T 40+, R0808 38+, R0808-STM 4+, ETH0606T 38+**. S0804, S0804-OLD, R0806T-OLD i ETH-Mini-GATE nie udostępniają lokalnego pomiaru w obecnym firmware.
 
+## Aktualizacja R0806T-OLD przez RTI
+
+Od **GRYF Driver 2.31**, **GRYFEXPERT 0.5.91** i **GRYFSMART-Programatora 2.0.33** można wgrywać aplikację do R0806T-OLD przez bramkę RTI. Wymagany bootloader **v12, v13, v14 lub v15-old644p** (ATmega644P, 11,0592 MHz). Program zapisuje 240 stron aplikacji do adresu 0xEFFF; bootloader od 0xF000 pozostaje chroniony. Nie trzeba zmieniać zgodnego bootloadera ani pliku HEX tylko z powodu użycia RTI.
+
+1. W Integration Designer wybierz istniejący **GRYF Driver → Driver Utilities → Update Driver**, wskaż aktualny plik i **prześlij projekt do procesora RTI**.
+2. W GRYFEXPERT wybierz **Bramka RTI → Aktualizacja firmware**. W samodzielnym programatorze wybierz **Sieć — RS232 / ETH / RTI → Bramka RTI**.
+3. Podaj adres IP RTI, edytowalny port (domyślnie **4211**), identyfikator i klucz parowania zgodne z sekcją **Konfiguracja przez GRYFEXPERT** w driverze. Przed użyciem programatora rozłącz GRYFEXPERT; bramka obsługuje jednego klienta.
+4. Wykryj CHAIN1 i wybierz moduł lub sprawdź całą sieć. Dostępny jest najnowszy HEX z GitHuba oraz ręczny wybór pliku dla jednego modułu. RTI nie zajmuje pozycji w łańcuchu: pierwszy moduł za portem COM jest pozycją 1.
+
+Program sprawdza model, MCU, pozycję i bootloader, a po zapisie CRC całego obrazu, start aplikacji i jej wersję. Utrata potwierdzenia zapisu strony uruchamia odczyt kontrolny 256 bajtów. Przy zerwaniu połączenia blokada właściwego celu pozostaje w RTI. Połącz ponownie, wykryj CHAIN1 i dokończ zapis tego samego modułu. Nie usuwaj blokady ręcznie. Kopia całej pamięci i nadawanie ID w programatorze są niedostępne w trybie RTI.
+
+**Podczas aktualizacji zapewnij ciągłe zasilanie.** Sterowanie z paneli jest wstrzymane na czas sesji; po nieukończonym Flash pozostaje zablokowane do poprawnego zakończenia. Testy z lokalnym symulatorem nie zastępują sprawdzenia konkretnej instalacji.
+
 ## Zakres aktualizacji Flash przez bramkę RTI
 
 | Model | Aktualizacja Flash przez RTI |
 |---|---|
 | R0806T, R0808, S0804 | Obsługiwana ze zgodnym bootloaderem CHAIN1. |
 | S0804-OLD | Obsługiwana od drivera 2.24, ze zgodnym bootloaderem CHAIN1 i GRYFEXPERT 0.5.88+. |
-| ETH0606T, R0806T-OLD, R0808-STM, ETH-Mini-GATE | Nieobsługiwana przez obecną ścieżkę Flash RTI; program odrzuca ten wybór przed zapisem. Obsługa sterowania danym modelem nie oznacza obsługi jego aktualizacji tą drogą. |
+| R0806T-OLD | Obsługiwana od drivera 2.31, z bootloaderem v12–v15-old644p; GRYFEXPERT 0.5.91+ lub Programator 2.0.33+. |
+| ETH0606T, R0808-STM, ETH-Mini-GATE | Nieobsługiwana przez obecną ścieżkę Flash RTI; program odrzuca ten wybór przed zapisem. Obsługa sterowania danym modelem nie oznacza obsługi jego aktualizacji tą drogą. |
 
 Testy wydania 2.30 obejmują rzeczywisty kod drivera i programatora połączone przez lokalny symulator TCP/RS232: pełny obraz, utratę potwierdzenia zapisu strony, zerwanie sesji i wznowienie, weryfikację CRC, ochronę bootloadera oraz blokadę innego celu. Wyniki symulacji nie stanowią potwierdzenia konkretnej instalacji: potrzebne są właściwe połączenie, bootloader i ciągłe zasilanie.
 
@@ -107,7 +121,7 @@ Regulator działa w procesorze RTI. Zachowano dotychczasową regulację ON/OFF b
 
 Aktualizacja zachowuje identyfikatory funkcji i zmiennych oraz działanie zapisanych akcji ±1/±2 °C i ECO. Po **Driver Utilities → Update Driver** sprawdź wcześniejsze wartości ECO — pole przyjmuje teraz również część dziesiętną — oraz ustaw COMFORT i NOC. Następnie zapisz projekt i prześlij go do procesora RTI.
 
-## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.89 / GRYF Driver 2.30
+## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.91 / GRYF Driver 2.31
 
 Użyj istniejącego ekranu **Aktualizacja firmware**. Połączenie jest zapisane w projekcie; odczyt wersji, pobranie najnowszego HEX, kontrola SHA-256, zapis i weryfikacja mają ten sam przebieg dla obsługiwanych połączeń COM, Ethernet ETH i bramki RTI.
 
@@ -117,7 +131,7 @@ Użyj istniejącego ekranu **Aktualizacja firmware**. Połączenie jest zapisane
 4. Dla całej linii wybierz **Sprawdź całą sieć i pobierz najnowsze wsady**, a następnie **Aktualizuj wszystkie wymagające aktualizacji**. Moduły aktualizują się pojedynczo, od najdalszej fizycznej pozycji. Pozycja w przewodzie i ID modułu to odrębne wartości, obie w zakresie 1–35.
 5. Po zakończeniu odczytaj konfigurację i zapisz projekt. Rozłącz GRYFEXPERT, aby RTI wznowiło sterowanie i synchronizację stanów.
 
-Przez RTI obsługiwane są **R0806T, R0808 i S0804** z bootloaderem **v11-chain1 lub v13-chain1-jtag-off**, a S0804 także **v12-chain1-led-on**. Pierwsza instalacja bootloadera nadal wymaga ISP/USBasp. Od GRYFEXPERT **0.5.88** i drivera **2.24** obsługiwany jest także **S0804-OLD**, ATmega644PA, z bootloaderem **v1-s0804-old**. Firmware 1 można zaktualizować do istniejącej wersji 2 bez zmiany HEX-a ani bootloadera. Aplikacja zajmuje obszar 0x0000–0xDFFF; obszar bootloadera od 0xE000 pozostaje chroniony. Moduł OLD może być w środku mieszanej linii: program odnawia wyciszenie dalszych raportów przez odczyt jednego bajtu EEPROM, bez zapisu konfiguracji. Wymiana pliku drivera na PC nie aktualizuje procesora — wykonaj Update Driver i prześlij projekt. ETH0606T, ETH Mini, R0806T-OLD i R0808-STM nadal wymagają swoich dotychczasowych sposobów aktualizacji.
+Przez RTI obsługiwane są **R0806T, R0808 i S0804** z bootloaderem **v11-chain1 lub v13-chain1-jtag-off**, a S0804 także **v12-chain1-led-on**. Pierwsza instalacja bootloadera nadal wymaga ISP/USBasp. Od GRYFEXPERT **0.5.88** i drivera **2.24** obsługiwany jest także **S0804-OLD**, ATmega644PA, z bootloaderem **v1-s0804-old**. Firmware 1 można zaktualizować do istniejącej wersji 2 bez zmiany HEX-a ani bootloadera. Aplikacja zajmuje obszar 0x0000–0xDFFF; obszar bootloadera od 0xE000 pozostaje chroniony. Moduł OLD może być w środku mieszanej linii: program odnawia wyciszenie dalszych raportów przez odczyt jednego bajtu EEPROM, bez zapisu konfiguracji. Wymiana pliku drivera na PC nie aktualizuje procesora — wykonaj Update Driver i prześlij projekt. ETH0606T, ETH Mini i R0808-STM nadal wymagają swoich dotychczasowych sposobów aktualizacji.
 
 **Podczas zapisu zapewnij ciągłe zasilanie.** Driver wstrzymuje swoje komendy i odpytywanie. Potwierdzenie CRC całego obrazu, uruchomienie aplikacji i odczyt jej tożsamości są wymagane do zakończenia sesji. Utracone potwierdzenie zapisu strony jest sprawdzane przez odczyt tej strony.
 
@@ -149,21 +163,21 @@ Dla **OTWIERAJ PRZEZ** i **ZAMYKAJ PRZEZ** wpisz czas w sekundach co **0,1 s**, 
 
 W funkcji **Steruj roletą (czas / procent)** wspólne pole wartości przyjmuje tekst. Wpis `10` nadal oznacza 10 sekund. Po aktualizacji istniejącego projektu sprawdź wartości parametrów zapisanych makr.
 
-## Aktualizacja drivera 2.30
+## Aktualizacja drivera 2.31
 
 <!-- RTI-METADATA:BEGIN -->
-**GRYF Driver v2.30** · Copyright: 01/12/2026 GRYF
+**GRYF Driver v2.31** · Copyright: 03/12/2026 GRYF
 <!-- RTI-METADATA:END -->
 
 Aktualna paczka ma nazwę **GRYF Driver**. Numer wersji w polu Version i nagłówku pomocy oraz data Copyright są synchronizowane przy budowaniu wydania. Zachowano poprawkę importu z wersji 2.17 oraz dotychczasowe funkcje i identyfikatory. W Integration Designer wybierz istniejącą instancję **GRYF → Driver Utilities → Update Driver** i wskaż nowy `GRYF.rtidriver`. Nie usuwaj istniejącej instancji. Nazwa instancji zapisana wcześniej w projekcie może wymagać osobnej zmiany na **GRYF Driver**.
 
-## Konfiguracja przez GRYFEXPERT — driver RTI 2.30 / GRYFEXPERT 0.5.89
+## Konfiguracja przez GRYFEXPERT — driver RTI 2.31 / GRYFEXPERT 0.5.89
 
 Połączenie: **GRYFEXPERT → adres IP procesora RTI + port TCP → RS232 → port 0 pierwszego modułu GRYF**. Odpowiedzi wracają tą samą drogą. Moduł ETH nie jest wymagany. RTI działa jako serwer ze stałym adresem IP; GRYFEXPERT inicjuje połączenie jako klient.
 
 ### Ustawienia drivera RTI
 
-W Integration Designer zaktualizuj driver do **2.30**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
+W Integration Designer zaktualizuj driver do **2.31**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
 
 - włącz konfigurację przez GRYFEXPERT;
 - ustaw **Port TCP konfiguracji GRYFEXPERT**: domyślnie **4211**, z możliwością zmiany na wolny port w zakresie 1024–65535;
@@ -257,7 +271,7 @@ Dopasowanie odbywa się według ID i typu modułu oraz numeru kanału. Ustawieni
 Aktualna wersja i SHA-256 paczki: [manifest drivera](https://github.com/GRYF-SMART/gryfsmart-firmware/blob/main/RTI/manifest.json).
 
 
-## Akcje rolet S0804 w RTI 2.30
+## Akcje rolet S0804 w RTI 2.31
 
 **Steruj roletą**: OTWÓRZ (1), STOP (3), ZAMKNIJ (2), ZAMKNIJ-STOP (9), OTWÓRZ-STOP (4), STEP (5). **Steruj roletą (czas / procent)**: OTWIERAJ PRZEZ (8), ZAMYKAJ PRZEZ (10), USTAW POZYCJĘ % (7). Liczby w nawiasach są kodami protokołu. Kod 6 pozostaje zgodnym aliasem STEP w starszych wywołaniach, ale nie występuje na liście wyboru.
 

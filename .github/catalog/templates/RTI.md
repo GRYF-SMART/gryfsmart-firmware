@@ -1,3 +1,16 @@
+## Aktualizacja R0806T-OLD przez RTI
+
+Od **GRYF Driver 2.31**, **GRYFEXPERT 0.5.91** i **GRYFSMART-Programatora 2.0.33** można wgrywać aplikację do R0806T-OLD przez bramkę RTI. Wymagany bootloader **v12, v13, v14 lub v15-old644p** (ATmega644P, 11,0592 MHz). Program zapisuje 240 stron aplikacji do adresu 0xEFFF; bootloader od 0xF000 pozostaje chroniony. Nie trzeba zmieniać zgodnego bootloadera ani pliku HEX tylko z powodu użycia RTI.
+
+1. W Integration Designer wybierz istniejący **GRYF Driver → Driver Utilities → Update Driver**, wskaż aktualny plik i **prześlij projekt do procesora RTI**.
+2. W GRYFEXPERT wybierz **Bramka RTI → Aktualizacja firmware**. W samodzielnym programatorze wybierz **Sieć — RS232 / ETH / RTI → Bramka RTI**.
+3. Podaj adres IP RTI, edytowalny port (domyślnie **4211**), identyfikator i klucz parowania zgodne z sekcją **Konfiguracja przez GRYFEXPERT** w driverze. Przed użyciem programatora rozłącz GRYFEXPERT; bramka obsługuje jednego klienta.
+4. Wykryj CHAIN1 i wybierz moduł lub sprawdź całą sieć. Dostępny jest najnowszy HEX z GitHuba oraz ręczny wybór pliku dla jednego modułu. RTI nie zajmuje pozycji w łańcuchu: pierwszy moduł za portem COM jest pozycją 1.
+
+Program sprawdza model, MCU, pozycję i bootloader, a po zapisie CRC całego obrazu, start aplikacji i jej wersję. Utrata potwierdzenia zapisu strony uruchamia odczyt kontrolny 256 bajtów. Przy zerwaniu połączenia blokada właściwego celu pozostaje w RTI. Połącz ponownie, wykryj CHAIN1 i dokończ zapis tego samego modułu. Nie usuwaj blokady ręcznie. Kopia całej pamięci i nadawanie ID w programatorze są niedostępne w trybie RTI.
+
+**Podczas aktualizacji zapewnij ciągłe zasilanie.** Sterowanie z paneli jest wstrzymane na czas sesji; po nieukończonym Flash pozostaje zablokowane do poprawnego zakończenia. Testy z lokalnym symulatorem nie zastępują sprawdzenia konkretnej instalacji.
+
 ## Odczyt temperatury przy starcie
 
 Od **GRYF Driver 2.29** synchronizacja przy starcie procesora oraz po zakończeniu sesji GRYFEXPERT odpytuje **wszystkie obsługiwane kanały temperatury**, również nieprzypisane do regulatorów. Zapytania są wysyłane co **0,1 s**, od ostatniego skonfigurowanego modułu do ID 1, po odczycie wyjść, rolet, PWM, wejść i flag.
@@ -41,7 +54,8 @@ Odczyt przy starcie wymaga firmware z ReadTemp: **R0806T 40+, R0808 38+, R0808-S
 |---|---|
 | R0806T, R0808, S0804 | Obsługiwana ze zgodnym bootloaderem CHAIN1. |
 | S0804-OLD | Obsługiwana od drivera 2.24, ze zgodnym bootloaderem CHAIN1 i GRYFEXPERT 0.5.88+. |
-| ETH0606T, R0806T-OLD, R0808-STM, ETH-Mini-GATE | Nieobsługiwana przez obecną ścieżkę Flash RTI; program odrzuca ten wybór przed zapisem. Obsługa sterowania danym modelem nie oznacza obsługi jego aktualizacji tą drogą. |
+| R0806T-OLD | Obsługiwana od drivera 2.31, z bootloaderem v12–v15-old644p; GRYFEXPERT 0.5.91+ lub Programator 2.0.33+. |
+| ETH0606T, R0808-STM, ETH-Mini-GATE | Nieobsługiwana przez obecną ścieżkę Flash RTI; program odrzuca ten wybór przed zapisem. Obsługa sterowania danym modelem nie oznacza obsługi jego aktualizacji tą drogą. |
 
 Testy wydania 2.30 obejmują rzeczywisty kod drivera i programatora połączone przez lokalny symulator TCP/RS232: pełny obraz, utratę potwierdzenia zapisu strony, zerwanie sesji i wznowienie, weryfikację CRC, ochronę bootloadera oraz blokadę innego celu. Wyniki symulacji nie stanowią potwierdzenia konkretnej instalacji: potrzebne są właściwe połączenie, bootloader i ciągłe zasilanie.
 
@@ -107,7 +121,7 @@ Regulator działa w procesorze RTI. Zachowano dotychczasową regulację ON/OFF b
 
 Aktualizacja zachowuje identyfikatory funkcji i zmiennych oraz działanie zapisanych akcji ±1/±2 °C i ECO. Po **Driver Utilities → Update Driver** sprawdź wcześniejsze wartości ECO — pole przyjmuje teraz również część dziesiętną — oraz ustaw COMFORT i NOC. Następnie zapisz projekt i prześlij go do procesora RTI.
 
-## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.89 / GRYF Driver 2.30
+## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.91 / GRYF Driver 2.31
 
 Użyj istniejącego ekranu **Aktualizacja firmware**. Połączenie jest zapisane w projekcie; odczyt wersji, pobranie najnowszego HEX, kontrola SHA-256, zapis i weryfikacja mają ten sam przebieg dla obsługiwanych połączeń COM, Ethernet ETH i bramki RTI.
 
@@ -149,17 +163,17 @@ Dla **OTWIERAJ PRZEZ** i **ZAMYKAJ PRZEZ** wpisz czas w sekundach co **0,1 s**, 
 
 W funkcji **Steruj roletą (czas / procent)** wspólne pole wartości przyjmuje tekst. Wpis `10` nadal oznacza 10 sekund. Po aktualizacji istniejącego projektu sprawdź wartości parametrów zapisanych makr.
 
-## Konfiguracja przez GRYFEXPERT — driver RTI 2.30 / GRYFEXPERT 0.5.89 lub nowszy
+## Konfiguracja przez GRYFEXPERT — driver RTI 2.31 / GRYFEXPERT 0.5.89 lub nowszy
 
 <!-- RTI-METADATA:BEGIN -->
-**GRYF Driver v2.30** · Copyright: 01/12/2026 GRYF
+**GRYF Driver v2.31** · Copyright: 03/12/2026 GRYF
 <!-- RTI-METADATA:END -->
 
 Połączenie: **GRYFEXPERT → adres IP procesora RTI + port TCP → RS232 → port 0 pierwszego modułu GRYF**. Odpowiedzi wracają tą samą drogą. Moduł ETH nie jest wymagany. RTI działa jako serwer ze stałym adresem IP; GRYFEXPERT inicjuje połączenie jako klient.
 
 ### Ustawienia drivera RTI
 
-W Integration Designer zaktualizuj driver do **2.30**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
+W Integration Designer zaktualizuj driver do **2.31**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
 
 - włącz konfigurację przez GRYFEXPERT;
 - ustaw **Port TCP konfiguracji GRYFEXPERT**: domyślnie **4211**, z możliwością zmiany na wolny port w zakresie 1024–65535;
@@ -181,7 +195,7 @@ Zmienne **Status bramki** oraz **Tryb programisty: GRYFEXPERT połączony** moż
 
 **Zmiana względem 0.5.51 / 2.13:** kierunek zestawiania połączenia został odwrócony na GRYFEXPERT → RTI. Zaktualizuj obie strony. Stary klucz i numer portu można zachować, ale w projekcie GRYFEXPERT trzeba podać adres RTI i ponownie potwierdzić przypisanie modułów do połączenia. Testy obejmują symulację RTI i rzeczywiste połączenia TCP na komputerze; test instalacyjny na fizycznym RTI pozostaje do wykonania.
 
-## Akcje rolet S0804 — RTI 2.30
+## Akcje rolet S0804 — RTI 2.31
 
 Driver RTI oferuje dziewięć wspólnych akcji: OTWÓRZ, STOP, ZAMKNIJ, ZAMKNIJ-STOP, OTWÓRZ-STOP, STEP (OTWÓRZ → STOP → ZAMKNIJ → STOP), OTWIERAJ PRZEZ, ZAMYKAJ PRZEZ oraz USTAW POZYCJĘ %. Czas obu akcji czasowych podaje się w sekundach co 0,1 s (0,1–655,3 s). Pełny przejazd i STEP zatrzymują się po czasie ustawionym w S0804; STOP i ponowne wywołanie kierunku podczas ruchu zatrzymują napęd. Kod 6 jest zachowany jako zgodny alias STEP.
 
