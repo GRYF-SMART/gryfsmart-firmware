@@ -1,4 +1,12 @@
-## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.76 / GRYF Driver 2.22
+## Edytor GRYF BASIC — GRYFEXPERT 0.5.92
+
+Wybierz **R0808 STM → GRYF BASIC**. Edytor koloruje kod podczas pisania: warunki są pogrubione, zmienne niebieskie, funkcje zielone, liczby pomarańczowe, a akcje różowe. Przyciski obok edytora wstawiają IF / ELSE / END, WHILE, REPEAT, WAIT, LET oraz SetOut, SetShutter, SetLED, StanIn i T w miejscu kursora. Instrukcje kończą się średnikiem; przykładowe ID i parametry dostosuj do instalacji.
+
+Każdy R0808 STM ma własny kod zapisany w projekcie. **Zapisz projekt** zachowuje go na dysku lub w chmurze; obejmują go także eksport i import JSON. Edytor działa offline, przechowuje niedokończone szkice i mieści do 16 000 znaków na moduł. Starsze projekty otwierają się z pustym edytorem.
+
+**To wydanie zawiera edytor i zapis kodu. Nie kompiluje ani nie wykonuje BASIC w sterowniku.** Wysłanie konfiguracji EEPROM nie wysyła programu BASIC. Aktualizacja HEX nie jest potrzebna do korzystania z edytora.
+
+## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.91+ / GRYF Driver 2.31+
 
 Użyj istniejącego ekranu **Aktualizacja firmware**. Połączenie jest zapisane w projekcie; odczyt wersji, pobranie najnowszego HEX, kontrola SHA-256, zapis i weryfikacja mają ten sam przebieg dla obsługiwanych połączeń COM, Ethernet ETH i bramki RTI.
 
@@ -8,7 +16,7 @@ Użyj istniejącego ekranu **Aktualizacja firmware**. Połączenie jest zapisane
 4. Dla całej linii wybierz **Sprawdź całą sieć i pobierz najnowsze wsady**, a następnie **Aktualizuj wszystkie wymagające aktualizacji**. Moduły aktualizują się pojedynczo, od najdalszej fizycznej pozycji. Pozycja w przewodzie i ID modułu to odrębne wartości, obie w zakresie 1–35.
 5. Po zakończeniu odczytaj konfigurację i zapisz projekt. Rozłącz GRYFEXPERT, aby RTI wznowiło sterowanie i synchronizację stanów.
 
-Przez RTI obsługiwane są **R0806T, R0808 i S0804** z bootloaderem **v11-chain1 lub v13-chain1-jtag-off**, a S0804 także **v12-chain1-led-on**. Pierwsza instalacja bootloadera nadal wymaga ISP/USBasp. Ta wersja nie aktualizuje przez RTI ETH0606T, ETH Mini ani modułów OLD; dotychczasowe sposoby ich aktualizacji pozostają dostępne.
+Przez RTI obsługiwane są **R0806T, R0808 i S0804** z bootloaderem **v11-chain1 lub v13-chain1-jtag-off**, a S0804 także **v12-chain1-led-on**. **S0804-OLD** wymaga drivera 2.24+ i bootloadera **v1-s0804-old**. **R0806T-OLD** wymaga GRYFEXPERT 0.5.91+, drivera 2.31+ i bootloadera **v12–v15-old644p**. Pierwsza instalacja bootloadera nadal wymaga ISP/USBasp. Przez RTI nie aktualizuje się ETH0606T ani ETH Mini; dotychczasowe sposoby ich aktualizacji pozostają dostępne.
 
 **Podczas zapisu zapewnij ciągłe zasilanie.** Driver wstrzymuje swoje komendy i odpytywanie. Potwierdzenie CRC całego obrazu, uruchomienie aplikacji i odczyt jej tożsamości są wymagane do zakończenia sesji. Utracone potwierdzenie zapisu strony jest sprawdzane przez odczyt tej strony.
 
