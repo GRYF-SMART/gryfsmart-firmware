@@ -106,6 +106,14 @@
     ],
     "HOME-ASSISTANT": [
       {
+        "version": "0.3.18",
+        "url": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/download/v0.3.18/GRYFSMART-HomeAssistant-0.3.18.zip",
+        "release": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/tag/v0.3.18",
+        "date": "2026-12-04",
+        "notes": "GRYFSMART Home Assistant 0.3.18 — GRYFEXPERT w panelu HA i migracja starej konfiguracji YAML.\n\n- Panel administracyjny GRYFEXPERT działa w Home Assistant i korzysta z istniejącego połączenia integracji. Udostępnia obsługiwane przez panel ustawienia modułów i aktualizacje Flash bez uruchamiania programu Windows.\n- Import starszej konfiguracji YAML zachowuje identyfikatory skonfigurowanych light.*, switch.*, cover.* i sensor.* oraz ich powiązania w rejestrze HA. Migracja nie zapisuje konfiguracji do fizycznych modułów.\n- Zachowano wyłączność połączenia i trwałą blokadę niedokończonego Flash. Po sesji serwisowej HA synchronizuje stany przed wznowieniem sterowania.\n- Flash wymaga właściwego, wcześniej zainstalowanego bootloadera CHAIN1. Obsługiwane modele i procedura odzyskiwania są opisane w BRIDGE.md. Pierwsza instalacja bootloadera AVR wymaga ISP/USBasp.\n- Testy obejmują migrację i rejestr encji HA, panel, komunikację, wyłączność oraz odzyskiwanie. Testy programowe nie zastępują odbioru fizycznej magistrali.\n",
+        "digest": "sha256:5fe912423cabf89e5119479c9567be002601912c6eeb5df53b716ce59a8f8b28"
+      },
+      {
         "version": "0.3.17",
         "url": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/download/v0.3.17/GRYFSMART-HomeAssistant-0.3.17.zip",
         "release": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/tag/v0.3.17",
@@ -120,14 +128,6 @@
         "date": "2026-11-28",
         "notes": "Naprawiono zapis RulePulse (bez nieobsługiwanej sumy), odczyt termostatu z histerezą 0 i walidację tras przez mieszaną magistralę.\n\nDodano modele R0808-STM, S0804-OLD i ETH-Mini-GATE, poprawiono możliwości modeli OLD oraz akcje rolet. Flagi mają osobne encje; edytor reguł zachowuje warunki flag i harmonogramy STM. Akcja administratora `gryfsmart.protocol_command` udostępnia wspólny z RTI katalog 54 komend aplikacyjnych z właściwym adresowaniem i sumami. Operacje adresowania, sieci i aktualizacji pozostają osobnymi sesjami serwisowymi.\n\nZgodne wydania: RTI 2.23, GRYFEXPERT 0.5.87. Nie zmieniono firmware ani bootloaderów. Moduły z aktualnymi wersjami nie wymagają nowego HEX. [Tabela wersji, komend i ograniczeń](https://github.com/GRYF-SMART/gryfsmart-firmware/blob/main/PROTOKOL/COMPATIBILITY.md).\n\nPo aktualizacji przez HACS lub rozpakowaniu `custom_components/gryfsmart` uruchom Home Assistant ponownie i odśwież przeglądarkę. Odczytaj konfigurację reguł z modułów przed edycją.\n\nWalidacja: testy protokołu na TCP i wirtualnym RS232, 28 testów frontendowych oraz [CI na Home Assistant 2025.6.3 i najnowszym](https://github.com/GRYF-SMART/ha-gryfsmart/actions/runs/46161908476). Sprawdzono kontrakty poleceń na produkcyjnym ELF STM4. Bez programowania fizycznych urządzeń.",
         "digest": "sha256:3aa791b690abc4ffb77a5a0adbb948f6c5bf3ddc70d8cf3326c3049b25c32606"
-      },
-      {
-        "version": "0.3.15",
-        "url": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/download/v0.3.15/GRYFSMART-HomeAssistant-0.3.15.zip",
-        "release": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/tag/v0.3.15",
-        "date": "2026-11-13",
-        "notes": "GRYFSMART Home Assistant 0.3.15\n\nKomplet dziewięciu akcji rolet: OTWÓRZ, STOP, ZAMKNIJ, oba kierunkowe STEP, STEP cykliczny, otwieranie i zamykanie na czas oraz pozycja procentowa. Usługa `gryfsmart.shutter_action` przyjmuje czas w sekundach dla obu akcji czasowych. Parametry walidowane są przed wysłaniem.\n\nZgodne z protokołem modułów GRYF i GRYFEXPERT 0.5.60. Po aktualizacji integracji uruchom ponownie Home Assistant.",
-        "digest": "sha256:c8aeacf4e80a0df2d2c0f822ade69e50820cf7d3320b0e333075993b0a19feb9"
       }
     ]
   },

@@ -1,24 +1,24 @@
 # 3. Driver Home Assistant
 
-**[Pobierz najnowszą wersję 0.3.17](https://github.com/GRYF-SMART/ha-gryfsmart/releases/download/v0.3.17/GRYFSMART-HomeAssistant-0.3.17.zip)**
+**[Pobierz najnowszą wersję 0.3.18](https://github.com/GRYF-SMART/ha-gryfsmart/releases/download/v0.3.18/GRYFSMART-HomeAssistant-0.3.18.zip)**
 
-GRYFEXPERT 0.5.94 i Home Assistant 0.3.17 — Flash bezpośrednio w panelu HA oraz konfiguracja i Flash przez most GRYFEXPERT. Panel HA GRYFSMART — Konfiguracja: wybór modułu, pobranie publicznego HEX z kontrolą SHA-256/modelu/MCU/zegara, potwierdzenie administratora, zapis w tle i postęp. Aktualizacja działa także przy wyłączonym zewnętrznym moście TCP. Wybór… [Pełny opis wydania](https://github.com/GRYF-SMART/ha-gryfsmart/releases/tag/v0.3.17).
+GRYFSMART Home Assistant 0.3.18 — GRYFEXPERT w panelu HA i migracja starej konfiguracji YAML. Panel administracyjny GRYFEXPERT działa w Home Assistant i korzysta z istniejącego połączenia integracji. Udostępnia obsługiwane przez panel ustawienia modułów i aktualizacje Flash bez uruchamiania programu Windows. Import starszej konfiguracji YAML zachowuje… [Pełny opis wydania](https://github.com/GRYF-SMART/ha-gryfsmart/releases/tag/v0.3.18).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **0.3.18** | 2026-12-04 | [Pobierz](https://github.com/GRYF-SMART/ha-gryfsmart/releases/download/v0.3.18/GRYFSMART-HomeAssistant-0.3.18.zip) | GRYFSMART Home Assistant 0.3.18 — GRYFEXPERT w panelu HA i migracja starej konfiguracji YAML. Panel administracyjny GRYFEXPERT działa w Home Assistant i korzysta z istniejącego połączenia integracji. Udostępnia obsługiwane przez panel ustawienia modułów i aktualizacje Flash bez uruchamiania programu Windows. Import starszej konfiguracji YAML zachowuje… [Pełny opis](https://github.com/GRYF-SMART/ha-gryfsmart/releases/tag/v0.3.18) |
 | **0.3.17** | 2026-12-04 | [Pobierz](https://github.com/GRYF-SMART/ha-gryfsmart/releases/download/v0.3.17/GRYFSMART-HomeAssistant-0.3.17.zip) | GRYFEXPERT 0.5.94 i Home Assistant 0.3.17 — Flash bezpośrednio w panelu HA oraz konfiguracja i Flash przez most GRYFEXPERT. Panel HA GRYFSMART — Konfiguracja: wybór modułu, pobranie publicznego HEX z kontrolą SHA-256/modelu/MCU/zegara, potwierdzenie administratora, zapis w tle i postęp. Aktualizacja działa także przy wyłączonym zewnętrznym moście TCP. Wybór… [Pełny opis](https://github.com/GRYF-SMART/ha-gryfsmart/releases/tag/v0.3.17) |
 | **0.3.16** | 2026-11-28 | [Pobierz](https://github.com/GRYF-SMART/ha-gryfsmart/releases/download/v0.3.16/GRYFSMART-HomeAssistant-0.3.16.zip) | Naprawiono zapis RulePulse (bez nieobsługiwanej sumy), odczyt termostatu z histerezą 0 i walidację tras przez mieszaną magistralę. Dodano modele R0808-STM, S0804-OLD i ETH-Mini-GATE, poprawiono możliwości modeli OLD oraz akcje rolet. Flagi mają osobne encje; edytor reguł zachowuje warunki flag i harmonogramy STM. Akcja administratora… [Pełny opis](https://github.com/GRYF-SMART/ha-gryfsmart/releases/tag/v0.3.16) |
-| **0.3.15** | 2026-11-13 | [Pobierz](https://github.com/GRYF-SMART/ha-gryfsmart/releases/download/v0.3.15/GRYFSMART-HomeAssistant-0.3.15.zip) | GRYFSMART Home Assistant 0.3.15 Komplet dziewięciu akcji rolet: OTWÓRZ, STOP, ZAMKNIJ, oba kierunkowe STEP, STEP cykliczny, otwieranie i zamykanie na czas oraz pozycja procentowa. Usługa gryfsmart.shutter_action przyjmuje czas w sekundach dla obu akcji czasowych. Parametry walidowane są przed wysłaniem. Zgodne z protokołem modułów GRYF i GRYFEXPERT 0.5.60.… [Pełny opis](https://github.com/GRYF-SMART/ha-gryfsmart/releases/tag/v0.3.15) |
 
 ## Konfiguracja modułów przez Home Assistant
 
-Integracja GRYFSMART 0.3.17 obsługuje aktualizacje w panelu HA. Połączenie z konfiguratora wymaga GRYFEXPERT 0.5.94 lub nowszego.
+Integracja GRYFSMART 0.3.18 udostępnia natywny panel **GRYFEXPERT** w pasku bocznym Home Assistant, pod adresem `/gryfexpert`. Konfiguracja nazw i reguł, import nazw/grup projektu, diagnostyka połączenia i aktualizacja Flash działają w przeglądarce bez uruchamiania programu Windows. Pełny konfigurator Windows 0.5.94 może dodatkowo korzystać z mostu HA. Dotychczasowy adres `/gryfsmart-config` pozostaje zgodnym aliasem.
 
 ### Aktualizacja bezpośrednio w HA
 
-1. Zaktualizuj integrację do 0.3.17 lub nowszej i uruchom HA ponownie. Zaloguj się jako administrator i otwórz **GRYFSMART — Konfiguracja → Aktualizacja Flash modułów**.
+1. Zaktualizuj integrację do 0.3.18 lub nowszej i uruchom HA ponownie. Zaloguj się jako administrator i otwórz **GRYFEXPERT → Aktualizacja Flash modułów**.
 2. Wybierz moduł i kliknij **Sprawdź i pobierz firmware**. HA pobierze manifest i właściwy HEX z publicznego wydania GitHub oraz sprawdzi MCU, zegar, SHA-256, rekordy HEX i granicę bootloadera. Wymagany jest dostęp HTTPS do GitHub.
 3. Sprawdź model, ID oraz bieżącą i docelową wersję. Kliknij **Aktualizuj Flash** i potwierdź wyłączenie wyjść. Zapewnij ciągłe zasilanie i połączenie.
 4. Panel pokaże postęp. Zadanie działa w tle także po opuszczeniu panelu. Zakończenie wymaga CRC całego obrazu, startu aplikacji i ponownego odczytu wersji. Po zakończeniu HA wznowi odczyty stanów.
@@ -40,7 +40,13 @@ Flash przez most HA obsługuje **R0806T, R0808 i S0804** z bootloaderem **v11-ch
 
 Most TCP przesyła klucz i komendy bez szyfrowania. Korzystaj z zaufanej sieci lokalnej lub VPN, bez przekierowania portu do Internetu. Zmiana klucza lub wyłączenie mostu w opcjach przeładowuje integrację i kończy dotychczasową sesję.
 
-Aktualizacja istniejącej integracji zachowuje jej identyfikatory encji. Przy zastępowaniu starszego, odrębnego sterownika wykonaj kopię zapasową HA i zaplanuj mapowanie encji, zwłaszcza istniejących `light.*` na wyjścia `switch.*`. Instalacja mostu sama nie migruje pulpitu ani automatyzacji. Testy wykonano na symulatorach komunikacji. Odbiór fizycznego adaptera i modułów wymaga testu instalacyjnego.
+### Migracja starszej konfiguracji YAML
+
+Przed zastąpieniem starego sterownika wykonaj pełną kopię zapasową HA. Wersja 0.3.18 importuje istniejącą sekcję `gryfsmart:` z polami `port`, `module_count`, `light`, `output`, `cover`, `input` i `binary_sensor`, także z plików `!include`. Zachowaj dokładne nazwy i ID kanałów. Import używa tych samych identyfikatorów rejestru co poprzedni sterownik: `light.*` pozostają światłami, `output` przełącznikami, `cover` roletami, a `input` czujnikami `sensor.*` o wartościach 0/1/2/3 (kontakt/krótkie/długie naciśnięcie). Zachowane są nazwy użytkownika i przypisania pomieszczeń. Import nie edytuje pulpitów ani automatyzacji i nie zapisuje ustawień do modułów. Stare pole `cover.time` jest zachowane w mapowaniu, ale nie jest wysyłane do firmware. Oba sterowniki nie mogą równocześnie korzystać z jednego portu.
+
+Zgodność konfiguracji YAML nie oznacza obsługi starego firmware modułów. Nowy protokół wymaga tekstowej identyfikacji modelu, obsługiwanej wersji aplikacji i poprawnej trasy. Gdy moduły nie odpowiadają lub wersja jest za stara, konfiguracja nie zostanie uznana za gotową. Nie należy omijać tej kontroli przez przypisanie modelu na podstawie samego adresu. W takim przypadku zachowaj starą instalację i wykonaj osobno autoryzowaną aktualizację modułów. Pierwsze wgranie bootloadera nadal wymaga ISP.
+
+W panelu **GRYFEXPERT → Połączenie** przycisk **Sprawdź połączenie (odczyt)** odczytuje bieżące stany i pokazuje odpowiedzi poszczególnych modułów. Nie przełącza wyjść i nie zapisuje konfiguracji. Test odmawia działania w trakcie sesji serwisowej lub odzyskiwania Flash. Testy wydania wykonano na symulatorach komunikacji i rzeczywistym środowisku HA w CI. Odbiór fizycznego adaptera i modułów wymaga testu instalacyjnego.
 
 ## Instalacja przez HACS
 
