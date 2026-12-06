@@ -3,37 +3,37 @@
   "files": [
     {
       "model": "ETH0606T",
-      "version": "39",
+      "version": "40",
       "kind": "application",
       "asset": "ETH0606T-firmware.hex",
-      "sha256": "fa93da21dd6d244dc93547e5f3da356ce9c0e7a46f4c44eace0656a50587bad9",
+      "sha256": "9aa997f65980f194b203cbc7229d3bf5dfa2408e2f8c2da2e114a55172da8a30",
       "mcu": "atmega2560",
       "clock_hz": 16000000
     },
     {
       "model": "R0808",
-      "version": "39",
+      "version": "40",
       "kind": "application",
       "asset": "R0808-firmware.hex",
-      "sha256": "fac96c413a0b9b454593256636a81d9438406ee4a558e86e310bff43d1cd43d8",
+      "sha256": "4231870311c6132c8452f8f0ef36da1b13a74eddfa0a9e623dce52a3ca1dda80",
       "mcu": "atmega2560",
       "clock_hz": 18432000
     },
     {
       "model": "R0806T",
-      "version": "41",
+      "version": "42",
       "kind": "application",
       "asset": "R0806T-firmware.hex",
-      "sha256": "61312523ba6ca1ea35c8279431a2b9adb1c9f3a45324400a2e4b86a81bb4476e",
+      "sha256": "ba9cd9d9f384363e898206ef288876a2375df74e3312646bf3fe6bb5b46dfc7a",
       "mcu": "atmega1284p",
       "clock_hz": 18432000
     },
     {
       "model": "S0804",
-      "version": "40",
+      "version": "41",
       "kind": "application",
       "asset": "S0804-firmware.hex",
-      "sha256": "af9b6c17365f0876165d0f4268a0165bece5843c6d90c8a66330db61033956f3",
+      "sha256": "0edb52e8cb7aeeb12350b7c4c55fd4e3217a81e81992bb8885826d69844fa76f",
       "mcu": "atmega1284p",
       "clock_hz": 18432000
     },
@@ -144,10 +144,10 @@
       "model": "R0808-STM",
       "mcu": "stm32f103re",
       "clock_hz": 12000000,
-      "version": "5",
+      "version": "6",
       "kind": "application",
       "asset": "R0808-STM-firmware.hex",
-      "sha256": "f67866c0b71488a024a3587d95726ab147d1bf12f5c39be4582b1228fa1c951f"
+      "sha256": "12c1699390838af0fc35f33a4c6b98949a8345369ac62ff9736589c890dbdce2"
     },
     {
       "model": "R0808-STM",

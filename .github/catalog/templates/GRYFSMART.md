@@ -114,3 +114,5 @@ Zmienne **Status bramki** oraz **Trwa konfiguracja GRYFEXPERT** można umieści�
 W RTI wyeksportuj konfigurację instancji GRYF do `.driverconfig`. W GRYFEXPERT wybierz eksport nazw RTI w menu **Plik**, wskaż ten plik i zapisz wynik. Zaimportuj wynik do tej samej instancji w Integration Designer. ID i typy modułów w obu projektach muszą się zgadzać. [Dokładna instrukcja](../RTI/INSTRUKCJA.md#jak-przenieść-nazwy-z-gryfexpert-do-rti).
 
 [Protokół i przykłady](../PROTOKOL) · [Najnowsze firmware modułów](../HEX)
+
+Wschód i zachód słońca od Dawcy czasu: GRYFEXPERT 0.5.96 udostępnia wyzwalacze dzienne i tygodniowe również w odbiornikach AVR. STM wysyła dwa identyczne komunikaty zdarzenia w odstępie jednej sekundy, a odbiorniki wykonują akcję jednokrotnie. Lokalizację ustawia się tylko w Dawcy.

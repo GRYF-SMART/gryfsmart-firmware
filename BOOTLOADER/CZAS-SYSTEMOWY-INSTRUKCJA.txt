@@ -1,5 +1,5 @@
 GRYFSMART — czas systemowy i Dawca czasu
-GRYFEXPERT 0.5.95 / R0808 STM 5 / R0806T 41 / R0808 39 / S0804 40 / ETH0606T 39
+GRYFEXPERT 0.5.96 / R0808 STM 6 / R0806T 42 / R0808 40 / S0804 41 / ETH0606T 40
 
 1. ZASADA DZIALANIA
 R0808 STM ma sprzetowy RTC z kwarcem 32,768 kHz. Po wlaczeniu RTC i ustawieniu
@@ -45,8 +45,9 @@ formularz nie jest przeladowywany. Brak aktualnego odczytu jest oznaczony.
 3. ZAKRES
 R0806T, R0808, S0804, ETH0606T i R0808 STM: odbior czasu i harmonogramy
 dzienne/tygodniowe. STM z wlasnym RTC nadal obsluguje pelna date i astronomie.
-Odbiornik czasu sieciowego nie otrzymuje roku, miesiaca ani wspolrzednych,
-dlatego nie wykonuje harmonogramow datowanych ani astronomicznych.
+Odbiornik czasu sieciowego nie oblicza astronomii. Otrzymuje osobne zdarzenia
+wschodu i zachodu od Dawcy. Nie obsluguje konkretnej daty ani przesuniecia
+przed/po zdarzeniu; takie opcje pozostaja lokalnie w STM z wlasnym RTC.
 R0806T OLD, S0804 OLD i ETH Mini GATE: przezroczyste przekazywanie ramek,
 bez dodawania harmonogramow. Ich dotychczasowe firmware juz przekazuje te ramki;
 potwierdzono to testami. Bootloadery nie wymagaja wymiany.
@@ -71,3 +72,38 @@ oraz przekazywania ramek. Nie programowano fizycznych modulow w ramach wydania.
 Po wgraniu sprawdz ustawienie strefy, zmiane tygodnia, utrate dawcy i wykonanie
 reguly probnej. Podtrzymanie VBAT i rzeczywista dokladnosc kwarcow wymagaja
 sprawdzenia na docelowych plytkach.
+
+6. WSCHOD I ZACHOD SLONCA OD DAWCY CZASU
+Wymagane wersje: STM 6, R0806T 42, R0808 40, S0804 41, ETH0606T 40.
+Dawca musi miec poprawny RTC, lokalizacje, strefe i ustawienie czasu letniego.
+Wschod i zachod sa wyliczane dla jego lokalizacji. Brak lokalizacji, niewazny
+RTC oraz dzien/noc polarna nie generuja fikcyjnych zdarzen.
+
+Dawca wysyla ramke dopiero w chwili zdarzenia, potem jedna identyczna kopie
+po 1 sekundzie. Nie dolacza jej do cyklicznej synchronizacji Time=:
+Sunrise=20793
+Sunset=20793
+D to numer lokalnego dnia kalendarzowego od 1970-01-01. Zakres 10957..47481
+odpowiada datom 2000-01-01..2099-12-31. Dzien tygodnia: (D+3) modulo 7,
+gdzie 0 oznacza poniedzialek. Data jest identyfikatorem zdarzenia, nie rozkazem
+ustawienia RTC. Brak ACK; wszystkie rodziny przekazuja ramki dalej.
+Odebrane zdarzenie sloneczne nie wymaga wczesniejszego Time=, poniewaz niesie
+wlasna date. Limit waznosci synchronizacji dotyczy harmonogramow godzinowych.
+
+W odbiorniku wlacz Czas od Dawcy czasu. W regule wybierz powtarzanie
+Codziennie / Wybrane dni tygodnia oraz zdarzenie Wschod slonca od Dawcy czasu
+lub Zachod slonca od Dawcy czasu. Ustaw zwykle akcje lokalne / SLOT i wlacz
+regule. Warunki flag nadal obowiazuja. Nie podawaj lokalizacji w odbiorniku.
+Nie ma przesuniecia astronomicznego w odbiorniku: dowiaduje sie o zdarzeniu
+dopiero w chwili nadejscia komunikatu. Pelne przesuniecia pozostaja w STM
+pracujacym na wlasnym RTC. Moduly OLD i Mini GATE tylko przekazuja komunikaty.
+
+Odbiornik zapamietuje wykonane zdarzenie i ignoruje jego druga kopie oraz
+starsze daty. Nie zeruje tej informacji przy zwyklej synchronizacji Time=.
+Zapis przed wykonaniem zabezpiecza przed podwojna akcja po restarcie;
+w AVR jest utrwalany w EEPROM, w STM w domenie backup podtrzymywanej VBAT.
+Zanik zasilania dokladnie pomiedzy zatwierdzeniem znacznika a wykonaniem
+akcji moze pominac akcje; nie spowoduje jej ponownego wykonania.
+Dwie kopie zmniejszaja ryzyko utraty zdarzenia, ale nie gwarantuja odbioru
+przy przerwanym polaczeniu lub utracie obu ramek. Nie nadrabiamy zdarzen
+z czasu wylaczenia systemu ani przeskoku zegara.
