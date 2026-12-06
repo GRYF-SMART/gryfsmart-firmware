@@ -129,5 +129,7 @@ W RTI wyeksportuj konfigurację instancji GRYF do `.driverconfig`. W GRYFEXPERT 
 
 [Protokół i przykłady](../PROTOKOL) · [Najnowsze firmware modułów](../HEX)
 
+Wschód i zachód słońca od Dawcy czasu: GRYFEXPERT 0.5.96 udostępnia wyzwalacze dzienne i tygodniowe również w odbiornikach AVR. STM wysyła dwa identyczne komunikaty zdarzenia w odstępie jednej sekundy, a odbiorniki wykonują akcję jednokrotnie. Lokalizację ustawia się tylko w Dawcy.
+
 
 [1. Aplikacja GRYFEXPERT](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/GRYFSMART) · [2. GRYFSMART-Programator](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/AKTUALIZATOR) · [3. Driver Home Assistant](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/HOME-ASSISTANT) · [4. Driver RTI](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/RTI) · [5. Instalator Bootloader](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/BOOTLOADER) · [6. Protokół GRYFSMART](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/PROTOKOL) · [7. System i moduły GRYFSMART](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/SYSTEM)
