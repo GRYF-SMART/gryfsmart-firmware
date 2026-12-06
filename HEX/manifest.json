@@ -144,25 +144,28 @@
       "model": "R0808-STM",
       "mcu": "stm32f103re",
       "clock_hz": 12000000,
-      "version": "6",
+      "version": "7",
       "kind": "application",
       "asset": "R0808-STM-firmware.hex",
-      "sha256": "12c1699390838af0fc35f33a4c6b98949a8345369ac62ff9736589c890dbdce2"
+      "sha256": "c2c1ef3d6a1c20253c03b133ea2497781c6c682c911ce113023fb5c74b6d7d08"
     },
     {
       "model": "R0808-STM",
       "mcu": "stm32f103re",
       "clock_hz": 12000000,
-      "version": "v1-stm32-chain1",
+      "version": "v2-stm32-basic",
       "kind": "bootloader",
       "asset": "R0808-STM-bootloader.hex",
-      "sha256": "69b31bf7d004dba0c1932b92abe9154ad80e24fd02d544707bf2558e4b58a6d7",
+      "sha256": "43792474e321dec34d6b2fb285c596a7b8a33b3aeab617eda08decbca624e7b1",
       "uarts": [
         4
       ],
       "forward_uart": 5,
       "application_base": 134250496,
-      "application_limit": 458752
+      "application_limit": 458752,
+      "application_code_limit": 196608,
+      "basic_base": 134447104,
+      "basic_end": 134709248
     }
   ]
 }

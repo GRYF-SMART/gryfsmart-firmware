@@ -39,17 +39,21 @@ Most TCP przesyła klucz i komendy bez szyfrowania. Korzystaj z zaufanej sieci l
 
 Aktualizacja istniejącej integracji zachowuje jej identyfikatory encji. Przy zastępowaniu starszego, odrębnego sterownika wykonaj kopię zapasową HA i zaplanuj mapowanie encji, zwłaszcza istniejących `light.*` na wyjścia `switch.*`. Instalacja mostu sama nie migruje pulpitu ani automatyzacji. Testy wykonano na symulatorach komunikacji. Odbiór fizycznego adaptera i modułów wymaga testu instalacyjnego.
 
-## Edytor GRYF BASIC — GRYFEXPERT 0.5.93
+## GRYF BASIC w R0808 STM — GRYFEXPERT 0.5.97
 
-Wybierz **R0808 STM → GRYF BASIC**. Edytor koloruje kod podczas pisania: warunki są pogrubione, zmienne niebieskie, funkcje zielone, liczby pomarańczowe, a akcje różowe. Przyciski obok edytora wstawiają IF / ELSE / END, WHILE, REPEAT, WAIT, WAIT UNTIL, LET oraz SetOut, SetShutter, SetLED, StanOut, StanIn i T w miejscu kursora. Przykładowe ID i parametry dostosuj do instalacji.
+R0808 STM z firmware 7 ma cztery niezależne programy, po 14 000 znaków źródła.
+Edytor kompiluje kod, wskazuje błędy i przesyła sprawdzony program do modułu.
+Program można uruchamiać przy starcie modułu oraz z reguły. `RETURN 0;` kończy
+program także z pętli, a `WAIT(20,1);` czeka 20,1 sekundy bez zatrzymywania
+pozostałych programów i reguł. Obsługiwane są funkcje z parametrami.
 
-**Średniki tylko po prostych komendach**, np. `SetOut(8,1,ON);`, `LET jasnosc = 70;` i `WAIT 1;`. Instrukcje `IF (...) THEN`, `ELSE`, `WHILE (...)`, `REPEAT`, `WAIT UNTIL (...)`, `END`, `ENDIF`, `ENDWHILE` i `ENDREPEAT` zapisuj bez średnika.
+Bootloader **v2-stm32-basic** i narzędzia **2.0.34** chronią osobne banki BASIC
+podczas aktualizacji firmware. Pierwsze przejście z bootloadera v1 wymaga
+ST-LINK/SWD. Źródła zachowuj w projekcie GRYFEXPERT; do modułu trafia bytecode.
+Stary szkic jest zachowany w pierwszej zakładce. Zapis konfiguracji reguł
+pozostaje oddzielny od przesłania programu BASIC.
 
-`StanOut(ID,nr_wyjścia)` odczytuje stan ON lub OFF. `StanIn(ID,nr_wejścia)`: **1 — zwarte, 0 — rozwarte, / — moment zwarcia (0 → 1), \ — moment rozwarcia (1 → 0)**. Symbole zboczy oznaczają pojedynczą zmianę. Przyciski **Zwarcie /** i **Rozwarcie \** wstawiają gotowe warunki, a symbole w warunkach są wyróżnione kolorem. Wcześniej zapisany kod pozostaje niezmieniony; starsze szkice można poprawić ręcznie.
-
-Każdy R0808 STM ma własny kod zapisany w projekcie. **Zapisz projekt** zachowuje go na dysku lub w chmurze; obejmują go także eksport i import JSON. Edytor działa offline, przechowuje niedokończone szkice i mieści do 16 000 znaków na moduł. Starsze projekty otwierają się z pustym edytorem.
-
-**To wydanie zawiera edytor i zapis kodu. Nie kompiluje ani nie wykonuje BASIC w sterowniku.** Wysłanie konfiguracji EEPROM nie wysyła programu BASIC. Aktualizacja HEX nie jest potrzebna do korzystania z edytora.
+[Instrukcja GRYF BASIC](../BOOTLOADER/GRYF-BASIC-INSTRUKCJA.txt).
 
 ## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.91+ / GRYF Driver 2.31+
 

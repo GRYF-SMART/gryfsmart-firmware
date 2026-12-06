@@ -1,0 +1,118 @@
+GRYF BASIC — R0808 STM
+Firmware 7, bootloader v2-stm32-basic, GRYFEXPERT 0.5.97, narzędzia 2.0.34
+
+1. CZTERY PROGRAMY
+
+R0808 STM ma dokładnie cztery niezależne programy BASIC. Każdy może zawierać
+do 14 000 znaków źródła, razem z komentarzami i białymi znakami. Edytor oraz
+kompilator sprawdzają limit. Osobno sprawdzany jest rozmiar skompilowanego
+kodu: maksymalnie 32 704 bajty na program.
+
+Tekst źródłowy, nazwy i ustawienia programów są częścią projektu GRYFEXPERT.
+Zapisz projekt, aby zachować możliwość późniejszej edycji. Moduł przechowuje
+skompilowany kod; sam odczyt konfiguracji nie odtwarza tekstu źródłowego.
+Starszy pojedynczy szkic trafia do pierwszej zakładki. Nie jest przycinany;
+jeżeli przekracza nowy limit, trzeba skrócić go przed kompilacją.
+
+2. URUCHOMIENIE I ZAKOŃCZENIE
+
+Program można przypisać do reguły, uruchomić przy starcie modułu lub ręcznie
+z GRYFEXPERT. Każde uruchomienie zaczyna od początku, z wyzerowanymi zmiennymi.
+Wywołanie programu, który już działa lub czeka w WAIT, nie restartuje go.
+
+RETURN 0; na poziomie programu kończy jego wykonanie, również wewnątrz WHILE,
+REPEAT i IF. Moduł nie przerywa pętli automatycznie na życzenie reguły: kod
+musi dojść do RETURN. Koniec źródła również kończy program. Zakończenie nie
+wyłącza automatycznie wyjść; jeżeli jest to potrzebne, należy wydać polecenia
+OFF przed RETURN. Reguły i pozostałe programy działają dalej.
+
+RETURN wewnątrz własnej FUNCTION zwraca wartość do miejsca wywołania funkcji.
+Przekazanie z funkcji wyniku 0 samo nie kończy programu głównego.
+
+3. CZAS I WSPÓŁPRACA Z REGUŁAMI
+
+WAIT(0,1); oznacza 0,1 sekundy, WAIT(20,1); — 20,1 sekundy. WAIT wstrzymuje
+tylko dany program. Odliczanie korzysta z czasu pracy modułu, niezależnie od
+ustawienia RTC. Programy otrzymują ograniczone porcje wykonania; nawet WHILE 1
+nie blokuje pozostałych programów, komunikacji i reguł.
+
+Reguły i BASIC mogą sterować tym samym wyjściem. Polecenia są wykonywane
+kolejno przez istniejącą obsługę wyjść; późniejsze może zmienić wynik
+wcześniejszego. Nadal obowiązują blokady i ograniczenia istniejących timerów.
+
+Odczyty wejść korzystają z obrazu danych ustalanego na początku krótkiej
+porcji wykonania. W następnej porcji lub po WAIT obraz jest odświeżany.
+Przypisanie LET x = StanIn(1,1); kopiuje wartość. Zmienna x nie jest stale
+połączona z wejściem — kolejny odczyt wymaga kolejnego przypisania.
+
+4. SKŁADNIA
+
+Obsługiwane są LET, IF / ELSE / END, WHILE / ENDWHILE, REPEAT / ENDREPEAT,
+WAIT, WAIT UNTIL, FUNCTION / ENDFUNCTION i RETURN. Proste instrukcje kończą
+się średnikiem. IF, ELSE i granice bloków nie wymagają średnika.
+Liczby poza specjalnym zapisem WAIT(20,1) zapisuj z kropką, np. 20.1.
+Przecinki w wywołaniach funkcji rozdzielają parametry.
+Parametry własnych funkcji przekazywane są przez wartość. Rekurencja jest
+zabroniona. Kompilator sprawdza ograniczenia stosu i zmiennych oraz pokazuje
+miejsce błędu. Arytmetyka używa liczb stałoprzecinkowych z trzema miejscami
+po przecinku; dzielenie przez zero i przepełnienie powodują błąd programu.
+
+Przykład: program kończy pętlę po zauważeniu zwarcia wejścia 1.
+ID 1 trzeba zmienić na ID właściwego modułu.
+
+WHILE 1
+    IF (StanIn(1,1) = 1) THEN
+        SetOut(1,1,OFF);
+        RETURN 0;
+    END
+    SetOut(1,1,ON);
+    WAIT(0,5);
+    SetOut(1,1,OFF);
+    WAIT(0,5);
+ENDWHILE
+
+Warunek jest sprawdzany przy kolejnym dojściu do IF. WAIT nie jest
+automatycznie przerywany zmianą wejścia.
+
+5. PIERWSZA AKTUALIZACJA
+
+Najpierw zainstaluj bootloader STM v2 przez ST-LINK/SWD, korzystając ze
+wspólnego GRYFSMART-Instalator.exe 2.0.34. Instalator wykonuje kopię Flash
+i sprawdza, czy część poza bootloaderem została zachowana.
+Następnie wgraj R0808-STM-firmware.hex (wersja 7) przez RS232 J5/UART4,
+115200 8N1, programatorem 2.0.34 lub GRYFEXPERT 0.5.97.
+
+Firmware z dawnym bootloaderem v1 nie pozwoli na zapis ani wykonanie BASIC.
+Zapobiega to zmianie danych w obszarze objętym dawną sumą kontrolną startu.
+Programów BASIC nie wgrywa się jako HEX ani przez bootloader. Kompilację,
+przesyłanie, sprawdzenie CRC i uruchomienie wykonuje zakładka GRYF BASIC
+w działającej aplikacji modułu.
+
+6. TRWAŁOŚĆ I AKTUALIZACJE
+
+Flash jest podzielona na 32 KiB bootloadera, 192 KiB firmware, 256 KiB
+programów BASIC oraz 32 KiB konfiguracji i obszarów serwisowych.
+Każdy program ma dwa banki po 32 KiB. Nowy kod jest przesyłany do drugiego
+banku i aktywowany dopiero po sprawdzeniu kompletności i sum kontrolnych.
+Przerwany upload pozostawia poprzedni poprawny program.
+
+Nowa wersja przesłana podczas działania starej zacznie obowiązywać przy
+kolejnym uruchomieniu. Działający program może dalej korzystać ze starego
+banku do RETURN. Gdy oba banki są w użyciu, kolejny upload jest blokowany.
+
+Podczas przesyłania programu kasowanie pojedynczej strony Flash może opóźnić
+wykonanie pętli głównej do 40 ms. Przerwania wejść, UART i zegara nadal działają
+z RAM. WAIT ma rozdzielczość 100 ms; nie jest gwarancją wykonania polecenia
+sprzętowego dokładnie w danej milisekundzie podczas zapisu Flash.
+
+Bootloader v2 omija banki BASIC podczas aktualizacji firmware. Zachowanie
+danych nie wymaga zasilania ani kondensatora. Powrót do bootloadera v1 lub
+pełne kasowanie układu przez programator sprzętowy może skasować programy.
+
+Zmienne robocze, stos i miejsce wykonywania są w RAM. Nie są podtrzymywane
+przez kondensator VBAT. Po restarcie nie ma wznowienia w przerwanej linijce;
+program oznaczony jako startowy uruchamia się od początku. RTC i istniejące
+rejestry zapasowe nadal korzystają z VBAT, zgodnie z instrukcją czasu.
+
+To wydanie przygotowano i sprawdzono programowo oraz w emulatorze ARM.
+Przekazanie plików nie oznacza zaprogramowania fizycznego modułu.
