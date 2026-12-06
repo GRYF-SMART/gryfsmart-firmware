@@ -12,6 +12,17 @@ Dodanie zegara systemowego: moduł R0808 STM może być Dawcą czasu dla całego
 | **0.5.94** | 2026-12-04 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.04-gryfexpert-0.5.94/GRYFEXPERT-0.5.94-win-x64.zip) | GRYFEXPERT 0.5.94 i Home Assistant 0.3.17 — Flash bezpośrednio w panelu HA oraz konfiguracja i Flash przez most GRYFEXPERT. Panel HA GRYFSMART — Konfiguracja: wybór modułu, pobranie publicznego HEX z kontrolą SHA-256/modelu/MCU/zegara, potwierdzenie administratora, zapis w tle i postęp. Aktualizacja działa także przy wyłączonym zewnętrznym moście TCP. Wybór… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.04-gryfexpert-0.5.94) |
 | **0.5.93** | 2026-12-03 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.03-gryfexpert-0.5.93/GRYFEXPERT-0.5.93-win-x64.zip) | GRYFEXPERT 0.5.93 — składnia GRYF BASIC: średniki, StanOut i zbocza wejść. Średniki wyłącznie po prostych komendach, np. SetOut(...); LET jasnosc = 70; WAIT 1;. Szablony IF / THEN, ELSE, WHILE, REPEAT, WAIT UNTIL oraz END / ENDWHILE / ENDREPEAT są bez średników. Nowa podpowiedź StanOut(ID,nr_wyjścia), porównywana z ON lub OFF. Nazwa funkcji i wartości są… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.03-gryfexpert-0.5.93) |
 
+## Dawca czasu i harmonogramy tygodniowe
+
+GRYFEXPERT 0.5.95: R0808 STM z zegarem RTC może być dawcą czasu dla całego systemu.
+Co 10 sekund rozsyła `Time=liczba` — sekundy od poniedziałku 00:00:00.
+R0806T, R0808, S0804, ETH0606T i R0808 STM mogą korzystać z czasu dawcy,
+odliczać czas lokalnie oraz uruchamiać reguły według godziny i dni tygodnia.
+Modele OLD przekazują ramki dalej, bez harmonogramów.
+Zielony wpis „Dawca czasu · pon, 10:20:59” w drzewie odświeża się co 10 sekund,
+nie przeładowując edytowanego formularza.
+[Instrukcja czasu systemowego](../BOOTLOADER/CZAS-SYSTEMOWY-INSTRUKCJA.txt).
+
 ## Konfiguracja modułów przez Home Assistant
 
 Integracja GRYFSMART 0.3.17 obsługuje aktualizacje w panelu HA. Połączenie z konfiguratora wymaga GRYFEXPERT 0.5.94 lub nowszego.
