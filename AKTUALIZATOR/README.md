@@ -1,16 +1,16 @@
 # 2. GRYFSMART-Programator
 
-**[Pobierz najnowszą wersję 2.0.33](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.03-rti-2.31/GRYFSMART-Programator.exe)**
+**[Pobierz najnowszą wersję 2.0.34](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.06-gryf-basic/GRYFSMART-Programator.exe)**
 
-Aktualizacja Flash R0806T-OLD przez RTI oraz nowy transport RTI w samodzielnym GRYFSMART-Programatorze. GRYF Driver 2.31: jawne potwierdzenie obsługi R0806T-OLD, 240 stron aplikacji (0x0000–0xEFFF), ochrona bootloadera od 0xF000. Trwała blokada celu, CRC obrazu, potwierdzenie aplikacji i ponowne rozpoznanie modułu przed zakończeniem sesji. Zachowane GUID i… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.03-rti-2.31).
+GRYF BASIC w R0808 STM — cztery niezależne programy R0808 STM firmware 7 oraz GRYFEXPERT 0.5.97: Dokładnie cztery zakładki programowania, maksymalnie 14 000 znaków źródła na program. Kompilator sprawdza również limit 32 704 bajtów kodu wynikowego, stosu i zmiennych. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.06-gryf-basic).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **2.0.34** | 2026-12-06 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.06-gryf-basic/GRYFSMART-Programator.exe) | GRYF BASIC w R0808 STM — cztery niezależne programy R0808 STM firmware 7 oraz GRYFEXPERT 0.5.97: Dokładnie cztery zakładki programowania, maksymalnie 14 000 znaków źródła na program. Kompilator sprawdza również limit 32 704 bajtów kodu wynikowego, stosu i zmiennych. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.06-gryf-basic) |
 | **2.0.33** | 2026-12-03 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.03-rti-2.31/GRYFSMART-Programator.exe) | Aktualizacja Flash R0806T-OLD przez RTI oraz nowy transport RTI w samodzielnym GRYFSMART-Programatorze. GRYF Driver 2.31: jawne potwierdzenie obsługi R0806T-OLD, 240 stron aplikacji (0x0000–0xEFFF), ochrona bootloadera od 0xF000. Trwała blokada celu, CRC obrazu, potwierdzenie aplikacji i ponowne rozpoznanie modułu przed zakończeniem sesji. Zachowane GUID i… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.03-rti-2.31) |
 | **2.0.32** | 2026-11-26 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.11.26-programator-2.0.32/GRYFSMART-Programator.exe) | Programator / aktualizator modułów GRYFSMART 2.0.32. Po poprawnym zapisie i weryfikacji firmware komunikat głosowy „Moduł R0806T został zaprogramowany”, z nazwą rzeczywistego modelu. Wszystkie osiem obsługiwanych modeli: ETH0606T, ETH Mini GATE, R0808, R0806T, S0804, R0806T-OLD, S0804-OLD i R0808 STM. Pole „Komunikaty głosowe” wyłącza mowę i przerywa… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.11.26-programator-2.0.32) |
-| **2.0.31** | 2026-11-26 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.11.26-r0808-stm-1/GRYFSMART-Programator.exe) | R0808 STM — pierwszy firmware dla STM32F103RET6, kwarc 12 MHz, CPU 72 MHz. Takie same funkcje i obsługa w GRYFEXPERT jak R0808: 8 wejść, 8 przekaźników, 16 reguł, 4 SLOT-y na regułę, timery, flagi, nazwy, 2 czujniki DS18B20, 4 regulatory i Online. Komendy AT zachowują format R0808; osobna identyfikacja sprzętu chroni przed pomyleniem wsadów AVR/STM. Kod… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.11.26-r0808-stm-1) |
 
 ## Aktualizacja aplikacji modułu
 

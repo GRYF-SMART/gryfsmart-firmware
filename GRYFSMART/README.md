@@ -1,16 +1,16 @@
 # 1. Aplikacja GRYFEXPERT
 
-**[Pobierz najnowszą wersję 0.5.96](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.06-solar-events/GRYFEXPERT-0.5.96-win-x64.zip)**
+**[Pobierz najnowszą wersję 0.5.97](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.06-gryf-basic/GRYFEXPERT-0.5.97-win-x64.zip)**
 
-Wschód i zachód słońca od Dawcy czasu dla całego systemu. GRYFEXPERT 0.5.96; firmware R0808 STM 6, R0806T 42, R0808 40, S0804 41, ETH0606T 40. R0808 STM jako Dawca wysyła Sunrise=D i Sunset=D tylko w chwili wschodu/zachodu, z jedną identyczną kopią po sekundzie. Synchronizacja Time= pozostaje co 10 sekund. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.06-solar-events).
+GRYF BASIC w R0808 STM — cztery niezależne programy R0808 STM firmware 7 oraz GRYFEXPERT 0.5.97: Dokładnie cztery zakładki programowania, maksymalnie 14 000 znaków źródła na program. Kompilator sprawdza również limit 32 704 bajtów kodu wynikowego, stosu i zmiennych. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.06-gryf-basic).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **0.5.97** | 2026-12-06 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.06-gryf-basic/GRYFEXPERT-0.5.97-win-x64.zip) | GRYF BASIC w R0808 STM — cztery niezależne programy R0808 STM firmware 7 oraz GRYFEXPERT 0.5.97: Dokładnie cztery zakładki programowania, maksymalnie 14 000 znaków źródła na program. Kompilator sprawdza również limit 32 704 bajtów kodu wynikowego, stosu i zmiennych. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.06-gryf-basic) |
 | **0.5.96** | 2026-12-06 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.06-solar-events/GRYFEXPERT-0.5.96-win-x64.zip) | Wschód i zachód słońca od Dawcy czasu dla całego systemu. GRYFEXPERT 0.5.96; firmware R0808 STM 6, R0806T 42, R0808 40, S0804 41, ETH0606T 40. R0808 STM jako Dawca wysyła Sunrise=D i Sunset=D tylko w chwili wschodu/zachodu, z jedną identyczną kopią po sekundzie. Synchronizacja Time= pozostaje co 10 sekund. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.06-solar-events) |
 | **0.5.95** | 2026-12-06 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.06-system-time/GRYFEXPERT-0.5.95-win-x64.zip) | Dodanie zegara systemowego: moduł R0808 STM może być Dawcą czasu dla całego systemu. GRYFEXPERT 0.5.95; firmware R0808 STM 5, R0806T 41, R0808 39, S0804 40, ETH0606T 39. R0808 STM wykorzystuje RTC i rozsyła lokalny dzień tygodnia oraz godzinę w ramce Time=liczba co 10 sekund. Uwzględnia skonfigurowaną strefę i europejską zmianę czasu. RTC pozostaje w UTC. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.06-system-time) |
-| **0.5.94** | 2026-12-04 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.04-gryfexpert-0.5.94/GRYFEXPERT-0.5.94-win-x64.zip) | GRYFEXPERT 0.5.94 i Home Assistant 0.3.17 — Flash bezpośrednio w panelu HA oraz konfiguracja i Flash przez most GRYFEXPERT. Panel HA GRYFSMART — Konfiguracja: wybór modułu, pobranie publicznego HEX z kontrolą SHA-256/modelu/MCU/zegara, potwierdzenie administratora, zapis w tle i postęp. Aktualizacja działa także przy wyłączonym zewnętrznym moście TCP. Wybór… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.04-gryfexpert-0.5.94) |
 
 ## Dawca czasu i harmonogramy tygodniowe
 
