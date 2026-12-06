@@ -1,5 +1,5 @@
 GRYF BASIC — R0808 STM
-Firmware 7, bootloader v2-stm32-basic, GRYFEXPERT 0.5.97, narzędzia 2.0.34
+Firmware 8, bootloader v2-stm32-basic, GRYFEXPERT 0.5.98, narzędzia 2.0.34
 
 1. CZTERY PROGRAMY
 
@@ -19,6 +19,15 @@ jeżeli przekracza nowy limit, trzeba skrócić go przed kompilacją.
 Program można przypisać do reguły, uruchomić przy starcie modułu lub ręcznie
 z GRYFEXPERT. Każde uruchomienie zaczyna od początku, z wyzerowanymi zmiennymi.
 Wywołanie programu, który już działa lub czeka w WAIT, nie restartuje go.
+
+W GRYFEXPERT 0.5.98 wybierz zakładkę Program 1–4 i kliknij „Zatrzymaj program”.
+Firmware STM 8 zatrzyma ten program także w nieskończonej pętli WHILE,
+WAIT i oczekiwaniu na dane. Aplikacja potwierdza wynik odczytem stanu.
+Zapisany kod, ustawienie autostartu, wyjścia i pozostałe programy pozostają
+zachowane. Zwolniony bank pamięci pozwala ponowić wgrywanie po błędzie zajętości.
+STOP nie blokuje uruchomień z reguł ani autostartu po restarcie modułu;
+następne uruchomienie zacznie od początku. Komendy już wysłane nie są cofane.
+Starszy firmware wymaga aktualizacji; bootloader v2 pozostaje bez zmian.
 
 RETURN 0; na poziomie programu kończy jego wykonanie, również wewnątrz WHILE,
 REPEAT i IF. Moduł nie przerywa pętli automatycznie na życzenie reguły: kod

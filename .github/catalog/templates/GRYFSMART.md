@@ -39,7 +39,12 @@ Most TCP przesyła klucz i komendy bez szyfrowania. Korzystaj z zaufanej sieci l
 
 Aktualizacja istniejącej integracji zachowuje jej identyfikatory encji. Przy zastępowaniu starszego, odrębnego sterownika wykonaj kopię zapasową HA i zaplanuj mapowanie encji, zwłaszcza istniejących `light.*` na wyjścia `switch.*`. Instalacja mostu sama nie migruje pulpitu ani automatyzacji. Testy wykonano na symulatorach komunikacji. Odbiór fizycznego adaptera i modułów wymaga testu instalacyjnego.
 
-## GRYF BASIC w R0808 STM — GRYFEXPERT 0.5.97
+## GRYF BASIC w R0808 STM — GRYFEXPERT 0.5.98
+
+Przycisk **Zatrzymaj program** kończy wybrany BASIC, także w WHILE i WAIT.
+Wymaga firmware STM **8**. Zwalnia bank pamięci do ponownego wgrania,
+zachowując kod i stany wyjść. Reguła lub kolejny start mogą uruchomić program
+ponownie; STOP nie wyłącza autostartu po restarcie modułu.
 
 R0808 STM z firmware 7 ma cztery niezależne programy, po 14 000 znaków źródła.
 Edytor kompiluje kod, wskazuje błędy i przesyła sprawdzony program do modułu.

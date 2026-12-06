@@ -144,10 +144,10 @@
       "model": "R0808-STM",
       "mcu": "stm32f103re",
       "clock_hz": 12000000,
-      "version": "7",
+      "version": "8",
       "kind": "application",
       "asset": "R0808-STM-firmware.hex",
-      "sha256": "c2c1ef3d6a1c20253c03b133ea2497781c6c682c911ce113023fb5c74b6d7d08"
+      "sha256": "4a0e7e14561e46839f66fce591fb6ea1d90ce90e8642a7c3ea8e4e64d62a29bf"
     },
     {
       "model": "R0808-STM",
