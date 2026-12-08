@@ -1,16 +1,16 @@
 # 1. Aplikacja GRYFEXPERT
 
-**[Pobierz najnowszą wersję 0.5.98](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.06-basic-stop/GRYFEXPERT-0.5.98-win-x64.zip)**
+**[Pobierz najnowszą wersję 0.5.99](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.08-gryfexpert-0.5.99/GRYFEXPERT-0.5.99-win-x64.zip)**
 
-GRYFEXPERT 0.5.98 i R0808 STM firmware 8 — zatrzymywanie programu GRYF BASIC. W zakładce GRYF BASIC wybierz Program 1–4 i kliknij „Zatrzymaj program”. Przycisk zatrzymuje wybrany program, także w nieskończonej pętli WHILE, WAIT oraz podczas oczekiwania na odpowiedź innego modułu. Firmware 8 dodaje AT+BasicStop=ID,P,SUM. Zatrzymanie zwalnia używany bank… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.06-basic-stop).
+GRYFEXPERT 0.5.99 — czujniki temperatury Narzędzia → Czujniki temperatury: rozpoznawanie wszystkich kanałów, odczyt rozpoznanych lub pojedynczych czujników, postęp, anulowanie, jedna ponowna próba przy braku odpowiedzi. Tabela rozróżnia pomiar, brak poprawnego pomiaru i brak odpowiedzi. Nazwy do 18 znaków są wspólne z termostatami i regułami. Jeden przycisk… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.08-gryfexpert-0.5.99).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **0.5.99** | 2026-12-08 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.08-gryfexpert-0.5.99/GRYFEXPERT-0.5.99-win-x64.zip) | GRYFEXPERT 0.5.99 — czujniki temperatury Narzędzia → Czujniki temperatury: rozpoznawanie wszystkich kanałów, odczyt rozpoznanych lub pojedynczych czujników, postęp, anulowanie, jedna ponowna próba przy braku odpowiedzi. Tabela rozróżnia pomiar, brak poprawnego pomiaru i brak odpowiedzi. Nazwy do 18 znaków są wspólne z termostatami i regułami. Jeden przycisk… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.08-gryfexpert-0.5.99) |
 | **0.5.98** | 2026-12-06 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.06-basic-stop/GRYFEXPERT-0.5.98-win-x64.zip) | GRYFEXPERT 0.5.98 i R0808 STM firmware 8 — zatrzymywanie programu GRYF BASIC. W zakładce GRYF BASIC wybierz Program 1–4 i kliknij „Zatrzymaj program”. Przycisk zatrzymuje wybrany program, także w nieskończonej pętli WHILE, WAIT oraz podczas oczekiwania na odpowiedź innego modułu. Firmware 8 dodaje AT+BasicStop=ID,P,SUM. Zatrzymanie zwalnia używany bank… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.06-basic-stop) |
 | **0.5.97** | 2026-12-06 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.06-gryf-basic/GRYFEXPERT-0.5.97-win-x64.zip) | GRYF BASIC w R0808 STM — cztery niezależne programy R0808 STM firmware 7 oraz GRYFEXPERT 0.5.97: Dokładnie cztery zakładki programowania, maksymalnie 14 000 znaków źródła na program. Kompilator sprawdza również limit 32 704 bajtów kodu wynikowego, stosu i zmiennych. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.06-gryf-basic) |
-| **0.5.96** | 2026-12-06 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.06-solar-events/GRYFEXPERT-0.5.96-win-x64.zip) | Wschód i zachód słońca od Dawcy czasu dla całego systemu. GRYFEXPERT 0.5.96; firmware R0808 STM 6, R0806T 42, R0808 40, S0804 41, ETH0606T 40. R0808 STM jako Dawca wysyła Sunrise=D i Sunset=D tylko w chwili wschodu/zachodu, z jedną identyczną kopią po sekundzie. Synchronizacja Time= pozostaje co 10 sekund. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.06-solar-events) |
 
 ## Dawca czasu i harmonogramy tygodniowe
 
