@@ -1,16 +1,16 @@
 # 1. Aplikacja GRYFEXPERT
 
-**[Pobierz najnowszą wersję 0.5.99](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.08-gryfexpert-0.5.99/GRYFEXPERT-0.5.99-win-x64.zip)**
+**[Pobierz najnowszą wersję 0.5.100](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.08-gryfexpert-0.5.100/GRYFEXPERT-0.5.100-win-x64.zip)**
 
-GRYFEXPERT 0.5.99 — czujniki temperatury Narzędzia → Czujniki temperatury: rozpoznawanie wszystkich kanałów, odczyt rozpoznanych lub pojedynczych czujników, postęp, anulowanie, jedna ponowna próba przy braku odpowiedzi. Tabela rozróżnia pomiar, brak poprawnego pomiaru i brak odpowiedzi. Nazwy do 18 znaków są wspólne z termostatami i regułami. Jeden przycisk… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.08-gryfexpert-0.5.99).
+GRYFEXPERT 0.5.100 — temperatury z raportów modułów Okno Narzędzia → Czujniki temperatury uwzględnia automatyczne raporty T=ID,czujnik,temperatura, w tym raporty R0806T z firmware 39, które nie obsługuje lokalnego ReadTemp. Przy otwarciu okna widoczne są pomiary odebrane wcześniej w bieżącym połączeniu. Następne raporty trafiają do tabeli co 10 sekund. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.08-gryfexpert-0.5.100).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **0.5.100** | 2026-12-08 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.08-gryfexpert-0.5.100/GRYFEXPERT-0.5.100-win-x64.zip) | GRYFEXPERT 0.5.100 — temperatury z raportów modułów Okno Narzędzia → Czujniki temperatury uwzględnia automatyczne raporty T=ID,czujnik,temperatura, w tym raporty R0806T z firmware 39, które nie obsługuje lokalnego ReadTemp. Przy otwarciu okna widoczne są pomiary odebrane wcześniej w bieżącym połączeniu. Następne raporty trafiają do tabeli co 10 sekund. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.08-gryfexpert-0.5.100) |
 | **0.5.99** | 2026-12-08 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.08-gryfexpert-0.5.99/GRYFEXPERT-0.5.99-win-x64.zip) | GRYFEXPERT 0.5.99 — czujniki temperatury Narzędzia → Czujniki temperatury: rozpoznawanie wszystkich kanałów, odczyt rozpoznanych lub pojedynczych czujników, postęp, anulowanie, jedna ponowna próba przy braku odpowiedzi. Tabela rozróżnia pomiar, brak poprawnego pomiaru i brak odpowiedzi. Nazwy do 18 znaków są wspólne z termostatami i regułami. Jeden przycisk… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.08-gryfexpert-0.5.99) |
 | **0.5.98** | 2026-12-06 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.06-basic-stop/GRYFEXPERT-0.5.98-win-x64.zip) | GRYFEXPERT 0.5.98 i R0808 STM firmware 8 — zatrzymywanie programu GRYF BASIC. W zakładce GRYF BASIC wybierz Program 1–4 i kliknij „Zatrzymaj program”. Przycisk zatrzymuje wybrany program, także w nieskończonej pętli WHILE, WAIT oraz podczas oczekiwania na odpowiedź innego modułu. Firmware 8 dodaje AT+BasicStop=ID,P,SUM. Zatrzymanie zwalnia używany bank… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.06-basic-stop) |
-| **0.5.97** | 2026-12-06 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.06-gryf-basic/GRYFEXPERT-0.5.97-win-x64.zip) | GRYF BASIC w R0808 STM — cztery niezależne programy R0808 STM firmware 7 oraz GRYFEXPERT 0.5.97: Dokładnie cztery zakładki programowania, maksymalnie 14 000 znaków źródła na program. Kompilator sprawdza również limit 32 704 bajtów kodu wynikowego, stosu i zmiennych. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.06-gryf-basic) |
 
 ## Czujniki temperatury
 
