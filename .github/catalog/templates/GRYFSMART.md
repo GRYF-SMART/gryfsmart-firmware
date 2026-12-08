@@ -1,3 +1,17 @@
+## Czujniki temperatury
+
+Od GRYFEXPERT **0.5.99** menu **Narzędzia → Czujniki temperatury** pozwala rozpoznać czujniki w modułach projektu, odczytać wszystkie rozpoznane temperatury albo pojedynczy kanał. Tabela pokazuje moduł, numer i nazwę czujnika, temperaturę, czas oraz status odczytu. Pasek postępu i animowany wskaźnik informują o trwającym rozpoznawaniu. Dostępne jest anulowanie i ponowienie odczytu.
+
+Obsługiwane są dwa kanały R0806T, R0808 i R0808-STM oraz pięć kanałów ETH0606T. Odczyty korzystają z `AT+ReadTemp`; brak odpowiedzi jest odróżniony od braku poprawnego pomiaru.
+
+Nazwy (do 18 znaków, w tym polskie litery) są wspólne z termostatami i regułami wyzwalanymi temperaturą, także z akcjami PWM. Przycisk **Zapisz** otwiera okno wyboru miejsca:
+
+- **Na dysku** — zapis całego projektu lokalnie.
+- **W chmurze** lub **Na dysku i w chmurze** — wersja na zalogowanym koncie, z opcjonalną kopią lokalną; błąd chmury jest pokazywany osobno.
+- **W modułach (EEPROM)** — zapis wyłącznie nazw czujników, z odczytem kontrolnym każdej zmiany. R0806T/R0808 wymagają firmware 29+, R0808 STM 1+, a ETH0606T **41+**. Moduły OLD są wykluczone. Przed zapisem program sprawdza wszystkie moduły; błąd zatrzymuje serię i wskazuje potwierdzone zapisy.
+
+Rozpoznawanie temperatur samo nie zapisuje nazw do modułów. Zapis projektu oraz zapis EEPROM są oddzielne. Otwarcie projektu wczytuje nazwy z pliku lub chmury, a **Odczytaj instalację** wczytuje nazwy czujników z EEPROM obsługujących je modułów. Osobny odczyt nazw z modułów także pozostaje dostępny. ETH41 dodaje pięć nazw czujników z zachowaniem wcześniejszych nazw i konfiguracji; nie wymaga wymiany bootloadera.
+
 ## Dawca czasu i harmonogramy tygodniowe
 
 GRYFEXPERT 0.5.95: R0808 STM z zegarem RTC może być dawcą czasu dla całego systemu.

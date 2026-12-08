@@ -3,10 +3,10 @@
   "files": [
     {
       "model": "ETH0606T",
-      "version": "40",
+      "version": "41",
       "kind": "application",
       "asset": "ETH0606T-firmware.hex",
-      "sha256": "9aa997f65980f194b203cbc7229d3bf5dfa2408e2f8c2da2e114a55172da8a30",
+      "sha256": "cb0ada268db6923c6feda5f6e676fa8c4edd619b90815219f37701d33030893e",
       "mcu": "atmega2560",
       "clock_hz": 16000000
     },
