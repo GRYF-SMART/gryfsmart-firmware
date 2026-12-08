@@ -1,8 +1,12 @@
 ## Czujniki temperatury
 
+**GRYFEXPERT 0.5.100** pokazuje także temperatury wysyłane samoczynnie przez moduły. Okno uwzględnia raporty odebrane w bieżącym połączeniu przed jego otwarciem oraz kolejne raporty. Co **10 sekund** aktualizuje wartości i czas odbioru, zachowując wpisywane nazwy, pozycję przewijania i otwarte okno. Nie przeładowuje strony i nie wysyła dodatkowych zapytań do modułów.
+
+R0806T z firmware **39** może być wyświetlany na podstawie automatycznych raportów `T`. Przycisk odczytu na żądanie wymaga **R0806T 40+, R0808 38+, R0808 STM 4+ lub ETH0606T 38+**. Odrzucone zapytanie nie usuwa ostatniego otrzymanego pomiaru; tabela rozróżnia pomiar z raportu, wynik zapytania i czas odbioru. Po ponownym połączeniu dane pochodzą z nowej sesji.
+
 Od GRYFEXPERT **0.5.99** menu **Narzędzia → Czujniki temperatury** pozwala rozpoznać czujniki w modułach projektu, odczytać wszystkie rozpoznane temperatury albo pojedynczy kanał. Tabela pokazuje moduł, numer i nazwę czujnika, temperaturę, czas oraz status odczytu. Pasek postępu i animowany wskaźnik informują o trwającym rozpoznawaniu. Dostępne jest anulowanie i ponowienie odczytu.
 
-Obsługiwane są dwa kanały R0806T, R0808 i R0808-STM oraz pięć kanałów ETH0606T. Odczyty korzystają z `AT+ReadTemp`; brak odpowiedzi jest odróżniony od braku poprawnego pomiaru.
+Obsługiwane są dwa kanały R0806T, R0808 i R0808-STM oraz pięć kanałów ETH0606T. Ręczne odczyty korzystają z `AT+ReadTemp`; brak odpowiedzi jest odróżniony od braku poprawnego pomiaru. Automatyczne odświeżanie tabeli korzysta z otrzymanych raportów `T`.
 
 Nazwy (do 18 znaków, w tym polskie litery) są wspólne z termostatami i regułami wyzwalanymi temperaturą, także z akcjami PWM. Przycisk **Zapisz** otwiera okno wyboru miejsca:
 
