@@ -258,3 +258,10 @@ RTI 2.23, HA 0.3.16 i GRYFEXPERT 0.5.87 obsługują osiem modeli i adresy 1–35
 ## Aktualizacja S0804-OLD przez RTI (30.11.2026)
 
 GRYFEXPERT 0.5.88 i GRYF Driver 2.24 umożliwiają aktualizację S0804-OLD z firmware 1 do 2 przez RTI, także w środku mieszanej linii. Wymagany bootloader v1-s0804-old. Istniejące pliki HEX aplikacji 2 i bootloadera pozostają bez zmian. Zaktualizuj driver w Integration Designer i prześlij projekt do procesora. Starszy driver zostanie wykryty przed rozpoczęciem zapisu. Testy programowe obejmują pełny obraz, utratę potwierdzenia, zerwanie TCP, odzyskiwanie i ochronę bootloadera; test fizycznej instalacji pozostaje do wykonania.
+
+
+## Osobny driver ETH0606T
+
+**[Pobierz GRYF ETH0606T Driver 1.0](https://github.com/GRYF-SMART/gryfsmart-firmware/raw/main/RTI/GRYF-ETH0606T.rtidriver)** · [Instrukcja](https://github.com/GRYF-SMART/gryfsmart-firmware/blob/main/RTI/ETH0606T.md)
+
+Oddzielna paczka dla kilku niezależnych modułów Ethernet: każda instancja ma własne IP i port. Obsługuje lokalne 6 wejść i 6 wyjść; tryb legacy zachowuje wcześniejsze DUINO i ich dalsze moduły, a tryb ETH0606T obsługuje samodzielny moduł z lokalnym ID 1. Nowy GUID pozwala używać jej obok głównego GRYF Driver. Wersja 1.0 nie dodaje impulsów czasowych ani temperatur w trybie nowego ETH. Główna paczka GRYF.rtidriver pozostaje przeznaczona do pełnej nowej magistrali.

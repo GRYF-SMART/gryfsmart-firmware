@@ -1,0 +1,15 @@
+{
+  "name": "GRYF ETH0606T Driver",
+  "version": "1.0",
+  "date": "2026-12-10",
+  "tag": "v2026.12.10-rti-eth0606t-1.0",
+  "asset": "GRYF-ETH0606T.rtidriver",
+  "sha256": "2eb76273dd3a7cdcc75f5583a0c0505782999ce10e381efc607b9a70a070547e",
+  "guid": "{73c66471-750e-4d81-8f33-536aac280d58}",
+  "source_commit": "f3b615e49e6aaaa48bf9ef477b16716c668ca5fe",
+  "modes": [
+    "legacy-duino",
+    "standalone-eth0606t"
+  ],
+  "hardware_programmed": false
+}
