@@ -12,6 +12,12 @@ Chroniona konfiguracja całej wykrytej instalacji — GRYFEXPERT 0.5.101. Przed 
 | **0.5.100** | 2026-12-08 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.08-gryfexpert-0.5.100/GRYFEXPERT-0.5.100-win-x64.zip) | GRYFEXPERT 0.5.100 — temperatury z raportów modułów Okno Narzędzia → Czujniki temperatury uwzględnia automatyczne raporty T=ID,czujnik,temperatura, w tym raporty R0806T z firmware 39, które nie obsługuje lokalnego ReadTemp. Przy otwarciu okna widoczne są pomiary odebrane wcześniej w bieżącym połączeniu. Następne raporty trafiają do tabeli co 10 sekund. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.08-gryfexpert-0.5.100) |
 | **0.5.99** | 2026-12-08 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.08-gryfexpert-0.5.99/GRYFEXPERT-0.5.99-win-x64.zip) | GRYFEXPERT 0.5.99 — czujniki temperatury Narzędzia → Czujniki temperatury: rozpoznawanie wszystkich kanałów, odczyt rozpoznanych lub pojedynczych czujników, postęp, anulowanie, jedna ponowna próba przy braku odpowiedzi. Tabela rozróżnia pomiar, brak poprawnego pomiaru i brak odpowiedzi. Nazwy do 18 znaków są wspólne z termostatami i regułami. Jeden przycisk… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.08-gryfexpert-0.5.99) |
 
+## Chroniony zapis konfiguracji
+
+**GRYFEXPERT 0.5.101** wstrzymuje automatykę całej wykrytej linii na czas zapisu i odczytu kontrolnego. Czujki ruchu i przyciski nie uruchamiają wtedy reguł, a zdarzenia z czasu zapisu nie są odtwarzane. Potwierdzenia mają identyfikator sesji, numer polecenia i CRC. Po utracie połączenia ochrona wygasa do 60 sekund od ostatniego podtrzymania.
+
+Wymagane firmware wszystkich modułów linii: **R0806T 43, R0808 41, S0804 42, ETH0606T 42, R0806T OLD 12, S0804 OLD 3, R0808 STM 9, Mini GATE 5**. Program sprawdza zgodność przed zapisem i nie używa starszego trybu w razie braku obsługi. Przerwany zapis nie cofa ustawień już zapisanych w poszczególnych modułach. [Instrukcja ochrony konfiguracji](../BOOTLOADER/TRYB-KONFIGURACJI-INSTRUKCJA.txt).
+
 ## Czujniki temperatury
 
 **GRYFEXPERT 0.5.100** pokazuje także temperatury wysyłane samoczynnie przez moduły. Okno uwzględnia raporty odebrane w bieżącym połączeniu przed jego otwarciem oraz kolejne raporty. Co **10 sekund** aktualizuje wartości i czas odbioru, zachowując wpisywane nazwy, pozycję przewijania i otwarte okno. Nie przeładowuje strony i nie wysyła dodatkowych zapytań do modułów.
