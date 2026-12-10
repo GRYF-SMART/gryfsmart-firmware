@@ -1,3 +1,9 @@
+## Chroniony zapis konfiguracji
+
+**GRYFEXPERT 0.5.101** wstrzymuje automatykę całej wykrytej linii na czas zapisu i odczytu kontrolnego. Czujki ruchu i przyciski nie uruchamiają wtedy reguł, a zdarzenia z czasu zapisu nie są odtwarzane. Potwierdzenia mają identyfikator sesji, numer polecenia i CRC. Po utracie połączenia ochrona wygasa do 60 sekund od ostatniego podtrzymania.
+
+Wymagane firmware wszystkich modułów linii: **R0806T 43, R0808 41, S0804 42, ETH0606T 42, R0806T OLD 12, S0804 OLD 3, R0808 STM 9, Mini GATE 5**. Program sprawdza zgodność przed zapisem i nie używa starszego trybu w razie braku obsługi. Przerwany zapis nie cofa ustawień już zapisanych w poszczególnych modułach. [Instrukcja ochrony konfiguracji](../BOOTLOADER/TRYB-KONFIGURACJI-INSTRUKCJA.txt).
+
 ## Czujniki temperatury
 
 **GRYFEXPERT 0.5.100** pokazuje także temperatury wysyłane samoczynnie przez moduły. Okno uwzględnia raporty odebrane w bieżącym połączeniu przed jego otwarciem oraz kolejne raporty. Co **10 sekund** aktualizuje wartości i czas odbioru, zachowując wpisywane nazwy, pozycję przewijania i otwarte okno. Nie przeładowuje strony i nie wysyła dodatkowych zapytań do modułów.

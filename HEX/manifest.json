@@ -3,46 +3,46 @@
   "files": [
     {
       "model": "ETH0606T",
-      "version": "41",
+      "version": "42",
       "kind": "application",
       "asset": "ETH0606T-firmware.hex",
-      "sha256": "cb0ada268db6923c6feda5f6e676fa8c4edd619b90815219f37701d33030893e",
+      "sha256": "951abc3c73039a86a827b958b883ea403f7d80739f503f9ba1994621a7b45701",
       "mcu": "atmega2560",
       "clock_hz": 16000000
     },
     {
       "model": "R0808",
-      "version": "40",
+      "version": "41",
       "kind": "application",
       "asset": "R0808-firmware.hex",
-      "sha256": "4231870311c6132c8452f8f0ef36da1b13a74eddfa0a9e623dce52a3ca1dda80",
+      "sha256": "1b1178960ec1866e943cdf21a15ae45c3291920faac206ec7341921eeb38a805",
       "mcu": "atmega2560",
       "clock_hz": 18432000
     },
     {
       "model": "R0806T",
-      "version": "42",
+      "version": "43",
       "kind": "application",
       "asset": "R0806T-firmware.hex",
-      "sha256": "ba9cd9d9f384363e898206ef288876a2375df74e3312646bf3fe6bb5b46dfc7a",
+      "sha256": "bd42050e7aeb84d545b51fe2fa289ec00d8df7888c92ef217cb65bc37c8a07ef",
       "mcu": "atmega1284p",
       "clock_hz": 18432000
     },
     {
       "model": "S0804",
-      "version": "41",
+      "version": "42",
       "kind": "application",
       "asset": "S0804-firmware.hex",
-      "sha256": "0edb52e8cb7aeeb12350b7c4c55fd4e3217a81e81992bb8885826d69844fa76f",
+      "sha256": "eda9ade0ae49d93c0cb592e7cf22a8d45e68cd27ae9f20062f746fbf4595f3ab",
       "mcu": "atmega1284p",
       "clock_hz": 18432000
     },
     {
       "model": "R0806T-OLD",
-      "version": "11",
+      "version": "12",
       "kind": "application",
       "asset": "R0806T-OLD-firmware.hex",
-      "sha256": "0690c878e1b3378c97380fc7de6d2fc49852e7abbb704e5b3b7f37e7459acf76",
+      "sha256": "79984628c4fa184b63396c7041f24dba89912b963ae0e1cfd95f7cd66d062c48",
       "mcu": "atmega644p",
       "clock_hz": 11059200
     },
@@ -106,10 +106,10 @@
     },
     {
       "model": "ETH-Mini-GATE",
-      "version": "4",
+      "version": "5",
       "kind": "application",
-      "asset": "ETH-Mini-GATE-firmware-v4.hex",
-      "sha256": "89e1db083c22a39fc9ab884db6e77ae36f535a0ae060eca9570a57e5c3c073bc"
+      "asset": "ETH-Mini-GATE-firmware-v5.hex",
+      "sha256": "b4e2994b595b2796b64d6cad3c15f6f4658d3c6c436dcf21a9babf5304e89885"
     },
     {
       "model": "ETH-Mini-GATE",
@@ -121,10 +121,10 @@
       "model": "S0804-OLD",
       "mcu": "atmega644pa",
       "clock_hz": 11059200,
-      "version": "2",
+      "version": "3",
       "kind": "application",
       "asset": "S0804-OLD-firmware.hex",
-      "sha256": "b8bba3aaf1968bf95fb9a20709f1c37631cf7c74205ce70d4f682f599a48bbf2"
+      "sha256": "4ea09529a08c13676704cb8c9eb62b324893a4b720fd0495906dbd2ba4a431e2"
     },
     {
       "model": "S0804-OLD",
@@ -144,10 +144,10 @@
       "model": "R0808-STM",
       "mcu": "stm32f103re",
       "clock_hz": 12000000,
-      "version": "8",
+      "version": "9",
       "kind": "application",
       "asset": "R0808-STM-firmware.hex",
-      "sha256": "4a0e7e14561e46839f66fce591fb6ea1d90ce90e8642a7c3ea8e4e64d62a29bf"
+      "sha256": "24fdd0775381f6af6051f4910a1bbe4aa3d80c5b730c841460e3cf8235321441"
     },
     {
       "model": "R0808-STM",

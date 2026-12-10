@@ -1,0 +1,63 @@
+GRYFSMART — chroniona konfiguracja instalacji
+GRYFEXPERT 0.5.101 / wydanie 2026-12-09
+
+CEL
+Podczas zapisu projektu naciśnięcie przycisku, ruch z czujki lub inny
+sygnał wejściowy nie może uruchomić reguły i zakłócić zapisu konfiguracji.
+Ochrona obejmuje całą wykrytą linię, także moduły niewybrane do zapisu.
+
+WYMAGANE WERSJE
+ETH0606T 42; R0808 41; R0806T 43; S0804 42;
+R0806T OLD 12; S0804 OLD 3; R0808 STM 9; ETH Mini GATE 5.
+Wszystkie fizyczne moduły linii muszą potwierdzić obsługę nowego protokołu.
+Program nie przełącza się automatycznie na starszy, niechroniony zapis.
+Wymiana bootloaderów nie jest wymagana przez tę aktualizację.
+Wsady należy wgrać do fizycznych modułów osobno: publikacja plików oraz
+podmiana GRYFEXPERT nie aktualizują automatycznie urządzeń.
+
+PRZEBIEG ZAPISU
+1. GRYFEXPERT sprawdza fizyczne pozycje, adresy i obsługę ochrony całej linii.
+   Brak modułu projektu, powtórzony adres lub nieobsługiwany firmware
+   przerywa operację przed pierwszym zapisem ustawień.
+2. Program włącza sesję konfiguracji we wszystkich wykrytych modułach.
+3. Wysyła ustawienia oraz wykonuje odczyty kontrolne z identyfikatorem sesji,
+   numerem polecenia i CRC16. Stare, niepowiązane RuleOK/RuleERROR nie są
+   potwierdzeniami aktualnie wykonywanego zapisu.
+4. Sesja jest podtrzymywana podczas całej operacji, także przy długim
+   zapisie EEPROM lub pamięci programów BASIC.
+5. Po zakończeniu program zwalnia ochronę. W razie zerwania połączenia
+   wygasa ona automatycznie do 60 s od ostatniego potwierdzonego podtrzymania.
+
+ZACHOWANIE AUTOMATYKI
+Wejścia są nadal odczytywane, ale ich zdarzenia nie uruchamiają reguł.
+Naciśnięcia i wyzwolenia z czasu zapisu są odrzucane, także gdy przycisk
+pozostawał wciśnięty przy zakończeniu sesji. Nowe naciśnięcie wymaga puszczenia.
+Reguły, zdalne akcje SLOT, harmonogramy i uruchamianie nowych programów BASIC
+są wstrzymane. Zdarzenia słoneczne odebrane w tym czasie nie są odtwarzane.
+BASIC w STM zachowuje miejsce wykonywania, zmienne i pozostały czas WAIT.
+Zapis nowych programów BASIC nadal działa.
+Bezpieczne wyłączenia czasowe pozostają czynne; nowe opóźnione włączenia
+nie są wykonywane. Ruch rolet jest zatrzymywany z zachowaniem blokad kierunku.
+Wyłączenie starego wyjścia termostatu po zmianie przypisania jest zachowane.
+Polecenia zawierające wyłącznie OFF i brak zmiany są przepuszczane także
+przez moduły pozostające w sesji. Ich odpowiedzi nie potwierdzają zapisu.
+Wznowienie nie odtwarza kolejki zdarzeń czujek.
+
+GRANICE OCHRONY
+Przerwany zapis całej instalacji nie jest automatycznie cofany. Moduły, które
+zdążyły potwierdzić zapis, mogą już zawierać nowe ustawienia. Po błędzie lub
+braku potwierdzenia należy odczytać konfigurację i dopiero ponowić operację.
+Ochrona zapisu projektu nie oznacza zdalnego odłączenia zasilania instalacji.
+Nadawanie adresów i osobna zmiana parametrów sieci są narzędziami uruchomienia
+linii; nie są pełnym zapisem projektu. Nie działają równocześnie z chronionym
+zapisem. Firmware odrzuca zewnętrzne zmiany konfiguracji w aktywnej sesji.
+
+PROTOKÓŁ
+AT+Cfg=ID,TOKEN,SEQ,INFO|BEGIN|KEEP|END*CRC
+AT+CfgDo=ID,TOKEN,SEQ,AT+polecenie*CRC
+Cfg=ID,TOKEN,SEQ,OK,...*CRC
+CfgReply=ID,TOKEN,SEQ,odpowiedz*CRC
+TOKEN i SEQ mają po 8 cyfr szesnastkowych. CRC16-CCITT zaczyna się od FFFF
+z wielomianem 1021 i obejmuje tekst między pierwszym znakiem = a znakiem *.
+Ramki obcych modułów zachowują adres, token, numer i CRC podczas tranzytu.
+Nie należy sterować sesjami ręcznie z terminala; prowadzi je GRYFEXPERT.
