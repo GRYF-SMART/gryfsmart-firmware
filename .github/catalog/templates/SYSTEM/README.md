@@ -54,6 +54,8 @@ Kliknij nazwę, aby zobaczyć zdjęcie, zastosowanie, opis peryferiów, złączy
 
 | **[S0804 OLD](S0804-OLD.md)** | Starszy sterownik rolet: 16 reguł, 1 slot, 5 akcji | 8 | 4 pary zasilanie/kierunek | — | 2 × RS-232 |
 
+| **[S0804 OLD 1284](S0804-OLD-1284.md)** | Stare mapowanie PCB, ATmega1284P / 18,432 MHz; pełne funkcje S0804, 16 reguł i 4 sloty | 8 | 4 pary zasilanie/kierunek | — | 2 × RS-232 |
+
 | **[ETH0606T](ETH0606T.md)** | Sterowanie lokalne i bramka Ethernet | 6 | 6 przekaźników | Do 5 × DS18B20 | Ethernet, RS-232, USB; sprzętowo RS-485 |
 
 

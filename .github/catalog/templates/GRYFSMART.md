@@ -1,3 +1,7 @@
+## S0804 OLD 1284
+
+**GRYFEXPERT 0.5.102 i programator 2.0.35** dodają osobny wariant S0804 OLD 1284: ATmega1284P, kwarc 18,432 MHz, stare przypisanie przekaźników PC0/PC1 … PC6/PC7. Ma pełne funkcje S0804, 16 reguł i cztery sloty w każdej. Korzysta z dotychczasowego bootloadera S0804. Odrębny model i kontrola HEX chronią przed pomyleniem z S0804 oraz OLD na ATmega644PA. [Opis wariantu i wgrywanie](../SYSTEM/S0804-OLD-1284.md).
+
 ## Chroniony zapis konfiguracji
 
 **GRYFEXPERT 0.5.101** wstrzymuje automatykę całej wykrytej linii na czas zapisu i odczytu kontrolnego. Czujki ruchu i przyciski nie uruchamiają wtedy reguł, a zdarzenia z czasu zapisu nie są odtwarzane. Potwierdzenia mają identyfikator sesji, numer polecenia i CRC. Po utracie połączenia ochrona wygasa do 60 sekund od ostatniego podtrzymania.

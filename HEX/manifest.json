@@ -166,6 +166,15 @@
       "application_code_limit": 196608,
       "basic_base": 134447104,
       "basic_end": 134709248
+    },
+    {
+      "model": "S0804-OLD-1284",
+      "version": "42",
+      "kind": "application",
+      "asset": "S0804-OLD-1284-firmware.hex",
+      "sha256": "45419c28eb4bac993647af72298afbeafcb2f511b0180e3246d359b092b4ee1c",
+      "mcu": "atmega1284p",
+      "clock_hz": 18432000
     }
   ]
 }
