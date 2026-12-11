@@ -12,6 +12,10 @@ Dodano S0804 OLD 1284: pełny firmware S0804 42 dla ATmega1284P i kwarcu 18,432 
 | **0.5.101** | 2026-12-10 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.09-configuration-mode/GRYFEXPERT-0.5.101-win-x64.zip) | Chroniona konfiguracja całej wykrytej instalacji — GRYFEXPERT 0.5.101. Przed pierwszym zapisem program wykrywa fizyczną linię, porównuje ją z projektem i sprawdza obsługę ochrony we wszystkich modułach. Brakujący moduł projektu, powtórzony adres lub starszy firmware blokuje zapis; nie ma niechronionego trybu awaryjnego. Cała wykryta linia pozostaje w trybie… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.09-configuration-mode) |
 | **0.5.100** | 2026-12-08 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.08-gryfexpert-0.5.100/GRYFEXPERT-0.5.100-win-x64.zip) | GRYFEXPERT 0.5.100 — temperatury z raportów modułów Okno Narzędzia → Czujniki temperatury uwzględnia automatyczne raporty T=ID,czujnik,temperatura, w tym raporty R0806T z firmware 39, które nie obsługuje lokalnego ReadTemp. Przy otwarciu okna widoczne są pomiary odebrane wcześniej w bieżącym połączeniu. Następne raporty trafiają do tabeli co 10 sekund. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.08-gryfexpert-0.5.100) |
 
+## S0804 OLD 1284
+
+**GRYFEXPERT 0.5.102 i programator 2.0.35** dodają osobny wariant S0804 OLD 1284: ATmega1284P, kwarc 18,432 MHz, stare przypisanie przekaźników PC0/PC1 … PC6/PC7. Ma pełne funkcje S0804, 16 reguł i cztery sloty w każdej. Korzysta z dotychczasowego bootloadera S0804. Odrębny model i kontrola HEX chronią przed pomyleniem z S0804 oraz OLD na ATmega644PA. [Opis wariantu i wgrywanie](../SYSTEM/S0804-OLD-1284.md).
+
 ## Chroniony zapis konfiguracji
 
 **GRYFEXPERT 0.5.101** wstrzymuje automatykę całej wykrytej linii na czas zapisu i odczytu kontrolnego. Czujki ruchu i przyciski nie uruchamiają wtedy reguł, a zdarzenia z czasu zapisu nie są odtwarzane. Potwierdzenia mają identyfikator sesji, numer polecenia i CRC. Po utracie połączenia ochrona wygasa do 60 sekund od ostatniego podtrzymania.
