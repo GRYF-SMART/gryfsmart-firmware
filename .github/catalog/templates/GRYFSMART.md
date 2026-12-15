@@ -1,3 +1,7 @@
+## Usuwanie projektu z chmury
+
+**GRYFEXPERT 0.5.107** wysyła potwierdzone usunięcie metodą POST, którą obsługuje hosting. Serwer sprawdza właściciela i wersję projektu. Plik lokalny pozostaje na dysku. W przypadku braku potwierdzenia odśwież listę przed kolejną próbą.
+
 ## Porównanie projektu z chmurą
 
 **GRYFEXPERT 0.5.106** pokazuje czas zapisu, liczbę modułów i aktywnych reguł, kiedy projekt ma niepotwierdzoną wersję bazową lub historia w chmurze się zmieniła. Jeżeli program znajdzie kilka projektów o tej samej nazwie, wybierz właściwą historię.
