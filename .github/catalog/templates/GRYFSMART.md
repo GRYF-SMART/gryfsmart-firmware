@@ -1,3 +1,7 @@
+## Kontynuacja wysyłania reguł
+
+**GRYFEXPERT 0.5.103** przy wysyłaniu modułu lub instalacji wyświetla błąd odrzuconej reguły i przechodzi do następnej. Dziennik zawiera ID modułu, numer reguły, polecenie i wynik zapisu. Po odmowie pierwszego polecenia reguły program zachowuje jej bieżący stan i zapisuje pozostałe reguły. Przy częściowej zmianie reguły, błędzie jej weryfikacji lub odrzuceniu wszystkich reguł pomija EEPROM tego modułu i przechodzi do kolejnego. Podsumowanie wskazuje moduły wymagające ponownego zapisu. Utrata łączności lub ochrony sesji nadal przerywa operację.
+
 ## S0804 OLD 1284
 
 **GRYFEXPERT 0.5.102 i programator 2.0.35** dodają osobny wariant S0804 OLD 1284: ATmega1284P, kwarc 18,432 MHz, stare przypisanie przekaźników PC0/PC1 … PC6/PC7. Ma pełne funkcje S0804, 16 reguł i cztery sloty w każdej. Korzysta z dotychczasowego bootloadera S0804. Odrębny model i kontrola HEX chronią przed pomyleniem z S0804 oraz OLD na ATmega644PA. [Opis wariantu i wgrywanie](../SYSTEM/S0804-OLD-1284.md).
