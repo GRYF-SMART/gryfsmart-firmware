@@ -1,16 +1,26 @@
 # 1. Aplikacja GRYFEXPERT
 
-**[Pobierz najnowszą wersję 0.5.105](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.15-gryfexpert-0.5.105/GRYFEXPERT-0.5.105-win-x64.zip)**
+**[Pobierz najnowszą wersję 0.5.106](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.15-gryfexpert-0.5.106/GRYFEXPERT-0.5.106-win-x64.zip)**
 
-GRYFEXPERT 0.5.105 — zapis reguł po zmianie ID Poprawiono zastępowanie reguły, która po zmianie adresu modułu zawierała akcję zdalną skierowaną do jego własnego ID. Taki wpis mógł powodować RuleERROR przy próbie wyłączenia reguły i zapisu EEPROM. Przy zapisie wybranej reguły AT+RuleRemote ze slotem 0 wyłącza ją i czyści jej poprzednie akcje zdalne przed… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.15-gryfexpert-0.5.105).
+GRYFEXPERT 0.5.106 — porównanie projektów z chmurą Przy zapisie projektu bez potwierdzonej wersji bazowej program sprawdza jego identyfikator, a następnie nazwę. Gdy znajdzie zgodny projekt, pokazuje daty zapisu, liczbę modułów i aktywnych reguł. Przy kilku historiach o tej samej nazwie można wybrać właściwą. „TAK” dopisuje wersję do wybranej historii i… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.15-gryfexpert-0.5.106).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **0.5.106** | 2026-12-15 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.15-gryfexpert-0.5.106/GRYFEXPERT-0.5.106-win-x64.zip) | GRYFEXPERT 0.5.106 — porównanie projektów z chmurą Przy zapisie projektu bez potwierdzonej wersji bazowej program sprawdza jego identyfikator, a następnie nazwę. Gdy znajdzie zgodny projekt, pokazuje daty zapisu, liczbę modułów i aktywnych reguł. Przy kilku historiach o tej samej nazwie można wybrać właściwą. „TAK” dopisuje wersję do wybranej historii i… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.15-gryfexpert-0.5.106) |
 | **0.5.105** | 2026-12-15 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.15-gryfexpert-0.5.105/GRYFEXPERT-0.5.105-win-x64.zip) | GRYFEXPERT 0.5.105 — zapis reguł po zmianie ID Poprawiono zastępowanie reguły, która po zmianie adresu modułu zawierała akcję zdalną skierowaną do jego własnego ID. Taki wpis mógł powodować RuleERROR przy próbie wyłączenia reguły i zapisu EEPROM. Przy zapisie wybranej reguły AT+RuleRemote ze slotem 0 wyłącza ją i czyści jej poprzednie akcje zdalne przed… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.15-gryfexpert-0.5.105) |
 | **0.5.104** | 2026-12-15 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.15-gryfexpert-0.5.104/GRYFEXPERT-0.5.104-win-x64.zip) | GRYFEXPERT 0.5.104 — kontynuacja konfiguracji po odmowie zapisu EEPROM Jeśli podczas wysyłania instalacji moduł odrzuci AT+SaveConfig odpowiedzią RuleERROR lub SaveERROR, GRYFEXPERT zgłosi problem i przejdzie do kolejnego modułu. Nie ponowi automatycznie odrzuconej komendy. Czerwony komunikat nie wymaga potwierdzenia. Dziennik wskazuje moduł, polecenie i… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.15-gryfexpert-0.5.104) |
-| **0.5.103** | 2026-12-15 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.15-gryfexpert-0.5.103/GRYFEXPERT-0.5.103-win-x64.zip) | GRYFEXPERT 0.5.103 — kontynuacja konfiguracji po odrzuceniu reguły Przy wysyłaniu modułu lub instalacji odpowiedź RuleERROR dla reguły powoduje przejście do następnej reguły, a następnie do kolejnych modułów. Czerwony komunikat nie wymaga potwierdzenia. Dziennik zawiera ID modułu, numer reguły, odrzuconą komendę i wynik zapisu. Podsumowanie wskazuje liczbę… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.15-gryfexpert-0.5.103) |
+
+## Porównanie projektu z chmurą
+
+**GRYFEXPERT 0.5.106** pokazuje czas zapisu, liczbę modułów i aktywnych reguł, kiedy projekt ma niepotwierdzoną wersję bazową lub historia w chmurze się zmieniła. Jeżeli program znajdzie kilka projektów o tej samej nazwie, wybierz właściwą historię.
+
+- **TAK** dodaje wersję z zachowaniem historii i zapamiętuje powiązanie.
+- **NIE** anuluje zapis w chmurze. Wcześniejszy zapis na dysku pozostaje bez zmian.
+- **UTWÓRZ OSOBNĄ KOPIĘ** tworzy niezależny projekt z datą i godziną w nazwie.
+
+Usunięcie projektu z chmury wymaga potwierdzenia w osobnym widoku z nazwą i wersją. Plik na komputerze pozostaje na dysku.
 
 ## Kontynuacja wysyłania reguł
 
