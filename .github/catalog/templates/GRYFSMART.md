@@ -1,3 +1,13 @@
+## Porównanie projektu z chmurą
+
+**GRYFEXPERT 0.5.106** pokazuje czas zapisu, liczbę modułów i aktywnych reguł, kiedy projekt ma niepotwierdzoną wersję bazową lub historia w chmurze się zmieniła. Jeżeli program znajdzie kilka projektów o tej samej nazwie, wybierz właściwą historię.
+
+- **TAK** dodaje wersję z zachowaniem historii i zapamiętuje powiązanie.
+- **NIE** anuluje zapis w chmurze. Wcześniejszy zapis na dysku pozostaje bez zmian.
+- **UTWÓRZ OSOBNĄ KOPIĘ** tworzy niezależny projekt z datą i godziną w nazwie.
+
+Usunięcie projektu z chmury wymaga potwierdzenia w osobnym widoku z nazwą i wersją. Plik na komputerze pozostaje na dysku.
+
 ## Kontynuacja wysyłania reguł
 
 **GRYFEXPERT 0.5.105** umożliwia zastąpienie reguły, która po zmianie ID wskazuje na własny moduł. Program najpierw wyłącza wybraną regułę i czyści jej stare akcje zdalne, a następnie wpisuje ustawienia z projektu. Podgląd i eksport AT pokazują tę samą kolejność.
