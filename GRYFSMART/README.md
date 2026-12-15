@@ -1,18 +1,20 @@
 # 1. Aplikacja GRYFEXPERT
 
-**[Pobierz najnowszą wersję 0.5.104](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.15-gryfexpert-0.5.104/GRYFEXPERT-0.5.104-win-x64.zip)**
+**[Pobierz najnowszą wersję 0.5.105](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.15-gryfexpert-0.5.105/GRYFEXPERT-0.5.105-win-x64.zip)**
 
-GRYFEXPERT 0.5.104 — kontynuacja konfiguracji po odmowie zapisu EEPROM Jeśli podczas wysyłania instalacji moduł odrzuci AT+SaveConfig odpowiedzią RuleERROR lub SaveERROR, GRYFEXPERT zgłosi problem i przejdzie do kolejnego modułu. Nie ponowi automatycznie odrzuconej komendy. Czerwony komunikat nie wymaga potwierdzenia. Dziennik wskazuje moduł, polecenie i… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.15-gryfexpert-0.5.104).
+GRYFEXPERT 0.5.105 — zapis reguł po zmianie ID Poprawiono zastępowanie reguły, która po zmianie adresu modułu zawierała akcję zdalną skierowaną do jego własnego ID. Taki wpis mógł powodować RuleERROR przy próbie wyłączenia reguły i zapisu EEPROM. Przy zapisie wybranej reguły AT+RuleRemote ze slotem 0 wyłącza ją i czyści jej poprzednie akcje zdalne przed… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.15-gryfexpert-0.5.105).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **0.5.105** | 2026-12-15 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.15-gryfexpert-0.5.105/GRYFEXPERT-0.5.105-win-x64.zip) | GRYFEXPERT 0.5.105 — zapis reguł po zmianie ID Poprawiono zastępowanie reguły, która po zmianie adresu modułu zawierała akcję zdalną skierowaną do jego własnego ID. Taki wpis mógł powodować RuleERROR przy próbie wyłączenia reguły i zapisu EEPROM. Przy zapisie wybranej reguły AT+RuleRemote ze slotem 0 wyłącza ją i czyści jej poprzednie akcje zdalne przed… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.15-gryfexpert-0.5.105) |
 | **0.5.104** | 2026-12-15 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.15-gryfexpert-0.5.104/GRYFEXPERT-0.5.104-win-x64.zip) | GRYFEXPERT 0.5.104 — kontynuacja konfiguracji po odmowie zapisu EEPROM Jeśli podczas wysyłania instalacji moduł odrzuci AT+SaveConfig odpowiedzią RuleERROR lub SaveERROR, GRYFEXPERT zgłosi problem i przejdzie do kolejnego modułu. Nie ponowi automatycznie odrzuconej komendy. Czerwony komunikat nie wymaga potwierdzenia. Dziennik wskazuje moduł, polecenie i… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.15-gryfexpert-0.5.104) |
 | **0.5.103** | 2026-12-15 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.15-gryfexpert-0.5.103/GRYFEXPERT-0.5.103-win-x64.zip) | GRYFEXPERT 0.5.103 — kontynuacja konfiguracji po odrzuceniu reguły Przy wysyłaniu modułu lub instalacji odpowiedź RuleERROR dla reguły powoduje przejście do następnej reguły, a następnie do kolejnych modułów. Czerwony komunikat nie wymaga potwierdzenia. Dziennik zawiera ID modułu, numer reguły, odrzuconą komendę i wynik zapisu. Podsumowanie wskazuje liczbę… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.15-gryfexpert-0.5.103) |
-| **0.5.102** | 2026-12-11 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.11-s0804-old-1284/GRYFEXPERT-0.5.102-win-x64.zip) | Dodano S0804 OLD 1284: pełny firmware S0804 42 dla ATmega1284P i kwarcu 18,432 MHz ze starym mapowaniem przekaźników. Roleta 1: PC0/PC1, 2: PC2/PC3, 3: PC4/PC5, 4: PC6/PC7 (zasilanie/kierunek). STOP odcina zasilanie, a zmiana kierunku zachowuje przerwę 300 ms. JTAG wyłączany programowo. GRYFEXPERT 0.5.102 rozpoznaje wariant jako osobny model: 8 wejść, 4… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.11-s0804-old-1284) |
 
 ## Kontynuacja wysyłania reguł
+
+**GRYFEXPERT 0.5.105** umożliwia zastąpienie reguły, która po zmianie ID wskazuje na własny moduł. Program najpierw wyłącza wybraną regułę i czyści jej stare akcje zdalne, a następnie wpisuje ustawienia z projektu. Podgląd i eksport AT pokazują tę samą kolejność.
 
 **GRYFEXPERT 0.5.104** przechodzi też do następnego modułu, kiedy poprzedni wyraźnie odrzuci zapis EEPROM. Odpowiedź `RuleERROR` lub `SaveERROR` na `AT+SaveConfig` jest zgłaszana osobno. Tylko `SaveOK` zwiększa liczbę potwierdzonych zapisów. Po odmowie sprawdź ustawienia i ponów zapis wskazanego modułu.
 
