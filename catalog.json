@@ -106,6 +106,14 @@
     ],
     "HOME-ASSISTANT": [
       {
+        "version": "0.3.19",
+        "url": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/download/v0.3.19/GRYFSMART-HomeAssistant-0.3.19.zip",
+        "release": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/tag/v0.3.19",
+        "date": "2026-12-15",
+        "notes": "GRYFSMART Home Assistant 0.3.19 — projekty chmury GRYFSMART w panelu HA.\n\n- Logowanie loginem lub adresem e-mail i hasłem do tego samego konta chmury co GRYFEXPERT. Sesja jest przypisana do administratora HA, przechowywana w pamięci backendu i ważna do 15 minut. Hasło jest używane tylko przy logowaniu; Google OAuth nie jest obsługiwane w HA.\n- Lista projektów i historycznych wersji, podgląd ID/modeli oraz nazw i pomieszczeń. Import nazw i grup do lokalnych ustawień HA nie zmienia konfiguracji fizycznych modułów. Etykiety projektu w HA obsługują do 100 znaków; nazwy w EEPROM zachowują limit 18 znaków.\n- Edycja i dodawanie reguł projektu oraz jawny zapis nowej wersji do chmury. Kontrola rewizji blokuje nadpisanie równoległych zmian; ponowienie niepewnego zapisu zachowuje ten sam identyfikator żądania i przygotowany projekt.\n- Zapis wersji w chmurze jest osobną operacją od zapisu konfiguracji do modułu. Instrukcja logowania, importu, konfliktów wersji i edycji: CLOUD.md.\n- Wydanie wymaga pełnych testów Python, frontendu i CI z minimalnym oraz najnowszym HA. Dane logowania i projekty użytkownika nie są częścią paczki ani wyników publikowanych testów.\n",
+        "digest": "sha256:df143498de85445fc8fb0e618ff8ea74590195811fc04443203e0eabcff3df46"
+      },
+      {
         "version": "0.3.18",
         "url": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/download/v0.3.18/GRYFSMART-HomeAssistant-0.3.18.zip",
         "release": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/tag/v0.3.18",
@@ -120,14 +128,6 @@
         "date": "2026-12-04",
         "notes": "GRYFEXPERT 0.5.94 i Home Assistant 0.3.17 — Flash bezpośrednio w panelu HA oraz konfiguracja i Flash przez most GRYFEXPERT.\n\n- Panel HA GRYFSMART — Konfiguracja: wybór modułu, pobranie publicznego HEX z kontrolą SHA-256/modelu/MCU/zegara, potwierdzenie administratora, zapis w tle i postęp. Aktualizacja działa także przy wyłączonym zewnętrznym moście TCP.\n- Wybór Home Assistant w GRYFEXPERT, port 4212, identyfikator i klucz parowania. Integracja udostępnia most po włączeniu w jej opcjach.\n- Wyłączna sesja serwisowa wstrzymuje komendy i odpytywanie HA. Po konfiguracji i prawidłowym zakończeniu aktualizacji HA odczytuje aktualne stany.\n- Flash R0806T, R0808, S0804, R0806T-OLD oraz S0804-OLD z właściwym bootloaderem CHAIN1. Obsługiwany adapter USB/RS-232 przy HA oraz trasy przez ETH0606T i ETH-Mini-GATE.\n- Trwała blokada jest zapisywana przed Flash. Zerwanie połączenia i restart HA zachowują cel oraz możliwość ponowienia aktualizacji. Zwolnienie blokady wymaga CRC całego obrazu, startu aplikacji i potwierdzenia tożsamości. Utracony ACK zapisu strony jest rozstrzygany przez jej pełny odczyt.\n- Diagnostyczny status sesji i niedokończonego zapisu. Błędy pamięci trwałej oraz niedozwolone operacje pozostawiają sterowanie zablokowane.\n- Pierwsza instalacja bootloadera AVR wymaga ISP/USBasp. Firmware samych bramek i R0808 STM aktualizuje się dotychczasową metodą. TCP wymaga zaufanej sieci lokalnej lub VPN.\n- Testy obejmują pełne obrazy, utratę potwierdzeń, rozłączenie i odzyskiwanie. Testy wykonano na symulatorach komunikacji. Fizyczny adapter użytkownika wymaga odbioru instalacyjnego.\n",
         "digest": "sha256:7b0737404ee3b652851889b69031e781dc09edc06b830a34b3feb3c876eb04f1"
-      },
-      {
-        "version": "0.3.16",
-        "url": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/download/v0.3.16/GRYFSMART-HomeAssistant-0.3.16.zip",
-        "release": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/tag/v0.3.16",
-        "date": "2026-11-28",
-        "notes": "Naprawiono zapis RulePulse (bez nieobsługiwanej sumy), odczyt termostatu z histerezą 0 i walidację tras przez mieszaną magistralę.\n\nDodano modele R0808-STM, S0804-OLD i ETH-Mini-GATE, poprawiono możliwości modeli OLD oraz akcje rolet. Flagi mają osobne encje; edytor reguł zachowuje warunki flag i harmonogramy STM. Akcja administratora `gryfsmart.protocol_command` udostępnia wspólny z RTI katalog 54 komend aplikacyjnych z właściwym adresowaniem i sumami. Operacje adresowania, sieci i aktualizacji pozostają osobnymi sesjami serwisowymi.\n\nZgodne wydania: RTI 2.23, GRYFEXPERT 0.5.87. Nie zmieniono firmware ani bootloaderów. Moduły z aktualnymi wersjami nie wymagają nowego HEX. [Tabela wersji, komend i ograniczeń](https://github.com/GRYF-SMART/gryfsmart-firmware/blob/main/PROTOKOL/COMPATIBILITY.md).\n\nPo aktualizacji przez HACS lub rozpakowaniu `custom_components/gryfsmart` uruchom Home Assistant ponownie i odśwież przeglądarkę. Odczytaj konfigurację reguł z modułów przed edycją.\n\nWalidacja: testy protokołu na TCP i wirtualnym RS232, 28 testów frontendowych oraz [CI na Home Assistant 2025.6.3 i najnowszym](https://github.com/GRYF-SMART/ha-gryfsmart/actions/runs/46161908476). Sprawdzono kontrakty poleceń na produkcyjnym ELF STM4. Bez programowania fizycznych urządzeń.",
-        "digest": "sha256:3aa791b690abc4ffb77a5a0adbb948f6c5bf3ddc70d8cf3326c3049b25c32606"
       }
     ]
   },
