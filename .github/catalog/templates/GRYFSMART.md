@@ -1,5 +1,7 @@
 ## Kontynuacja wysyłania reguł
 
+**GRYFEXPERT 0.5.105** umożliwia zastąpienie reguły, która po zmianie ID wskazuje na własny moduł. Program najpierw wyłącza wybraną regułę i czyści jej stare akcje zdalne, a następnie wpisuje ustawienia z projektu. Podgląd i eksport AT pokazują tę samą kolejność.
+
 **GRYFEXPERT 0.5.104** przechodzi też do następnego modułu, kiedy poprzedni wyraźnie odrzuci zapis EEPROM. Odpowiedź `RuleERROR` lub `SaveERROR` na `AT+SaveConfig` jest zgłaszana osobno. Tylko `SaveOK` zwiększa liczbę potwierdzonych zapisów. Po odmowie sprawdź ustawienia i ponów zapis wskazanego modułu.
 
 **GRYFEXPERT 0.5.103** przy wysyłaniu modułu lub instalacji wyświetla błąd odrzuconej reguły i przechodzi do następnej. Dziennik zawiera ID modułu, numer reguły, polecenie i wynik zapisu. Po odmowie pierwszego polecenia reguły program zachowuje jej bieżący stan i zapisuje pozostałe reguły. Przy częściowej zmianie reguły, błędzie jej weryfikacji lub odrzuceniu wszystkich reguł pomija EEPROM tego modułu i przechodzi do kolejnego. Podsumowanie wskazuje moduły wymagające ponownego zapisu. Utrata łączności lub ochrony sesji nadal przerywa operację.
