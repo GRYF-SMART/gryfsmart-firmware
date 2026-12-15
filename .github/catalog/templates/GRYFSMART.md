@@ -1,16 +1,20 @@
-## Usuwanie projektu z chmury
+## Synchronizacja i projekty na dysku
 
-**GRYFEXPERT 0.5.107** wysyła potwierdzone usunięcie metodą POST, którą obsługuje hosting. Serwer sprawdza właściciela i wersję projektu. Plik lokalny pozostaje na dysku. W przypadku braku potwierdzenia odśwież listę przed kolejną próbą.
+W **GRYFEXPERT 0.5.108** wybierz **Zapisz projekt → Na dysku i w chmurze**. Projekt zachowa jedną nazwę. Jeżeli wcześniejszą historię usunięto z Cloud, program może utworzyć nową pod tą samą nazwą.
 
-## Porównanie projektu z chmurą
+Porównanie wskazuje nowszy zapis, podaje obie daty, liczbę modułów i aktywnych reguł oraz różnice w konfiguracji. Jeżeli program znajdzie kilka pasujących historii, wybierz właściwą.
 
-**GRYFEXPERT 0.5.106** pokazuje czas zapisu, liczbę modułów i aktywnych reguł, kiedy projekt ma niepotwierdzoną wersję bazową lub historia w chmurze się zmieniła. Jeżeli program znajdzie kilka projektów o tej samej nazwie, wybierz właściwą historię.
+- **Zapisz bieżący w obu miejscach** aktualizuje plik na komputerze i dodaje wersję do historii Cloud.
+- **Zastąp wersją z Cloud** zastępuje otwarty projekt i lokalny plik. Stracisz niezapisane zmiany. Przed pobraniem rozłącz sprzęt.
+- **Anuluj** zamyka porównanie. Program nie wysyła zmian w tle.
 
-- **TAK** dodaje wersję z zachowaniem historii i zapamiętuje powiązanie.
-- **NIE** anuluje zapis w chmurze. Wcześniejszy zapis na dysku pozostaje bez zmian.
-- **UTWÓRZ OSOBNĄ KOPIĘ** tworzy niezależny projekt z datą i godziną w nazwie.
+Najedź na kolorową kropkę obok nazwy lub przejdź do niej klawiszem Tab, aby odczytać stan zapisu. Listę Cloud odświeżysz w oknie **Cloud → Odśwież listę**.
 
-Usunięcie projektu z chmury wymaga potwierdzenia w osobnym widoku z nazwą i wersją. Plik na komputerze pozostaje na dysku.
+## Usuwanie projektu
+
+**Plik → Otwórz projekt → Usuń z dysku** po potwierdzeniu przenosi wybrany plik do folderu `projekty\Usunięte`. Przycisk **Cofnij usunięcie** przywraca plik. Wersja w chmurze pozostaje bez zmian.
+
+**Cloud → Usuń z chmury** wymaga osobnego potwierdzenia nazwy i wersji. Plik na komputerze pozostaje na dysku. Jeśli serwer nie potwierdzi usunięcia, odśwież listę przed kolejną próbą.
 
 ## Kontynuacja wysyłania reguł
 
@@ -43,7 +47,7 @@ Obsługiwane są dwa kanały R0806T, R0808 i R0808-STM oraz pięć kanałów ETH
 Nazwy (do 18 znaków, w tym polskie litery) są wspólne z termostatami i regułami wyzwalanymi temperaturą, także z akcjami PWM. Przycisk **Zapisz** otwiera okno wyboru miejsca:
 
 - **Na dysku** — zapis całego projektu lokalnie.
-- **W chmurze** lub **Na dysku i w chmurze** — wersja na zalogowanym koncie, z opcjonalną kopią lokalną; błąd chmury jest pokazywany osobno.
+- **Na dysku i w chmurze** — aktualizuje plik lokalny i zapisuje wersję na zalogowanym koncie.
 - **W modułach (EEPROM)** — zapis wyłącznie nazw czujników, z odczytem kontrolnym każdej zmiany. R0806T/R0808 wymagają firmware 29+, R0808 STM 1+, a ETH0606T **41+**. Moduły OLD są wykluczone. Przed zapisem program sprawdza wszystkie moduły; błąd zatrzymuje serię i wskazuje potwierdzone zapisy.
 
 Rozpoznawanie temperatur samo nie zapisuje nazw do modułów. Zapis projektu oraz zapis EEPROM są oddzielne. Otwarcie projektu wczytuje nazwy z pliku lub chmury, a **Odczytaj instalację** wczytuje nazwy czujników z EEPROM obsługujących je modułów. Osobny odczyt nazw z modułów także pozostaje dostępny. ETH41 dodaje pięć nazw czujników z zachowaniem wcześniejszych nazw i konfiguracji; nie wymaga wymiany bootloadera.
