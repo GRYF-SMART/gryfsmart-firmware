@@ -1,16 +1,20 @@
 # 1. Aplikacja GRYFEXPERT
 
-**[Pobierz najnowszą wersję 0.5.106](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.15-gryfexpert-0.5.106/GRYFEXPERT-0.5.106-win-x64.zip)**
+**[Pobierz najnowszą wersję 0.5.107](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.15-gryfexpert-0.5.107/GRYFEXPERT-0.5.107-win-x64.zip)**
 
-GRYFEXPERT 0.5.106 — porównanie projektów z chmurą Przy zapisie projektu bez potwierdzonej wersji bazowej program sprawdza jego identyfikator, a następnie nazwę. Gdy znajdzie zgodny projekt, pokazuje daty zapisu, liczbę modułów i aktywnych reguł. Przy kilku historiach o tej samej nazwie można wybrać właściwą. „TAK” dopisuje wersję do wybranej historii i… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.15-gryfexpert-0.5.106).
+GRYFEXPERT 0.5.107 — usuwanie projektów z chmury Po potwierdzeniu „Usuń z chmury” aplikacja wysyła żądanie POST. Dzięki temu operacja może dotrzeć do usługi Cloud na hostingu, który blokuje HTTP DELETE. Serwer wymaga aktualnego pliku API/lib/Projects.php. Sprawdza właściciela i wersję projektu. Po usunięciu wybrany projekt znika z listy, historia pozostaje… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.15-gryfexpert-0.5.107).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **0.5.107** | 2026-12-15 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.15-gryfexpert-0.5.107/GRYFEXPERT-0.5.107-win-x64.zip) | GRYFEXPERT 0.5.107 — usuwanie projektów z chmury Po potwierdzeniu „Usuń z chmury” aplikacja wysyła żądanie POST. Dzięki temu operacja może dotrzeć do usługi Cloud na hostingu, który blokuje HTTP DELETE. Serwer wymaga aktualnego pliku API/lib/Projects.php. Sprawdza właściciela i wersję projektu. Po usunięciu wybrany projekt znika z listy, historia pozostaje… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.15-gryfexpert-0.5.107) |
 | **0.5.106** | 2026-12-15 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.15-gryfexpert-0.5.106/GRYFEXPERT-0.5.106-win-x64.zip) | GRYFEXPERT 0.5.106 — porównanie projektów z chmurą Przy zapisie projektu bez potwierdzonej wersji bazowej program sprawdza jego identyfikator, a następnie nazwę. Gdy znajdzie zgodny projekt, pokazuje daty zapisu, liczbę modułów i aktywnych reguł. Przy kilku historiach o tej samej nazwie można wybrać właściwą. „TAK” dopisuje wersję do wybranej historii i… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.15-gryfexpert-0.5.106) |
 | **0.5.105** | 2026-12-15 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.15-gryfexpert-0.5.105/GRYFEXPERT-0.5.105-win-x64.zip) | GRYFEXPERT 0.5.105 — zapis reguł po zmianie ID Poprawiono zastępowanie reguły, która po zmianie adresu modułu zawierała akcję zdalną skierowaną do jego własnego ID. Taki wpis mógł powodować RuleERROR przy próbie wyłączenia reguły i zapisu EEPROM. Przy zapisie wybranej reguły AT+RuleRemote ze slotem 0 wyłącza ją i czyści jej poprzednie akcje zdalne przed… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.15-gryfexpert-0.5.105) |
-| **0.5.104** | 2026-12-15 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.15-gryfexpert-0.5.104/GRYFEXPERT-0.5.104-win-x64.zip) | GRYFEXPERT 0.5.104 — kontynuacja konfiguracji po odmowie zapisu EEPROM Jeśli podczas wysyłania instalacji moduł odrzuci AT+SaveConfig odpowiedzią RuleERROR lub SaveERROR, GRYFEXPERT zgłosi problem i przejdzie do kolejnego modułu. Nie ponowi automatycznie odrzuconej komendy. Czerwony komunikat nie wymaga potwierdzenia. Dziennik wskazuje moduł, polecenie i… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.15-gryfexpert-0.5.104) |
+
+## Usuwanie projektu z chmury
+
+**GRYFEXPERT 0.5.107** wysyła potwierdzone usunięcie metodą POST, którą obsługuje hosting. Serwer sprawdza właściciela i wersję projektu. Plik lokalny pozostaje na dysku. W przypadku braku potwierdzenia odśwież listę przed kolejną próbą.
 
 ## Porównanie projektu z chmurą
 
