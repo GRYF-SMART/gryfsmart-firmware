@@ -1,6 +1,22 @@
+## Workspace i notatki
+
+W **GRYFEXPERT 0.5.109** wybierz **Plik → Workspace**, wskaż folder na dysku lub wpisz nową ścieżkę i kliknij **Użyj folderu**. Każdy projekt ma osobny plik `.gryf.json`. Program zapamięta folder w profilu Windows, także po ponownej instalacji na tym samym koncie.
+
+- **Skopiuj bieżące projekty** kopiuje zapisane pliki i zachowuje oryginały. Wyłącz tę opcję, aby otworzyć inny zbiór projektów. Możesz zmienić folder w dowolnym momencie.
+- Aby zachować projekty przy reinstalacji, wybierz folder poza katalogiem programu, np. `D:\Workspace`. Gdy dysk będzie odłączony, podłącz go ponownie lub wskaż inny folder.
+- W zakładce **Notatki** obok **Konfiguracji modułów** możesz zapisywać przebieg prac i uwagi do konkretnej instalacji. Wybierz **Wstaw szablon**, aby dodać datę i pola „Wykonano” i „Uwagi”. Edytor obsługuje nagłówki, listy, pogrubienie i kursywę. **Zapisz projekt** zachowuje wpisy razem z konfiguracją na dysku lub na dysku i w Cloud.
+
+## Nazwy i usuwanie plików
+
+Wybierz **Plik → Otwórz projekt**. Zaznacz jeden projekt i kliknij **Zmień nazwę**, aby zmienić nazwę pliku oraz zapisaną w nim nazwę projektu. Rozszerzenie dopisuje program. Zmiana dotyczy dysku lokalnego.
+
+Aby usunąć kilka plików naraz, zaznacz pola przy nazwach, wybierz **Usuń z dysku** i sprawdź listę przed potwierdzeniem. **Cofnij usunięcie** przywraca ostatnią grupę w tym oknie. Później pliki możesz przenieść ręcznie z podfolderu `Usunięte` w Workspace. Kopie `.bak` i projekty w Cloud pozostają bez zmian.
+
+Program sprawdza rzeczywistą zawartość plików. Starsze projekty bez zapisanego klucza RTI można usuwać bez fałszywego ostrzeżenia „Plik zmienił się”. Jeśli któryś z plików zmienił się na dysku, kliknij **Odśwież** i wybierz projekty ponownie.
+
 ## Synchronizacja i projekty na dysku
 
-W **GRYFEXPERT 0.5.108** wybierz **Zapisz projekt → Na dysku i w chmurze**. Projekt zachowa jedną nazwę. Jeżeli wcześniejszą historię usunięto z Cloud, program może utworzyć nową pod tą samą nazwą.
+Wybierz **Zapisz projekt → Na dysku i w chmurze**. Projekt zachowa jedną nazwę. Jeżeli wcześniejszą historię usunięto z Cloud, program może utworzyć nową pod tą samą nazwą.
 
 Porównanie wskazuje nowszy zapis, podaje obie daty, liczbę modułów i aktywnych reguł oraz różnice w konfiguracji. Jeżeli program znajdzie kilka pasujących historii, wybierz właściwą.
 
@@ -9,10 +25,6 @@ Porównanie wskazuje nowszy zapis, podaje obie daty, liczbę modułów i aktywny
 - **Anuluj** zamyka porównanie. Program nie wysyła zmian w tle.
 
 Najedź na kolorową kropkę obok nazwy lub przejdź do niej klawiszem Tab, aby odczytać stan zapisu. Listę Cloud odświeżysz w oknie **Cloud → Odśwież listę**.
-
-## Usuwanie projektu
-
-**Plik → Otwórz projekt → Usuń z dysku** po potwierdzeniu przenosi wybrany plik do folderu `projekty\Usunięte`. Przycisk **Cofnij usunięcie** przywraca plik. Wersja w chmurze pozostaje bez zmian.
 
 **Cloud → Usuń z chmury** wymaga osobnego potwierdzenia nazwy i wersji. Plik na komputerze pozostaje na dysku. Jeśli serwer nie potwierdzi usunięcia, odśwież listę przed kolejną próbą.
 
