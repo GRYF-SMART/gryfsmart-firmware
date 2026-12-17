@@ -175,6 +175,31 @@
       "sha256": "45419c28eb4bac993647af72298afbeafcb2f511b0180e3246d359b092b4ee1c",
       "mcu": "atmega1284p",
       "clock_hz": 18432000
+    },
+    {
+      "model": "LED0812-STM",
+      "mcu": "stm32f103re",
+      "clock_hz": 12000000,
+      "kind": "application",
+      "asset": "LED0812-STM-firmware.hex",
+      "version": "1",
+      "sha256": "51936fc06a9f0c100347e06dd165c073f410a8913792e022868e4dfb207b3410"
+    },
+    {
+      "model": "LED0812-STM",
+      "mcu": "stm32f103re",
+      "clock_hz": 12000000,
+      "kind": "bootloader",
+      "asset": "LED0812-STM-bootloader.hex",
+      "version": "v1-stm32-led",
+      "sha256": "3e6ba23352ca78aafb54659e921f12c7d81e8c9f85c98a99f6943b5455b6ae06",
+      "uarts": [
+        4
+      ],
+      "forward_uart": 5,
+      "application_base": 134250496,
+      "application_limit": 458752,
+      "application_code_limit": 196608
     }
   ]
 }
