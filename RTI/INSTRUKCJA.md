@@ -1,3 +1,30 @@
+## GRYF LED 0812 STM
+
+Od wersji **2.32** driver obsługuje moduł **LED0812-STM** z firmware **1**. Każdy moduł ma 12 niezależnych kanałów PWM i 8 wejść. Obsługiwane są połączenia RS-232 i TCP przez bramkę.
+
+1. W Integration Designer otwórz istniejący **GRYF Driver → Driver Utilities → Update Driver** i wskaż plik `GRYF.rtidriver`. Zachowaj istniejącą instancję, aby pozostały przypisania przycisków i zmiennych.
+2. W **Driver Properties** ustaw liczbę modułów. Dla właściwego ID z zakresu 1–35 wybierz **Typ modułu → GRYF LED 0812 STM**. Wpisz nazwę modułu, kanałów PWM i wejść. Nazwy kanałów zapisują się w projekcie RTI. W GRYFEXPERT 0.5.110 uzupełnij je w RTI ręcznie po imporcie.
+3. W **Tag Editor → Command → GRYF Driver** wybierz grupę z ID i nazwą modułu **LED 0812**. Wskaż akcję i kanał. Czas przejścia, czyli rampę, wpisuj w sekundach od **0 do 5** co **0,1 s**. Wartość `0` oznacza zmianę od razu. Możesz użyć przecinka lub kropki.
+
+| Akcja | Jak ustawić |
+|---|---|
+| Steruj kanałem LED | **WŁĄCZ** przywraca ostatni niezerowy poziom. **WYŁĄCZ** wygasza kanał. **PRZEŁĄCZ** przechodzi między tymi stanami. |
+| Ustaw poziom kanału LED | Wybierz jasność od 0 do 100% i czas przejścia. |
+| Przełącz kanał LED | Przełączaj między 0% a wskazaną jasnością, np. 30%. |
+| Ustaw RGBW | Kanały 1–4 odpowiadają kolejno R, G, B, W. Podaj cztery liczby oddzielone przecinkami. RGB przyjmuje wartości 0–255, W od 0 do 100%. Przy `255,128,0,25` i jasności 80% kanały otrzymają 80%, 40%, 0% i 20%. |
+| Ustaw CCT 1–6 | Wybierz parę 1/2, 3/4, 5/6, 7/8, 9/10 albo 11/12. Pierwszy kanał pary to zimna biel, drugi to ciepła. Przy jasności 80% i udziale ciepłej bieli 25% kanały otrzymają 60% i 20%. |
+| Odczytaj stan kanałów LED | Wskaż jeden kanał lub **Wszystkie kanały PWM (1–12)**. Odczyt pozostawia jasność bez zmian. |
+
+**RGBW i CCT korzystają z tych samych fizycznych wyjść.** Polecenie RGBW zmienia także kanały par CCT 1 i 2. Dobierz funkcję do podłączonego oświetlenia. Driver przesyła grupę jedną komendą z takim samym czasem przejścia dla wszystkich składowych.
+
+### Wskazania na panelu
+
+W **Variable → GRYF Driver** wybierz grupę z ID modułu i nazwą kanału PWM. Suwak powiąż z **Poziom aktualny [%]**, a podświetlenie przycisku z **Kanał włączony**. Do dyspozycji są też **Poziom docelowy [%]**, **Zapamiętany poziom [%]**, **Rampa aktywna** i **Odebrano stan kanału**. Gdy ostatnia zmienna ma wartość `false`, ukryj poziom lub wyświetl „Brak danych”. Prawidłowo odebrane 0% oznacza wyłączony kanał.
+
+Driver odczytuje wszystkie kanały przy starcie i po rozłączeniu GRYFEXPERT. Po wysłaniu akcji odczytuje zmieniane kanały, a podczas rampy ponawia odczyt. Wskazanie pochodzi z raportu PWM modułu. Nie jest pomiarem prądu taśmy. W tle co 10 s odświeżany jest kolejny moduł. Gdy moduł zgłosi utratę raportów, driver oznacza dane jako nieaktualne i ponownie odpytuje 12 kanałów. Brak odpowiedzi po zmianie powoduje utratę ważności wskazania po około 7–8 s. Driver nie ponawia samoczynnie przełączenia.
+
+Wejścia 1–8 udostępniają bieżący stan, krótkie i długie naciśnięcie oraz zbocze narastające i opadające. Moduł nie udostępnia lokalnych przekaźników, flag ani pomiarów temperatury. **Wgrywanie Flash do LED0812-STM przez RTI jest niedostępne w tej wersji.**
+
 ## Odczyt temperatury przy starcie
 
 Od **GRYF Driver 2.29** synchronizacja przy starcie procesora oraz po zakończeniu sesji GRYFEXPERT odpytuje **wszystkie obsługiwane kanały temperatury**, również nieprzypisane do regulatorów. Zapytania są wysyłane co **0,1 s**, od ostatniego skonfigurowanego modułu do ID 1, po odczycie wyjść, rolet, PWM, wejść i flag.
@@ -11,7 +38,7 @@ Od **GRYF Driver 2.29** synchronizacja przy starcie procesora oraz po zakończen
 
 Komenda `AT+ReadTemp=ID,czujnik,suma<CR>` zwraca `T=ID,czujnik,temperatura<CR>`, gdzie temperatura jest liczbą całkowitą w dziesiątych częściach °C, np. `231` oznacza **23,1 °C**, a `-5` oznacza **−0,5 °C**. Suma to ID + numer czujnika. Odpowiedź jest wysyłana także wtedy, gdy temperatura się nie zmieniła. Automatyczne raportowanie zmian pozostaje aktywne. Brak prawidłowego pomiaru nie jest zastępowany zerem.
 
-S0804, S0804-OLD, R0806T-OLD i ETH-Mini-GATE nie udostępniają lokalnego pomiaru temperatury w obecnym firmware i są pomijane. Historyczne typy 2/3 oraz mapowanie STM jako R0808 zachowują odczyt dwóch kanałów. Liczba modułów i ich typy muszą odpowiadać instalacji.
+S0804, S0804-OLD, R0806T-OLD, LED0812-STM i ETH-Mini-GATE nie udostępniają lokalnego pomiaru temperatury w obecnym firmware i są pomijane. Historyczne typy 2/3 oraz mapowanie STM jako R0808 zachowują odczyt dwóch kanałów. Liczba modułów i ich typy muszą odpowiadać instalacji.
 
 W **Driver Properties → Regulator temperatury N** przypisz właściwy **moduł pomiaru** i **numer czujnika**. Na stronie OGRZEWANIE połącz pole tekstowe z **Regulatory temperatury → Regulator N → Temperatura mierzona** (`TemperaturaMierzona_RegN`). Aktualizacja drivera nie zmienia przypisania czujników w projekcie. Samo wgranie drivera 2.29 nie dodaje obsługi zapytania do starszego firmware R0806T ani ETH0606T — wymagają wskazanej aktualizacji.
 
@@ -33,7 +60,7 @@ Od wersji 2.30 można wyświetlać do **35 nazwanych pomiarów** bez tworzenia r
 
 Źródła: R0806T/R0808/R0808-STM — kanały **1–2**, ETH0606T — **1–5**. Ten sam kanał może obsługiwać samodzielny wskaźnik i regulator. Przy starcie drivera oraz po sesji GRYFEXPERT odczytywane są wszystkie kanały obsługiwanych modułów. Dalej wskazania aktualizują raporty **T=** wysyłane przez moduły przy zmianach; nie dodano okresowego odpytywania temperatur. Brak wiadomości o zmianie pozostawia ostatni poprawny pomiar. Nieprawidłowe źródło lub wartość poza zakresem −55,0…125,0 °C nie daje pozornego zera.
 
-Odczyt przy starcie wymaga firmware z ReadTemp: **R0806T 40+, R0808 38+, R0808-STM 4+, ETH0606T 38+**. S0804, S0804-OLD, R0806T-OLD i ETH-Mini-GATE nie udostępniają lokalnego pomiaru w obecnym firmware.
+Odczyt przy starcie wymaga firmware z ReadTemp: **R0806T 40+, R0808 38+, R0808-STM 4+, ETH0606T 38+**. S0804, S0804-OLD, R0806T-OLD, LED0812-STM i ETH-Mini-GATE nie udostępniają lokalnego pomiaru w obecnym firmware.
 
 ## Aktualizacja R0806T-OLD przez RTI
 
@@ -55,7 +82,7 @@ Program sprawdza model, MCU, pozycję i bootloader, a po zapisie CRC całego obr
 | R0806T, R0808, S0804 | Obsługiwana ze zgodnym bootloaderem CHAIN1. |
 | S0804-OLD | Obsługiwana od drivera 2.24, ze zgodnym bootloaderem CHAIN1 i GRYFEXPERT 0.5.88+. |
 | R0806T-OLD | Obsługiwana od drivera 2.31, z bootloaderem v12–v15-old644p; GRYFEXPERT 0.5.91+ lub Programator 2.0.33+. |
-| ETH0606T, R0808-STM, ETH-Mini-GATE | Nieobsługiwana przez obecną ścieżkę Flash RTI; program odrzuca ten wybór przed zapisem. Obsługa sterowania danym modelem nie oznacza obsługi jego aktualizacji tą drogą. |
+| ETH0606T, R0808-STM, ETH-Mini-GATE, LED0812-STM | Nieobsługiwana przez obecną ścieżkę Flash RTI; program odrzuca ten wybór przed zapisem. Obsługa sterowania danym modelem nie oznacza obsługi jego aktualizacji tą drogą. |
 
 Testy wydania 2.30 obejmują rzeczywisty kod drivera i programatora połączone przez lokalny symulator TCP/RS232: pełny obraz, utratę potwierdzenia zapisu strony, zerwanie sesji i wznowienie, weryfikację CRC, ochronę bootloadera oraz blokadę innego celu. Wyniki symulacji nie stanowią potwierdzenia konkretnej instalacji: potrzebne są właściwe połączenie, bootloader i ciągłe zasilanie.
 
@@ -121,7 +148,7 @@ Regulator działa w procesorze RTI. Zachowano dotychczasową regulację ON/OFF b
 
 Aktualizacja zachowuje identyfikatory funkcji i zmiennych oraz działanie zapisanych akcji ±1/±2 °C i ECO. Po **Driver Utilities → Update Driver** sprawdź wcześniejsze wartości ECO — pole przyjmuje teraz również część dziesiętną — oraz ustaw COMFORT i NOC. Następnie zapisz projekt i prześlij go do procesora RTI.
 
-## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.91 / GRYF Driver 2.31
+## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.91 / GRYF Driver 2.32
 
 Użyj istniejącego ekranu **Aktualizacja firmware**. Połączenie jest zapisane w projekcie; odczyt wersji, pobranie najnowszego HEX, kontrola SHA-256, zapis i weryfikacja mają ten sam przebieg dla obsługiwanych połączeń COM, Ethernet ETH i bramki RTI.
 
@@ -163,21 +190,21 @@ Dla **OTWIERAJ PRZEZ** i **ZAMYKAJ PRZEZ** wpisz czas w sekundach co **0,1 s**, 
 
 W funkcji **Steruj roletą (czas / procent)** wspólne pole wartości przyjmuje tekst. Wpis `10` nadal oznacza 10 sekund. Po aktualizacji istniejącego projektu sprawdź wartości parametrów zapisanych makr.
 
-## Aktualizacja drivera 2.31
+## Aktualizacja drivera 2.32
 
 <!-- RTI-METADATA:BEGIN -->
-**GRYF Driver v2.31** · Copyright: 03/12/2026 GRYF
+**GRYF Driver v2.32** · Copyright: 18/12/2026 GRYF
 <!-- RTI-METADATA:END -->
 
 Aktualna paczka ma nazwę **GRYF Driver**. Numer wersji w polu Version i nagłówku pomocy oraz data Copyright są synchronizowane przy budowaniu wydania. Zachowano poprawkę importu z wersji 2.17 oraz dotychczasowe funkcje i identyfikatory. W Integration Designer wybierz istniejącą instancję **GRYF → Driver Utilities → Update Driver** i wskaż nowy `GRYF.rtidriver`. Nie usuwaj istniejącej instancji. Nazwa instancji zapisana wcześniej w projekcie może wymagać osobnej zmiany na **GRYF Driver**.
 
-## Konfiguracja przez GRYFEXPERT — driver RTI 2.31 / GRYFEXPERT 0.5.89
+## Konfiguracja przez GRYFEXPERT — driver RTI 2.32 / GRYFEXPERT 0.5.89
 
 Połączenie: **GRYFEXPERT → adres IP procesora RTI + port TCP → RS232 → port 0 pierwszego modułu GRYF**. Odpowiedzi wracają tą samą drogą. Moduł ETH nie jest wymagany. RTI działa jako serwer ze stałym adresem IP; GRYFEXPERT inicjuje połączenie jako klient.
 
 ### Ustawienia drivera RTI
 
-W Integration Designer zaktualizuj driver do **2.31**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
+W Integration Designer zaktualizuj driver do **2.32**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
 
 - włącz konfigurację przez GRYFEXPERT;
 - ustaw **Port TCP konfiguracji GRYFEXPERT**: domyślnie **4211**, z możliwością zmiany na wolny port w zakresie 1024–65535;
@@ -203,13 +230,13 @@ Zmienne **Status bramki** oraz **Tryb programisty: GRYFEXPERT połączony** moż
 
 **Zmiana względem 0.5.51 / 2.13:** kierunek zestawiania połączenia został odwrócony na GRYFEXPERT → RTI. Zaktualizuj obie strony. Stary klucz i numer portu można zachować, ale w projekcie GRYFEXPERT trzeba podać adres RTI i ponownie potwierdzić przypisanie modułów do połączenia. Testy obejmują symulację RTI i rzeczywiste połączenia TCP na komputerze; test instalacyjny na fizycznym RTI pozostaje do wykonania.
 
-## Synchronizacja stanów — wersja 2.12
+## Synchronizacja stanów
 
 Po starcie driver wysyła zapytania co **0,1 s**. Każdy etap przechodzi od najwyższego skonfigurowanego ID do ID 1:
 
 1. Wyjścia przekaźnikowe R0806T, R0808 i ETH0606T (`GetOut`).
 2. Rolety S0804: stan zbiorczy (`StanRol`) oraz szczegółowy stan czterech napędów (`GetRolState`).
-3. PWM modułów R0806T (`GetPWM`).
+3. PWM modułów R0806T i 12 kanałów każdego LED0812-STM (`GetPWM`).
 4. Wejścia (`GetInputs`).
 5. Flagi wirtualne (`GetFlags`) w obsługujących je modułach.
 6. Temperatury wszystkich wyposażonych modułów (`ReadTemp`): R0806T / R0808 / R0808-STM — kanały 1–2, ETH0606T — kanały 1–5. Wymagane wersje firmware podano w tabeli odczytu temperatury.
@@ -220,7 +247,7 @@ Sekwencja korzysta z liczby i modeli modułów ustawionych w Driver Properties; 
 
 Po zakończeniu sekwencji startowej działa **jeden cykl: co 10 sekund kolejny moduł**. Po 10 s odpytywany jest ID 1, po 20 s ID 2, następnie kolejne ID, a po ostatnim cykl wraca do ID 1. Pełny obieg N modułów trwa N × 10 s.
 
-Dla wybranego ID driver kolejkuje odczyty wyjść (dla S0804 stan rolet), PWM tylko dla R0806T, wejść oraz flag. Komendy są wysyłane kolejno przez wspólną kolejkę transmisji. Usunięto wcześniejsze osobne cykle 8,1 s i 10,504 s. Raporty asynchroniczne modułów oraz szczegółowe odświeżanie rolet pozostają aktywne.
+Dla wybranego ID driver kolejkuje odczyty wyjść (dla S0804 stan rolet), PWM dla R0806T, wejść oraz flag. Dla LED0812-STM odczytuje 12 kanałów PWM i 8 wejść. Komendy są wysyłane kolejno przez wspólną kolejkę transmisji. Usunięto wcześniejsze osobne cykle 8,1 s i 10,504 s. Raporty asynchroniczne modułów oraz szczegółowe odświeżanie rolet pozostają aktywne.
 
 Brak odpowiedzi lub błąd pojedynczej transmisji nie blokuje następnych modułów. Wyświetlenie stanu wymaga odpowiedzi modułu. Restart drivera ponawia pełną sekwencję startową; samo ponowne połączenie TCP nie uruchamia osobnej sekwencji.
 
@@ -271,7 +298,7 @@ Dopasowanie odbywa się według ID i typu modułu oraz numeru kanału. Ustawieni
 Aktualna wersja i SHA-256 paczki: [manifest drivera](https://github.com/GRYF-SMART/gryfsmart-firmware/blob/main/RTI/manifest.json).
 
 
-## Akcje rolet S0804 w RTI 2.31
+## Akcje rolet S0804 w RTI 2.32
 
 **Steruj roletą**: OTWÓRZ (1), STOP (3), ZAMKNIJ (2), ZAMKNIJ-STOP (9), OTWÓRZ-STOP (4), STEP (5). **Steruj roletą (czas / procent)**: OTWIERAJ PRZEZ (8), ZAMYKAJ PRZEZ (10), USTAW POZYCJĘ % (7). Liczby w nawiasach są kodami protokołu. Kod 6 pozostaje zgodnym aliasem STEP w starszych wywołaniach, ale nie występuje na liście wyboru.
 

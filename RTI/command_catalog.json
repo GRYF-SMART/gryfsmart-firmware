@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "current_firmware": {
-    "R0806T": 39,
+    "R0806T": 40,
     "R0808": 38,
     "S0804": 39,
-    "ETH0606T": 37,
+    "ETH0606T": 38,
     "R0806T-OLD": 11,
     "S0804-OLD": 2,
     "R0808-STM": 4,
@@ -674,7 +674,9 @@
     },
     "ReadTemp": {
       "models": [
+        "R0806T",
         "R0808",
+        "ETH0606T",
         "R0808-STM"
       ],
       "checksum": "sum",
