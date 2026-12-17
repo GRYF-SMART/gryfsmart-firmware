@@ -29,6 +29,8 @@ W **GRYFEXPERT 0.5.109** wybierz **Plik → Workspace**, wskaż folder na dysku 
 - **Skopiuj bieżące projekty** kopiuje zapisane pliki i zachowuje oryginały. Wyłącz tę opcję, aby otworzyć inny zbiór projektów. Możesz zmienić folder w dowolnym momencie.
 - Aby zachować projekty przy reinstalacji, wybierz folder poza katalogiem programu, np. `D:\Workspace`. Gdy dysk będzie odłączony, podłącz go ponownie lub wskaż inny folder.
 - W zakładce **Notatki** obok **Konfiguracji modułów** możesz zapisywać przebieg prac i uwagi do konkretnej instalacji. Wybierz **Wstaw szablon**, aby dodać datę i pola „Wykonano” i „Uwagi”. Edytor obsługuje nagłówki, listy, pogrubienie i kursywę. **Zapisz projekt** zachowuje wpisy razem z konfiguracją na dysku lub na dysku i w Cloud.
+- **Dodaj zdjęcia** wstawia miniatury w miejscu kursora. Kliknięcie otwiera oryginał w osobnej karcie. Zdjęcia i miniatury pozostają w lokalnym folderze `Zdjecia` w Workspace. Pamiętaj o nim przy wykonywaniu kopii zapasowych.
+- Wybierz **A**, aby zmienić kolor tekstu. Opcja **Szyfruj** pozwala wpisać poufną treść w osobnym oknie lub zaszyfrować zaznaczenie. Ustal login i hasło do wpisu. Po zapisaniu projektu kliknij **Odszyfruj**, aby przeczytać wpis. Bez tych danych dostęp do treści nie będzie możliwy. Szyfrowanie nie obejmuje zdjęć ani wcześniejszych kopii.
 
 ## Nazwy i usuwanie plików
 
