@@ -12,6 +12,16 @@ GRYFEXPERT 0.5.110 i GRYF LED 0812 STM v1 — 12 kanałów PWM, 16 reguł i 4 SL
 | **0.5.109** | 2026-12-16 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.16-gryfexpert-0.5.109/GRYFEXPERT-0.5.109-win-x64.zip) | GRYFEXPERT 0.5.109 — Workspace, notatki i zarządzanie projektami W menu Plik → Workspace wybierzesz lub utworzysz folder projektów na dysku. Możesz skopiować zapisane projekty, pozostawiając oryginały na miejscu. GRYFEXPERT pamięta ścieżkę na tym samym koncie Windows także po ponownej instalacji. W zakładce Notatki za Konfiguracją modułów wpiszesz wykonane… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.16-gryfexpert-0.5.109) |
 | **0.5.108** | 2026-12-15 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.15-gryfexpert-0.5.108/GRYFEXPERT-0.5.108-win-x64.zip) | GRYFEXPERT 0.5.108 — synchronizacja projektu i usuwanie plików lokalnych Po zalogowaniu wybierz „Zapisz projekt” → „Na dysku i w chmurze”. Obie wersje mają tę samą nazwę. Jeśli poprzednią historię usunięto z Cloud, zapis utworzy nową historię bez dopisywania daty do nazwy. Porównanie pokazuje daty ostatniego zapisu, liczbę modułów i aktywnych reguł oraz… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.15-gryfexpert-0.5.108) |
 
+## GRYF LED 0812 STM
+
+Od wersji **0.5.110** GRYFEXPERT rozpoznaje **GRYF LED 0812 STM** w łańcuchu RS‑232. Możesz go też dodać przez **Dodaj moduł offline**. Moduł obsługuje chroniony zapis, odczyt i przekazywanie poleceń do pozostałych sterowników.
+
+Każda z 16 reguł ma 8 wejść z wyzwalaniem PS, PL, zwarciem i rozwarciem, 12 niezależnych akcji PWM oraz 4 SLOT-y. Wybierz **W tym module**, aby ustawić poziomy i rampy kanałów, lub **Inne moduły**, aby wybrać cele zdalne. **Online** pozwala sterować pojedynczym kanałem. Górna płytka J14 pozostaje nieaktywna.
+
+Do sterowania barwą użyj palety RGBW na PWM 1–4 lub miksera CCT na jednej z sześciu par. Pierwszy kanał pary to biel zimna, drugi ciepła. Przy jasności 80% i udziale ciepłej bieli 25% para otrzymuje 60% i 20%. W regule przycisk „Wpisz do reguły” ustawia poziomy dla grupy. W Online przycisk „Wykonaj dla grupy” wysyła jedno polecenie.
+
+[Pierwsza instalacja i podłączenie](../SYSTEM/LED0812-STM.md). Przed podłączeniem obciążeń sprawdź zabezpieczenie prądowe i sygnały przy resecie. Próg układu na schemacie przekracza 12 A.
+
 ## Workspace i notatki
 
 W **GRYFEXPERT 0.5.109** wybierz **Plik → Workspace**, wskaż folder na dysku lub wpisz nową ścieżkę i kliknij **Użyj folderu**. Każdy projekt ma osobny plik `.gryf.json`. Program zapamięta folder w profilu Windows, także po ponownej instalacji na tym samym koncie.

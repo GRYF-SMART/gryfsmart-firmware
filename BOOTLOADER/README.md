@@ -12,6 +12,12 @@ GRYFEXPERT 0.5.110 i GRYF LED 0812 STM v1 — 12 kanałów PWM, 16 reguł i 4 SL
 | **2.0.34** | 2026-12-06 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.09-configuration-mode/GRYFSMART-Instalator.zip) | GRYF BASIC w R0808 STM — cztery niezależne programy R0808 STM firmware 7 oraz GRYFEXPERT 0.5.97: Dokładnie cztery zakładki programowania, maksymalnie 14 000 znaków źródła na program. Kompilator sprawdza również limit 32 704 bajtów kodu wynikowego, stosu i zmiennych. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.06-gryf-basic) |
 | **2.0.32** | 2026-11-26 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.06-solar-events/GRYFSMART-Instalator.zip) | Programator / aktualizator modułów GRYFSMART 2.0.32. Po poprawnym zapisie i weryfikacji firmware komunikat głosowy „Moduł R0806T został zaprogramowany”, z nazwą rzeczywistego modelu. Wszystkie osiem obsługiwanych modeli: ETH0606T, ETH Mini GATE, R0808, R0806T, S0804, R0806T-OLD, S0804-OLD i R0808 STM. Pole „Komunikaty głosowe” wyłącza mowę i przerywa… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.11.26-programator-2.0.32) |
 
+## GRYF LED 0812 STM
+
+Pierwsza instalacja na PCB LED v1 wymaga **GRYFSMART-Instalatora 2.0.35** oraz ST-LINK/SWD. Wybierz GRYF LED 0812 STM. Plik [LED0812-STM-bootloader.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.17-led0812-stm/LED0812-STM-bootloader.hex) zawiera bootloader v1-stm32-led. R0808 STM ma inny układ wyprowadzeń i osobny bootloader. Przygotuj kopię Flash. Sprawdź sygnały przy resecie bez zasilania sekcji LED.
+
+W drugim kroku użyj **GRYFSMART-Programatora 2.0.36** i portu RS‑232 J5, 115200 8N1. Wybierz [LED0812-STM-firmware.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.17-led0812-stm/LED0812-STM-firmware.hex). Aktualizacje przez CHAIN1 zachowują adres i reguły. [Instrukcja oraz ograniczenia płytki v1](../SYSTEM/LED0812-STM.md).
+
 ## Pierwsza instalacja bootloadera — GRYFSMART-Instalator
 
 **Bootloader wgrywa się tylko raz — przy pierwszym uruchomieniu modułu, który jeszcze go nie ma. Nowy moduł GRYFSMART ma już zainstalowany bootloader.**
