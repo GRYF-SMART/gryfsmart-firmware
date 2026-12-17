@@ -1,16 +1,16 @@
 # 4. Driver RTI
 
-**[Pobierz najnowszą wersję 2.31](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.03-rti-2.31/GRYF.rtidriver)**
+**[Pobierz najnowszą wersję 2.32](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.18-rti-2.32/GRYF.rtidriver)**
 
-Aktualizacja Flash R0806T-OLD przez RTI oraz nowy transport RTI w samodzielnym GRYFSMART-Programatorze. GRYF Driver 2.31: jawne potwierdzenie obsługi R0806T-OLD, 240 stron aplikacji (0x0000–0xEFFF), ochrona bootloadera od 0xF000. Trwała blokada celu, CRC obrazu, potwierdzenie aplikacji i ponowne rozpoznanie modułu przed zakończeniem sesji. Zachowane GUID i… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.03-rti-2.31).
+GRYF Driver 2.32 dodaje obsługę GRYF LED 0812 STM z firmware 1. Dla każdego ID od 1 do 35 można nazwać i sterować 12 kanałami PWM oraz odczytać 8 wejść. Dostępne są włączanie, wyłączanie, przełączanie, przywracanie ostatniej jasności, ustawianie poziomu 0–100% i przejścia 0–5 s co 0,1 s. RGBW działa na kanałach 1–4, a CCT na sześciu parach zimnej i ciepłej… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.18-rti-2.32).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **2.32** | 2026-12-17 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.18-rti-2.32/GRYF.rtidriver) | GRYF Driver 2.32 dodaje obsługę GRYF LED 0812 STM z firmware 1. Dla każdego ID od 1 do 35 można nazwać i sterować 12 kanałami PWM oraz odczytać 8 wejść. Dostępne są włączanie, wyłączanie, przełączanie, przywracanie ostatniej jasności, ustawianie poziomu 0–100% i przejścia 0–5 s co 0,1 s. RGBW działa na kanałach 1–4, a CCT na sześciu parach zimnej i ciepłej… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.18-rti-2.32) |
 | **2.31** | 2026-12-03 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.03-rti-2.31/GRYF.rtidriver) | Aktualizacja Flash R0806T-OLD przez RTI oraz nowy transport RTI w samodzielnym GRYFSMART-Programatorze. GRYF Driver 2.31: jawne potwierdzenie obsługi R0806T-OLD, 240 stron aplikacji (0x0000–0xEFFF), ochrona bootloadera od 0xF000. Trwała blokada celu, CRC obrazu, potwierdzenie aplikacji i ponowne rozpoznanie modułu przed zakończeniem sesji. Zachowane GUID i… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.03-rti-2.31) |
 | **2.30** | 2026-12-01 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.01-rti-2.30/GRYF.rtidriver) | GRYF Driver 2.30 dodaje opcjonalne, samodzielne czujniki temperatury do wizualizacji, bez tworzenia regulatorów i sterowania wyjściami. Driver Properties → Czujniki temperatury: liczba 0–35, domyślnie 0. Dla każdej pozycji: aktywacja (domyślnie Nie), nazwa, opis, ID modułu i numer kanału. Lista ID jest stała 1–35; driver waliduje skonfigurowany model i… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.01-rti-2.30) |
-| **2.29** | 2026-11-30 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.11.30-rti-2.29/GRYF.rtidriver) | GRYF Driver 2.29 przy starcie odpytuje wszystkie kanały temperatury modułów skonfigurowanych w projekcie, także gdy temperatura się nie zmienia. Kolejność: wyjścia, rolety, PWM, wejścia, flagi, temperatury. Każda faza od ostatniego modułu do ID 1, odstęp zapytań 0,1 s. Ten sam odczyt po zakończeniu sesji GRYFEXPERT. R0806T: kanały 1–2, wymagany nowy… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.11.30-rti-2.29) |
 
 ## Aktualizacja R0806T-OLD przez RTI
 
