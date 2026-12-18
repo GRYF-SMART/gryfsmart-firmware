@@ -12,6 +12,10 @@ GRYFEXPERT 0.5.112 — Wykrywanie wejść i historia 10 naciśnięć Po kliknię
 | **0.5.111** | 2026-12-17 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.18-gryfexpert-0.5.111/GRYFEXPERT-0.5.111-win-x64.zip) | GRYFEXPERT 0.5.111 — zdjęcia, szyfrowane wpisy i kolory w notatkach W zakładce Notatki wybierz Dodaj zdjęcia, upuść plik w edytorze lub wklej zdjęcie ze schowka. Obsługiwane są JPG, PNG i WebP do 20 MB na plik. Kliknięcie miniatury otwiera pełny oryginał w osobnej karcie lub oknie. Kolejne kliknięcie zmienia powiększenie. Oryginały i miniatury pozostają w… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.18-gryfexpert-0.5.111) |
 | **0.5.110** | 2026-12-17 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.18-rti-2.32/GRYFEXPERT-0.5.110-win-x64.zip) | GRYFEXPERT 0.5.110 i GRYF LED 0812 STM v1 — 12 kanałów PWM, 16 reguł i 4 SLOT-y GRYFEXPERT rozpoznaje moduł LED w środku łańcucha, obsługuje nadawanie adresu, dodawanie offline i zapis pozycji w projekcie. W układzie R0808 STM → GRYF LED 0812 STM → R0808 STM można przesyłać polecenia w obie strony i zapisywać konfigurację kolejnych sterowników. LED… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.17-led0812-stm) |
 
+## Wykrywanie wejść
+
+Od wersji **0.5.112** kliknięcie **Wykrywanie wejść** przewija stronę do wyników. Lista pokazuje 10 ostatnich krótkich naciśnięć. Najnowszy wpis jest wyróżniony. W każdym wierszu rozpoznanego wejścia zobaczysz godzinę, ID, numer wejścia, nazwę modułu, pole nazwy i przycisk **Utwórz regułę**. Podczas wpisywania nazwy wiersze pozostają na miejscu. Po wyjściu z pola lista uwzględnia kolejne naciśnięcia.
+
 ## GRYF LED 0812 STM
 
 Od wersji **0.5.110** GRYFEXPERT rozpoznaje **GRYF LED 0812 STM** w łańcuchu RS‑232. Możesz go też dodać przez **Dodaj moduł offline**. Moduł obsługuje chroniony zapis, odczyt i przekazywanie poleceń do pozostałych sterowników.
