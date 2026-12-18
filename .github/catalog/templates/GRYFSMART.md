@@ -1,3 +1,7 @@
+## Wykrywanie wejść
+
+Od wersji **0.5.112** kliknięcie **Wykrywanie wejść** przewija stronę do wyników. Lista pokazuje 10 ostatnich krótkich naciśnięć. Najnowszy wpis jest wyróżniony. W każdym wierszu rozpoznanego wejścia zobaczysz godzinę, ID, numer wejścia, nazwę modułu, pole nazwy i przycisk **Utwórz regułę**. Podczas wpisywania nazwy wiersze pozostają na miejscu. Po wyjściu z pola lista uwzględnia kolejne naciśnięcia.
+
 ## GRYF LED 0812 STM
 
 Od wersji **0.5.110** GRYFEXPERT rozpoznaje **GRYF LED 0812 STM** w łańcuchu RS‑232. Możesz go też dodać przez **Dodaj moduł offline**. Moduł obsługuje chroniony zapis, odczyt i przekazywanie poleceń do pozostałych sterowników.
