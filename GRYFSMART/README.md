@@ -1,16 +1,16 @@
 # 1. Aplikacja GRYFEXPERT
 
-**[Pobierz najnowszą wersję 0.5.111](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.18-gryfexpert-0.5.111/GRYFEXPERT-0.5.111-win-x64.zip)**
+**[Pobierz najnowszą wersję 0.5.112](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.18-gryfexpert-0.5.112/GRYFEXPERT-0.5.112-win-x64.zip)**
 
-GRYFEXPERT 0.5.111 — zdjęcia, szyfrowane wpisy i kolory w notatkach W zakładce Notatki wybierz Dodaj zdjęcia, upuść plik w edytorze lub wklej zdjęcie ze schowka. Obsługiwane są JPG, PNG i WebP do 20 MB na plik. Kliknięcie miniatury otwiera pełny oryginał w osobnej karcie lub oknie. Kolejne kliknięcie zmienia powiększenie. Oryginały i miniatury pozostają w… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.18-gryfexpert-0.5.111).
+GRYFEXPERT 0.5.112 — Wykrywanie wejść i historia 10 naciśnięć Po kliknięciu zakładki widok przewija się do wyników. Na wąskim ekranie pomija drzewo instalacji. Lista pokazuje 10 ostatnich krótkich naciśnięć, także powtórzonych. Fiolet wyróżnia najnowszy wpis. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.18-gryfexpert-0.5.112).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **0.5.112** | 2026-12-18 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.18-gryfexpert-0.5.112/GRYFEXPERT-0.5.112-win-x64.zip) | GRYFEXPERT 0.5.112 — Wykrywanie wejść i historia 10 naciśnięć Po kliknięciu zakładki widok przewija się do wyników. Na wąskim ekranie pomija drzewo instalacji. Lista pokazuje 10 ostatnich krótkich naciśnięć, także powtórzonych. Fiolet wyróżnia najnowszy wpis. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.18-gryfexpert-0.5.112) |
 | **0.5.111** | 2026-12-17 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.18-gryfexpert-0.5.111/GRYFEXPERT-0.5.111-win-x64.zip) | GRYFEXPERT 0.5.111 — zdjęcia, szyfrowane wpisy i kolory w notatkach W zakładce Notatki wybierz Dodaj zdjęcia, upuść plik w edytorze lub wklej zdjęcie ze schowka. Obsługiwane są JPG, PNG i WebP do 20 MB na plik. Kliknięcie miniatury otwiera pełny oryginał w osobnej karcie lub oknie. Kolejne kliknięcie zmienia powiększenie. Oryginały i miniatury pozostają w… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.18-gryfexpert-0.5.111) |
 | **0.5.110** | 2026-12-17 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.18-rti-2.32/GRYFEXPERT-0.5.110-win-x64.zip) | GRYFEXPERT 0.5.110 i GRYF LED 0812 STM v1 — 12 kanałów PWM, 16 reguł i 4 SLOT-y GRYFEXPERT rozpoznaje moduł LED w środku łańcucha, obsługuje nadawanie adresu, dodawanie offline i zapis pozycji w projekcie. W układzie R0808 STM → GRYF LED 0812 STM → R0808 STM można przesyłać polecenia w obie strony i zapisywać konfigurację kolejnych sterowników. LED… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.17-led0812-stm) |
-| **0.5.109** | 2026-12-16 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.16-gryfexpert-0.5.109/GRYFEXPERT-0.5.109-win-x64.zip) | GRYFEXPERT 0.5.109 — Workspace, notatki i zarządzanie projektami W menu Plik → Workspace wybierzesz lub utworzysz folder projektów na dysku. Możesz skopiować zapisane projekty, pozostawiając oryginały na miejscu. GRYFEXPERT pamięta ścieżkę na tym samym koncie Windows także po ponownej instalacji. W zakładce Notatki za Konfiguracją modułów wpiszesz wykonane… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.16-gryfexpert-0.5.109) |
 
 ## GRYF LED 0812 STM
 
