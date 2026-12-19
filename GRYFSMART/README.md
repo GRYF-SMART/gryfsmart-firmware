@@ -1,16 +1,16 @@
 # 1. Aplikacja GRYFEXPERT
 
-**[Pobierz najnowszą wersję 0.5.113](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.19-gryfexpert-0.5.113/GRYFEXPERT-0.5.113-win-x64.zip)**
+**[Pobierz najnowszą wersję 0.5.114](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.19-gryfexpert-0.5.114/GRYFEXPERT-0.5.114-win-x64.zip)**
 
-Po kliknięciu „Utwórz regułę” w wykrywaniu wejść program przewija stronę do właściwego modułu i pierwszej wolnej reguły. Na jednym ekranie wybierzesz zdarzenie i akcje. Po lewej sprawdzisz numery modułów, wejść i wyjść oraz nazwy obwodów. Kliknij ikonę przy rolecie lub wyjściu, aby przypisać akcję. „Bez zmian” usuwa akcję z danego wyjścia. Pozycję i czas… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.19-gryfexpert-0.5.113).
+Po kliknięciu modułu w drzewie instalacji program przewija stronę do jego nagłówka. Na telefonie widok zaczyna się pod listą modułów. W sekcji „Kiedy?” wybierz „Temperatura”, a następnie tryb jednorazowy lub cykliczny. Pole „Powtarzaj co [s]” pojawia się tylko w trybie cyklicznym. „Warunek flag” pozwala sprawdzić do trzech flag. Wybierz AND, jeśli muszą… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.19-gryfexpert-0.5.114).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **0.5.114** | 2026-12-19 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.19-gryfexpert-0.5.114/GRYFEXPERT-0.5.114-win-x64.zip) | Po kliknięciu modułu w drzewie instalacji program przewija stronę do jego nagłówka. Na telefonie widok zaczyna się pod listą modułów. W sekcji „Kiedy?” wybierz „Temperatura”, a następnie tryb jednorazowy lub cykliczny. Pole „Powtarzaj co [s]” pojawia się tylko w trybie cyklicznym. „Warunek flag” pozwala sprawdzić do trzech flag. Wybierz AND, jeśli muszą… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.19-gryfexpert-0.5.114) |
 | **0.5.113** | 2026-12-19 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.19-gryfexpert-0.5.113/GRYFEXPERT-0.5.113-win-x64.zip) | Po kliknięciu „Utwórz regułę” w wykrywaniu wejść program przewija stronę do właściwego modułu i pierwszej wolnej reguły. Na jednym ekranie wybierzesz zdarzenie i akcje. Po lewej sprawdzisz numery modułów, wejść i wyjść oraz nazwy obwodów. Kliknij ikonę przy rolecie lub wyjściu, aby przypisać akcję. „Bez zmian” usuwa akcję z danego wyjścia. Pozycję i czas… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.19-gryfexpert-0.5.113) |
 | **0.5.112** | 2026-12-18 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.18-gryfexpert-0.5.112/GRYFEXPERT-0.5.112-win-x64.zip) | GRYFEXPERT 0.5.112 — Wykrywanie wejść i historia 10 naciśnięć Po kliknięciu zakładki widok przewija się do wyników. Na wąskim ekranie pomija drzewo instalacji. Lista pokazuje 10 ostatnich krótkich naciśnięć, także powtórzonych. Fiolet wyróżnia najnowszy wpis. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.18-gryfexpert-0.5.112) |
-| **0.5.111** | 2026-12-17 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.18-gryfexpert-0.5.111/GRYFEXPERT-0.5.111-win-x64.zip) | GRYFEXPERT 0.5.111 — zdjęcia, szyfrowane wpisy i kolory w notatkach W zakładce Notatki wybierz Dodaj zdjęcia, upuść plik w edytorze lub wklej zdjęcie ze schowka. Obsługiwane są JPG, PNG i WebP do 20 MB na plik. Kliknięcie miniatury otwiera pełny oryginał w osobnej karcie lub oknie. Kolejne kliknięcie zmienia powiększenie. Oryginały i miniatury pozostają w… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.18-gryfexpert-0.5.111) |
 
 ## Kompaktowy edytor reguł
 
