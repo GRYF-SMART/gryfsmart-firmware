@@ -12,6 +12,10 @@ Po kliknięciu „Utwórz regułę” w wykrywaniu wejść program przewija stro
 | **0.5.112** | 2026-12-18 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.18-gryfexpert-0.5.112/GRYFEXPERT-0.5.112-win-x64.zip) | GRYFEXPERT 0.5.112 — Wykrywanie wejść i historia 10 naciśnięć Po kliknięciu zakładki widok przewija się do wyników. Na wąskim ekranie pomija drzewo instalacji. Lista pokazuje 10 ostatnich krótkich naciśnięć, także powtórzonych. Fiolet wyróżnia najnowszy wpis. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.18-gryfexpert-0.5.112) |
 | **0.5.111** | 2026-12-17 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.18-gryfexpert-0.5.111/GRYFEXPERT-0.5.111-win-x64.zip) | GRYFEXPERT 0.5.111 — zdjęcia, szyfrowane wpisy i kolory w notatkach W zakładce Notatki wybierz Dodaj zdjęcia, upuść plik w edytorze lub wklej zdjęcie ze schowka. Obsługiwane są JPG, PNG i WebP do 20 MB na plik. Kliknięcie miniatury otwiera pełny oryginał w osobnej karcie lub oknie. Kolejne kliknięcie zmienia powiększenie. Oryginały i miniatury pozostają w… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.18-gryfexpert-0.5.111) |
 
+## Kompaktowy edytor reguł
+
+Od wersji **0.5.113** przycisk **Utwórz regułę** przenosi do właściwego modułu i pierwszej wolnej reguły. Po lewej widać źródło zdarzenia i wybrane wyjścia. Ikony w tabeli służą do przypisywania akcji. Ręczne sterowanie przekaźnikami jest dostępne osobno w sekcji **Sterowanie na żywo**.
+
 ## Wykrywanie wejść
 
 Od wersji **0.5.112** kliknięcie **Wykrywanie wejść** przewija stronę do wyników. Lista pokazuje 10 ostatnich krótkich naciśnięć. Najnowszy wpis jest wyróżniony. W każdym wierszu rozpoznanego wejścia zobaczysz godzinę, ID, numer wejścia, nazwę modułu, pole nazwy i przycisk **Utwórz regułę**. Podczas wpisywania nazwy wiersze pozostają na miejscu. Po wyjściu z pola lista uwzględnia kolejne naciśnięcia.
