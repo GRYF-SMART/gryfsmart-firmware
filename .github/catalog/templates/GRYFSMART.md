@@ -1,3 +1,7 @@
+## Kompaktowy edytor reguł
+
+Od wersji **0.5.113** przycisk **Utwórz regułę** przenosi do właściwego modułu i pierwszej wolnej reguły. Po lewej widać źródło zdarzenia i wybrane wyjścia. Ikony w tabeli służą do przypisywania akcji. Ręczne sterowanie przekaźnikami jest dostępne osobno w sekcji **Sterowanie na żywo**.
+
 ## Wykrywanie wejść
 
 Od wersji **0.5.112** kliknięcie **Wykrywanie wejść** przewija stronę do wyników. Lista pokazuje 10 ostatnich krótkich naciśnięć. Najnowszy wpis jest wyróżniony. W każdym wierszu rozpoznanego wejścia zobaczysz godzinę, ID, numer wejścia, nazwę modułu, pole nazwy i przycisk **Utwórz regułę**. Podczas wpisywania nazwy wiersze pozostają na miejscu. Po wyjściu z pola lista uwzględnia kolejne naciśnięcia.
