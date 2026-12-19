@@ -1,5 +1,9 @@
 ## Kompaktowy edytor reguł
 
+Od wersji **0.5.114** kliknięcie modułu w drzewie przewija ekran do jego nagłówka. Temperatura, warunki i akcje flag oraz lokalny PWM zajmują mniej miejsca. W zakładce **Flagi** każda flaga ma osobny wiersz z nazwą, stanem i przyciskami sterowania. W zakładce **Online** widać jednocześnie więcej wejść i wyjść. Przyciski w wierszu wyjścia sterują nim od razu.
+
+W zakładce **Online** przyciski **Otwórz**, **Stop**, **Zamknij** i **STEP** sterują wybraną roletą od razu. Akcję z listy **Więcej** potwierdź przyciskiem **Wykonaj**. Dostępne opcje zależą od modelu i wersji firmware.
+
 Od wersji **0.5.113** przycisk **Utwórz regułę** przenosi do właściwego modułu i pierwszej wolnej reguły. Po lewej widać źródło zdarzenia i wybrane wyjścia. Ikony w tabeli służą do przypisywania akcji. Ręczne sterowanie przekaźnikami jest dostępne osobno w sekcji **Sterowanie na żywo**.
 
 ## Wykrywanie wejść
