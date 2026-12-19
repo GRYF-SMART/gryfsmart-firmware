@@ -1,3 +1,7 @@
+## Miniatury w drzewie instalacji
+
+Od wersji **0.5.115** modele **S0804**, **R0806T** i **R0808** mają wbudowane miniatury. Kliknij obrazek lub nazwę, aby wybrać moduł. W zakładkach **Reguły**, **Online** i **Flagi** miniatury są mniejsze, żeby na ekranie mieściło się więcej modułów. Pozostałe modele zachowują swoje symbole.
+
 ## Kompaktowy edytor reguł
 
 Od wersji **0.5.114** kliknięcie modułu w drzewie przewija ekran do jego nagłówka. Temperatura, warunki i akcje flag oraz lokalny PWM zajmują mniej miejsca. W zakładce **Flagi** każda flaga ma osobny wiersz z nazwą, stanem i przyciskami sterowania. W zakładce **Online** widać jednocześnie więcej wejść i wyjść. Przyciski w wierszu wyjścia sterują nim od razu.
