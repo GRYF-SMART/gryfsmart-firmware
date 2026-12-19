@@ -1,6 +1,12 @@
-## Miniatury w drzewie instalacji
+## Wybór modułu
 
-Od wersji **0.5.115** modele **S0804**, **R0806T** i **R0808** mają wbudowane miniatury. Kliknij obrazek lub nazwę, aby wybrać moduł. W zakładkach **Reguły**, **Online** i **Flagi** miniatury są mniejsze, żeby na ekranie mieściło się więcej modułów. Pozostałe modele zachowują swoje symbole.
+Od wersji **0.5.116** wszystkie zakładki modułu mają wspólny nagłówek. Kliknięcie nazwy lub miniatury przewija ekran do konfiguracji. Przy zmianie modułu program zachowuje otwartą zakładkę, a jeśli nowy model jej nie obsługuje, otwiera **Reguły**.
+
+W zakładkach **Wejścia** i **Wyjścia** każdy kanał zajmuje jeden wiersz na komputerze. Obok nazwy i grupy widać progi naciśnięć albo sterowanie wyjściem. Na R0806T pod listą wyjść znajdziesz suwak PWM. Kliknięcie stanu wyjścia lub puszczenie suwaka steruje sprzętem od razu.
+
+Modele **S0804**, **R0806T** i **R0808** mają wbudowane miniatury. Pozostałe modele zachowują swoje symbole.
+
+Wszystkie zakładki korzystają z jednego drzewa instalacji. Ikony, ID, nazwy i wersje firmware mają ten sam układ także w Notatkach, Aktualizacji firmware i Wykrywaniu wejść. Pod numerem ID modułu widać jego typ, również po nadaniu własnej nazwy.
 
 ## Kompaktowy edytor reguł
 
