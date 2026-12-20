@@ -12,6 +12,12 @@ W Narzędzia → Czujniki temperatury każdy wiersz pokazuje moduł, czujnik, na
 | **0.5.118** | 2026-12-20 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.20-led-slots-0.5.118/GRYFEXPERT-0.5.118-win-x64.zip) | Wybierz w module źródłowym Reguły → Inne moduły, a następnie docelowy GRYF LED 0812 STM. Możesz wybrać ten sam LED w kilku SLOT-ach jednej reguły. Sterowniki zachowują 16 reguł i cztery SLOT-y w każdej. Po zapisaniu konfiguracji do sterownika reguła działa bez komputera. R0808 STM 10 i LED 0812 STM 2 obsługują pojedynczy PWM, RGBW na kanałach 1–4 i CCT na… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.20-led-slots-0.5.118) |
 | **0.5.117** | 2026-12-20 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.20-gryfexpert-0.5.117/GRYFEXPERT-0.5.117-win-x64.zip) | Wybierz Plik → Ustawienia → Wygląd, a następnie Jasny lub Ciemny. Kolory zmieniają się od razu. Program zapamiętuje motyw dla użytkownika Windows i stosuje go we wszystkich projektach. Przy pierwszym uruchomieniu obowiązuje dotychczasowy jasny motyw. Na komputerze zakładki Wejścia i Wyjścia mają wspólne nagłówki kolumn. Obok oznaczeń WE i WY widać nazwę,… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.20-gryfexpert-0.5.117) |
 
+## GRYFEXPERT 0.5.119 — Czujniki temperatury i kanały PWM w wierszach
+
+W Narzędzia → Czujniki temperatury każdy wiersz pokazuje moduł, czujnik, nazwę, temperaturę, stan i czas pomiaru. Przycisk „Odczytaj” dotyczy jednego czujnika. Pod ikoną „i” przy stanie znajdziesz szczegóły zapytania i informacje o obsłudze odczytu.
+
+W GRYF LED 0812 STM każdy kanał PWM ma własny wiersz w zakładkach Reguły, Kanały PWM i Online. Oznaczenia PWM 1–12, sekcja i numer CH ułatwiają identyfikację. W regułach ustawiasz akcję, poziom i rampę. W Online przycisk „Wykonaj” steruje od razu wybranym kanałem.
+
 ## GRYFEXPERT 0.5.118 — sterowanie GRYF LED 0812 STM ze SLOT-ów
 
 Wybierz w module źródłowym **Reguły → Inne moduły**, a następnie docelowy **GRYF LED 0812 STM**. Możesz wybrać ten sam LED w kilku SLOT-ach jednej reguły. Sterowniki zachowują 16 reguł i cztery SLOT-y w każdej. Po zapisaniu konfiguracji do sterownika reguła działa bez komputera.
