@@ -12,6 +12,12 @@ Wybierz Plik → Ustawienia → Wygląd, a następnie Jasny lub Ciemny. Kolory z
 | **0.5.116** | 2026-12-19 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.19-gryfexpert-0.5.116/GRYFEXPERT-0.5.116-win-x64.zip) | W każdej zakładce modułu u góry widać jego nazwę, ID, liczbę wejść i wyjść oraz stan konfiguracji. Kliknij nazwę lub miniaturę w drzewie, aby przewinąć ekran do nagłówka modułu. Na telefonie widok zaczyna się pod drzewem. W zakładkach Wejścia i Wyjścia każdy kanał zajmuje jeden wiersz na komputerze. Obok nazwy i grupy widać progi naciśnięć albo sterowanie… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.19-gryfexpert-0.5.116) |
 | **0.5.115** | 2026-12-19 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.19-gryfexpert-0.5.115/GRYFEXPERT-0.5.115-win-x64.zip) | W drzewie instalacji rozpoznasz S0804, R0806T i R0808 po wyglądzie obudowy i układzie zacisków. Kliknięcie miniatury wybiera moduł tak samo jak kliknięcie jego nazwy. W widoku standardowym obrazki są większe. W zakładkach Reguły, Online i Flagi mają mniejszy rozmiar, aby zachować zwarty układ listy. Pozostałe modele nadal mają dotychczasowe symbole.… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.19-gryfexpert-0.5.115) |
 
+## Wygląd aplikacji i kanały
+
+Wybierz **Plik → Ustawienia → Wygląd**, a następnie Jasny lub Ciemny. Kolory zmieniają się od razu. Program zapamiętuje motyw dla użytkownika Windows i stosuje go we wszystkich projektach. Przy pierwszym uruchomieniu obowiązuje dotychczasowy jasny motyw.
+
+Na komputerze zakładki Wejścia i Wyjścia mają wspólne nagłówki kolumn. Obok oznaczeń WE i WY widać nazwę, pomieszczenie oraz stan kanału. W Wejściach ustawisz progi krótkiego i długiego naciśnięcia. W Wyjściach modułu R0806T nazwa PWM, pomieszczenie, suwak i odczyt zajmują jeden wiersz. Kliknięcie stanu wyjścia lub puszczenie suwaka steruje sprzętem od razu.
+
 ## Wybór modułu
 
 Od wersji **0.5.116** wszystkie zakładki modułu mają wspólny nagłówek. Kliknięcie nazwy lub miniatury przewija ekran do konfiguracji. Przy zmianie modułu program zachowuje otwartą zakładkę, a jeśli nowy model jej nie obsługuje, otwiera **Reguły**.
