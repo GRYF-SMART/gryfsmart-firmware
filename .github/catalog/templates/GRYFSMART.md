@@ -1,3 +1,9 @@
+## Wygląd aplikacji i kanały
+
+Wybierz **Plik → Ustawienia → Wygląd**, a następnie Jasny lub Ciemny. Kolory zmieniają się od razu. Program zapamiętuje motyw dla użytkownika Windows i stosuje go we wszystkich projektach. Przy pierwszym uruchomieniu obowiązuje dotychczasowy jasny motyw.
+
+Na komputerze zakładki Wejścia i Wyjścia mają wspólne nagłówki kolumn. Obok oznaczeń WE i WY widać nazwę, pomieszczenie oraz stan kanału. W Wejściach ustawisz progi krótkiego i długiego naciśnięcia. W Wyjściach modułu R0806T nazwa PWM, pomieszczenie, suwak i odczyt zajmują jeden wiersz. Kliknięcie stanu wyjścia lub puszczenie suwaka steruje sprzętem od razu.
+
 ## Wybór modułu
 
 Od wersji **0.5.116** wszystkie zakładki modułu mają wspólny nagłówek. Kliknięcie nazwy lub miniatury przewija ekran do konfiguracji. Przy zmianie modułu program zachowuje otwartą zakładkę, a jeśli nowy model jej nie obsługuje, otwiera **Reguły**.
