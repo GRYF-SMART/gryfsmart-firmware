@@ -1,3 +1,16 @@
+## GRYFEXPERT 0.5.118 — sterowanie GRYF LED 0812 STM ze SLOT-ów
+
+Wybierz w module źródłowym **Reguły → Inne moduły**, a następnie docelowy **GRYF LED 0812 STM**. Możesz wybrać ten sam LED w kilku SLOT-ach jednej reguły. Sterowniki zachowują 16 reguł i cztery SLOT-y w każdej. Po zapisaniu konfiguracji do sterownika reguła działa bez komputera.
+
+- **R0808 STM 10 i LED 0812 STM 2** obsługują pojedynczy PWM, RGBW na kanałach 1–4 i CCT na jednej z sześciu par. Każda grupa zajmuje jeden SLOT.
+- **R0808 AVR 42, R0806T 44 i ETH0606T 43** sterują dowolnym kanałem PWM 1–12. Wybierz włączenie ostatniego poziomu, wyłączenie, przełączenie, ustawienie jasności lub przełączenie do zadanej wartości. Rampa wynosi 0–5 s z krokiem 0,1 s.
+- **S0804 43, S0804 OLD 1284 43, S0804 OLD 4, R0806T OLD 13 i ETH Mini GATE 6** przekazują polecenia LED i odpowiedzi. Wszystkie 10 modeli przeszło symulowane testy komunikacji.
+- Zachowano motywy i układ kanałów z wydania 0.5.117. GRYFEXPERT sprawdza wersję firmware nadawcy przed zapisem. Projekt można przygotować offline.
+
+### Przykład reguły LED
+
+W regule modułu R0808 STM wybierz krótkie naciśnięcie na WE3. W pierwszym slocie ustaw RGBW na LED ID 4. W drugim wybierz ten sam LED, CCT na PWM 5–6, jasność 80% i udział ciepłej bieli 25%. Kanały 5 i 6 otrzymają odpowiednio 60% i 20%. W pozostałych slotach możesz ustawić PWM 9 i PWM 12.
+
 ## Wygląd aplikacji i kanały
 
 Wybierz **Plik → Ustawienia → Wygląd**, a następnie Jasny lub Ciemny. Kolory zmieniają się od razu. Program zapamiętuje motyw dla użytkownika Windows i stosuje go we wszystkich projektach. Przy pierwszym uruchomieniu obowiązuje dotychczasowy jasny motyw.

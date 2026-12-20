@@ -1,13 +1,13 @@
 # GRYF LED 0812 STM
 
-## Firmware 1 i GRYFEXPERT 0.5.110
+## Firmware 2
 
 Moduł zgłasza identyfikator `LED0812-STM`. Połącz port wyjściowy poprzedniego R0808 STM z J5, a J6 z portem wejściowym następnego R0808 STM. Oba złącza RJ45 przenoszą RS‑232 115200 8N1 i zasilanie. Nie podłączaj do Ethernetu. Każdy moduł potrzebuje unikalnego ID 1–35. Nowy LED ma domyślnie ID 1. Funkcja „Rozpoznaj moduły i nadaj ID” zmienia adresy według pozycji fizycznej. Sprawdź adresy w SLOT-ach po zmianie kolejności urządzeń.
 
 1. W **Regułach** wybierz jedną z 16 pozycji. W **Kiedy?** zaznacz zdarzenia na wybranych wejściach. Zdarzenia działają niezależnie. Zaznaczenie zwarcia i PS może wykonać tę samą akcję dwa razy podczas jednego krótkiego naciśnięcia.
 2. W **Wejściach** ustaw maksymalny czas PS i próg PL co 0,1 s. Domyślne wartości to 0,5 s i 1,5 s. PS następuje po zwolnieniu, PL raz po osiągnięciu progu. Pomiędzy progami działają tylko zbocza. Filtr wejścia trwa 22 ms.
-3. W **W tym module** ustaw niezależne akcje kanałów 1–12. Kanały 1–4, 5–8 i 9–12 odpowiadają sekcjom J2, J7 i J10. Możesz pozostawić stan, przywrócić ostatni poziom, wyłączyć, przełączyć z pamięcią, ustawić 0–100% lub przełączać pomiędzy zerem a nastawą. Rampa 0–5 s z krokiem 0,1 s. Sterowanie **Online** dotyczy jednego kanału.
-4. W **Inne moduły** ustaw do czterech SLOT-ów. Obsługiwane cele to przekaźniki 6/8, rolety, PWM R0806T, impuls, timer oraz konkretny kanał drugiego LED. Dotychczasowe sterowniki przepuszczają adresowane ramki. Ich własne edytory SLOT-ów nie generują nowego typu 7.
+3. W **W tym module** ustaw niezależne akcje kanałów 1–12. Kanały 1–4, 5–8 i 9–12 odpowiadają sekcjom J2, J7 i J10. Możesz pozostawić stan, przywrócić ostatni poziom, wyłączyć, przełączyć z pamięcią, ustawić 0–100% lub przełączać pomiędzy zerem a nastawą. Rampa 0–5 s z krokiem 0,1 s. W **Online** można też testować grupy RGBW i CCT.
+4. W **Inne moduły** ustaw do czterech SLOT-ów. Obsługiwane cele to przekaźniki 6/8, rolety, PWM R0806T, impuls, timer oraz pojedynczy kanał PWM, grupę RGBW lub parę CCT innego modułu LED. Każda z tych trzech akcji pobiera jeden SLOT. Kilka SLOT-ów może wskazywać to samo ID.
 5. Zapis projektu zachowuje również nazwy na komputerze. Po wysłaniu konfiguracji do sterownika zapis Flash obejmuje reguły, SLOT-y, progi i zapamiętane poziomy PWM z chwili zapisu. Wyjścia po restarcie są wyłączone. Czas, BASIC, termostaty i komunikacja z J14 nie są funkcjami tej wersji.
 
 ## Sterowanie barwą
@@ -16,19 +16,33 @@ W Regułach i Online wybierz **Sterowanie barwą**. Kolor na ekranie jest przybl
 
 - **RGBW** używa kanałów 1–4 kolejno R, G, B, W. Wybierz kolor z palety i dodaj dowolny udział kanału białego. Jasność skaluje wszystkie cztery kanały. Aby użyć tylko białego, wybierz czarny RGB i ustaw W.
 - **CCT** łączy pary 1–2, 3–4, 5–6, 7–8, 9–10 lub 11–12. Nieparzyste wyjście steruje zimną bielą, parzyste ciepłą. Przy jasności 80% i udziale ciepłej bieli 25% kanały dostają odpowiednio 60% i 20%. Możesz używać RGBW i jednocześnie czterech par CCT od kanału 5. Kanały zajęte przez RGBW obsługują jeden rodzaj taśmy w danej instalacji.
-- **Wpisz do reguły** zastępuje akcje wybranych kanałów. W projekcie i sterowniku zapisują się poziomy PWM i rampy. Po odczycie poziomy można dalej edytować. **Wykonaj dla grupy** zmienia grupę na żywo jednym poleceniem. Indywidualne akcje i SLOT-y nadal sterują pojedynczym kanałem.
+- **Wpisz do reguły** zastępuje akcje wybranych kanałów. W projekcie i sterowniku zapisują się poziomy PWM i rampy. Po odczycie poziomy można dalej edytować. **Wykonaj dla grupy** zmienia grupę na żywo jednym poleceniem. W zdalnym SLOT-cie ustawienie grupy wysyłane jest w jednej ramce z tą samą rampą dla wszystkich jej kanałów.
+
+## Zdalne sterowanie z reguł
+
+Nadajniki LED0812-STM od FW 2 oraz R0808-STM od FW 10 obsługują trzy typy SLOT-ów LED. R0808 AVR, R0806T i ETH0606T po aktualizacji obsługują typ 7. LED0812-STM z FW 1 może już odbierać wszystkie trzy rodzaje poleceń, a jako nadajnik steruje pojedynczym kanałem. Na docelowym module LED wybierz lokalne akcje, jeśli chcesz sterować jego własnymi wyjściami.
+
+| Typ RuleRemote | Pola danych w kolejności zapisu | Polecenie po wyzwoleniu |
+|---|---|---|
+| 7 | kanał 1–12, akcja, procent, rampa | `AT+PWM` |
+| 8 | R, G, B, W, rampa | `AT+PWMGroup` dla kanałów 1–4 |
+| 9 | pierwszy kanał nieparzysty 1–11, zimny, ciepły, rampa | `AT+PWMGroup` dla pary |
+
+Poziomy zapisywane są w procentach. W CCT suma poziomów wynosi najwyżej 100%. Rampa 0–50 oznacza czas 0–5 s. Zostaje 16 reguł po cztery SLOT-y. Starsze zapisane konfiguracje zachowują swój układ.
+
+Przykład dla ID 1, reguły 3 i SLOT-u 2 sterującego ID 4. Polecenie `AT+RuleRemote=1,3,2,4,9,5,60,20,10,114` ustawia CCT na kanałach 5–6 z rampą 1 s. Po zapisaniu SLOT-ów włącz regułę poleceniem `AT+Rule` i zapisz konfigurację. Przy wyzwoleniu moduł nada `AT+PWMGroup=4,5,2,10,60,20,101`.
 
 ## Wgrywanie
 
 Pierwsza instalacja na PCB LED v1 wymaga **GRYFSMART-Instalatora 2.0.35** oraz ST-LINK/SWD. Wybierz GRYF LED 0812 STM. Plik [LED0812-STM-bootloader.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.17-led0812-stm/LED0812-STM-bootloader.hex) zawiera bootloader v1-stm32-led. R0808 STM ma inny układ wyprowadzeń i osobny bootloader. Przygotuj kopię Flash. Sprawdź sygnały przy resecie bez zasilania sekcji LED.
 
-W drugim kroku użyj **GRYFSMART-Programatora 2.0.36** i portu RS‑232 J5, 115200 8N1. Wybierz [LED0812-STM-firmware.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.17-led0812-stm/LED0812-STM-firmware.hex). Aktualizacje przez CHAIN1 zachowują adres i reguły.
+W drugim kroku użyj **GRYFSMART-Programatora 2.0.36** i portu RS‑232 J5, 115200 8N1. Wybierz [LED0812-STM-firmware.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/LED0812-STM-firmware.hex). Aktualizacje przez CHAIN1 zachowują adres i reguły.
 
 Po pierwszym uruchomieniu aplikacji w GRYFEXPERT wybierz moduł, otwórz **Informacje** i kliknij **Odczytaj wersję**. Następnie kliknij **Sprawdź i pobierz najnowszy wsad**. Program porównuje wersję i sprawdza sumę SHA-256, model, procesor, kwarc oraz obszar pamięci. Przycisk **Aktualizuj soft** pozwala przejść do nowszej wersji. Podczas aktualizacji wyjścia wygasną. Po starcie odczytaj wersję ponownie. W tej wersji aktualizacja LED działa przez COM i bramkę ETH, a RTI i HA pozwalają rozpoznać położenie modułu.
 
-W trybie bootloadera obie diody portów świecą stale. Obraz aplikacji zaczyna się od 0x08008000. Po aktualizacji moduł uruchamia aplikację wyłącznie po pomyślnej kontroli CRC i zgodności modelu. Po przerwaniu zapisu połącz się jeszcze raz z bootloaderem i ponów pełną aktualizację. Zachowane są strony konfiguracji od 0x0807E000 oraz adres od 0x0807F000. Pełne kasowanie układu przez SWD usuwa też dane. Wersja aplikacji 1 jest przeznaczona do prób stanowiskowych.
+W trybie bootloadera obie diody portów świecą stale. Obraz aplikacji zaczyna się od 0x08008000. Po aktualizacji moduł uruchamia aplikację wyłącznie po pomyślnej kontroli CRC i zgodności modelu. Po przerwaniu zapisu połącz się jeszcze raz z bootloaderem i ponów pełną aktualizację. Zachowane są strony konfiguracji od 0x0807E000 oraz adres od 0x0807F000. Pełne kasowanie układu przez SWD usuwa też dane. Wersja aplikacji 2 wymaga prób stanowiskowych.
 
-Testy ARM wymagają Unicorn, pyelftools i obrazu ELF R0808 STM do testu mieszanego. Uruchom skrypty `tests/regression.py`, `tests/mixed.py`, `tests/rules.py`, `tests/pwm.py` oraz `tests/pwm_hw.py` i `tests/boot.py`. Testy emulują peryferia. Na stanowisku zacznij bez zasilania J11–J13. Sprawdź wykrywanie, oba kierunki komunikacji, zapis i ponowny odczyt po restarcie. Potwierdź oscyloskopem częstotliwość i stan wszystkich wyjść przy starcie i resecie, szczególnie PB3 i PB4 pełniących wtedy funkcje JTAG.
+Testy ARM wymagają Unicorn, pyelftools i obrazu ELF R0808 STM do testu mieszanego. Uruchom skrypty `tests/regression.py`, `tests/mixed.py`, `tests/led_slots.py`, `tests/rules.py`, `tests/pwm.py` oraz `tests/pwm_hw.py` i `tests/boot.py`. Testy emulują peryferia. Na stanowisku zacznij bez zasilania J11–J13. Sprawdź wykrywanie, oba kierunki komunikacji, zapis i ponowny odczyt po restarcie. Potwierdź oscyloskopem częstotliwość i stan wszystkich wyjść przy starcie i resecie, szczególnie PB3 i PB4 pełniących wtedy funkcje JTAG.
 
 **Ograniczenie sprzętowe.** Na schemacie bocznik 10 mΩ i wzmocnienie 11 dają nominalnie 1,32 V przy 12 A. Dzielnik 4,7 kΩ / 4,7 kΩ z 5 V daje 2,5 V, czyli idealny próg ok. 22,7 A. Nie traktuj go jako zabezpieczenia 12 A. Wymagana oddzielna weryfikacja zabezpieczenia i poziomów logicznych na PCB przed podłączeniem obciążeń. Sygnały DISABLE są wejściami. Stan niski blokuje cztery kanały danej sekcji. Po ustąpieniu sygnału polecenie wyłączenia pozwala skasować blokadę. Powrót do świecenia wymaga nowej akcji.
 
