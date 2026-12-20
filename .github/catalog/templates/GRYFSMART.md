@@ -1,3 +1,9 @@
+## GRYFEXPERT 0.5.119 — Czujniki temperatury i kanały PWM w wierszach
+
+W Narzędzia → Czujniki temperatury każdy wiersz pokazuje moduł, czujnik, nazwę, temperaturę, stan i czas pomiaru. Przycisk „Odczytaj” dotyczy jednego czujnika. Pod ikoną „i” przy stanie znajdziesz szczegóły zapytania i informacje o obsłudze odczytu.
+
+W GRYF LED 0812 STM każdy kanał PWM ma własny wiersz w zakładkach Reguły, Kanały PWM i Online. Oznaczenia PWM 1–12, sekcja i numer CH ułatwiają identyfikację. W regułach ustawiasz akcję, poziom i rampę. W Online przycisk „Wykonaj” steruje od razu wybranym kanałem.
+
 ## GRYFEXPERT 0.5.118 — sterowanie GRYF LED 0812 STM ze SLOT-ów
 
 Wybierz w module źródłowym **Reguły → Inne moduły**, a następnie docelowy **GRYF LED 0812 STM**. Możesz wybrać ten sam LED w kilku SLOT-ach jednej reguły. Sterowniki zachowują 16 reguł i cztery SLOT-y w każdej. Po zapisaniu konfiguracji do sterownika reguła działa bez komputera.
