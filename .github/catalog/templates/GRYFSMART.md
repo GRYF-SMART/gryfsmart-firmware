@@ -1,3 +1,7 @@
+## GRYFEXPERT 0.5.122 — Ikony w menu Narzędzia
+
+Menu **Narzędzia** i **Plik** korzystają z jednego zestawu ikon. Termometr prowadzi do czujników temperatury, lupa do wyszukiwania sterowników RTI, a gniazdo i bramka do konfiguracji ETH0606T i ETH Mini GATE.
+
 ## GRYFEXPERT 0.5.121 — Spójne ikony w menu Plik
 
 Wszystkie pozycje menu **Plik** mają teraz dopasowane ikony w jasnym i ciemnym motywie. Kliknięcie wiersza **Importuj projekt JSON** otwiera okno wyboru pliku.
