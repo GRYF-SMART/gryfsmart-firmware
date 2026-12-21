@@ -12,6 +12,10 @@ GRYFEXPERT 0.5.122 — Ikony w menu Narzędzia Menu Narzędzia i Plik mają tera
 | **0.5.121** | 2026-12-21 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.121/GRYFEXPERT-0.5.121-win-x64.zip) | GRYFEXPERT 0.5.121 — Spójne ikony w menu Plik Wszystkie pozycje menu Plik mają ikony w jednym stylu. Nowy projekt oznacza kartka z plusem, Otwórz projekt – folder, Aktualizację firmware – układ ze strzałką, a Zamknij aplikację – symbol zasilania. Kliknięcie wiersza „Importuj projekt JSON” otwiera okno wyboru pliku. Menu działa w jasnym i ciemnym motywie. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.121) |
 | **0.5.120** | 2026-12-21 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.120/GRYFEXPERT-0.5.120-win-x64.zip) | GRYFEXPERT 0.5.120 — Termostaty w jednym wierszu W zakładce Termostaty każdy regulator ma osobny wiersz z nazwą, pomieszczeniem, trybem, funkcją, źródłem temperatury, czujnikiem, nastawą, histerezą i pomiarem. Przycisk + w kolumnie Wyjścia dodaje przypisanie pod danym regulatorem. Na węższych ekranach pola układają się w kilku wierszach. Objaśnienia trybów… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.120) |
 
+## GRYFEXPERT 0.5.122 — Ikony w menu Narzędzia
+
+Menu **Narzędzia** i **Plik** korzystają z jednego zestawu ikon. Termometr prowadzi do czujników temperatury, lupa do wyszukiwania sterowników RTI, a gniazdo i bramka do konfiguracji ETH0606T i ETH Mini GATE.
+
 ## GRYFEXPERT 0.5.121 — Spójne ikony w menu Plik
 
 Wszystkie pozycje menu **Plik** mają teraz dopasowane ikony w jasnym i ciemnym motywie. Kliknięcie wiersza **Importuj projekt JSON** otwiera okno wyboru pliku.
