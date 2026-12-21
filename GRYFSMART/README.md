@@ -12,6 +12,12 @@ GRYFEXPERT 0.5.123 — szybsza aktualizacja CHAIN2 i narzędzia serwisowe W menu
 | **0.5.122** | 2026-12-21 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.122/GRYFEXPERT-0.5.122-win-x64.zip) | GRYFEXPERT 0.5.122 — Ikony w menu Narzędzia Menu Narzędzia i Plik mają teraz wspólny styl ikon i takie same odstępy. Termometr prowadzi do czujników temperatury, lupa do wyszukiwania sterowników RTI, a gniazdo i bramka do konfiguracji ETH0606T i ETH Mini GATE. Paczka zawiera również 10 ikon menu Plik z wersji 0.5.121. Oba menu obsługują jasny i ciemny motyw. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.122) |
 | **0.5.121** | 2026-12-21 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.121/GRYFEXPERT-0.5.121-win-x64.zip) | GRYFEXPERT 0.5.121 — Spójne ikony w menu Plik Wszystkie pozycje menu Plik mają ikony w jednym stylu. Nowy projekt oznacza kartka z plusem, Otwórz projekt – folder, Aktualizację firmware – układ ze strzałką, a Zamknij aplikację – symbol zasilania. Kliknięcie wiersza „Importuj projekt JSON” otwiera okno wyboru pliku. Menu działa w jasnym i ciemnym motywie. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.121) |
 
+## GRYFEXPERT 0.5.123 — szybsza aktualizacja CHAIN2 i narzędzia serwisowe
+
+W menu Narzędzia znajdziesz GRYFSMART-Programator 2.0.37 oraz GRYFSMART-Instalator 2.0.36. Oba programy są osadzone w GRYFEXPERT i otwierają się we własnych oknach Windows. Zawierają te same funkcje co samodzielne wersje. Rozpakuj całą paczkę z folderem programator. Po zamknięciu narzędzia połącz się ponownie.
+
+Przed rozpoczęciem zapisu GRYFEXPERT i Programator sprawdzają bootloader i drogę do modułu. CHAIN2 zmniejsza liczbę potwierdzeń i lokalnie czyści puste obszary aplikacji. Kontrola modelu i CRC całego obrazu pozostaje aktywna. Starsze bootloadery korzystają z CHAIN1. Instalacja nowego bootloadera jest opcjonalna.
+
 ## GRYFEXPERT 0.5.122 — Ikony w menu Narzędzia
 
 Menu **Narzędzia** i **Plik** korzystają z jednego zestawu ikon. Termometr prowadzi do czujników temperatury, lupa do wyszukiwania sterowników RTI, a gniazdo i bramka do konfiguracji ETH0606T i ETH Mini GATE.

@@ -12,11 +12,17 @@ GRYFEXPERT 0.5.123 — szybsza aktualizacja CHAIN2 i narzędzia serwisowe W menu
 | **2.0.35** | 2026-12-17 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/GRYFSMART-Instalator.zip) | GRYFEXPERT 0.5.110 i GRYF LED 0812 STM v1 — 12 kanałów PWM, 16 reguł i 4 SLOT-y GRYFEXPERT rozpoznaje moduł LED w środku łańcucha, obsługuje nadawanie adresu, dodawanie offline i zapis pozycji w projekcie. W układzie R0808 STM → GRYF LED 0812 STM → R0808 STM można przesyłać polecenia w obie strony i zapisywać konfigurację kolejnych sterowników. LED… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.17-led0812-stm) |
 | **2.0.34** | 2026-12-06 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.09-configuration-mode/GRYFSMART-Instalator.zip) | GRYF BASIC w R0808 STM — cztery niezależne programy R0808 STM firmware 7 oraz GRYFEXPERT 0.5.97: Dokładnie cztery zakładki programowania, maksymalnie 14 000 znaków źródła na program. Kompilator sprawdza również limit 32 704 bajtów kodu wynikowego, stosu i zmiennych. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.06-gryf-basic) |
 
+## GRYFSMART-Instalator 2.0.36
+
+Przed rozpoczęciem zapisu GRYFEXPERT i Programator sprawdzają bootloader i drogę do modułu. CHAIN2 zmniejsza liczbę potwierdzeń i lokalnie czyści puste obszary aplikacji. Kontrola modelu i CRC całego obrazu pozostaje aktywna. Starsze bootloadery korzystają z CHAIN1. Instalacja nowego bootloadera jest opcjonalna.
+
+Zmiana bootloadera wymaga programatora USBasp dla AVR lub ST-LINK dla STM. W AVR po instalacji wgraj ponownie aplikację. Przed serwisem zapisz projekt i kopię konfiguracji. Instalator ostrzega, jeśli nie może odczytać EEPROM. Nie wyłączaj zasilania w trakcie zapisu.
+
 ## GRYF LED 0812 STM
 
-Pierwsza instalacja na PCB LED v1 wymaga **GRYFSMART-Instalatora 2.0.35** oraz ST-LINK/SWD. Wybierz GRYF LED 0812 STM. Plik [LED0812-STM-bootloader.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/LED0812-STM-bootloader.hex) zawiera bootloader v1-stm32-led. R0808 STM ma inny układ wyprowadzeń i osobny bootloader. Przygotuj kopię Flash. Sprawdź sygnały przy resecie bez zasilania sekcji LED.
+Pierwsza instalacja na PCB LED v1 wymaga **GRYFSMART-Instalatora 2.0.36** oraz ST-LINK/SWD. Wybierz GRYF LED 0812 STM. Plik [LED0812-STM-bootloader.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/LED0812-STM-bootloader.hex) zawiera bootloader v1-stm32-led. R0808 STM ma inny układ wyprowadzeń i osobny bootloader. Przygotuj kopię Flash. Sprawdź sygnały przy resecie bez zasilania sekcji LED.
 
-W drugim kroku użyj **GRYFSMART-Programatora 2.0.36** i portu RS‑232 J5, 115200 8N1. Wybierz [LED0812-STM-firmware.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/LED0812-STM-firmware.hex). Aktualizacje przez CHAIN1 zachowują adres i reguły. [Instrukcja oraz ograniczenia płytki v1](../SYSTEM/LED0812-STM.md).
+W drugim kroku użyj **GRYFSMART-Programatora 2.0.37** i portu RS‑232 J5, 115200 8N1. Wybierz [LED0812-STM-firmware.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/LED0812-STM-firmware.hex). Aktualizacje przez CHAIN1 zachowują adres i reguły. [Instrukcja oraz ograniczenia płytki v1](../SYSTEM/LED0812-STM.md).
 
 ## Pierwsza instalacja bootloadera — GRYFSMART-Instalator
 
