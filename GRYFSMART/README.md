@@ -12,6 +12,10 @@ GRYFEXPERT 0.5.121 — Spójne ikony w menu Plik Wszystkie pozycje menu Plik maj
 | **0.5.120** | 2026-12-21 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.120/GRYFEXPERT-0.5.120-win-x64.zip) | GRYFEXPERT 0.5.120 — Termostaty w jednym wierszu W zakładce Termostaty każdy regulator ma osobny wiersz z nazwą, pomieszczeniem, trybem, funkcją, źródłem temperatury, czujnikiem, nastawą, histerezą i pomiarem. Przycisk + w kolumnie Wyjścia dodaje przypisanie pod danym regulatorem. Na węższych ekranach pola układają się w kilku wierszach. Objaśnienia trybów… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.120) |
 | **0.5.119** | 2026-12-20 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/GRYFEXPERT-0.5.119-win-x64.zip) | W Narzędzia → Czujniki temperatury każdy wiersz pokazuje moduł, czujnik, nazwę, temperaturę, stan i czas pomiaru. Przycisk „Odczytaj” dotyczy jednego czujnika. Pod ikoną „i” przy stanie znajdziesz szczegóły zapytania i informacje o obsłudze odczytu. W GRYF LED 0812 STM każdy kanał PWM ma własny wiersz w zakładkach Reguły, Kanały PWM i Online. Oznaczenia PWM… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.20-gryfexpert-0.5.119) |
 
+## GRYFEXPERT 0.5.121 — Spójne ikony w menu Plik
+
+Wszystkie pozycje menu **Plik** mają teraz dopasowane ikony w jasnym i ciemnym motywie. Kliknięcie wiersza **Importuj projekt JSON** otwiera okno wyboru pliku.
+
 ## GRYFEXPERT 0.5.120 — Termostaty w jednym wierszu
 
 W zakładce Termostaty każdy regulator ma osobny wiersz z nazwą, pomieszczeniem, trybem, funkcją, źródłem temperatury, czujnikiem, nastawą, histerezą i pomiarem. Przycisk + w kolumnie Wyjścia dodaje przypisanie pod danym regulatorem. Na węższych ekranach pola układają się w kilku wierszach.
