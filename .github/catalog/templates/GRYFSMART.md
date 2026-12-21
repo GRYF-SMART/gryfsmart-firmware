@@ -1,3 +1,9 @@
+## GRYFEXPERT 0.5.120 — Termostaty w jednym wierszu
+
+W zakładce Termostaty każdy regulator ma osobny wiersz z nazwą, pomieszczeniem, trybem, funkcją, źródłem temperatury, czujnikiem, nastawą, histerezą i pomiarem. Przycisk + w kolumnie Wyjścia dodaje przypisanie pod danym regulatorem. Na węższych ekranach pola układają się w kilku wierszach.
+
+Objaśnienia trybów OFF, ON i AUTO znajdziesz pod ikoną „i”. Do zapisu projektu służy główny przycisk „Zapisz projekt”. Odczyt regulatorów oraz odczyt i zapis nazw w EEPROM pozostają w zakładce Termostaty.
+
 ## GRYFEXPERT 0.5.119 — Czujniki temperatury i kanały PWM w wierszach
 
 W Narzędzia → Czujniki temperatury każdy wiersz pokazuje moduł, czujnik, nazwę, temperaturę, stan i czas pomiaru. Przycisk „Odczytaj” dotyczy jednego czujnika. Pod ikoną „i” przy stanie znajdziesz szczegóły zapytania i informacje o obsłudze odczytu.
