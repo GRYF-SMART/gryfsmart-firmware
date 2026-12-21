@@ -2,6 +2,14 @@
   "products": {
     "GRYFSMART": [
       {
+        "version": "0.5.121",
+        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.121/GRYFEXPERT-0.5.121-win-x64.zip",
+        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.121",
+        "date": "2026-12-21",
+        "notes": "GRYFEXPERT 0.5.121 — Spójne ikony w menu Plik\n\nWszystkie pozycje menu Plik mają ikony w jednym stylu. Nowy projekt oznacza kartka z plusem, Otwórz projekt – folder, Aktualizację firmware – układ ze strzałką, a Zamknij aplikację – symbol zasilania.\n\nKliknięcie wiersza „Importuj projekt JSON” otwiera okno wyboru pliku. Menu działa w jasnym i ciemnym motywie.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI 2.33 i narzędzia serwisowe pozostają bez zmian.\n",
+        "digest": "sha256:1414b0af6ed1854ea1d3aa29b9c9c475b289b9b0f0c76a0b3d9377611abb17e2"
+      },
+      {
         "version": "0.5.120",
         "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.120/GRYFEXPERT-0.5.120-win-x64.zip",
         "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.120",
@@ -16,14 +24,6 @@
         "date": "2026-12-20",
         "notes": "## GRYFEXPERT 0.5.119 — Czujniki temperatury i kanały PWM w wierszach\n\nW Narzędzia → Czujniki temperatury każdy wiersz pokazuje moduł, czujnik, nazwę, temperaturę, stan i czas pomiaru. Przycisk „Odczytaj” dotyczy jednego czujnika. Pod ikoną „i” przy stanie znajdziesz szczegóły zapytania i informacje o obsłudze odczytu.\n\nW GRYF LED 0812 STM każdy kanał PWM ma własny wiersz w zakładkach Reguły, Kanały PWM i Online. Oznaczenia PWM 1–12, sekcja i numer CH ułatwiają identyfikację. W regułach ustawiasz akcję, poziom i rampę. W Online przycisk „Wykonaj” steruje od razu wybranym kanałem.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI i narzędzia serwisowe pozostają bez zmian.\n",
         "digest": "sha256:e1d58ce901318aaf674324da844d7adff8aa9f012cd2f88b1560a6c7141f376c"
-      },
-      {
-        "version": "0.5.118",
-        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.20-led-slots-0.5.118/GRYFEXPERT-0.5.118-win-x64.zip",
-        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.20-led-slots-0.5.118",
-        "date": "2026-12-20",
-        "notes": "## GRYFEXPERT 0.5.118 — sterowanie GRYF LED 0812 STM ze SLOT-ów\n\nWybierz w module źródłowym **Reguły → Inne moduły**, a następnie docelowy **GRYF LED 0812 STM**. Możesz wybrać ten sam LED w kilku SLOT-ach jednej reguły. Sterowniki zachowują 16 reguł i cztery SLOT-y w każdej. Po zapisaniu konfiguracji do sterownika reguła działa bez komputera.\n\n- **R0808 STM 10 i LED 0812 STM 2** obsługują pojedynczy PWM, RGBW na kanałach 1–4 i CCT na jednej z sześciu par. Każda grupa zajmuje jeden SLOT.\n- **R0808 AVR 42, R0806T 44 i ETH0606T 43** sterują dowolnym kanałem PWM 1–12. Wybierz włączenie ostatniego poziomu, wyłączenie, przełączenie, ustawienie jasności lub przełączenie do zadanej wartości. Rampa wynosi 0–5 s z krokiem 0,1 s.\n- **S0804 43, S0804 OLD 1284 43, S0804 OLD 4, R0806T OLD 13 i ETH Mini GATE 6** przekazują polecenia LED i odpowiedzi. Wszystkie 10 modeli przeszło symulowane testy komunikacji.\n- Zachowano motywy i układ kanałów z wydania 0.5.117. GRYFEXPERT sprawdza wersję firmware nadawcy przed zapisem. Projekt można przygotować offline.\n\n### Przykład\n\nW regule modułu R0808 STM wybierz krótkie naciśnięcie na WE3. W pierwszym slocie ustaw RGBW na LED ID 4. W drugim wybierz ten sam LED, CCT na PWM 5–6, jasność 80% i udział ciepłej bieli 25%. Kanały 5 i 6 otrzymają odpowiednio 60% i 20%. W pozostałych slotach możesz ustawić PWM 9 i PWM 12.\n\n### Aktualizacja\n\nZapisz projekt i zaktualizuj aplikacje sterowników w całej linii przed włączeniem nowych reguł. Sprawdź model oraz ID każdego urządzenia. Dla ETH Mini GATE użyj GRYFSMART-Programatora. Bootloadery, Programator 2.0.36, Instalator 2.0.35 i RTI 2.32 pozostają bez zmian. Testy wykonano programowo, bez programowania fizycznych sterowników.\n",
-        "digest": "sha256:92fb8591d2066db040e028e75857da338c3457926b2f3ef2965320ee1835f0f1"
       }
     ],
     "AKTUALIZATOR": [
@@ -134,74 +134,74 @@
   "firmware": {
     "ETH Mini": {
       "version": "6",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.120/ETH-Mini-GATE-firmware-v6.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.120",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.121/ETH-Mini-GATE-firmware-v6.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.121",
       "date": "2026-12-21",
-      "notes": "GRYFEXPERT 0.5.120 — Termostaty w jednym wierszu\n\nW zakładce Termostaty każdy regulator ma osobny wiersz z nazwą, pomieszczeniem, trybem, funkcją, źródłem temperatury, czujnikiem, nastawą, histerezą i pomiarem. Przycisk + w kolumnie Wyjścia dodaje przypisanie pod danym regulatorem. Na węższych ekranach pola układają się w kilku wierszach.\n\nObjaśnienia trybów OFF, ON i AUTO znajdziesz pod ikoną „i”. Do zapisu projektu służy główny przycisk „Zapisz projekt”. Odczyt regulatorów oraz odczyt i zapis nazw w EEPROM pozostają w zakładce Termostaty.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI 2.33 i narzędzia serwisowe pozostają bez zmian.\n",
+      "notes": "GRYFEXPERT 0.5.121 — Spójne ikony w menu Plik\n\nWszystkie pozycje menu Plik mają ikony w jednym stylu. Nowy projekt oznacza kartka z plusem, Otwórz projekt – folder, Aktualizację firmware – układ ze strzałką, a Zamknij aplikację – symbol zasilania.\n\nKliknięcie wiersza „Importuj projekt JSON” otwiera okno wyboru pliku. Menu działa w jasnym i ciemnym motywie.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI 2.33 i narzędzia serwisowe pozostają bez zmian.\n",
       "digest": "sha256:bb87581d8119c9320b065e6f7d57a02fe6f29b798dcb9f0ba46108acdc5399cd"
     },
     "ETH0606T": {
       "version": "43",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.120/ETH0606T-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.120",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.121/ETH0606T-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.121",
       "date": "2026-12-21",
-      "notes": "GRYFEXPERT 0.5.120 — Termostaty w jednym wierszu\n\nW zakładce Termostaty każdy regulator ma osobny wiersz z nazwą, pomieszczeniem, trybem, funkcją, źródłem temperatury, czujnikiem, nastawą, histerezą i pomiarem. Przycisk + w kolumnie Wyjścia dodaje przypisanie pod danym regulatorem. Na węższych ekranach pola układają się w kilku wierszach.\n\nObjaśnienia trybów OFF, ON i AUTO znajdziesz pod ikoną „i”. Do zapisu projektu służy główny przycisk „Zapisz projekt”. Odczyt regulatorów oraz odczyt i zapis nazw w EEPROM pozostają w zakładce Termostaty.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI 2.33 i narzędzia serwisowe pozostają bez zmian.\n",
+      "notes": "GRYFEXPERT 0.5.121 — Spójne ikony w menu Plik\n\nWszystkie pozycje menu Plik mają ikony w jednym stylu. Nowy projekt oznacza kartka z plusem, Otwórz projekt – folder, Aktualizację firmware – układ ze strzałką, a Zamknij aplikację – symbol zasilania.\n\nKliknięcie wiersza „Importuj projekt JSON” otwiera okno wyboru pliku. Menu działa w jasnym i ciemnym motywie.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI 2.33 i narzędzia serwisowe pozostają bez zmian.\n",
       "digest": "sha256:4c37c516a6b01dfaede38569e035a275fdc3e3903f046843dedc4db0a01d7969"
     },
     "R0808": {
       "version": "42",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.120/R0808-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.120",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.121/R0808-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.121",
       "date": "2026-12-21",
-      "notes": "GRYFEXPERT 0.5.120 — Termostaty w jednym wierszu\n\nW zakładce Termostaty każdy regulator ma osobny wiersz z nazwą, pomieszczeniem, trybem, funkcją, źródłem temperatury, czujnikiem, nastawą, histerezą i pomiarem. Przycisk + w kolumnie Wyjścia dodaje przypisanie pod danym regulatorem. Na węższych ekranach pola układają się w kilku wierszach.\n\nObjaśnienia trybów OFF, ON i AUTO znajdziesz pod ikoną „i”. Do zapisu projektu służy główny przycisk „Zapisz projekt”. Odczyt regulatorów oraz odczyt i zapis nazw w EEPROM pozostają w zakładce Termostaty.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI 2.33 i narzędzia serwisowe pozostają bez zmian.\n",
+      "notes": "GRYFEXPERT 0.5.121 — Spójne ikony w menu Plik\n\nWszystkie pozycje menu Plik mają ikony w jednym stylu. Nowy projekt oznacza kartka z plusem, Otwórz projekt – folder, Aktualizację firmware – układ ze strzałką, a Zamknij aplikację – symbol zasilania.\n\nKliknięcie wiersza „Importuj projekt JSON” otwiera okno wyboru pliku. Menu działa w jasnym i ciemnym motywie.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI 2.33 i narzędzia serwisowe pozostają bez zmian.\n",
       "digest": "sha256:590de4af2cc0ed2228ebaa49ec694d285d2e08a0e9d90e58c571997c3340f5d3"
     },
     "R0806T": {
       "version": "44",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.120/R0806T-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.120",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.121/R0806T-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.121",
       "date": "2026-12-21",
-      "notes": "GRYFEXPERT 0.5.120 — Termostaty w jednym wierszu\n\nW zakładce Termostaty każdy regulator ma osobny wiersz z nazwą, pomieszczeniem, trybem, funkcją, źródłem temperatury, czujnikiem, nastawą, histerezą i pomiarem. Przycisk + w kolumnie Wyjścia dodaje przypisanie pod danym regulatorem. Na węższych ekranach pola układają się w kilku wierszach.\n\nObjaśnienia trybów OFF, ON i AUTO znajdziesz pod ikoną „i”. Do zapisu projektu służy główny przycisk „Zapisz projekt”. Odczyt regulatorów oraz odczyt i zapis nazw w EEPROM pozostają w zakładce Termostaty.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI 2.33 i narzędzia serwisowe pozostają bez zmian.\n",
+      "notes": "GRYFEXPERT 0.5.121 — Spójne ikony w menu Plik\n\nWszystkie pozycje menu Plik mają ikony w jednym stylu. Nowy projekt oznacza kartka z plusem, Otwórz projekt – folder, Aktualizację firmware – układ ze strzałką, a Zamknij aplikację – symbol zasilania.\n\nKliknięcie wiersza „Importuj projekt JSON” otwiera okno wyboru pliku. Menu działa w jasnym i ciemnym motywie.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI 2.33 i narzędzia serwisowe pozostają bez zmian.\n",
       "digest": "sha256:922700f3ef9549b4b83b7da6ad2c8059283c6b2031cc07b54a616e1010e53230"
     },
     "S0804": {
       "version": "43",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.120/S0804-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.120",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.121/S0804-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.121",
       "date": "2026-12-21",
-      "notes": "GRYFEXPERT 0.5.120 — Termostaty w jednym wierszu\n\nW zakładce Termostaty każdy regulator ma osobny wiersz z nazwą, pomieszczeniem, trybem, funkcją, źródłem temperatury, czujnikiem, nastawą, histerezą i pomiarem. Przycisk + w kolumnie Wyjścia dodaje przypisanie pod danym regulatorem. Na węższych ekranach pola układają się w kilku wierszach.\n\nObjaśnienia trybów OFF, ON i AUTO znajdziesz pod ikoną „i”. Do zapisu projektu służy główny przycisk „Zapisz projekt”. Odczyt regulatorów oraz odczyt i zapis nazw w EEPROM pozostają w zakładce Termostaty.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI 2.33 i narzędzia serwisowe pozostają bez zmian.\n",
+      "notes": "GRYFEXPERT 0.5.121 — Spójne ikony w menu Plik\n\nWszystkie pozycje menu Plik mają ikony w jednym stylu. Nowy projekt oznacza kartka z plusem, Otwórz projekt – folder, Aktualizację firmware – układ ze strzałką, a Zamknij aplikację – symbol zasilania.\n\nKliknięcie wiersza „Importuj projekt JSON” otwiera okno wyboru pliku. Menu działa w jasnym i ciemnym motywie.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI 2.33 i narzędzia serwisowe pozostają bez zmian.\n",
       "digest": "sha256:a3bdc5b35f0f0df7ac681efdcd7274c02d2d414ddb81451e20eea192a5f7de7e"
     },
     "S0804-OLD": {
       "version": "4",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.120/S0804-OLD-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.120",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.121/S0804-OLD-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.121",
       "date": "2026-12-21",
-      "notes": "GRYFEXPERT 0.5.120 — Termostaty w jednym wierszu\n\nW zakładce Termostaty każdy regulator ma osobny wiersz z nazwą, pomieszczeniem, trybem, funkcją, źródłem temperatury, czujnikiem, nastawą, histerezą i pomiarem. Przycisk + w kolumnie Wyjścia dodaje przypisanie pod danym regulatorem. Na węższych ekranach pola układają się w kilku wierszach.\n\nObjaśnienia trybów OFF, ON i AUTO znajdziesz pod ikoną „i”. Do zapisu projektu służy główny przycisk „Zapisz projekt”. Odczyt regulatorów oraz odczyt i zapis nazw w EEPROM pozostają w zakładce Termostaty.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI 2.33 i narzędzia serwisowe pozostają bez zmian.\n",
+      "notes": "GRYFEXPERT 0.5.121 — Spójne ikony w menu Plik\n\nWszystkie pozycje menu Plik mają ikony w jednym stylu. Nowy projekt oznacza kartka z plusem, Otwórz projekt – folder, Aktualizację firmware – układ ze strzałką, a Zamknij aplikację – symbol zasilania.\n\nKliknięcie wiersza „Importuj projekt JSON” otwiera okno wyboru pliku. Menu działa w jasnym i ciemnym motywie.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI 2.33 i narzędzia serwisowe pozostają bez zmian.\n",
       "digest": "sha256:14ee2b9da2eff5f50ed81d7e1367457f20797f74e13e348f334e893f6d1035d1"
     },
     "R0808-STM": {
       "version": "10",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.120/R0808-STM-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.120",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.121/R0808-STM-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.121",
       "date": "2026-12-21",
-      "notes": "GRYFEXPERT 0.5.120 — Termostaty w jednym wierszu\n\nW zakładce Termostaty każdy regulator ma osobny wiersz z nazwą, pomieszczeniem, trybem, funkcją, źródłem temperatury, czujnikiem, nastawą, histerezą i pomiarem. Przycisk + w kolumnie Wyjścia dodaje przypisanie pod danym regulatorem. Na węższych ekranach pola układają się w kilku wierszach.\n\nObjaśnienia trybów OFF, ON i AUTO znajdziesz pod ikoną „i”. Do zapisu projektu służy główny przycisk „Zapisz projekt”. Odczyt regulatorów oraz odczyt i zapis nazw w EEPROM pozostają w zakładce Termostaty.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI 2.33 i narzędzia serwisowe pozostają bez zmian.\n",
+      "notes": "GRYFEXPERT 0.5.121 — Spójne ikony w menu Plik\n\nWszystkie pozycje menu Plik mają ikony w jednym stylu. Nowy projekt oznacza kartka z plusem, Otwórz projekt – folder, Aktualizację firmware – układ ze strzałką, a Zamknij aplikację – symbol zasilania.\n\nKliknięcie wiersza „Importuj projekt JSON” otwiera okno wyboru pliku. Menu działa w jasnym i ciemnym motywie.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI 2.33 i narzędzia serwisowe pozostają bez zmian.\n",
       "digest": "sha256:5661def9079e0b1c23fb5bd1359f4676ef4a95c3adb22c4d2a41cfd6fc2dd90a"
     },
     "S0804-OLD-1284": {
       "version": "43",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.120/S0804-OLD-1284-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.120",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.121/S0804-OLD-1284-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.121",
       "date": "2026-12-21",
-      "notes": "GRYFEXPERT 0.5.120 — Termostaty w jednym wierszu\n\nW zakładce Termostaty każdy regulator ma osobny wiersz z nazwą, pomieszczeniem, trybem, funkcją, źródłem temperatury, czujnikiem, nastawą, histerezą i pomiarem. Przycisk + w kolumnie Wyjścia dodaje przypisanie pod danym regulatorem. Na węższych ekranach pola układają się w kilku wierszach.\n\nObjaśnienia trybów OFF, ON i AUTO znajdziesz pod ikoną „i”. Do zapisu projektu służy główny przycisk „Zapisz projekt”. Odczyt regulatorów oraz odczyt i zapis nazw w EEPROM pozostają w zakładce Termostaty.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI 2.33 i narzędzia serwisowe pozostają bez zmian.\n",
+      "notes": "GRYFEXPERT 0.5.121 — Spójne ikony w menu Plik\n\nWszystkie pozycje menu Plik mają ikony w jednym stylu. Nowy projekt oznacza kartka z plusem, Otwórz projekt – folder, Aktualizację firmware – układ ze strzałką, a Zamknij aplikację – symbol zasilania.\n\nKliknięcie wiersza „Importuj projekt JSON” otwiera okno wyboru pliku. Menu działa w jasnym i ciemnym motywie.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI 2.33 i narzędzia serwisowe pozostają bez zmian.\n",
       "digest": "sha256:91270db7c856cc8d3843e4d3622e682e4506c9f14bd46deabee88d8150d65308"
     },
     "LED0812-STM": {
       "version": "2",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.120/LED0812-STM-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.120",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.121/LED0812-STM-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.121",
       "date": "2026-12-21",
-      "notes": "GRYFEXPERT 0.5.120 — Termostaty w jednym wierszu\n\nW zakładce Termostaty każdy regulator ma osobny wiersz z nazwą, pomieszczeniem, trybem, funkcją, źródłem temperatury, czujnikiem, nastawą, histerezą i pomiarem. Przycisk + w kolumnie Wyjścia dodaje przypisanie pod danym regulatorem. Na węższych ekranach pola układają się w kilku wierszach.\n\nObjaśnienia trybów OFF, ON i AUTO znajdziesz pod ikoną „i”. Do zapisu projektu służy główny przycisk „Zapisz projekt”. Odczyt regulatorów oraz odczyt i zapis nazw w EEPROM pozostają w zakładce Termostaty.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI 2.33 i narzędzia serwisowe pozostają bez zmian.\n",
+      "notes": "GRYFEXPERT 0.5.121 — Spójne ikony w menu Plik\n\nWszystkie pozycje menu Plik mają ikony w jednym stylu. Nowy projekt oznacza kartka z plusem, Otwórz projekt – folder, Aktualizację firmware – układ ze strzałką, a Zamknij aplikację – symbol zasilania.\n\nKliknięcie wiersza „Importuj projekt JSON” otwiera okno wyboru pliku. Menu działa w jasnym i ciemnym motywie.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI 2.33 i narzędzia serwisowe pozostają bez zmian.\n",
       "digest": "sha256:92c403d9bf88bb5292bcd2d70f0257fc99be9b4b37a53d7d1da795fa309d44c8"
     }
   }
