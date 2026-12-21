@@ -1,3 +1,7 @@
+## GRYFEXPERT 0.5.121 — Spójne ikony w menu Plik
+
+Wszystkie pozycje menu **Plik** mają teraz dopasowane ikony w jasnym i ciemnym motywie. Kliknięcie wiersza **Importuj projekt JSON** otwiera okno wyboru pliku.
+
 ## GRYFEXPERT 0.5.120 — Termostaty w jednym wierszu
 
 W zakładce Termostaty każdy regulator ma osobny wiersz z nazwą, pomieszczeniem, trybem, funkcją, źródłem temperatury, czujnikiem, nastawą, histerezą i pomiarem. Przycisk + w kolumnie Wyjścia dodaje przypisanie pod danym regulatorem. Na węższych ekranach pola układają się w kilku wierszach.
