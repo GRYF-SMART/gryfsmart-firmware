@@ -12,9 +12,17 @@ GRYF Driver 2.33 przywraca podświetlenie przycisków powiązanych ze stanami wy
 | **2.32** | 2026-12-17 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.18-rti-2.32/GRYF.rtidriver) | GRYF Driver 2.32 dodaje obsługę GRYF LED 0812 STM z firmware 1. Dla każdego ID od 1 do 35 można nazwać i sterować 12 kanałami PWM oraz odczytać 8 wejść. Dostępne są włączanie, wyłączanie, przełączanie, przywracanie ostatniej jasności, ustawianie poziomu 0–100% i przejścia 0–5 s co 0,1 s. RGBW działa na kanałach 1–4, a CCT na sześciu parach zimnej i ciepłej… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.18-rti-2.32) |
 | **2.31** | 2026-12-03 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.03-rti-2.31/GRYF.rtidriver) | Aktualizacja Flash R0806T-OLD przez RTI oraz nowy transport RTI w samodzielnym GRYFSMART-Programatorze. GRYF Driver 2.31: jawne potwierdzenie obsługi R0806T-OLD, 240 stron aplikacji (0x0000–0xEFFF), ochrona bootloadera od 0xF000. Trwała blokada celu, CRC obrazu, potwierdzenie aplikacji i ponowne rozpoznanie modułu przed zakończeniem sesji. Zachowane GUID i… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.03-rti-2.31) |
 
+## Podświetlenie przycisków i stany wyjść w wersji 2.33
+
+Dla każdego adresu **ID 1–35** driver udostępnia po sześć stanów przekaźników w modułach **R0806T, R0806T-OLD i ETH0606T** oraz po osiem w **R0808 i R0808-STM**. Wersja 2.33 uzupełnia brakujące stany i nazwy wyjść 7 i 8. Zachowuje dotychczasowe identyfikatory i makra. Moduły nie wymagają zmiany firmware.
+
+1. W Integration Designer wybierz istniejący **GRYF Driver → Driver Utilities → Update Driver** i wskaż plik `GRYF.rtidriver`. W **Driver Properties** sprawdź liczbę i typy modułów.
+2. Zaznacz przycisk. W **Tag Editor → Variable → Global → Reversed** wybierz stan wyjścia sterowanego przez makro. Dla modułu ID 5 i wyjścia 2 będzie to **ID 5 → Stan Wy 2** (`O2_ID5`). Sprawdź szczególnie przyciski, przy których wcześniej brakowało zmiennej.
+3. Ustaw różne grafiki lub kolory **Normal** i **Active**. Po wgraniu projektu do procesora i odświeżeniu panelu sprawdź, czy podświetlenie zmienia się także po przełączeniu wyjścia przyciskiem ściennym.
+
 ## GRYF LED 0812 STM
 
-Od wersji **2.32** driver obsługuje moduł **LED0812-STM** z firmware **1**. Każdy moduł ma 12 niezależnych kanałów PWM i 8 wejść. Obsługiwane są połączenia RS-232 i TCP przez bramkę.
+Od wersji **2.32** driver obsługuje moduł **LED0812-STM** z firmware od wersji **1**. Każdy moduł ma 12 niezależnych kanałów PWM i 8 wejść. Obsługiwane są połączenia RS-232 i TCP przez bramkę.
 
 1. W Integration Designer otwórz istniejący **GRYF Driver → Driver Utilities → Update Driver** i wskaż plik `GRYF.rtidriver`. Zachowaj istniejącą instancję, aby pozostały przypisania przycisków i zmiennych.
 2. W **Driver Properties** ustaw liczbę modułów. Dla właściwego ID z zakresu 1–35 wybierz **Typ modułu → GRYF LED 0812 STM**. Wpisz nazwę modułu, kanałów PWM i wejść. Nazwy kanałów zapisują się w projekcie RTI. W GRYFEXPERT 0.5.110 uzupełnij je w RTI ręcznie po imporcie.
@@ -162,7 +170,7 @@ Regulator działa w procesorze RTI. Zachowano dotychczasową regulację ON/OFF b
 
 Aktualizacja zachowuje identyfikatory funkcji i zmiennych oraz działanie zapisanych akcji ±1/±2 °C i ECO. Po **Driver Utilities → Update Driver** sprawdź wcześniejsze wartości ECO — pole przyjmuje teraz również część dziesiętną — oraz ustaw COMFORT i NOC. Następnie zapisz projekt i prześlij go do procesora RTI.
 
-## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.91 / GRYF Driver 2.32
+## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.91 / GRYF Driver 2.33
 
 Użyj istniejącego ekranu **Aktualizacja firmware**. Połączenie jest zapisane w projekcie; odczyt wersji, pobranie najnowszego HEX, kontrola SHA-256, zapis i weryfikacja mają ten sam przebieg dla obsługiwanych połączeń COM, Ethernet ETH i bramki RTI.
 
@@ -204,17 +212,17 @@ Dla **OTWIERAJ PRZEZ** i **ZAMYKAJ PRZEZ** wpisz czas w sekundach co **0,1 s**, 
 
 W funkcji **Steruj roletą (czas / procent)** wspólne pole wartości przyjmuje tekst. Wpis `10` nadal oznacza 10 sekund. Po aktualizacji istniejącego projektu sprawdź wartości parametrów zapisanych makr.
 
-## Konfiguracja przez GRYFEXPERT — driver RTI 2.32 / GRYFEXPERT 0.5.89 lub nowszy
+## Konfiguracja przez GRYFEXPERT — driver RTI 2.33 / GRYFEXPERT 0.5.89 lub nowszy
 
 <!-- RTI-METADATA:BEGIN -->
-**GRYF Driver v2.32** · Copyright: 18/12/2026 GRYF
+**GRYF Driver v2.33** · Copyright: 21/12/2026 GRYF
 <!-- RTI-METADATA:END -->
 
 Połączenie: **GRYFEXPERT → adres IP procesora RTI + port TCP → RS232 → port 0 pierwszego modułu GRYF**. Odpowiedzi wracają tą samą drogą. Moduł ETH nie jest wymagany. RTI działa jako serwer ze stałym adresem IP; GRYFEXPERT inicjuje połączenie jako klient.
 
 ### Ustawienia drivera RTI
 
-W Integration Designer zaktualizuj driver do **2.32**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
+W Integration Designer zaktualizuj driver do **2.33**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
 
 - włącz konfigurację przez GRYFEXPERT;
 - ustaw **Port TCP konfiguracji GRYFEXPERT**: domyślnie **4211**, z możliwością zmiany na wolny port w zakresie 1024–65535;
@@ -236,7 +244,7 @@ Zmienne **Status bramki** oraz **Tryb programisty: GRYFEXPERT połączony** moż
 
 **Zmiana względem 0.5.51 / 2.13:** kierunek zestawiania połączenia został odwrócony na GRYFEXPERT → RTI. Zaktualizuj obie strony. Stary klucz i numer portu można zachować, ale w projekcie GRYFEXPERT trzeba podać adres RTI i ponownie potwierdzić przypisanie modułów do połączenia. Testy obejmują symulację RTI i rzeczywiste połączenia TCP na komputerze; test instalacyjny na fizycznym RTI pozostaje do wykonania.
 
-## Akcje rolet S0804 — RTI 2.32
+## Akcje rolet S0804 — RTI 2.33
 
 Driver RTI oferuje dziewięć wspólnych akcji: OTWÓRZ, STOP, ZAMKNIJ, ZAMKNIJ-STOP, OTWÓRZ-STOP, STEP (OTWÓRZ → STOP → ZAMKNIJ → STOP), OTWIERAJ PRZEZ, ZAMYKAJ PRZEZ oraz USTAW POZYCJĘ %. Czas obu akcji czasowych podaje się w sekundach co 0,1 s (0,1–655,3 s). Pełny przejazd i STEP zatrzymują się po czasie ustawionym w S0804; STOP i ponowne wywołanie kierunku podczas ruchu zatrzymują napęd. Kod 6 jest zachowany jako zgodny alias STEP.
 
