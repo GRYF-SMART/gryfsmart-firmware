@@ -1,6 +1,8 @@
-# Zgodność GRYF Driver 2.32
+# Zgodność GRYF Driver 2.33
 
-**GRYF LED 0812 STM** ma typ RTI 11. Wymaga firmware 1 i identyfikuje się jako `LED0812-STM`. Driver zachowuje dotychczasowy GUID, typy 1–10 oraz identyfikatory wcześniejszych funkcji, zmiennych i zdarzeń. Dodaje 12 kanałów PWM i stany 8 wejść dla każdego skonfigurowanego modułu LED. W GRYFEXPERT 0.5.110 eksport nazw do RTI nie obejmuje jeszcze kanałów LED. Ich nazwy ustaw w Driver Properties.
+Stany wyjść przekaźnikowych są dostępne dla ID 1–35. R0806T, R0806T-OLD i ETH0606T udostępniają 6 stanów, a R0808 i R0808-STM udostępniają 8. Poprawiono nazwy wyjść 7 i 8 oraz ich powiązania. W Tag Editor przypisz stan wyjścia do pola Reversed. Zachowano GUID, identyfikatory i polecenia. Aktualizacja nie wymaga zmiany firmware modułów.
+
+**GRYF LED 0812 STM** ma typ RTI 11. Wymaga firmware w wersji 1 lub nowszej i identyfikuje się jako `LED0812-STM`. Driver zachowuje dotychczasowy GUID, typy 1–10 oraz identyfikatory wcześniejszych funkcji, zmiennych i zdarzeń. Dodaje 12 kanałów PWM i stany 8 wejść dla każdego skonfigurowanego modułu LED. W GRYFEXPERT 0.5.110 eksport nazw do RTI nie obejmuje jeszcze kanałów LED. Ich nazwy ustaw w Driver Properties.
 
 Po rozpoznaniu modelu przez Find funkcja `Komenda protokołu` przyjmuje dla LED polecenia `Find`, `GetInputs`, `GetPWM`, `PWM` i `PWMGroup`. Podaj parametry bez identyfikatora modułu i sumy kontrolnej. Dla ID 2 polecenie `PWM` z parametrami `12,4,65,20` zada 65% na kanale 12 z przejściem 2 s. W poleceniach protokołu czas podaje się w dziesiątych częściach sekundy, a w standardowych akcjach panelu w sekundach. Odpowiedź `PWM=2,12,65,65,65,0,2000` zawiera ID, kanał, poziom bieżący, docelowy i zapamiętany, stan rampy i częstotliwość w Hz. Starszy format R0806T pozostaje bez zmian.
 

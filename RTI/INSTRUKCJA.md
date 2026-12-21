@@ -1,6 +1,14 @@
+## Podświetlenie przycisków i stany wyjść w wersji 2.33
+
+Dla każdego adresu **ID 1–35** driver udostępnia po sześć stanów przekaźników w modułach **R0806T, R0806T-OLD i ETH0606T** oraz po osiem w **R0808 i R0808-STM**. Wersja 2.33 uzupełnia brakujące stany i nazwy wyjść 7 i 8. Zachowuje dotychczasowe identyfikatory i makra. Moduły nie wymagają zmiany firmware.
+
+1. W Integration Designer wybierz istniejący **GRYF Driver → Driver Utilities → Update Driver** i wskaż plik `GRYF.rtidriver`. W **Driver Properties** sprawdź liczbę i typy modułów.
+2. Zaznacz przycisk. W **Tag Editor → Variable → Global → Reversed** wybierz stan wyjścia sterowanego przez makro. Dla modułu ID 5 i wyjścia 2 będzie to **ID 5 → Stan Wy 2** (`O2_ID5`). Sprawdź szczególnie przyciski, przy których wcześniej brakowało zmiennej.
+3. Ustaw różne grafiki lub kolory **Normal** i **Active**. Po wgraniu projektu do procesora i odświeżeniu panelu sprawdź, czy podświetlenie zmienia się także po przełączeniu wyjścia przyciskiem ściennym.
+
 ## GRYF LED 0812 STM
 
-Od wersji **2.32** driver obsługuje moduł **LED0812-STM** z firmware **1**. Każdy moduł ma 12 niezależnych kanałów PWM i 8 wejść. Obsługiwane są połączenia RS-232 i TCP przez bramkę.
+Od wersji **2.32** driver obsługuje moduł **LED0812-STM** z firmware od wersji **1**. Każdy moduł ma 12 niezależnych kanałów PWM i 8 wejść. Obsługiwane są połączenia RS-232 i TCP przez bramkę.
 
 1. W Integration Designer otwórz istniejący **GRYF Driver → Driver Utilities → Update Driver** i wskaż plik `GRYF.rtidriver`. Zachowaj istniejącą instancję, aby pozostały przypisania przycisków i zmiennych.
 2. W **Driver Properties** ustaw liczbę modułów. Dla właściwego ID z zakresu 1–35 wybierz **Typ modułu → GRYF LED 0812 STM**. Wpisz nazwę modułu, kanałów PWM i wejść. Nazwy kanałów zapisują się w projekcie RTI. W GRYFEXPERT 0.5.110 uzupełnij je w RTI ręcznie po imporcie.
@@ -148,7 +156,7 @@ Regulator działa w procesorze RTI. Zachowano dotychczasową regulację ON/OFF b
 
 Aktualizacja zachowuje identyfikatory funkcji i zmiennych oraz działanie zapisanych akcji ±1/±2 °C i ECO. Po **Driver Utilities → Update Driver** sprawdź wcześniejsze wartości ECO — pole przyjmuje teraz również część dziesiętną — oraz ustaw COMFORT i NOC. Następnie zapisz projekt i prześlij go do procesora RTI.
 
-## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.91 / GRYF Driver 2.32
+## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.91 / GRYF Driver 2.33
 
 Użyj istniejącego ekranu **Aktualizacja firmware**. Połączenie jest zapisane w projekcie; odczyt wersji, pobranie najnowszego HEX, kontrola SHA-256, zapis i weryfikacja mają ten sam przebieg dla obsługiwanych połączeń COM, Ethernet ETH i bramki RTI.
 
@@ -190,21 +198,21 @@ Dla **OTWIERAJ PRZEZ** i **ZAMYKAJ PRZEZ** wpisz czas w sekundach co **0,1 s**, 
 
 W funkcji **Steruj roletą (czas / procent)** wspólne pole wartości przyjmuje tekst. Wpis `10` nadal oznacza 10 sekund. Po aktualizacji istniejącego projektu sprawdź wartości parametrów zapisanych makr.
 
-## Aktualizacja drivera 2.32
+## Aktualizacja drivera 2.33
 
 <!-- RTI-METADATA:BEGIN -->
-**GRYF Driver v2.32** · Copyright: 18/12/2026 GRYF
+**GRYF Driver v2.33** · Copyright: 21/12/2026 GRYF
 <!-- RTI-METADATA:END -->
 
 Aktualna paczka ma nazwę **GRYF Driver**. Numer wersji w polu Version i nagłówku pomocy oraz data Copyright są synchronizowane przy budowaniu wydania. Zachowano poprawkę importu z wersji 2.17 oraz dotychczasowe funkcje i identyfikatory. W Integration Designer wybierz istniejącą instancję **GRYF → Driver Utilities → Update Driver** i wskaż nowy `GRYF.rtidriver`. Nie usuwaj istniejącej instancji. Nazwa instancji zapisana wcześniej w projekcie może wymagać osobnej zmiany na **GRYF Driver**.
 
-## Konfiguracja przez GRYFEXPERT — driver RTI 2.32 / GRYFEXPERT 0.5.89
+## Konfiguracja przez GRYFEXPERT — driver RTI 2.33 / GRYFEXPERT 0.5.89
 
 Połączenie: **GRYFEXPERT → adres IP procesora RTI + port TCP → RS232 → port 0 pierwszego modułu GRYF**. Odpowiedzi wracają tą samą drogą. Moduł ETH nie jest wymagany. RTI działa jako serwer ze stałym adresem IP; GRYFEXPERT inicjuje połączenie jako klient.
 
 ### Ustawienia drivera RTI
 
-W Integration Designer zaktualizuj driver do **2.32**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
+W Integration Designer zaktualizuj driver do **2.33**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
 
 - włącz konfigurację przez GRYFEXPERT;
 - ustaw **Port TCP konfiguracji GRYFEXPERT**: domyślnie **4211**, z możliwością zmiany na wolny port w zakresie 1024–65535;
@@ -298,7 +306,7 @@ Dopasowanie odbywa się według ID i typu modułu oraz numeru kanału. Ustawieni
 Aktualna wersja i SHA-256 paczki: [manifest drivera](https://github.com/GRYF-SMART/gryfsmart-firmware/blob/main/RTI/manifest.json).
 
 
-## Akcje rolet S0804 w RTI 2.32
+## Akcje rolet S0804 w RTI 2.33
 
 **Steruj roletą**: OTWÓRZ (1), STOP (3), ZAMKNIJ (2), ZAMKNIJ-STOP (9), OTWÓRZ-STOP (4), STEP (5). **Steruj roletą (czas / procent)**: OTWIERAJ PRZEZ (8), ZAMYKAJ PRZEZ (10), USTAW POZYCJĘ % (7). Liczby w nawiasach są kodami protokołu. Kod 6 pozostaje zgodnym aliasem STEP w starszych wywołaniach, ale nie występuje na liście wyboru.
 
