@@ -3,11 +3,11 @@
     "GRYFSMART": [
       {
         "version": "0.5.119",
-        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.20-gryfexpert-0.5.119/GRYFEXPERT-0.5.119-win-x64.zip",
+        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/GRYFEXPERT-0.5.119-win-x64.zip",
         "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.20-gryfexpert-0.5.119",
         "date": "2026-12-20",
         "notes": "## GRYFEXPERT 0.5.119 — Czujniki temperatury i kanały PWM w wierszach\n\nW Narzędzia → Czujniki temperatury każdy wiersz pokazuje moduł, czujnik, nazwę, temperaturę, stan i czas pomiaru. Przycisk „Odczytaj” dotyczy jednego czujnika. Pod ikoną „i” przy stanie znajdziesz szczegóły zapytania i informacje o obsłudze odczytu.\n\nW GRYF LED 0812 STM każdy kanał PWM ma własny wiersz w zakładkach Reguły, Kanały PWM i Online. Oznaczenia PWM 1–12, sekcja i numer CH ułatwiają identyfikację. W regułach ustawiasz akcję, poziom i rampę. W Online przycisk „Wykonaj” steruje od razu wybranym kanałem.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI i narzędzia serwisowe pozostają bez zmian.\n",
-        "digest": "sha256:abfb91495d69fe70c5eb5d771dc846363af8daf77b852c2de3bcd613e9c1c8d4"
+        "digest": "sha256:e1d58ce901318aaf674324da844d7adff8aa9f012cd2f88b1560a6c7141f376c"
       },
       {
         "version": "0.5.118",
@@ -55,11 +55,11 @@
     "BOOTLOADER": [
       {
         "version": "2.0.35",
-        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.20-led-slots-0.5.118/GRYFSMART-Instalator.zip",
+        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/GRYFSMART-Instalator.zip",
         "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.17-led0812-stm",
         "date": "2026-12-17",
         "notes": "GRYFEXPERT 0.5.110 i GRYF LED 0812 STM v1 — 12 kanałów PWM, 16 reguł i 4 SLOT-y\n\n- GRYFEXPERT rozpoznaje moduł LED w środku łańcucha, obsługuje nadawanie adresu, dodawanie offline i zapis pozycji w projekcie.\n- W układzie R0808 STM → GRYF LED 0812 STM → R0808 STM można przesyłać polecenia w obie strony i zapisywać konfigurację kolejnych sterowników. LED uczestniczy w chronionej sesji konfiguracji i przekazuje ramki CHAIN1.\n- 8 wejść z PS, PL i oboma zboczami. Każda z 16 reguł ma 12 niezależnych akcji PWM i 4 zdalne SLOT-y, w tym sterowanie kanałem drugiego modułu LED. Obsługa panelu J14 pozostaje wyłączona.\n- W zakładce Online możesz sterować każdym kanałem PWM osobno. Poziomy 0–100%, pamięć poziomu i przełączanie jak w R0806T. Rampy do 5 s z krokiem 0,1 s. Po restarcie wyjścia są wyłączone.\n- Paleta RGBW na PWM 1–4 i mieszanie bieli CCT na każdej z sześciu par, z jasnością i wspólną rampą. Zapis poziomów do reguły i wspólne sterowanie w Online.\n- Osobny bootloader LED v1-stm32-led. Pierwsza instalacja przez ST-LINK/SWD w GRYFSMART-Instalatorze 2.0.35. Następnie wgraj LED0812-STM-firmware.hex przez RS‑232 J5 w GRYFSMART-Programatorze 2.0.36. Aktualizacje CHAIN1 zachowują reguły i ID. Wsadów R0808 STM oraz LED nie wolno zamieniać.\n- GRYFEXPERT odczytuje wersję aplikacji w zakładce Informacje. Sprawdza i pobiera właściwy HEX z GitHuba, a aktualizację można wykonać przez COM albo bramkę ETH.\n- Testy wykonano w emulatorze ARM. Próbę komunikacji wykonaj z odłączonym zasilaniem J11–J13. Przed podłączeniem obciążenia sprawdź sygnały sterujące przy włączaniu i resecie, szczególnie PB3 i PB4. Próg komparatorów z wartości na schemacie to ok. 22,7 A. Nie zapewnia limitu 12 A na sekcję. Zweryfikuj zabezpieczenie prądowe przed próbą obciążeniową.\n- Zachowano pozostałe wsady i RTI.\n",
-        "digest": "sha256:06ca99e23cab532c8ffbae18ecf7e36119fcc4578ff9b840922ecda96d505a55"
+        "digest": "sha256:39b9b9902c816322caeaa9ee9be691d6b0c5511f6b1e8bc68d7ce8b26fa5d809"
       },
       {
         "version": "2.0.34",
@@ -80,6 +80,14 @@
     ],
     "RTI": [
       {
+        "version": "2.33",
+        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/GRYF.rtidriver",
+        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-rti-2.33",
+        "date": "2026-12-21",
+        "notes": "GRYF Driver 2.33 przywraca podświetlenie przycisków powiązanych ze stanami wyjść przekaźnikowych dla ID 1–35.\nUzupełnia stany dla R0806T-OLD, ETH0606T, R0808 i R0808-STM oraz poprawia nazwy wyjść 7 i 8.\n\nW Integration Designer użyj **Driver Utilities → Update Driver** na istniejącym driverze. Wybierz [GRYF.rtidriver](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/GRYF.rtidriver). Sprawdź zmienną **Reversed** przy przyciskach, dla których wcześniej brakowało stanu. Po aktualizacji projektu wgraj go do procesora i odśwież panel.\n\nPozostają zachowane GUID, identyfikatory, parametry poleceń, komunikacja RS-232 i TCP oraz obsługa LED0812-STM. Aktualizacja dotyczy drivera. Wersje oprogramowania modułów, GRYFEXPERT 0.5.119 i narzędzi pozostają bez zmian.\n\nSprawdzenie obejmuje definicje w skompilowanej paczce oraz symulację komend i odpowiedzi. Testów na fizycznym procesorze nie przeprowadzano.\n",
+        "digest": "sha256:de6ef50ab31895cd05a6ea05190f05491698de85da787a845f9489f837e2d50d"
+      },
+      {
         "version": "2.32",
         "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.18-rti-2.32/GRYF.rtidriver",
         "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.18-rti-2.32",
@@ -94,14 +102,6 @@
         "date": "2026-12-03",
         "notes": "Aktualizacja Flash R0806T-OLD przez RTI oraz nowy transport RTI w samodzielnym GRYFSMART-Programatorze.\n\n- GRYF Driver 2.31: jawne potwierdzenie obsługi R0806T-OLD, 240 stron aplikacji (0x0000–0xEFFF), ochrona bootloadera od 0xF000. Trwała blokada celu, CRC obrazu, potwierdzenie aplikacji i ponowne rozpoznanie modułu przed zakończeniem sesji. Zachowane GUID i wszystkie identyfikatory z wersji 2.21; menu sterowania bez zmian.\n- GRYFEXPERT 0.5.91: aktualizacja R0806T-OLD przez bramkę RTI, wykrycie zbyt starego drivera przed rozpoczęciem zapisu. Wymaga RTI 2.31 i bootloadera v12–v15-old644p. Poprzednie funkcje programu zachowane.\n- GRYFSMART-Programator 2.0.33: Sieć — RS232 / ETH / RTI → Bramka RTI. Edytowalne IP/host, port (domyślnie 4211), identyfikator i maskowany klucz parowania. Aktualizacja pojedynczego modułu z GitHuba lub ręcznego HEX oraz serii od końca linii. Bez przesunięcia numeracji jak przy bramce ETH.\n- Wspierane Flash przez RTI: R0806T, R0808, S0804, S0804-OLD i R0806T-OLD. ETH0606T, R0808-STM i ETH-Mini-GATE pozostają poza tym trybem aktualizacji.\n- Po utracie potwierdzenia zapisu program odczytuje stronę i sprawdza jej zawartość. Zerwanie sesji zachowuje blokadę tego samego celu; po ponownym połączeniu można dokończyć aktualizację. Program nie ponawia w ciemno polecenia startu aplikacji. Błąd zatrzymuje serię.\n\nWymagane czynności: w Integration Designer użyj Update Driver na istniejącej instancji, zapisz i prześlij projekt do procesora RTI. Następnie użyj GRYFEXPERT 0.5.91 lub Programatora 2.0.33. Sama podmiana pliku .rtidriver na dysku nie aktualizuje procesora. Programator i GRYFEXPERT nie mogą równocześnie zajmować bramki RTI.\n\nWalidacja: oficjalny RTI PackageDriver (82277 kontroli warunków), 26078 kontroli zgodności z 2.21, pełne testy GRYFEXPERT i Programatora, pięć modeli w symulatorze RTI/UART, pełne obrazy, zgubione potwierdzenie strony, zerwanie i wznowienie sesji, CRC i granice pamięci. Produkcyjny HEX R0806T-OLD 11 przetestowany z bootloaderami v12/v13/v14/v15 w mieszanej linii oraz w linii S0804 + OLD. To testy programu i symulatora, nie potwierdzenie wykonane na fizycznych modułach.\n\nInstalator pozostaje 2.0.32. Wszystkie firmware i bootloadery są identyczne bajtowo z poprzednim wydaniem. Publiczne paczki nie zawierają prywatnych źródeł. Nie programowano fizycznego RTI ani modułów.\n",
         "digest": "sha256:769f95e495cd8eb1ad4f2cf4b7a37194d879a2d5e2fb955081a9d18c353a9dc7"
-      },
-      {
-        "version": "2.30",
-        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.01-rti-2.30/GRYF.rtidriver",
-        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.01-rti-2.30",
-        "date": "2026-12-01",
-        "notes": "GRYF Driver 2.30 dodaje opcjonalne, samodzielne czujniki temperatury do wizualizacji, bez tworzenia regulatorów i sterowania wyjściami.\n\n- Driver Properties → Czujniki temperatury: liczba 0–35, domyślnie 0. Dla każdej pozycji: aktywacja (domyślnie Nie), nazwa, opis, ID modułu i numer kanału. Lista ID jest stała 1–35; driver waliduje skonfigurowany model i kanał.\n- Variable → Czujniki temperatury / N: nazwa: Temperatura (np. 23,1 °C), Nazwa czujnika, Opis czujnika i bool Pomiar dostępny. Brak odczytu lub nieprawidłowe źródło daje —, a nie fałszywe zero. Bool oznacza poprawny pomiar od startu/synchronizacji, nie ciągły test łączności.\n- Odczyt wszystkich kanałów przy starcie drivera i po sesji GRYFEXPERT. Dalej aktualizacja z raportów zmian T=; bez dodatkowego cyklicznego odpytywania. Ten sam kanał może obsługiwać regulator i niezależny wskaźnik.\n- R0806T/R0808/R0808-STM: kanały 1–2; ETH0606T: 1–5. ReadTemp wymaga odpowiednio firmware 40/38/4/38 lub nowszego. S0804, S0804-OLD, R0806T-OLD i ETH-Mini-GATE nie mają lokalnego pomiaru w obecnym firmware.\n- Zachowano GUID i wszystkie identyfikatory konfiguracji, funkcji, zmiennych i zdarzeń z 2.21. Nowa funkcja domyślnie wyłączona. Wcześniejsza zmiana 2.27 pozostaje: OFF regulatora wyłącza przypisane wyjście.\n\nFlash przez RTI: wspierane R0806T, R0808, S0804 i S0804-OLD ze zgodnym bootloaderem CHAIN1. ETH0606T, R0806T-OLD, R0808-STM i ETH-Mini-GATE są odrzucane przed zapisem. Nie rozszerzono obsługi Flash na te modele.\n\nWalidacja: oficjalny RTI PackageDriver i 82277 sprawdzeń skompilowanych warunków; 26078 kontroli kontraktu aktualizacji z 2.21; testy temperatur RS232/TCP, kanałów czterech modeli, ID i pozycji 35, restartu, sesji GRYFEXPERT i współdzielenia z regulatorem. Testy Flash: granice obszaru aplikacji wszystkich czterech wspieranych modeli, trwała blokada po przerwaniu, błędny cel i CRC; rzeczywisty kod GRYFEXPERT oraz drivera połączony przez lokalny symulator TCP/RS232, pełne obrazy, zgubione potwierdzenie strony, zerwanie i wznowienie sesji oraz produkcyjny S0804-OLD HEX na pozycji 8/11. To testy symulacyjne; nie programowano fizycznych modułów ani procesora RTI.\n\nAktualizacja: Driver Utilities → Update Driver na istniejącej instancji, wybierz GRYF.rtidriver, skonfiguruj opcjonalne czujniki, zapisz i prześlij projekt do RTI. Sama podmiana pliku na dysku nie zmienia uruchomionego projektu.\n\nZachowano GRYFEXPERT 0.5.89, instalator/programator 2.0.32, wszystkie HEX-y i bootloadery. W paczkach uaktualniono wyłącznie driver RTI, dokumentację i metadane. Publiczna dystrybucja nie zawiera prywatnych plików źródłowych.\n",
-        "digest": "sha256:8660c28cc9cb3768e2b85166086520a554ecd0fcab88c1c03a56ff353b2f052d"
       }
     ],
     "HOME-ASSISTANT": [
@@ -134,74 +134,74 @@
   "firmware": {
     "ETH Mini": {
       "version": "6",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.20-gryfexpert-0.5.119/ETH-Mini-GATE-firmware-v6.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.20-gryfexpert-0.5.119",
-      "date": "2026-12-20",
-      "notes": "## GRYFEXPERT 0.5.119 — Czujniki temperatury i kanały PWM w wierszach\n\nW Narzędzia → Czujniki temperatury każdy wiersz pokazuje moduł, czujnik, nazwę, temperaturę, stan i czas pomiaru. Przycisk „Odczytaj” dotyczy jednego czujnika. Pod ikoną „i” przy stanie znajdziesz szczegóły zapytania i informacje o obsłudze odczytu.\n\nW GRYF LED 0812 STM każdy kanał PWM ma własny wiersz w zakładkach Reguły, Kanały PWM i Online. Oznaczenia PWM 1–12, sekcja i numer CH ułatwiają identyfikację. W regułach ustawiasz akcję, poziom i rampę. W Online przycisk „Wykonaj” steruje od razu wybranym kanałem.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI i narzędzia serwisowe pozostają bez zmian.\n",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/ETH-Mini-GATE-firmware-v6.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-rti-2.33",
+      "date": "2026-12-21",
+      "notes": "GRYF Driver 2.33 przywraca podświetlenie przycisków powiązanych ze stanami wyjść przekaźnikowych dla ID 1–35.\nUzupełnia stany dla R0806T-OLD, ETH0606T, R0808 i R0808-STM oraz poprawia nazwy wyjść 7 i 8.\n\nW Integration Designer użyj **Driver Utilities → Update Driver** na istniejącym driverze. Wybierz [GRYF.rtidriver](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/GRYF.rtidriver). Sprawdź zmienną **Reversed** przy przyciskach, dla których wcześniej brakowało stanu. Po aktualizacji projektu wgraj go do procesora i odśwież panel.\n\nPozostają zachowane GUID, identyfikatory, parametry poleceń, komunikacja RS-232 i TCP oraz obsługa LED0812-STM. Aktualizacja dotyczy drivera. Wersje oprogramowania modułów, GRYFEXPERT 0.5.119 i narzędzi pozostają bez zmian.\n\nSprawdzenie obejmuje definicje w skompilowanej paczce oraz symulację komend i odpowiedzi. Testów na fizycznym procesorze nie przeprowadzano.\n",
       "digest": "sha256:bb87581d8119c9320b065e6f7d57a02fe6f29b798dcb9f0ba46108acdc5399cd"
     },
     "ETH0606T": {
       "version": "43",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.20-gryfexpert-0.5.119/ETH0606T-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.20-gryfexpert-0.5.119",
-      "date": "2026-12-20",
-      "notes": "## GRYFEXPERT 0.5.119 — Czujniki temperatury i kanały PWM w wierszach\n\nW Narzędzia → Czujniki temperatury każdy wiersz pokazuje moduł, czujnik, nazwę, temperaturę, stan i czas pomiaru. Przycisk „Odczytaj” dotyczy jednego czujnika. Pod ikoną „i” przy stanie znajdziesz szczegóły zapytania i informacje o obsłudze odczytu.\n\nW GRYF LED 0812 STM każdy kanał PWM ma własny wiersz w zakładkach Reguły, Kanały PWM i Online. Oznaczenia PWM 1–12, sekcja i numer CH ułatwiają identyfikację. W regułach ustawiasz akcję, poziom i rampę. W Online przycisk „Wykonaj” steruje od razu wybranym kanałem.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI i narzędzia serwisowe pozostają bez zmian.\n",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/ETH0606T-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-rti-2.33",
+      "date": "2026-12-21",
+      "notes": "GRYF Driver 2.33 przywraca podświetlenie przycisków powiązanych ze stanami wyjść przekaźnikowych dla ID 1–35.\nUzupełnia stany dla R0806T-OLD, ETH0606T, R0808 i R0808-STM oraz poprawia nazwy wyjść 7 i 8.\n\nW Integration Designer użyj **Driver Utilities → Update Driver** na istniejącym driverze. Wybierz [GRYF.rtidriver](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/GRYF.rtidriver). Sprawdź zmienną **Reversed** przy przyciskach, dla których wcześniej brakowało stanu. Po aktualizacji projektu wgraj go do procesora i odśwież panel.\n\nPozostają zachowane GUID, identyfikatory, parametry poleceń, komunikacja RS-232 i TCP oraz obsługa LED0812-STM. Aktualizacja dotyczy drivera. Wersje oprogramowania modułów, GRYFEXPERT 0.5.119 i narzędzi pozostają bez zmian.\n\nSprawdzenie obejmuje definicje w skompilowanej paczce oraz symulację komend i odpowiedzi. Testów na fizycznym procesorze nie przeprowadzano.\n",
       "digest": "sha256:4c37c516a6b01dfaede38569e035a275fdc3e3903f046843dedc4db0a01d7969"
     },
     "R0808": {
       "version": "42",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.20-gryfexpert-0.5.119/R0808-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.20-gryfexpert-0.5.119",
-      "date": "2026-12-20",
-      "notes": "## GRYFEXPERT 0.5.119 — Czujniki temperatury i kanały PWM w wierszach\n\nW Narzędzia → Czujniki temperatury każdy wiersz pokazuje moduł, czujnik, nazwę, temperaturę, stan i czas pomiaru. Przycisk „Odczytaj” dotyczy jednego czujnika. Pod ikoną „i” przy stanie znajdziesz szczegóły zapytania i informacje o obsłudze odczytu.\n\nW GRYF LED 0812 STM każdy kanał PWM ma własny wiersz w zakładkach Reguły, Kanały PWM i Online. Oznaczenia PWM 1–12, sekcja i numer CH ułatwiają identyfikację. W regułach ustawiasz akcję, poziom i rampę. W Online przycisk „Wykonaj” steruje od razu wybranym kanałem.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI i narzędzia serwisowe pozostają bez zmian.\n",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/R0808-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-rti-2.33",
+      "date": "2026-12-21",
+      "notes": "GRYF Driver 2.33 przywraca podświetlenie przycisków powiązanych ze stanami wyjść przekaźnikowych dla ID 1–35.\nUzupełnia stany dla R0806T-OLD, ETH0606T, R0808 i R0808-STM oraz poprawia nazwy wyjść 7 i 8.\n\nW Integration Designer użyj **Driver Utilities → Update Driver** na istniejącym driverze. Wybierz [GRYF.rtidriver](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/GRYF.rtidriver). Sprawdź zmienną **Reversed** przy przyciskach, dla których wcześniej brakowało stanu. Po aktualizacji projektu wgraj go do procesora i odśwież panel.\n\nPozostają zachowane GUID, identyfikatory, parametry poleceń, komunikacja RS-232 i TCP oraz obsługa LED0812-STM. Aktualizacja dotyczy drivera. Wersje oprogramowania modułów, GRYFEXPERT 0.5.119 i narzędzi pozostają bez zmian.\n\nSprawdzenie obejmuje definicje w skompilowanej paczce oraz symulację komend i odpowiedzi. Testów na fizycznym procesorze nie przeprowadzano.\n",
       "digest": "sha256:590de4af2cc0ed2228ebaa49ec694d285d2e08a0e9d90e58c571997c3340f5d3"
     },
     "R0806T": {
       "version": "44",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.20-gryfexpert-0.5.119/R0806T-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.20-gryfexpert-0.5.119",
-      "date": "2026-12-20",
-      "notes": "## GRYFEXPERT 0.5.119 — Czujniki temperatury i kanały PWM w wierszach\n\nW Narzędzia → Czujniki temperatury każdy wiersz pokazuje moduł, czujnik, nazwę, temperaturę, stan i czas pomiaru. Przycisk „Odczytaj” dotyczy jednego czujnika. Pod ikoną „i” przy stanie znajdziesz szczegóły zapytania i informacje o obsłudze odczytu.\n\nW GRYF LED 0812 STM każdy kanał PWM ma własny wiersz w zakładkach Reguły, Kanały PWM i Online. Oznaczenia PWM 1–12, sekcja i numer CH ułatwiają identyfikację. W regułach ustawiasz akcję, poziom i rampę. W Online przycisk „Wykonaj” steruje od razu wybranym kanałem.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI i narzędzia serwisowe pozostają bez zmian.\n",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/R0806T-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-rti-2.33",
+      "date": "2026-12-21",
+      "notes": "GRYF Driver 2.33 przywraca podświetlenie przycisków powiązanych ze stanami wyjść przekaźnikowych dla ID 1–35.\nUzupełnia stany dla R0806T-OLD, ETH0606T, R0808 i R0808-STM oraz poprawia nazwy wyjść 7 i 8.\n\nW Integration Designer użyj **Driver Utilities → Update Driver** na istniejącym driverze. Wybierz [GRYF.rtidriver](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/GRYF.rtidriver). Sprawdź zmienną **Reversed** przy przyciskach, dla których wcześniej brakowało stanu. Po aktualizacji projektu wgraj go do procesora i odśwież panel.\n\nPozostają zachowane GUID, identyfikatory, parametry poleceń, komunikacja RS-232 i TCP oraz obsługa LED0812-STM. Aktualizacja dotyczy drivera. Wersje oprogramowania modułów, GRYFEXPERT 0.5.119 i narzędzi pozostają bez zmian.\n\nSprawdzenie obejmuje definicje w skompilowanej paczce oraz symulację komend i odpowiedzi. Testów na fizycznym procesorze nie przeprowadzano.\n",
       "digest": "sha256:922700f3ef9549b4b83b7da6ad2c8059283c6b2031cc07b54a616e1010e53230"
     },
     "S0804": {
       "version": "43",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.20-gryfexpert-0.5.119/S0804-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.20-gryfexpert-0.5.119",
-      "date": "2026-12-20",
-      "notes": "## GRYFEXPERT 0.5.119 — Czujniki temperatury i kanały PWM w wierszach\n\nW Narzędzia → Czujniki temperatury każdy wiersz pokazuje moduł, czujnik, nazwę, temperaturę, stan i czas pomiaru. Przycisk „Odczytaj” dotyczy jednego czujnika. Pod ikoną „i” przy stanie znajdziesz szczegóły zapytania i informacje o obsłudze odczytu.\n\nW GRYF LED 0812 STM każdy kanał PWM ma własny wiersz w zakładkach Reguły, Kanały PWM i Online. Oznaczenia PWM 1–12, sekcja i numer CH ułatwiają identyfikację. W regułach ustawiasz akcję, poziom i rampę. W Online przycisk „Wykonaj” steruje od razu wybranym kanałem.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI i narzędzia serwisowe pozostają bez zmian.\n",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/S0804-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-rti-2.33",
+      "date": "2026-12-21",
+      "notes": "GRYF Driver 2.33 przywraca podświetlenie przycisków powiązanych ze stanami wyjść przekaźnikowych dla ID 1–35.\nUzupełnia stany dla R0806T-OLD, ETH0606T, R0808 i R0808-STM oraz poprawia nazwy wyjść 7 i 8.\n\nW Integration Designer użyj **Driver Utilities → Update Driver** na istniejącym driverze. Wybierz [GRYF.rtidriver](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/GRYF.rtidriver). Sprawdź zmienną **Reversed** przy przyciskach, dla których wcześniej brakowało stanu. Po aktualizacji projektu wgraj go do procesora i odśwież panel.\n\nPozostają zachowane GUID, identyfikatory, parametry poleceń, komunikacja RS-232 i TCP oraz obsługa LED0812-STM. Aktualizacja dotyczy drivera. Wersje oprogramowania modułów, GRYFEXPERT 0.5.119 i narzędzi pozostają bez zmian.\n\nSprawdzenie obejmuje definicje w skompilowanej paczce oraz symulację komend i odpowiedzi. Testów na fizycznym procesorze nie przeprowadzano.\n",
       "digest": "sha256:a3bdc5b35f0f0df7ac681efdcd7274c02d2d414ddb81451e20eea192a5f7de7e"
     },
     "S0804-OLD": {
       "version": "4",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.20-gryfexpert-0.5.119/S0804-OLD-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.20-gryfexpert-0.5.119",
-      "date": "2026-12-20",
-      "notes": "## GRYFEXPERT 0.5.119 — Czujniki temperatury i kanały PWM w wierszach\n\nW Narzędzia → Czujniki temperatury każdy wiersz pokazuje moduł, czujnik, nazwę, temperaturę, stan i czas pomiaru. Przycisk „Odczytaj” dotyczy jednego czujnika. Pod ikoną „i” przy stanie znajdziesz szczegóły zapytania i informacje o obsłudze odczytu.\n\nW GRYF LED 0812 STM każdy kanał PWM ma własny wiersz w zakładkach Reguły, Kanały PWM i Online. Oznaczenia PWM 1–12, sekcja i numer CH ułatwiają identyfikację. W regułach ustawiasz akcję, poziom i rampę. W Online przycisk „Wykonaj” steruje od razu wybranym kanałem.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI i narzędzia serwisowe pozostają bez zmian.\n",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/S0804-OLD-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-rti-2.33",
+      "date": "2026-12-21",
+      "notes": "GRYF Driver 2.33 przywraca podświetlenie przycisków powiązanych ze stanami wyjść przekaźnikowych dla ID 1–35.\nUzupełnia stany dla R0806T-OLD, ETH0606T, R0808 i R0808-STM oraz poprawia nazwy wyjść 7 i 8.\n\nW Integration Designer użyj **Driver Utilities → Update Driver** na istniejącym driverze. Wybierz [GRYF.rtidriver](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/GRYF.rtidriver). Sprawdź zmienną **Reversed** przy przyciskach, dla których wcześniej brakowało stanu. Po aktualizacji projektu wgraj go do procesora i odśwież panel.\n\nPozostają zachowane GUID, identyfikatory, parametry poleceń, komunikacja RS-232 i TCP oraz obsługa LED0812-STM. Aktualizacja dotyczy drivera. Wersje oprogramowania modułów, GRYFEXPERT 0.5.119 i narzędzi pozostają bez zmian.\n\nSprawdzenie obejmuje definicje w skompilowanej paczce oraz symulację komend i odpowiedzi. Testów na fizycznym procesorze nie przeprowadzano.\n",
       "digest": "sha256:14ee2b9da2eff5f50ed81d7e1367457f20797f74e13e348f334e893f6d1035d1"
     },
     "R0808-STM": {
       "version": "10",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.20-gryfexpert-0.5.119/R0808-STM-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.20-gryfexpert-0.5.119",
-      "date": "2026-12-20",
-      "notes": "## GRYFEXPERT 0.5.119 — Czujniki temperatury i kanały PWM w wierszach\n\nW Narzędzia → Czujniki temperatury każdy wiersz pokazuje moduł, czujnik, nazwę, temperaturę, stan i czas pomiaru. Przycisk „Odczytaj” dotyczy jednego czujnika. Pod ikoną „i” przy stanie znajdziesz szczegóły zapytania i informacje o obsłudze odczytu.\n\nW GRYF LED 0812 STM każdy kanał PWM ma własny wiersz w zakładkach Reguły, Kanały PWM i Online. Oznaczenia PWM 1–12, sekcja i numer CH ułatwiają identyfikację. W regułach ustawiasz akcję, poziom i rampę. W Online przycisk „Wykonaj” steruje od razu wybranym kanałem.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI i narzędzia serwisowe pozostają bez zmian.\n",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/R0808-STM-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-rti-2.33",
+      "date": "2026-12-21",
+      "notes": "GRYF Driver 2.33 przywraca podświetlenie przycisków powiązanych ze stanami wyjść przekaźnikowych dla ID 1–35.\nUzupełnia stany dla R0806T-OLD, ETH0606T, R0808 i R0808-STM oraz poprawia nazwy wyjść 7 i 8.\n\nW Integration Designer użyj **Driver Utilities → Update Driver** na istniejącym driverze. Wybierz [GRYF.rtidriver](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/GRYF.rtidriver). Sprawdź zmienną **Reversed** przy przyciskach, dla których wcześniej brakowało stanu. Po aktualizacji projektu wgraj go do procesora i odśwież panel.\n\nPozostają zachowane GUID, identyfikatory, parametry poleceń, komunikacja RS-232 i TCP oraz obsługa LED0812-STM. Aktualizacja dotyczy drivera. Wersje oprogramowania modułów, GRYFEXPERT 0.5.119 i narzędzi pozostają bez zmian.\n\nSprawdzenie obejmuje definicje w skompilowanej paczce oraz symulację komend i odpowiedzi. Testów na fizycznym procesorze nie przeprowadzano.\n",
       "digest": "sha256:5661def9079e0b1c23fb5bd1359f4676ef4a95c3adb22c4d2a41cfd6fc2dd90a"
     },
     "S0804-OLD-1284": {
       "version": "43",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.20-gryfexpert-0.5.119/S0804-OLD-1284-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.20-gryfexpert-0.5.119",
-      "date": "2026-12-20",
-      "notes": "## GRYFEXPERT 0.5.119 — Czujniki temperatury i kanały PWM w wierszach\n\nW Narzędzia → Czujniki temperatury każdy wiersz pokazuje moduł, czujnik, nazwę, temperaturę, stan i czas pomiaru. Przycisk „Odczytaj” dotyczy jednego czujnika. Pod ikoną „i” przy stanie znajdziesz szczegóły zapytania i informacje o obsłudze odczytu.\n\nW GRYF LED 0812 STM każdy kanał PWM ma własny wiersz w zakładkach Reguły, Kanały PWM i Online. Oznaczenia PWM 1–12, sekcja i numer CH ułatwiają identyfikację. W regułach ustawiasz akcję, poziom i rampę. W Online przycisk „Wykonaj” steruje od razu wybranym kanałem.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI i narzędzia serwisowe pozostają bez zmian.\n",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/S0804-OLD-1284-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-rti-2.33",
+      "date": "2026-12-21",
+      "notes": "GRYF Driver 2.33 przywraca podświetlenie przycisków powiązanych ze stanami wyjść przekaźnikowych dla ID 1–35.\nUzupełnia stany dla R0806T-OLD, ETH0606T, R0808 i R0808-STM oraz poprawia nazwy wyjść 7 i 8.\n\nW Integration Designer użyj **Driver Utilities → Update Driver** na istniejącym driverze. Wybierz [GRYF.rtidriver](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/GRYF.rtidriver). Sprawdź zmienną **Reversed** przy przyciskach, dla których wcześniej brakowało stanu. Po aktualizacji projektu wgraj go do procesora i odśwież panel.\n\nPozostają zachowane GUID, identyfikatory, parametry poleceń, komunikacja RS-232 i TCP oraz obsługa LED0812-STM. Aktualizacja dotyczy drivera. Wersje oprogramowania modułów, GRYFEXPERT 0.5.119 i narzędzi pozostają bez zmian.\n\nSprawdzenie obejmuje definicje w skompilowanej paczce oraz symulację komend i odpowiedzi. Testów na fizycznym procesorze nie przeprowadzano.\n",
       "digest": "sha256:91270db7c856cc8d3843e4d3622e682e4506c9f14bd46deabee88d8150d65308"
     },
     "LED0812-STM": {
       "version": "2",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.20-gryfexpert-0.5.119/LED0812-STM-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.20-gryfexpert-0.5.119",
-      "date": "2026-12-20",
-      "notes": "## GRYFEXPERT 0.5.119 — Czujniki temperatury i kanały PWM w wierszach\n\nW Narzędzia → Czujniki temperatury każdy wiersz pokazuje moduł, czujnik, nazwę, temperaturę, stan i czas pomiaru. Przycisk „Odczytaj” dotyczy jednego czujnika. Pod ikoną „i” przy stanie znajdziesz szczegóły zapytania i informacje o obsłudze odczytu.\n\nW GRYF LED 0812 STM każdy kanał PWM ma własny wiersz w zakładkach Reguły, Kanały PWM i Online. Oznaczenia PWM 1–12, sekcja i numer CH ułatwiają identyfikację. W regułach ustawiasz akcję, poziom i rampę. W Online przycisk „Wykonaj” steruje od razu wybranym kanałem.\n\nWydanie aktualizuje tylko GRYFEXPERT. Firmware, sterownik RTI i narzędzia serwisowe pozostają bez zmian.\n",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/LED0812-STM-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-rti-2.33",
+      "date": "2026-12-21",
+      "notes": "GRYF Driver 2.33 przywraca podświetlenie przycisków powiązanych ze stanami wyjść przekaźnikowych dla ID 1–35.\nUzupełnia stany dla R0806T-OLD, ETH0606T, R0808 i R0808-STM oraz poprawia nazwy wyjść 7 i 8.\n\nW Integration Designer użyj **Driver Utilities → Update Driver** na istniejącym driverze. Wybierz [GRYF.rtidriver](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/GRYF.rtidriver). Sprawdź zmienną **Reversed** przy przyciskach, dla których wcześniej brakowało stanu. Po aktualizacji projektu wgraj go do procesora i odśwież panel.\n\nPozostają zachowane GUID, identyfikatory, parametry poleceń, komunikacja RS-232 i TCP oraz obsługa LED0812-STM. Aktualizacja dotyczy drivera. Wersje oprogramowania modułów, GRYFEXPERT 0.5.119 i narzędzi pozostają bez zmian.\n\nSprawdzenie obejmuje definicje w skompilowanej paczce oraz symulację komend i odpowiedzi. Testów na fizycznym procesorze nie przeprowadzano.\n",
       "digest": "sha256:92c403d9bf88bb5292bcd2d70f0257fc99be9b4b37a53d7d1da795fa309d44c8"
     }
   }
