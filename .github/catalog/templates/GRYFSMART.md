@@ -1,3 +1,9 @@
+## GRYFEXPERT 0.5.123 — szybsza aktualizacja CHAIN2 i narzędzia serwisowe
+
+W menu Narzędzia znajdziesz GRYFSMART-Programator 2.0.37 oraz GRYFSMART-Instalator 2.0.36. Oba programy są osadzone w GRYFEXPERT i otwierają się we własnych oknach Windows. Zawierają te same funkcje co samodzielne wersje. Rozpakuj całą paczkę z folderem programator. Po zamknięciu narzędzia połącz się ponownie.
+
+Przed rozpoczęciem zapisu GRYFEXPERT i Programator sprawdzają bootloader i drogę do modułu. CHAIN2 zmniejsza liczbę potwierdzeń i lokalnie czyści puste obszary aplikacji. Kontrola modelu i CRC całego obrazu pozostaje aktywna. Starsze bootloadery korzystają z CHAIN1. Instalacja nowego bootloadera jest opcjonalna.
+
 ## GRYFEXPERT 0.5.122 — Ikony w menu Narzędzia
 
 Menu **Narzędzia** i **Plik** korzystają z jednego zestawu ikon. Termometr prowadzi do czujników temperatury, lupa do wyszukiwania sterowników RTI, a gniazdo i bramka do konfiguracji ETH0606T i ETH Mini GATE.

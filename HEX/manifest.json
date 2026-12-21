@@ -3,46 +3,46 @@
   "files": [
     {
       "model": "ETH0606T",
-      "version": "43",
+      "version": "44",
       "kind": "application",
       "asset": "ETH0606T-firmware.hex",
-      "sha256": "4c37c516a6b01dfaede38569e035a275fdc3e3903f046843dedc4db0a01d7969",
+      "sha256": "c3192a8fdf808200e92f68f3fab883a8994ef29f3ae20e3eae07698d1cf5c62f",
       "mcu": "atmega2560",
       "clock_hz": 16000000
     },
     {
       "model": "R0808",
-      "version": "42",
+      "version": "43",
       "kind": "application",
       "asset": "R0808-firmware.hex",
-      "sha256": "590de4af2cc0ed2228ebaa49ec694d285d2e08a0e9d90e58c571997c3340f5d3",
+      "sha256": "8018f70fedc404896950fdd6e78b4aacc10a14625e2f16e6ca96596023e34291",
       "mcu": "atmega2560",
       "clock_hz": 18432000
     },
     {
       "model": "R0806T",
-      "version": "44",
+      "version": "45",
       "kind": "application",
       "asset": "R0806T-firmware.hex",
-      "sha256": "922700f3ef9549b4b83b7da6ad2c8059283c6b2031cc07b54a616e1010e53230",
+      "sha256": "e0e9ca41b5d866515584828ee2f4e674102a4a90599ab88ed4af281c2cdbfe1b",
       "mcu": "atmega1284p",
       "clock_hz": 18432000
     },
     {
       "model": "S0804",
-      "version": "43",
+      "version": "44",
       "kind": "application",
       "asset": "S0804-firmware.hex",
-      "sha256": "a3bdc5b35f0f0df7ac681efdcd7274c02d2d414ddb81451e20eea192a5f7de7e",
+      "sha256": "f2bc2b5b649223b8d1944964f603ecf2fad16551edde08a71bf1b764eac1ce3c",
       "mcu": "atmega1284p",
       "clock_hz": 18432000
     },
     {
       "model": "R0806T-OLD",
-      "version": "13",
+      "version": "14",
       "kind": "application",
       "asset": "R0806T-OLD-firmware.hex",
-      "sha256": "278e50287f15f6c1bcf2f12f23b6165d60e21e0e6fa26ea7713e9bde3acd46c7",
+      "sha256": "2444ae36f70d608ea4884b691a2a908b0c4c3f173b21e33e7e41f758617edce7",
       "mcu": "atmega644p",
       "clock_hz": 11059200
     },
@@ -57,7 +57,9 @@
         0,
         1
       ],
-      "sha256": "102404bf984495f0eee298ff92754f1823a90e2b674079aef576e4b01e1fcd6c"
+      "sha256": "a332b412dcff5d732839478743e8fbcf80555bd72483bd0ff0ff3fd2ff302c5c",
+      "build": "2026.12.21",
+      "transport": "GFN1"
     },
     {
       "asset": "R0808-bootloader.hex",
@@ -69,7 +71,9 @@
       "uarts": [
         3
       ],
-      "sha256": "b16312b85c354c5be70179f3c2c5222c6ff1c3741d1f8f30381ec0e1fb201731"
+      "sha256": "ec2668c5f86a2b3bf83f9f987e90a2037622a509bb2c495f7febe3708879af91",
+      "build": "2026.12.21",
+      "transport": "CHAIN1+CHAIN2"
     },
     {
       "asset": "R0806T-bootloader.hex",
@@ -81,7 +85,9 @@
       "uarts": [
         0
       ],
-      "sha256": "15f8c9cc94d19cb362a304d3a80f34297407cabb7dc06d6171ec57829b4942bd"
+      "sha256": "c6056cbdc6aba73356b2b7a8bb68915a8b0fdf68a6644293700c071f887a7ff9",
+      "build": "2026.12.21",
+      "transport": "CHAIN1+CHAIN2"
     },
     {
       "asset": "S0804-bootloader.hex",
@@ -93,7 +99,9 @@
       "uarts": [
         0
       ],
-      "sha256": "bc2ca30ee0f7799fb990e5a1ce60608bf8e6a74b3f2f23d9ad6484b8285e978e"
+      "sha256": "a693f7c88e1a0bd843ee813d030e7a321a598298d368d2152ec4ddf19f50cff3",
+      "build": "2026.12.21",
+      "transport": "CHAIN1+CHAIN2"
     },
     {
       "model": "R0806T-OLD",
@@ -102,29 +110,33 @@
       "version": "v15-old644p",
       "kind": "bootloader",
       "asset": "R0806T-OLD-bootloader.hex",
-      "sha256": "bba300fb54727419999e79abd5b88568c1392c806b3b81531d075a028d074d71"
+      "sha256": "01e728b8be711348d321adaa85c60670efe0db8a1c46a474b7a6e75ed44a08cf",
+      "build": "2026.12.21",
+      "transport": "CHAIN1+CHAIN2"
     },
     {
       "model": "ETH-Mini-GATE",
-      "version": "6",
+      "version": "7",
       "kind": "application",
-      "asset": "ETH-Mini-GATE-firmware-v6.hex",
-      "sha256": "bb87581d8119c9320b065e6f7d57a02fe6f29b798dcb9f0ba46108acdc5399cd"
+      "asset": "ETH-Mini-GATE-firmware-v7.hex",
+      "sha256": "b224ba54aa25299fb1b8a71a7335aac1fa2f13b583f6c91780611a3579e58779"
     },
     {
       "model": "ETH-Mini-GATE",
       "kind": "bootloader",
       "asset": "ETH-Mini-GATE-bootloader.hex",
-      "sha256": "8a6e123b618dbb6054d300a3fd9e2cbf1158d76246371de03999da8f7ba0cc8d"
+      "sha256": "8b9d5e503440ce604289132c23536b5f89dc0349dba1ace2e2f7fa92a25cda7b",
+      "build": "2026.12.21",
+      "transport": "GFN1"
     },
     {
       "model": "S0804-OLD",
       "mcu": "atmega644pa",
       "clock_hz": 11059200,
-      "version": "4",
+      "version": "5",
       "kind": "application",
       "asset": "S0804-OLD-firmware.hex",
-      "sha256": "14ee2b9da2eff5f50ed81d7e1367457f20797f74e13e348f334e893f6d1035d1"
+      "sha256": "59544168ed9108350111c7fa2d03abb711a4454b184a417ae63c22db002afc42"
     },
     {
       "model": "S0804-OLD",
@@ -133,21 +145,23 @@
       "version": "v1-s0804-old",
       "kind": "bootloader",
       "asset": "S0804-OLD-bootloader.hex",
-      "sha256": "ffceb10f03ae6889dcfe8aa4eebebd684e990d29a7525872d6f8ace376276361",
+      "sha256": "8f1b7ead2254b76aaaeef0c8f5bd62a063953ffa8f2d6a3083956b702ff4435c",
       "uarts": [
         0
       ],
       "forward_uart": 1,
-      "application_limit": 57344
+      "application_limit": 57344,
+      "build": "2026.12.21",
+      "transport": "CHAIN1+CHAIN2"
     },
     {
       "model": "R0808-STM",
       "mcu": "stm32f103re",
       "clock_hz": 12000000,
-      "version": "10",
+      "version": "11",
       "kind": "application",
       "asset": "R0808-STM-firmware.hex",
-      "sha256": "5661def9079e0b1c23fb5bd1359f4676ef4a95c3adb22c4d2a41cfd6fc2dd90a"
+      "sha256": "e1ca8a2e4a2330c3695be7bac281f65c6b12abe97537c84c0493cf9d1c5e675b"
     },
     {
       "model": "R0808-STM",
@@ -156,7 +170,7 @@
       "version": "v2-stm32-basic",
       "kind": "bootloader",
       "asset": "R0808-STM-bootloader.hex",
-      "sha256": "43792474e321dec34d6b2fb285c596a7b8a33b3aeab617eda08decbca624e7b1",
+      "sha256": "d57100dfacb48a2458a0c7e400ffd0f6150bae327d8972d2f876aa08a8d90fb6",
       "uarts": [
         4
       ],
@@ -165,14 +179,16 @@
       "application_limit": 458752,
       "application_code_limit": 196608,
       "basic_base": 134447104,
-      "basic_end": 134709248
+      "basic_end": 134709248,
+      "build": "2026.12.21",
+      "transport": "CHAIN1+CHAIN2"
     },
     {
       "model": "S0804-OLD-1284",
-      "version": "43",
+      "version": "44",
       "kind": "application",
       "asset": "S0804-OLD-1284-firmware.hex",
-      "sha256": "91270db7c856cc8d3843e4d3622e682e4506c9f14bd46deabee88d8150d65308",
+      "sha256": "0952568435ea28e79f803e47c31edf2cca5b0cd6e1c8dd5cd7418bc4822efdff",
       "mcu": "atmega1284p",
       "clock_hz": 18432000
     },
@@ -182,8 +198,8 @@
       "clock_hz": 12000000,
       "kind": "application",
       "asset": "LED0812-STM-firmware.hex",
-      "version": "2",
-      "sha256": "92c403d9bf88bb5292bcd2d70f0257fc99be9b4b37a53d7d1da795fa309d44c8"
+      "version": "3",
+      "sha256": "197f06ff36accb97d56d3060fa4abe1e9b91d426ddcb4a81ed474cdb6e9c7e51"
     },
     {
       "model": "LED0812-STM",
@@ -192,14 +208,16 @@
       "kind": "bootloader",
       "asset": "LED0812-STM-bootloader.hex",
       "version": "v1-stm32-led",
-      "sha256": "3e6ba23352ca78aafb54659e921f12c7d81e8c9f85c98a99f6943b5455b6ae06",
+      "sha256": "09643d899e92382d5c0b934db9c901622e1b180aff1bc32fd5d5293525389bd9",
       "uarts": [
         4
       ],
       "forward_uart": 5,
       "application_base": 134250496,
       "application_limit": 458752,
-      "application_code_limit": 196608
+      "application_code_limit": 196608,
+      "build": "2026.12.21",
+      "transport": "CHAIN1+CHAIN2"
     }
   ]
 }

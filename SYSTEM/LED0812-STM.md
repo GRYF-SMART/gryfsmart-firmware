@@ -1,6 +1,8 @@
 # GRYF LED 0812 STM
 
-## Firmware 2
+## Firmware 3
+
+Firmware 3 przyspiesza obsługę ramek CHAIN. Nowy bootloader LED obsługuje CHAIN2 i CHAIN1. O wyborze szybszego trybu decyduje próba przed rozpoczęciem zapisu.
 
 Moduł zgłasza identyfikator `LED0812-STM`. Połącz port wyjściowy poprzedniego R0808 STM z J5, a J6 z portem wejściowym następnego R0808 STM. Oba złącza RJ45 przenoszą RS‑232 115200 8N1 i zasilanie. Nie podłączaj do Ethernetu. Każdy moduł potrzebuje unikalnego ID 1–35. Nowy LED ma domyślnie ID 1. Funkcja „Rozpoznaj moduły i nadaj ID” zmienia adresy według pozycji fizycznej. Sprawdź adresy w SLOT-ach po zmianie kolejności urządzeń.
 
