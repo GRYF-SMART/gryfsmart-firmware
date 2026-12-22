@@ -12,6 +12,12 @@ GRYFEXPERT 0.5.125 — sterowanie roletami na żywo W Reguły → Akcje i w zak�
 | **0.5.124** | 2026-12-22 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.22-gryfexpert-0.5.124/GRYFEXPERT-0.5.124-win-x64.zip) | GRYFEXPERT 0.5.124 — przełączanie wyjść w edytorze reguł Wyłączona reguła ma wyszarzone pola. Możesz zmienić numer reguły lub włączyć ją przełącznikiem przy nazwie. Edycja, zerowanie i sterowanie wyjściami z tej reguły są dostępne po jej włączeniu. Wyłączenie zachowuje wcześniejsze ustawienia. W Reguły → Akcje przy każdym przekaźniku pojawił się przycisk Na… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.22-gryfexpert-0.5.124) |
 | **0.5.123** | 2026-12-21 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-chain2-0.5.123/GRYFEXPERT-0.5.123-win-x64.zip) | GRYFEXPERT 0.5.123 — szybsza aktualizacja CHAIN2 i narzędzia serwisowe W menu Narzędzia znajdziesz GRYFSMART-Programator 2.0.37 oraz GRYFSMART-Instalator 2.0.36. Oba programy są osadzone w GRYFEXPERT i otwierają się we własnych oknach Windows. Zawierają te same funkcje co samodzielne wersje. Rozpakuj całą paczkę z folderem programator. Po zamknięciu… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-chain2-0.5.123) |
 
+## GRYFEXPERT 0.5.125 — sterowanie roletami na żywo
+
+W zakładce **Rolety** i w edytorze **Reguły → Akcje** przy każdej rolecie R1–R4 znajdziesz **Otwórz**, **Stop** i **Zamknij**. Przyciski **Na żywo** sterują od razu wskazaną roletą w module lokalnym lub docelowym. Przed kliknięciem sprawdź ID modułu i numer rolety. Ręczne sterowanie nie zmienia zapisanej reguły.
+
+Zielone podświetlenie wskazuje kierunek ruchu zgłoszony przez moduł. **Postój** oznacza zatrzymanie w dowolnym położeniu. Przy **OFFLINE** sterowanie jest zablokowane. Jeśli po prawidłowym odczycie zabraknie kolejnego potwierdzenia, przy zachowanym połączeniu pozostaje dostępny **Stop**. Wyłączenie reguły blokuje wszystkie przyciski w jej edytorze.
+
 ## GRYFEXPERT 0.5.124 — przełączanie wyjść w edytorze reguł
 
 Wybierz numer reguły i włącz ją przełącznikiem obok nazwy. Wyłączenie reguły zachowuje ustawienia, wyszarza pola i blokuje edycję, zerowanie oraz sterowanie z tej reguły. Możesz nadal wybrać inną regułę lub ponownie włączyć bieżącą.
