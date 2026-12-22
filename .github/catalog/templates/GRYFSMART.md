@@ -1,3 +1,9 @@
+## GRYFEXPERT 0.5.125 — sterowanie roletami na żywo
+
+W zakładce **Rolety** i w edytorze **Reguły → Akcje** przy każdej rolecie R1–R4 znajdziesz **Otwórz**, **Stop** i **Zamknij**. Przyciski **Na żywo** sterują od razu wskazaną roletą w module lokalnym lub docelowym. Przed kliknięciem sprawdź ID modułu i numer rolety. Ręczne sterowanie nie zmienia zapisanej reguły.
+
+Zielone podświetlenie wskazuje kierunek ruchu zgłoszony przez moduł. **Postój** oznacza zatrzymanie w dowolnym położeniu. Przy **OFFLINE** sterowanie jest zablokowane. Jeśli po prawidłowym odczycie zabraknie kolejnego potwierdzenia, przy zachowanym połączeniu pozostaje dostępny **Stop**. Wyłączenie reguły blokuje wszystkie przyciski w jej edytorze.
+
 ## GRYFEXPERT 0.5.124 — przełączanie wyjść w edytorze reguł
 
 Wybierz numer reguły i włącz ją przełącznikiem obok nazwy. Wyłączenie reguły zachowuje ustawienia, wyszarza pola i blokuje edycję, zerowanie oraz sterowanie z tej reguły. Możesz nadal wybrać inną regułę lub ponownie włączyć bieżącą.
