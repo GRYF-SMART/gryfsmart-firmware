@@ -12,6 +12,14 @@ GRYFEXPERT 0.5.124 — przełączanie wyjść w edytorze reguł Wyłączona regu
 | **0.5.123** | 2026-12-21 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-chain2-0.5.123/GRYFEXPERT-0.5.123-win-x64.zip) | GRYFEXPERT 0.5.123 — szybsza aktualizacja CHAIN2 i narzędzia serwisowe W menu Narzędzia znajdziesz GRYFSMART-Programator 2.0.37 oraz GRYFSMART-Instalator 2.0.36. Oba programy są osadzone w GRYFEXPERT i otwierają się we własnych oknach Windows. Zawierają te same funkcje co samodzielne wersje. Rozpakuj całą paczkę z folderem programator. Po zamknięciu… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-chain2-0.5.123) |
 | **0.5.122** | 2026-12-21 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-gryfexpert-0.5.122/GRYFEXPERT-0.5.122-win-x64.zip) | GRYFEXPERT 0.5.122 — Ikony w menu Narzędzia Menu Narzędzia i Plik mają teraz wspólny styl ikon i takie same odstępy. Termometr prowadzi do czujników temperatury, lupa do wyszukiwania sterowników RTI, a gniazdo i bramka do konfiguracji ETH0606T i ETH Mini GATE. Paczka zawiera również 10 ikon menu Plik z wersji 0.5.121. Oba menu obsługują jasny i ciemny motyw. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-gryfexpert-0.5.122) |
 
+## GRYFEXPERT 0.5.124 — przełączanie wyjść w edytorze reguł
+
+Wybierz numer reguły i włącz ją przełącznikiem obok nazwy. Wyłączenie reguły zachowuje ustawienia, wyszarza pola i blokuje edycję, zerowanie oraz sterowanie z tej reguły. Możesz nadal wybrać inną regułę lub ponownie włączyć bieżącą.
+
+W **Reguły → Akcje** przy każdym przekaźniku znajdziesz przycisk **Na żywo**. Działa w widokach **W tym module** i **Inne moduły**. Zielony **ON** oznacza wyjście włączone, szary **OFF** oznacza wyjście wyłączone. Sprawdź ID modułu i numer WY przed kliknięciem. Przycisk przełącza fizyczne wyjście od razu, a program ponownie odczytuje jego stan. **OFFLINE** oznacza brak potwierdzonego odczytu i blokuje sterowanie.
+
+Wybór **Włącz**, **Wyłącz** lub **Przełącz** w części **Akcja reguły** nadal służy do ustawienia działania reguły w projekcie. Ręczne przełączanie wyjść nie zmienia tych ustawień.
+
 ## GRYFEXPERT 0.5.123 — szybsza aktualizacja CHAIN2 i narzędzia serwisowe
 
 W menu Narzędzia znajdziesz GRYFSMART-Programator 2.0.37 oraz GRYFSMART-Instalator 2.0.36. Oba programy są osadzone w GRYFEXPERT i otwierają się we własnych oknach Windows. Zawierają te same funkcje co samodzielne wersje. Rozpakuj całą paczkę z folderem programator. Po zamknięciu narzędzia połącz się ponownie.
@@ -73,7 +81,7 @@ Od wersji **0.5.114** kliknięcie modułu w drzewie przewija ekran do jego nagł
 
 W zakładce **Online** przyciski **Otwórz**, **Stop**, **Zamknij** i **STEP** sterują wybraną roletą od razu. Akcję z listy **Więcej** potwierdź przyciskiem **Wykonaj**. Dostępne opcje zależą od modelu i wersji firmware.
 
-Od wersji **0.5.113** przycisk **Utwórz regułę** przenosi do właściwego modułu i pierwszej wolnej reguły. Po lewej widać źródło zdarzenia i wybrane wyjścia. Ikony w tabeli służą do przypisywania akcji. Ręczne sterowanie przekaźnikami jest dostępne osobno w sekcji **Sterowanie na żywo**.
+Od wersji **0.5.113** przycisk **Utwórz regułę** przenosi do właściwego modułu i pierwszej wolnej reguły. Po lewej widać źródło zdarzenia i wybrane wyjścia. Do ręcznego sterowania przekaźnikami służą przyciski **ON/OFF** w tabeli oraz sekcja **Sterowanie na żywo**.
 
 ## Wykrywanie wejść
 
