@@ -4,15 +4,15 @@
 
 | Moduł | Wersja | Pobierz HEX | Wydanie |
 |---|---|---|---|
-| R0806T | 45 | [**Pobierz HEX**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-chain2-0.5.123/R0806T-firmware.hex) | [Opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-chain2-0.5.123) |
-| R0808 | 43 | [**Pobierz HEX**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-chain2-0.5.123/R0808-firmware.hex) | [Opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-chain2-0.5.123) |
-| R0808-STM | 11 | [**Pobierz HEX**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-chain2-0.5.123/R0808-STM-firmware.hex) | [Opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-chain2-0.5.123) |
-| LED0812-STM | 3 | [**Pobierz HEX**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-chain2-0.5.123/LED0812-STM-firmware.hex) | [Opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-chain2-0.5.123) |
-| S0804 | 44 | [**Pobierz HEX**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-chain2-0.5.123/S0804-firmware.hex) | [Opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-chain2-0.5.123) |
-| S0804-OLD | 5 | [**Pobierz HEX**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-chain2-0.5.123/S0804-OLD-firmware.hex) | [Opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-chain2-0.5.123) |
-| S0804-OLD-1284 | 44 | [**Pobierz HEX**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-chain2-0.5.123/S0804-OLD-1284-firmware.hex) | [Opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-chain2-0.5.123) |
-| ETH0606T | 44 | [**Pobierz HEX**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-chain2-0.5.123/ETH0606T-firmware.hex) | [Opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-chain2-0.5.123) |
-| ETH Mini | 7 | [**Pobierz HEX**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-chain2-0.5.123/ETH-Mini-GATE-firmware-v7.hex) | [Opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-chain2-0.5.123) |
+| R0806T | 45 | [**Pobierz HEX**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.22-gryfexpert-0.5.124/R0806T-firmware.hex) | [Opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.22-gryfexpert-0.5.124) |
+| R0808 | 43 | [**Pobierz HEX**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.22-gryfexpert-0.5.124/R0808-firmware.hex) | [Opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.22-gryfexpert-0.5.124) |
+| R0808-STM | 11 | [**Pobierz HEX**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.22-gryfexpert-0.5.124/R0808-STM-firmware.hex) | [Opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.22-gryfexpert-0.5.124) |
+| LED0812-STM | 3 | [**Pobierz HEX**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.22-gryfexpert-0.5.124/LED0812-STM-firmware.hex) | [Opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.22-gryfexpert-0.5.124) |
+| S0804 | 44 | [**Pobierz HEX**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.22-gryfexpert-0.5.124/S0804-firmware.hex) | [Opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.22-gryfexpert-0.5.124) |
+| S0804-OLD | 5 | [**Pobierz HEX**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.22-gryfexpert-0.5.124/S0804-OLD-firmware.hex) | [Opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.22-gryfexpert-0.5.124) |
+| S0804-OLD-1284 | 44 | [**Pobierz HEX**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.22-gryfexpert-0.5.124/S0804-OLD-1284-firmware.hex) | [Opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.22-gryfexpert-0.5.124) |
+| ETH0606T | 44 | [**Pobierz HEX**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.22-gryfexpert-0.5.124/ETH0606T-firmware.hex) | [Opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.22-gryfexpert-0.5.124) |
+| ETH Mini | 7 | [**Pobierz HEX**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.22-gryfexpert-0.5.124/ETH-Mini-GATE-firmware-v7.hex) | [Opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.22-gryfexpert-0.5.124) |
 
 W komplecie ZIP są osobne katalogi aplikacji i bootloaderów, również dla starszego R0806T-OLD, oraz sumy kontrolne plików. [Lista plików i wersji](manifest.json).
 
