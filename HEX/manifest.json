@@ -3,46 +3,46 @@
   "files": [
     {
       "model": "ETH0606T",
-      "version": "44",
+      "version": "45",
       "kind": "application",
       "asset": "ETH0606T-firmware.hex",
-      "sha256": "c3192a8fdf808200e92f68f3fab883a8994ef29f3ae20e3eae07698d1cf5c62f",
+      "sha256": "e5878c719481d49727a092d3e6afc2a3e8c607e3b2f854a549183a897d0ba873",
       "mcu": "atmega2560",
       "clock_hz": 16000000
     },
     {
       "model": "R0808",
-      "version": "43",
+      "version": "44",
       "kind": "application",
       "asset": "R0808-firmware.hex",
-      "sha256": "8018f70fedc404896950fdd6e78b4aacc10a14625e2f16e6ca96596023e34291",
+      "sha256": "810a357a7e8d3e716ed03d07ec209752c23d978f3f1b93959ab13b8818308193",
       "mcu": "atmega2560",
       "clock_hz": 18432000
     },
     {
       "model": "R0806T",
-      "version": "45",
+      "version": "46",
       "kind": "application",
       "asset": "R0806T-firmware.hex",
-      "sha256": "e0e9ca41b5d866515584828ee2f4e674102a4a90599ab88ed4af281c2cdbfe1b",
+      "sha256": "772a69e744b48a6991694767932bf60904ed051817e00f187d2f95e45ff6e4ef",
       "mcu": "atmega1284p",
       "clock_hz": 18432000
     },
     {
       "model": "S0804",
-      "version": "44",
+      "version": "45",
       "kind": "application",
       "asset": "S0804-firmware.hex",
-      "sha256": "f2bc2b5b649223b8d1944964f603ecf2fad16551edde08a71bf1b764eac1ce3c",
+      "sha256": "68ed18220b10b35efc109c65568fde1bf69a9386057d30007db5f53bdf728611",
       "mcu": "atmega1284p",
       "clock_hz": 18432000
     },
     {
       "model": "R0806T-OLD",
-      "version": "14",
+      "version": "15",
       "kind": "application",
       "asset": "R0806T-OLD-firmware.hex",
-      "sha256": "2444ae36f70d608ea4884b691a2a908b0c4c3f173b21e33e7e41f758617edce7",
+      "sha256": "5b10a919fef7af8661667668ef5169c1aa3f09e21dbad73039a79a8da81fe75c",
       "mcu": "atmega644p",
       "clock_hz": 11059200
     },
@@ -116,10 +116,10 @@
     },
     {
       "model": "ETH-Mini-GATE",
-      "version": "7",
+      "version": "8",
       "kind": "application",
-      "asset": "ETH-Mini-GATE-firmware-v7.hex",
-      "sha256": "b224ba54aa25299fb1b8a71a7335aac1fa2f13b583f6c91780611a3579e58779"
+      "asset": "ETH-Mini-GATE-firmware-v8.hex",
+      "sha256": "eaa520daf229843dec0d51321e4276f600f58f36e324125282e8cd85d422bd0a"
     },
     {
       "model": "ETH-Mini-GATE",
@@ -133,10 +133,10 @@
       "model": "S0804-OLD",
       "mcu": "atmega644pa",
       "clock_hz": 11059200,
-      "version": "5",
+      "version": "6",
       "kind": "application",
       "asset": "S0804-OLD-firmware.hex",
-      "sha256": "59544168ed9108350111c7fa2d03abb711a4454b184a417ae63c22db002afc42"
+      "sha256": "2687a2569c08d99a8c5b20828e5cbd20e06aa3be9596f2421e0fe6cb28ad37eb"
     },
     {
       "model": "S0804-OLD",
@@ -158,10 +158,10 @@
       "model": "R0808-STM",
       "mcu": "stm32f103re",
       "clock_hz": 12000000,
-      "version": "11",
+      "version": "12",
       "kind": "application",
       "asset": "R0808-STM-firmware.hex",
-      "sha256": "e1ca8a2e4a2330c3695be7bac281f65c6b12abe97537c84c0493cf9d1c5e675b"
+      "sha256": "25789b67c9395c2ddf364aa87d7aa4d271539cf3053fd17c8aea0bd7b19e97ef"
     },
     {
       "model": "R0808-STM",
@@ -185,10 +185,10 @@
     },
     {
       "model": "S0804-OLD-1284",
-      "version": "44",
+      "version": "45",
       "kind": "application",
       "asset": "S0804-OLD-1284-firmware.hex",
-      "sha256": "0952568435ea28e79f803e47c31edf2cca5b0cd6e1c8dd5cd7418bc4822efdff",
+      "sha256": "edbac5ac48abbc685823f42f6671abff7ee7775f1252caf35fb6b2b90347a1a5",
       "mcu": "atmega1284p",
       "clock_hz": 18432000
     },
@@ -198,8 +198,8 @@
       "clock_hz": 12000000,
       "kind": "application",
       "asset": "LED0812-STM-firmware.hex",
-      "version": "3",
-      "sha256": "197f06ff36accb97d56d3060fa4abe1e9b91d426ddcb4a81ed474cdb6e9c7e51"
+      "version": "4",
+      "sha256": "7b00b9b3dff1edd95a02dd3d95f870a8ba800d93936432d80a3ac74b915b5dd6"
     },
     {
       "model": "LED0812-STM",
