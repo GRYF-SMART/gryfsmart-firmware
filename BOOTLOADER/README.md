@@ -1,16 +1,16 @@
 # 5. Instalator Bootloader
 
-**[Pobierz najnowszą wersję 2.0.36](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-chain2-0.5.123/GRYFSMART-Instalator.zip)**
+**[Pobierz najnowszą wersję 2.0.37](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.23-bod-0.5.126/GRYFSMART-Instalator.zip)**
 
-GRYFEXPERT 0.5.123 — szybsza aktualizacja CHAIN2 i narzędzia serwisowe W menu Narzędzia znajdziesz GRYFSMART-Programator 2.0.37 oraz GRYFSMART-Instalator 2.0.36. Oba programy są osadzone w GRYFEXPERT i otwierają się we własnych oknach Windows. Zawierają te same funkcje co samodzielne wersje. Rozpakuj całą paczkę z folderem programator. Po zamknięciu… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-chain2-0.5.123).
+GRYFEXPERT 0.5.126 z Instalatorem 2.0.37 — kontrola zasilania i diagnostyka Flash Diagnostyka zasilania i pamięci Flash Po wykryciu problemu kliknij trójkąt ostrzegawczy w drzewie modułów. Otworzy zakładkę „Informacje” wybranego modułu. Wyniki pozostają widoczne po przełączeniu zakładki w tym samym połączeniu. Po usunięciu przyczyny ponów odpowiedni test.… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.23-bod-0.5.126).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **2.0.37** | 2026-12-23 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.23-bod-0.5.126/GRYFSMART-Instalator.zip) | GRYFEXPERT 0.5.126 z Instalatorem 2.0.37 — kontrola zasilania i diagnostyka Flash Diagnostyka zasilania i pamięci Flash Po wykryciu problemu kliknij trójkąt ostrzegawczy w drzewie modułów. Otworzy zakładkę „Informacje” wybranego modułu. Wyniki pozostają widoczne po przełączeniu zakładki w tym samym połączeniu. Po usunięciu przyczyny ponów odpowiedni test.… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.23-bod-0.5.126) |
 | **2.0.36** | 2026-12-21 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-chain2-0.5.123/GRYFSMART-Instalator.zip) | GRYFEXPERT 0.5.123 — szybsza aktualizacja CHAIN2 i narzędzia serwisowe W menu Narzędzia znajdziesz GRYFSMART-Programator 2.0.37 oraz GRYFSMART-Instalator 2.0.36. Oba programy są osadzone w GRYFEXPERT i otwierają się we własnych oknach Windows. Zawierają te same funkcje co samodzielne wersje. Rozpakuj całą paczkę z folderem programator. Po zamknięciu… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-chain2-0.5.123) |
 | **2.0.35** | 2026-12-17 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/GRYFSMART-Instalator.zip) | GRYFEXPERT 0.5.110 i GRYF LED 0812 STM v1 — 12 kanałów PWM, 16 reguł i 4 SLOT-y GRYFEXPERT rozpoznaje moduł LED w środku łańcucha, obsługuje nadawanie adresu, dodawanie offline i zapis pozycji w projekcie. W układzie R0808 STM → GRYF LED 0812 STM → R0808 STM można przesyłać polecenia w obie strony i zapisywać konfigurację kolejnych sterowników. LED… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.17-led0812-stm) |
-| **2.0.34** | 2026-12-06 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.09-configuration-mode/GRYFSMART-Instalator.zip) | GRYF BASIC w R0808 STM — cztery niezależne programy R0808 STM firmware 7 oraz GRYFEXPERT 0.5.97: Dokładnie cztery zakładki programowania, maksymalnie 14 000 znaków źródła na program. Kompilator sprawdza również limit 32 704 bajtów kodu wynikowego, stosu i zmiennych. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.06-gryf-basic) |
 
 ## GRYFSMART-Instalator 2.0.36
 
