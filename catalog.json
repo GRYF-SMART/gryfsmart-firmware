@@ -106,6 +106,14 @@
     ],
     "HOME-ASSISTANT": [
       {
+        "version": "0.3.23",
+        "url": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/download/v0.3.23/GRYFSMART-HomeAssistant-0.3.23.zip",
+        "release": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/tag/v0.3.23",
+        "date": "2026-12-23",
+        "notes": "GRYFSMART Home Assistant 0.3.23 — wykrywanie wejść, reguły i historia błędów\n\n- Nasłuch wejść w HA i przejście do wolnej reguły urządzenia lub projektu chmurowego.\n- Test fizycznych wyjść podczas edycji reguły. Dla projektu z chmury test wymaga osobnego włączenia.\n- Historia 500 błędów z czasem, komendą, przyczyną i wynikiem ponowienia.\n\nW pakiecie również zmiany 0.3.22\n- Odczyt reguł i czasów, porównanie z projektem lokalnym lub w chmurze. Detekcja nieistniejących celów i możliwych konfliktów.\n- Monitor w pamięci, raporty odpowiedzi, dodatkowa kontrola adresu i czujnik komunikacji na moduł.\n- Podgląd zmian reguły, kopia sprzed zapisu, pomijanie niezmienionych sekcji i ponowny odczyt po SaveOK.\n\nW pakiecie również zmiany 0.3.21\n- Osobna dostępność wyjść, wejść, PWM, rolet i pomiarów. Ponowienia wyłącznie odczytów i powrót dostępności po odebraniu danych. Obsługa wariantów odpowiedzi GetOut i Info.\n- W panelu GRYFEXPERT diagnostyka całej instalacji i pojedynczego modułu, odczyt adresu po pozycji bez nadawania ID, liczniki błędów UART i historia restartów. Restart wymaga potwierdzenia oraz zgodnego modelu i ID.\n- Wykrywanie LED0812-STM od firmware 1 w łańcuchu RS-232 oraz przez bramkę. 8 wejść ze zdarzeniami i 12 świateł PWM z pamięcią poziomu, raportami i rampą do 5 s.\n- Sterowanie LED na kartach domu i pomieszczeń, kafelki oświetlenia z suwakiem jasności.\n- Opcjonalne encje RGBW 1–4 i sześć par CCT, domyślnie wyłączone. Włącz grupy pasujące do okablowania w ustawieniach encji urządzenia. Jedna ramka PWMGroup na zmianę barwy.\n- GRYFEXPERT w HA obsługuje 16 reguł z 12 akcjami PWM i czterema slotami, w tym sterowanie kanałem drugiego LED. Nazwy i pomieszczenia z pliku i chmury. Edycja reguł w chmurze pozostaje oddzielona od zapisu w module.\n- Po instalacji przez HACS uruchom HA ponownie. Instrukcja w COMPATIBILITY.md. Testy z emulacją firmware ARM, bez fizycznego modułu. Aktualizację firmware STM32 wykonuj programatorem lub GRYFEXPERT dla Windows.\n",
+        "digest": "sha256:e9e637984caea1a17358cb475b54e20de2c5a9e53541847c034ff2263a09bce8"
+      },
+      {
         "version": "0.3.19",
         "url": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/download/v0.3.19/GRYFSMART-HomeAssistant-0.3.19.zip",
         "release": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/tag/v0.3.19",
@@ -120,14 +128,6 @@
         "date": "2026-12-04",
         "notes": "GRYFSMART Home Assistant 0.3.18 — GRYFEXPERT w panelu HA i migracja starej konfiguracji YAML.\n\n- Panel administracyjny GRYFEXPERT działa w Home Assistant i korzysta z istniejącego połączenia integracji. Udostępnia obsługiwane przez panel ustawienia modułów i aktualizacje Flash bez uruchamiania programu Windows.\n- Import starszej konfiguracji YAML zachowuje identyfikatory skonfigurowanych light.*, switch.*, cover.* i sensor.* oraz ich powiązania w rejestrze HA. Migracja nie zapisuje konfiguracji do fizycznych modułów.\n- Zachowano wyłączność połączenia i trwałą blokadę niedokończonego Flash. Po sesji serwisowej HA synchronizuje stany przed wznowieniem sterowania.\n- Flash wymaga właściwego, wcześniej zainstalowanego bootloadera CHAIN1. Obsługiwane modele i procedura odzyskiwania są opisane w BRIDGE.md. Pierwsza instalacja bootloadera AVR wymaga ISP/USBasp.\n- Testy obejmują migrację i rejestr encji HA, panel, komunikację, wyłączność oraz odzyskiwanie. Testy programowe nie zastępują odbioru fizycznej magistrali.\n",
         "digest": "sha256:5fe912423cabf89e5119479c9567be002601912c6eeb5df53b716ce59a8f8b28"
-      },
-      {
-        "version": "0.3.17",
-        "url": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/download/v0.3.17/GRYFSMART-HomeAssistant-0.3.17.zip",
-        "release": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/tag/v0.3.17",
-        "date": "2026-12-04",
-        "notes": "GRYFEXPERT 0.5.94 i Home Assistant 0.3.17 — Flash bezpośrednio w panelu HA oraz konfiguracja i Flash przez most GRYFEXPERT.\n\n- Panel HA GRYFSMART — Konfiguracja: wybór modułu, pobranie publicznego HEX z kontrolą SHA-256/modelu/MCU/zegara, potwierdzenie administratora, zapis w tle i postęp. Aktualizacja działa także przy wyłączonym zewnętrznym moście TCP.\n- Wybór Home Assistant w GRYFEXPERT, port 4212, identyfikator i klucz parowania. Integracja udostępnia most po włączeniu w jej opcjach.\n- Wyłączna sesja serwisowa wstrzymuje komendy i odpytywanie HA. Po konfiguracji i prawidłowym zakończeniu aktualizacji HA odczytuje aktualne stany.\n- Flash R0806T, R0808, S0804, R0806T-OLD oraz S0804-OLD z właściwym bootloaderem CHAIN1. Obsługiwany adapter USB/RS-232 przy HA oraz trasy przez ETH0606T i ETH-Mini-GATE.\n- Trwała blokada jest zapisywana przed Flash. Zerwanie połączenia i restart HA zachowują cel oraz możliwość ponowienia aktualizacji. Zwolnienie blokady wymaga CRC całego obrazu, startu aplikacji i potwierdzenia tożsamości. Utracony ACK zapisu strony jest rozstrzygany przez jej pełny odczyt.\n- Diagnostyczny status sesji i niedokończonego zapisu. Błędy pamięci trwałej oraz niedozwolone operacje pozostawiają sterowanie zablokowane.\n- Pierwsza instalacja bootloadera AVR wymaga ISP/USBasp. Firmware samych bramek i R0808 STM aktualizuje się dotychczasową metodą. TCP wymaga zaufanej sieci lokalnej lub VPN.\n- Testy obejmują pełne obrazy, utratę potwierdzeń, rozłączenie i odzyskiwanie. Testy wykonano na symulatorach komunikacji. Fizyczny adapter użytkownika wymaga odbioru instalacyjnego.\n",
-        "digest": "sha256:7b0737404ee3b652851889b69031e781dc09edc06b830a34b3feb3c876eb04f1"
       }
     ]
   },
