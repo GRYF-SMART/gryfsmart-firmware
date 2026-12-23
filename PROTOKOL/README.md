@@ -210,6 +210,22 @@ RX: RolState=4,1,2,1,35,70,82,195<CR><LF>
 
 Wynik: WY1 modułu 2 jest włączone, WE2 zwarte; flagi 1 i 3 modułu 3 są ustawione; roleta 1 modułu 4 otwiera się z pozycji 35% do 70%, zostało 8,2 s.
 
+### Odczyt zabezpieczenia i kontrola Flash
+
+W GRYFEXPERT wybierz moduł → **Informacje** → **Sprawdź zasilanie** lub **Sprawdź Flash**. Po wykryciu niezgodności CRC, nieprawidłowej nastawy BOD lub niskiego napięcia na wejściu R0808 STM kliknij trójkąt obok modułu. Otworzy jego szczegóły. Po usunięciu przyczyny ponów odpowiedni odczyt. Wyniki dotyczą bieżącego połączenia. Kontrolę CRC uruchamiasz ręcznie.
+
+| Zapytanie dla ID 1 | Przykład odpowiedzi | Znaczenie |
+|---|---|---|
+| `AT+Power=1` | `POWER=1,BOD=4300,EFUSE=FC` | AVR, próg w mV i nastawa EFUSE. Wartość 0 oznacza BOD wyłączony, −1 kod zarezerwowany. |
+| `AT+Power=1` | `POWER=1,BOD=FIXED` | STM32 z fabrycznym progiem resetu. R0808 STM może dodać np. `,SUPPLY_MV=12000` dla wejścia zasilania płytki. |
+| `AT+FlashCRC=1` | `FLASHCRC=1,FW=44,LEN=253952,CRC=97AB96A7` | R0808 AVR, wersja, liczba bajtów i CRC32 aplikacji. |
+
+Każde polecenie zakończ CR. Podstaw ID 1–35, dla samej ETH Mini GATE użyj ID 1. Dopasuj odpowiedź po typie, ID, wersji i długości. Poczekaj na wynik do 20 s. W trakcie obliczeń mogą nadejść inne raporty.
+
+CRC32 (wariant ZIP) obejmuje obraz aplikacji z pustymi bajtami 0xFF do rozmiaru LEN. Dla STM początek to 0x08008000, a zastrzeżone obszary użytkownika w zakresie transportowym są traktowane jak 0xFF. Bootloader, konfiguracja i programy BASIC nie podlegają kontroli. Porównuj wyłącznie z obrazem dokładnie tego samego modelu, wariantu i wersji po weryfikacji SHA-256. Niezgodność wskazuje różne dane. Do potwierdzenia fizycznej usterki potrzebne są dalsze testy.
+
+Obsługa od wersji R0806T 46, R0808 44, S0804 i S0804 OLD 1284 45, R0806T OLD 15, S0804 OLD 6, ETH0606T 45, ETH Mini GATE 8, R0808 STM 12 i LED 0812 STM 4.
+
 ## 5. Szybkie przykłady — polecenia z zewnętrznego systemu
 
 Polecenia wysyłasz z zewnętrznego kontrolera, terminala lub aplikacji przez RS-232 albo TCP bramki. **ID wskazuje moduł docelowy**; nie trzeba przełączać kabla do każdego modułu. Przykłady zakładają już nadane, unikalne adresy. Każdą komendę zakończ bajtem CR; po wysłaniu obsłuż odpowiedź przed kolejnym poleceniem. Nie wpisuj dosłownie oznaczeń TX, RX ani `<CR>`.

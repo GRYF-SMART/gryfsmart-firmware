@@ -12,6 +12,22 @@ GRYFEXPERT 0.5.126 z Instalatorem 2.0.37 — kontrola zasilania i diagnostyka Fl
 | **0.5.125** | 2026-12-22 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.22-gryfexpert-0.5.125/GRYFEXPERT-0.5.125-win-x64.zip) | GRYFEXPERT 0.5.125 — sterowanie roletami na żywo W Reguły → Akcje i w zakładce Rolety przy każdej rolecie R1–R4 są przyciski Otwórz, Stop i Zamknij. Działają w modułach S0804, S0804 OLD i S0804 OLD 1284, również w widoku Inne moduły. Kolumna Na żywo steruje od razu wybraną roletą. Przed kliknięciem sprawdź ID modułu i numer rolety. Sterowanie nie zmienia… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.22-gryfexpert-0.5.125) |
 | **0.5.124** | 2026-12-22 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.22-gryfexpert-0.5.124/GRYFEXPERT-0.5.124-win-x64.zip) | GRYFEXPERT 0.5.124 — przełączanie wyjść w edytorze reguł Wyłączona reguła ma wyszarzone pola. Możesz zmienić numer reguły lub włączyć ją przełącznikiem przy nazwie. Edycja, zerowanie i sterowanie wyjściami z tej reguły są dostępne po jej włączeniu. Wyłączenie zachowuje wcześniejsze ustawienia. W Reguły → Akcje przy każdym przekaźniku pojawił się przycisk Na… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.22-gryfexpert-0.5.124) |
 
+## GRYFEXPERT 0.5.126 z Instalatorem 2.0.37 — kontrola zasilania i diagnostyka Flash
+
+Diagnostyka zasilania i pamięci Flash
+
+Po wykryciu problemu kliknij trójkąt ostrzegawczy w drzewie modułów. Otworzy zakładkę „Informacje” wybranego modułu. Wyniki pozostają widoczne po przełączeniu zakładki w tym samym połączeniu. Po usunięciu przyczyny ponów odpowiedni test. Kontrolę CRC uruchamiasz ręcznie.
+
+W zakładce „Informacje” wybierz „Sprawdź zasilanie” albo „Sprawdź Flash”. Pierwsza funkcja odczytuje nastawę BOD z procesora AVR lub informację o stałym progu STM32. R0808 STM zwraca też napięcie na wejściu płytki. Druga funkcja porównuje CRC32 aplikacji z HEX-em tego samego modelu i wydania. „Brak wzorca” oznacza, że porównanie wymaga zgodnego pliku i sprawdzonej sumy SHA-256. Wynik nie obejmuje danych użytkownika, programu BASIC ani bootloadera.
+
+Niezgodność może wynikać z innego wsadu. Po sprawdzeniu wersji, zasilania i kopii konfiguracji można zlecić ponowny zapis przy bezpośrednim połączeniu COM lub Ethernet. GRYFEXPERT powtarza kontrolę przed zapisem i po restarcie. Operacja wymaga potwierdzenia i może wyłączyć wyjścia. Dla ETH Mini GATE użyj GRYFSMART-Programatora. Jeśli błąd wróci, sprawdź pamięć programatorem sprzętowym.
+
+Wybierz Narzędzia → GRYFSMART-Instalator. Przed serwisem zapisz projekt, zatrzymaj sterowane urządzenia i przygotuj stabilne zasilanie. Programator sprzętowy może zresetować moduł.
+
+Na płytkach AVR z procesorem zasilanym napięciem 5 V pełna instalacja ustawia BOD na typowo 4,3 V i weryfikuje odczyt przed zapisem bootloadera. Kasuje aplikację. W działającym module wybierz „Tylko BOD 4,3 V”, aby przez USBasp ustawić sam próg bez kasowania Flash i EEPROM. Dla S0804 OLD 1284 wybierz S0804. Gdy układ jest zablokowany, tryb „Tylko BOD” zatrzyma się bez kasowania. Aktualizacja HEX przez RS-232 lub Ethernet nie ustawia fuse bitów.
+
+R0808 STM i GRYF LED 0812 STM mają stały sprzętowy próg resetu. Instalator sprawdza przed zapisem napięcie referencyjne ST-LINK. Dla tych płytek 3,3 V przyjęto zakres serwisowy 3,0–3,6 V. Odczyt spoza zakresu, uszkodzony lub sprzeczny blokuje zapis. Przy braku odczytu potwierdź własny pomiar albo anuluj. Kontrola dotyczy chwili instalacji. Program nie zmienia Option Bytes.
+
 ## GRYFEXPERT 0.5.125 — sterowanie roletami na żywo
 
 W zakładce **Rolety** i w edytorze **Reguły → Akcje** przy każdej rolecie R1–R4 znajdziesz **Otwórz**, **Stop** i **Zamknij**. Przyciski **Na żywo** sterują od razu wskazaną roletą w module lokalnym lub docelowym. Przed kliknięciem sprawdź ID modułu i numer rolety. Ręczne sterowanie nie zmienia zapisanej reguły.
@@ -28,7 +44,7 @@ Wybór **Włącz**, **Wyłącz** lub **Przełącz** w części **Akcja reguły**
 
 ## GRYFEXPERT 0.5.123 — szybsza aktualizacja CHAIN2 i narzędzia serwisowe
 
-W menu Narzędzia znajdziesz GRYFSMART-Programator 2.0.37 oraz GRYFSMART-Instalator 2.0.36. Oba programy są osadzone w GRYFEXPERT i otwierają się we własnych oknach Windows. Zawierają te same funkcje co samodzielne wersje. Rozpakuj całą paczkę z folderem programator. Po zamknięciu narzędzia połącz się ponownie.
+W menu Narzędzia znajdziesz GRYFSMART-Programator 2.0.37 oraz GRYFSMART-Instalator 2.0.37. Oba programy są osadzone w GRYFEXPERT i otwierają się we własnych oknach Windows. Zawierają te same funkcje co samodzielne wersje. Rozpakuj całą paczkę z folderem programator. Po zamknięciu narzędzia połącz się ponownie.
 
 Przed rozpoczęciem zapisu GRYFEXPERT i Programator sprawdzają bootloader i drogę do modułu. CHAIN2 zmniejsza liczbę potwierdzeń i lokalnie czyści puste obszary aplikacji. Kontrola modelu i CRC całego obrazu pozostaje aktywna. Starsze bootloadery korzystają z CHAIN1. Instalacja nowego bootloadera jest opcjonalna.
 
