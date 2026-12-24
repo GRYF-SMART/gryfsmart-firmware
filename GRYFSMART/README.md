@@ -12,17 +12,19 @@ GRYFEXPERT 0.5.127 — wykrywanie spadku napięcia zasilania W zakładce Informa
 | **0.5.126** | 2026-12-23 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.23-bod-0.5.126/GRYFEXPERT-0.5.126-win-x64.zip) | GRYFEXPERT 0.5.126 z Instalatorem 2.0.37 — kontrola zasilania i diagnostyka Flash Diagnostyka zasilania i pamięci Flash Po wykryciu problemu kliknij trójkąt ostrzegawczy w drzewie modułów. Otworzy zakładkę „Informacje” wybranego modułu. Wyniki pozostają widoczne po przełączeniu zakładki w tym samym połączeniu. Po usunięciu przyczyny ponów odpowiedni test.… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.23-bod-0.5.126) |
 | **0.5.125** | 2026-12-22 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.22-gryfexpert-0.5.125/GRYFEXPERT-0.5.125-win-x64.zip) | GRYFEXPERT 0.5.125 — sterowanie roletami na żywo W Reguły → Akcje i w zakładce Rolety przy każdej rolecie R1–R4 są przyciski Otwórz, Stop i Zamknij. Działają w modułach S0804, S0804 OLD i S0804 OLD 1284, również w widoku Inne moduły. Kolumna Na żywo steruje od razu wybraną roletą. Przed kliknięciem sprawdź ID modułu i numer rolety. Sterowanie nie zmienia… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.22-gryfexpert-0.5.125) |
 
-## GRYFEXPERT 0.5.126 z Instalatorem 2.0.37 — kontrola zasilania i diagnostyka Flash
+## GRYFEXPERT 0.5.127 — wykrywanie spadku napięcia i diagnostyka Flash
 
 Diagnostyka zasilania i pamięci Flash
 
 Po wykryciu problemu kliknij trójkąt ostrzegawczy w drzewie modułów. Otworzy zakładkę „Informacje” wybranego modułu. Wyniki pozostają widoczne po przełączeniu zakładki w tym samym połączeniu. Po usunięciu przyczyny ponów odpowiedni test. Kontrolę CRC uruchamiasz ręcznie.
 
-W zakładce „Informacje” wybierz „Sprawdź zasilanie” albo „Sprawdź Flash”. Pierwsza funkcja odczytuje nastawę BOD z procesora AVR lub informację o stałym progu STM32. R0808 STM zwraca też napięcie na wejściu płytki. Druga funkcja porównuje CRC32 aplikacji z HEX-em tego samego modelu i wydania. „Brak wzorca” oznacza, że porównanie wymaga zgodnego pliku i sprawdzonej sumy SHA-256. Wynik nie obejmuje danych użytkownika, programu BASIC ani bootloadera.
+W zakładce „Informacje” kliknij „Sprawdź wykrywanie spadku napięcia zasilania”. Zielony napis BOD pokazuje aktywny próg resetu procesora AVR. Dla AVR z zasilaniem 5 V zalecamy 4,3 V. Przy wyłączonym BOD zobaczysz instrukcję i przycisk „Otwórz Instalator”. STM32 ma stały próg resetu. R0808 STM pokazuje też napięcie na wejściu płytki.
+
+„Sprawdź Flash” porównuje CRC32 aplikacji z HEX-em tego samego modelu i wydania. „Brak wzorca” oznacza, że porównanie wymaga zgodnego pliku i sprawdzonej sumy SHA-256. Wynik nie obejmuje danych użytkownika, programu BASIC ani bootloadera.
 
 Niezgodność może wynikać z innego wsadu. Po sprawdzeniu wersji, zasilania i kopii konfiguracji można zlecić ponowny zapis przy bezpośrednim połączeniu COM lub Ethernet. GRYFEXPERT powtarza kontrolę przed zapisem i po restarcie. Operacja wymaga potwierdzenia i może wyłączyć wyjścia. Dla ETH Mini GATE użyj GRYFSMART-Programatora. Jeśli błąd wróci, sprawdź pamięć programatorem sprzętowym.
 
-Wybierz Narzędzia → GRYFSMART-Instalator. Przed serwisem zapisz projekt, zatrzymaj sterowane urządzenia i przygotuj stabilne zasilanie. Programator sprzętowy może zresetować moduł.
+Przed serwisem zapisz projekt, zatrzymaj urządzenia i sprawdź zasilanie procesora AVR (5 V). USBasp resetuje moduł. Użyj jednego źródła zasilania. Podłącz USBasp do złącza ISP modułu. Dla ETH Mini GATE wyłącz zasilanie z USBasp i użyj złącza XS1. Wybierz „Otwórz Instalator” lub Narzędzia → GRYFSMART-Instalator, a następnie profil modułu.
 
 Na płytkach AVR z procesorem zasilanym napięciem 5 V pełna instalacja ustawia BOD na typowo 4,3 V i weryfikuje odczyt przed zapisem bootloadera. Kasuje aplikację. W działającym module wybierz „Tylko BOD 4,3 V”, aby przez USBasp ustawić sam próg bez kasowania Flash i EEPROM. Dla S0804 OLD 1284 wybierz S0804. Gdy układ jest zablokowany, tryb „Tylko BOD” zatrzyma się bez kasowania. Aktualizacja HEX przez RS-232 lub Ethernet nie ustawia fuse bitów.
 
