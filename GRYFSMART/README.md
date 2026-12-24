@@ -1,16 +1,16 @@
 # 1. Aplikacja GRYFEXPERT
 
-**[Pobierz najnowszą wersję 0.5.127](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.24-gryfexpert-0.5.127/GRYFEXPERT-0.5.127-win-x64.zip)**
+**[Pobierz najnowszą wersję 0.5.128](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.24-gryfexpert-0.5.128/GRYFEXPERT-0.5.128-win-x64.zip)**
 
-GRYFEXPERT 0.5.127 — wykrywanie spadku napięcia zasilania W zakładce Informacje przycisk „Sprawdź wykrywanie spadku napięcia zasilania” odczytuje próg resetu procesora. Aktywne progi BOD w modułach AVR są widoczne na zielono. Przy niższym progu program osobno wskazuje zalecane 4,3 V dla AVR z zasilaniem 5 V. Wyłączony BOD wyświetla instrukcję podłączenia… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.24-gryfexpert-0.5.127).
+GRYFEXPERT 0.5.128 — uproszczony odczyt BOD W zakładce Informacje przy włączonym BOD widoczny jest zielony próg bez dodatkowego zalecenia dla procesorów AVR. Instrukcja konfiguracji przez USBasp i przycisk „Otwórz Instalator” pozostają dostępne. Wykrywanie spadku napięcia działa jak dotychczas. Firmware modułów bez zmian. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.24-gryfexpert-0.5.128).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **0.5.128** | 2026-12-24 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.24-gryfexpert-0.5.128/GRYFEXPERT-0.5.128-win-x64.zip) | GRYFEXPERT 0.5.128 — uproszczony odczyt BOD W zakładce Informacje przy włączonym BOD widoczny jest zielony próg bez dodatkowego zalecenia dla procesorów AVR. Instrukcja konfiguracji przez USBasp i przycisk „Otwórz Instalator” pozostają dostępne. Wykrywanie spadku napięcia działa jak dotychczas. Firmware modułów bez zmian. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.24-gryfexpert-0.5.128) |
 | **0.5.127** | 2026-12-24 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.24-gryfexpert-0.5.127/GRYFEXPERT-0.5.127-win-x64.zip) | GRYFEXPERT 0.5.127 — wykrywanie spadku napięcia zasilania W zakładce Informacje przycisk „Sprawdź wykrywanie spadku napięcia zasilania” odczytuje próg resetu procesora. Aktywne progi BOD w modułach AVR są widoczne na zielono. Przy niższym progu program osobno wskazuje zalecane 4,3 V dla AVR z zasilaniem 5 V. Wyłączony BOD wyświetla instrukcję podłączenia… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.24-gryfexpert-0.5.127) |
 | **0.5.126** | 2026-12-23 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.23-bod-0.5.126/GRYFEXPERT-0.5.126-win-x64.zip) | GRYFEXPERT 0.5.126 z Instalatorem 2.0.37 — kontrola zasilania i diagnostyka Flash Diagnostyka zasilania i pamięci Flash Po wykryciu problemu kliknij trójkąt ostrzegawczy w drzewie modułów. Otworzy zakładkę „Informacje” wybranego modułu. Wyniki pozostają widoczne po przełączeniu zakładki w tym samym połączeniu. Po usunięciu przyczyny ponów odpowiedni test.… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.23-bod-0.5.126) |
-| **0.5.125** | 2026-12-22 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.22-gryfexpert-0.5.125/GRYFEXPERT-0.5.125-win-x64.zip) | GRYFEXPERT 0.5.125 — sterowanie roletami na żywo W Reguły → Akcje i w zakładce Rolety przy każdej rolecie R1–R4 są przyciski Otwórz, Stop i Zamknij. Działają w modułach S0804, S0804 OLD i S0804 OLD 1284, również w widoku Inne moduły. Kolumna Na żywo steruje od razu wybraną roletą. Przed kliknięciem sprawdź ID modułu i numer rolety. Sterowanie nie zmienia… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.22-gryfexpert-0.5.125) |
 
 ## GRYFEXPERT 0.5.127 — wykrywanie spadku napięcia i diagnostyka Flash
 
