@@ -12,13 +12,13 @@ GRYFEXPERT 0.5.128 — uproszczony odczyt BOD W zakładce Informacje przy włąc
 | **0.5.127** | 2026-12-24 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.24-gryfexpert-0.5.127/GRYFEXPERT-0.5.127-win-x64.zip) | GRYFEXPERT 0.5.127 — wykrywanie spadku napięcia zasilania W zakładce Informacje przycisk „Sprawdź wykrywanie spadku napięcia zasilania” odczytuje próg resetu procesora. Aktywne progi BOD w modułach AVR są widoczne na zielono. Przy niższym progu program osobno wskazuje zalecane 4,3 V dla AVR z zasilaniem 5 V. Wyłączony BOD wyświetla instrukcję podłączenia… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.24-gryfexpert-0.5.127) |
 | **0.5.126** | 2026-12-23 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.23-bod-0.5.126/GRYFEXPERT-0.5.126-win-x64.zip) | GRYFEXPERT 0.5.126 z Instalatorem 2.0.37 — kontrola zasilania i diagnostyka Flash Diagnostyka zasilania i pamięci Flash Po wykryciu problemu kliknij trójkąt ostrzegawczy w drzewie modułów. Otworzy zakładkę „Informacje” wybranego modułu. Wyniki pozostają widoczne po przełączeniu zakładki w tym samym połączeniu. Po usunięciu przyczyny ponów odpowiedni test.… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.23-bod-0.5.126) |
 
-## GRYFEXPERT 0.5.127 — wykrywanie spadku napięcia i diagnostyka Flash
+## GRYFEXPERT 0.5.128 — wykrywanie spadku napięcia i diagnostyka Flash
 
 Diagnostyka zasilania i pamięci Flash
 
 Po wykryciu problemu kliknij trójkąt ostrzegawczy w drzewie modułów. Otworzy zakładkę „Informacje” wybranego modułu. Wyniki pozostają widoczne po przełączeniu zakładki w tym samym połączeniu. Po usunięciu przyczyny ponów odpowiedni test. Kontrolę CRC uruchamiasz ręcznie.
 
-W zakładce „Informacje” kliknij „Sprawdź wykrywanie spadku napięcia zasilania”. Zielony napis BOD pokazuje aktywny próg resetu procesora AVR. Dla AVR z zasilaniem 5 V zalecamy 4,3 V. Przy wyłączonym BOD zobaczysz instrukcję i przycisk „Otwórz Instalator”. STM32 ma stały próg resetu. R0808 STM pokazuje też napięcie na wejściu płytki.
+W zakładce „Informacje” kliknij „Sprawdź wykrywanie spadku napięcia zasilania”. Zielony napis BOD pokazuje aktywny próg resetu procesora AVR. Przy wyłączonym BOD zobaczysz instrukcję i przycisk „Otwórz Instalator”. STM32 ma stały próg resetu. R0808 STM pokazuje też napięcie na wejściu płytki.
 
 „Sprawdź Flash” porównuje CRC32 aplikacji z HEX-em tego samego modelu i wydania. „Brak wzorca” oznacza, że porównanie wymaga zgodnego pliku i sprawdzonej sumy SHA-256. Wynik nie obejmuje danych użytkownika, programu BASIC ani bootloadera.
 
