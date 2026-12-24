@@ -1,10 +1,10 @@
-## GRYFEXPERT 0.5.127 — wykrywanie spadku napięcia i diagnostyka Flash
+## GRYFEXPERT 0.5.128 — wykrywanie spadku napięcia i diagnostyka Flash
 
 Diagnostyka zasilania i pamięci Flash
 
 Po wykryciu problemu kliknij trójkąt ostrzegawczy w drzewie modułów. Otworzy zakładkę „Informacje” wybranego modułu. Wyniki pozostają widoczne po przełączeniu zakładki w tym samym połączeniu. Po usunięciu przyczyny ponów odpowiedni test. Kontrolę CRC uruchamiasz ręcznie.
 
-W zakładce „Informacje” kliknij „Sprawdź wykrywanie spadku napięcia zasilania”. Zielony napis BOD pokazuje aktywny próg resetu procesora AVR. Dla AVR z zasilaniem 5 V zalecamy 4,3 V. Przy wyłączonym BOD zobaczysz instrukcję i przycisk „Otwórz Instalator”. STM32 ma stały próg resetu. R0808 STM pokazuje też napięcie na wejściu płytki.
+W zakładce „Informacje” kliknij „Sprawdź wykrywanie spadku napięcia zasilania”. Zielony napis BOD pokazuje aktywny próg resetu procesora AVR. Przy wyłączonym BOD zobaczysz instrukcję i przycisk „Otwórz Instalator”. STM32 ma stały próg resetu. R0808 STM pokazuje też napięcie na wejściu płytki.
 
 „Sprawdź Flash” porównuje CRC32 aplikacji z HEX-em tego samego modelu i wydania. „Brak wzorca” oznacza, że porównanie wymaga zgodnego pliku i sprawdzonej sumy SHA-256. Wynik nie obejmuje danych użytkownika, programu BASIC ani bootloadera.
 
