@@ -1,4 +1,12 @@
-# Zgodność GRYF Driver 2.33
+# Zgodność GRYF Driver 2.34
+
+Wersja 2.34 zachowuje GUID sterownika oraz identyfikatory funkcji i zmiennych. W Integration Designer wybierz **Driver Utilities → Update Driver** dla każdej używanej instancji. Przed aktualizacją zapisz kopię projektu.
+
+**Zmiana w istniejących makrach.** Akcja `SendStatusMail` zachowuje identyfikator, ale przestaje wysyłać e-maile. Po włączeniu monitoringu wywołuje raport do GRYF360. Przy wyłączonym monitoringu niczego nie wysyła. Sprawdź makra, które dotąd uruchamiały tę akcję.
+
+Monitoring GRYF360 jest domyślnie wyłączony. Wymaga procesora z Runtime 15 lub nowszym, dostępu do Internetu oraz obsługi HTTPS. Dla każdej instancji w **Driver Properties → GRYF360** wprowadź klucz właściwej odnogi i zaznacz **Włącz monitoring**. Odnogi RS-232 i ETH jednej inwestycji używają osobnych kluczy, dzięki czemu moduły o tych samych ID mają oddzielne historie. Chroń projekt oraz jego kopie, ponieważ zawierają klucze.
+
+Po przesłaniu projektu do procesora sprawdź dla każdej odnogi zmienne **Potwierdzono ostatni raport** i **Ostatni potwierdzony skan**. Potwierdzenie raportu z bramki nie gwarantuje, że wszystkie moduły odpowiedziały. Zweryfikuj ich stany w GRYF360.
 
 Stany wyjść przekaźnikowych są dostępne dla ID 1–35. R0806T, R0806T-OLD i ETH0606T udostępniają 6 stanów, a R0808 i R0808-STM udostępniają 8. Poprawiono nazwy wyjść 7 i 8 oraz ich powiązania. W Tag Editor przypisz stan wyjścia do pola Reversed. Zachowano GUID, identyfikatory i polecenia. Aktualizacja nie wymaga zmiany firmware modułów.
 
