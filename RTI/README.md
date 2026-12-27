@@ -12,6 +12,31 @@ GRYF360 pokazuje stan połączenia, modele, wersje oprogramowania i dostępne li
 | **2.33** | 2026-12-21 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/GRYF.rtidriver) | GRYF Driver 2.33 przywraca podświetlenie przycisków powiązanych ze stanami wyjść przekaźnikowych dla ID 1–35. Uzupełnia stany dla R0806T-OLD, ETH0606T, R0808 i R0808-STM oraz poprawia nazwy wyjść 7 i 8. W Integration Designer użyj Driver Utilities → Update Driver na istniejącym driverze. Wybierz GRYF.rtidriver. Sprawdź zmienną Reversed przy przyciskach, dla… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-rti-2.33) |
 | **2.32** | 2026-12-17 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.18-rti-2.32/GRYF.rtidriver) | GRYF Driver 2.32 dodaje obsługę GRYF LED 0812 STM z firmware 1. Dla każdego ID od 1 do 35 można nazwać i sterować 12 kanałami PWM oraz odczytać 8 wejść. Dostępne są włączanie, wyłączanie, przełączanie, przywracanie ostatniej jasności, ustawianie poziomu 0–100% i przejścia 0–5 s co 0,1 s. RGBW działa na kanałach 1–4, a CCT na sześciu parach zimnej i ciepłej… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.18-rti-2.32) |
 
+## Monitoring GRYF360 w wersji 2.34
+
+Monitoring jest **domyślnie wyłączony**. Po włączeniu GRYF Driver wysyła raporty wyłącznie do GRYF360 przez HTTPS. W jednej inwestycji możesz obserwować osobno obie odnogi procesora XP-3. Moduły o takim samym ID na różnych odnogach mają odrębne stany i historie.
+
+### Przygotowanie i pierwsze uruchomienie
+
+1. Zapisz kopię projektu RTI. W Integration Designer dla każdej używanej instancji wybierz **GRYF Driver → Driver Utilities → Update Driver** i wskaż plik `GRYF.rtidriver`. Zachowaj istniejące instancje i sprawdź liczbę oraz typy modułów. Procesor wymaga dostępu do Internetu i obsługi HTTPS. Sprawdź aktualność firmware XP-3 oraz wersję Runtime (minimum 15).
+2. W aplikacji GRYF360 wybierz **Dodaj projekt** i właściwą inwestycję z konta chmurowego GRYFSMART. Jeśli masz obie odnogi, wybierz **Przygotuj RTI · RS-232 i ETH → Przygotuj obie odnogi**. Obie pojawią się ze statusem **Bez klucza**. Jeśli widzisz je już na karcie inwestycji, przejdź do następnego kroku.
+3. Przy przygotowanej odnodze wybierz **Odbierz klucz → Wygeneruj klucz**. Dla pojedynczej odnogi możesz od razu wybrać **RTI · RS-232** lub **RTI · ETH** na liście źródeł projektu i potwierdzić wygenerowanie klucza. Klucz jest dostępny tylko na tym ekranie.
+4. W Integration Designer otwórz **Driver Properties → GRYF360** właściwej instancji. Wklej 64 znaki w pole **Klucz GRYF360** i zaznacz **Włącz monitoring**. Driver rozpoznaje odnogę po ustawieniu **Komunikacja**. Dla portu szeregowego użyj klucza RS-232, dla TCP/IP przez bramkę ETH0606T użyj klucza ETH.
+5. W aplikacji wybierz **Klucz zapisany · Przejdź do instalacji**. Powtórz kroki 3 i 4 dla drugiej odnogi, jeśli występuje. Wyczyść schowek, zapisz projekt i prześlij go do procesora. **Chroń plik projektu RTI i jego kopie, ponieważ zawierają klucze.**
+
+### Częstotliwość i kontrola działania
+
+| Pole w Driver Properties | Ustawienia | Znaczenie |
+|---|---|---|
+| Raport bramki | **30 s** (domyślnie) lub 60 s | Potwierdza, że procesor przesyła stan odnogi. |
+| Pełny skan modułów | **60 s** (domyślnie), 120 s lub 300 s | Sprawdza odpowiedzi modułów, ich modele, firmware i dostępne liczniki restartów. Sterowanie lokalne oraz sesje GRYFEXPERT mają pierwszeństwo. |
+
+W Integration Designer sprawdź zmienne **GRYF360** dla każdej instancji. **Odnoga monitoringu** wskazuje interfejs. **Stan wysyłki do GRYF360** i **Potwierdzono ostatni raport** pozwalają sprawdzić, czy serwer przyjął raport (HTTP 204). Poczekaj na **Ostatni potwierdzony skan**, a następnie porównaj listy modułów na karcie inwestycji z projektem RTI. Nawet gdy bramka raportuje regularnie, pojedynczy moduł może nie odpowiadać.
+
+- **HTTP 403** może oznaczać zamianę kluczy RS-232 i ETH. Sprawdź, czy obie instancje mają właściwe klucze RTI. Po poprawieniu ustawień ponownie wgraj projekt.
+- Jeśli **brakuje potwierdzenia**, sprawdź dostęp XP-3 do Internetu i działanie HTTPS na procesorze. Przy braku raportów sama aplikacja nie rozróżni utraty Internetu od wyłączenia procesora.
+- Dawna akcja `SendStatusMail` po włączeniu monitoringu wywołuje ręczny raport do GRYF360. Nie wysyła wiadomości e-mail. Przy wyłączonym monitoringu nie wysyła raportu.
+
 ## Podświetlenie przycisków i stany wyjść w wersji 2.33
 
 Dla każdego adresu **ID 1–35** driver udostępnia po sześć stanów przekaźników w modułach **R0806T, R0806T-OLD i ETH0606T** oraz po osiem w **R0808 i R0808-STM**. Wersja 2.33 uzupełnia brakujące stany i nazwy wyjść 7 i 8. Zachowuje dotychczasowe identyfikatory i makra. Moduły nie wymagają zmiany firmware.
@@ -170,7 +195,7 @@ Regulator działa w procesorze RTI. Zachowano dotychczasową regulację ON/OFF b
 
 Aktualizacja zachowuje identyfikatory funkcji i zmiennych oraz działanie zapisanych akcji ±1/±2 °C i ECO. Po **Driver Utilities → Update Driver** sprawdź wcześniejsze wartości ECO — pole przyjmuje teraz również część dziesiętną — oraz ustaw COMFORT i NOC. Następnie zapisz projekt i prześlij go do procesora RTI.
 
-## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.91 / GRYF Driver 2.33
+## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.91 / GRYF Driver 2.34
 
 Użyj istniejącego ekranu **Aktualizacja firmware**. Połączenie jest zapisane w projekcie; odczyt wersji, pobranie najnowszego HEX, kontrola SHA-256, zapis i weryfikacja mają ten sam przebieg dla obsługiwanych połączeń COM, Ethernet ETH i bramki RTI.
 
@@ -212,17 +237,17 @@ Dla **OTWIERAJ PRZEZ** i **ZAMYKAJ PRZEZ** wpisz czas w sekundach co **0,1 s**, 
 
 W funkcji **Steruj roletą (czas / procent)** wspólne pole wartości przyjmuje tekst. Wpis `10` nadal oznacza 10 sekund. Po aktualizacji istniejącego projektu sprawdź wartości parametrów zapisanych makr.
 
-## Konfiguracja przez GRYFEXPERT — driver RTI 2.33 / GRYFEXPERT 0.5.89 lub nowszy
+## Konfiguracja przez GRYFEXPERT — driver RTI 2.34 / GRYFEXPERT 0.5.89 lub nowszy
 
 <!-- RTI-METADATA:BEGIN -->
-**GRYF Driver v2.33** · Copyright: 21/12/2026 GRYF
+**GRYF Driver v2.34** · Copyright: 27/12/2026 GRYF
 <!-- RTI-METADATA:END -->
 
 Połączenie: **GRYFEXPERT → adres IP procesora RTI + port TCP → RS232 → port 0 pierwszego modułu GRYF**. Odpowiedzi wracają tą samą drogą. Moduł ETH nie jest wymagany. RTI działa jako serwer ze stałym adresem IP; GRYFEXPERT inicjuje połączenie jako klient.
 
 ### Ustawienia drivera RTI
 
-W Integration Designer zaktualizuj driver do **2.33**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
+W Integration Designer zaktualizuj driver do **2.34**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
 
 - włącz konfigurację przez GRYFEXPERT;
 - ustaw **Port TCP konfiguracji GRYFEXPERT**: domyślnie **4211**, z możliwością zmiany na wolny port w zakresie 1024–65535;
@@ -244,7 +269,7 @@ Zmienne **Status bramki** oraz **Tryb programisty: GRYFEXPERT połączony** moż
 
 **Zmiana względem 0.5.51 / 2.13:** kierunek zestawiania połączenia został odwrócony na GRYFEXPERT → RTI. Zaktualizuj obie strony. Stary klucz i numer portu można zachować, ale w projekcie GRYFEXPERT trzeba podać adres RTI i ponownie potwierdzić przypisanie modułów do połączenia. Testy obejmują symulację RTI i rzeczywiste połączenia TCP na komputerze; test instalacyjny na fizycznym RTI pozostaje do wykonania.
 
-## Akcje rolet S0804 — RTI 2.33
+## Akcje rolet S0804 — RTI 2.34
 
 Driver RTI oferuje dziewięć wspólnych akcji: OTWÓRZ, STOP, ZAMKNIJ, ZAMKNIJ-STOP, OTWÓRZ-STOP, STEP (OTWÓRZ → STOP → ZAMKNIJ → STOP), OTWIERAJ PRZEZ, ZAMYKAJ PRZEZ oraz USTAW POZYCJĘ %. Czas obu akcji czasowych podaje się w sekundach co 0,1 s (0,1–655,3 s). Pełny przejazd i STEP zatrzymują się po czasie ustawionym w S0804; STOP i ponowne wywołanie kierunku podczas ruchu zatrzymują napęd. Kod 6 jest zachowany jako zgodny alias STEP.
 
@@ -271,7 +296,7 @@ Brak odpowiedzi lub błąd pojedynczej transmisji nie blokuje następnych moduł
 
 ## Instalacja sterownika
 
-Aktualna paczka ma nazwę **GRYF Driver**. Numer wersji w polu Version i nagłówku pomocy oraz data Copyright są synchronizowane przy budowaniu wydania. Zachowano poprawkę importu z wersji 2.17 oraz dotychczasowe funkcje i identyfikatory. W Integration Designer wybierz istniejącą instancję **GRYF → Driver Utilities → Update Driver** i wskaż nowy `GRYF.rtidriver`. Nie usuwaj istniejącej instancji. Nazwa instancji zapisana wcześniej w projekcie może wymagać osobnej zmiany na **GRYF Driver**.
+Aktualna paczka ma nazwę **GRYF Driver**. Numer wersji w polu Version i nagłówku pomocy oraz data Copyright są synchronizowane przy budowaniu wydania. Zachowano poprawkę importu z wersji 2.17 oraz identyfikatory używane w projektach. Wersja 2.34 zmienia działanie dawnej akcji SendStatusMail. W Integration Designer wybierz istniejącą instancję **GRYF → Driver Utilities → Update Driver** i wskaż nowy `GRYF.rtidriver`. Nie usuwaj istniejącej instancji. Nazwa instancji zapisana wcześniej w projekcie może wymagać osobnej zmiany na **GRYF Driver**.
 
 
 Stały adres bieżącej paczki: **[GRYF.rtidriver](https://raw.githubusercontent.com/GRYF-SMART/gryfsmart-firmware/main/RTI/GRYF.rtidriver)**.
