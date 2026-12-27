@@ -1,16 +1,16 @@
 # 4. Driver RTI
 
-**[Pobierz najnowszą wersję 2.33](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/GRYF.rtidriver)**
+**[Pobierz najnowszą wersję 2.34](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.27-rti-2.34/GRYF.rtidriver)**
 
-GRYF Driver 2.33 przywraca podświetlenie przycisków powiązanych ze stanami wyjść przekaźnikowych dla ID 1–35. Uzupełnia stany dla R0806T-OLD, ETH0606T, R0808 i R0808-STM oraz poprawia nazwy wyjść 7 i 8. W Integration Designer użyj Driver Utilities → Update Driver na istniejącym driverze. Wybierz GRYF.rtidriver. Sprawdź zmienną Reversed przy przyciskach, dla… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-rti-2.33).
+GRYF360 pokazuje stan połączenia, modele, wersje oprogramowania i dostępne liczniki restartów modułów. W jednej inwestycji możesz śledzić osobno odnogi RS-232 i ETH, również gdy mają moduły o tych samych ID. Monitoring jest domyślnie wyłączony. Akcja SendStatusMail po włączeniu monitoringu wywołuje raport do GRYF360. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.27-rti-2.34).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **2.34** | 2026-12-27 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.27-rti-2.34/GRYF.rtidriver) | GRYF360 pokazuje stan połączenia, modele, wersje oprogramowania i dostępne liczniki restartów modułów. W jednej inwestycji możesz śledzić osobno odnogi RS-232 i ETH, również gdy mają moduły o tych samych ID. Monitoring jest domyślnie wyłączony. Akcja SendStatusMail po włączeniu monitoringu wywołuje raport do GRYF360. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.27-rti-2.34) |
 | **2.33** | 2026-12-21 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/GRYF.rtidriver) | GRYF Driver 2.33 przywraca podświetlenie przycisków powiązanych ze stanami wyjść przekaźnikowych dla ID 1–35. Uzupełnia stany dla R0806T-OLD, ETH0606T, R0808 i R0808-STM oraz poprawia nazwy wyjść 7 i 8. W Integration Designer użyj Driver Utilities → Update Driver na istniejącym driverze. Wybierz GRYF.rtidriver. Sprawdź zmienną Reversed przy przyciskach, dla… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-rti-2.33) |
 | **2.32** | 2026-12-17 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.18-rti-2.32/GRYF.rtidriver) | GRYF Driver 2.32 dodaje obsługę GRYF LED 0812 STM z firmware 1. Dla każdego ID od 1 do 35 można nazwać i sterować 12 kanałami PWM oraz odczytać 8 wejść. Dostępne są włączanie, wyłączanie, przełączanie, przywracanie ostatniej jasności, ustawianie poziomu 0–100% i przejścia 0–5 s co 0,1 s. RGBW działa na kanałach 1–4, a CCT na sześciu parach zimnej i ciepłej… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.18-rti-2.32) |
-| **2.31** | 2026-12-03 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.03-rti-2.31/GRYF.rtidriver) | Aktualizacja Flash R0806T-OLD przez RTI oraz nowy transport RTI w samodzielnym GRYFSMART-Programatorze. GRYF Driver 2.31: jawne potwierdzenie obsługi R0806T-OLD, 240 stron aplikacji (0x0000–0xEFFF), ochrona bootloadera od 0xF000. Trwała blokada celu, CRC obrazu, potwierdzenie aplikacji i ponowne rozpoznanie modułu przed zakończeniem sesji. Zachowane GUID i… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.03-rti-2.31) |
 
 ## Podświetlenie przycisków i stany wyjść w wersji 2.33
 
