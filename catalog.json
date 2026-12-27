@@ -106,6 +106,14 @@
     ],
     "HOME-ASSISTANT": [
       {
+        "version": "0.3.24",
+        "url": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/download/v0.3.24/GRYFSMART-HomeAssistant-0.3.24.zip",
+        "release": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/tag/v0.3.24",
+        "date": "2026-12-27",
+        "notes": "W panelu GRYFEXPERT można włączyć monitoring GRYF360 bez edycji YAML.\n\n- Wybierz połączenie, zaloguj się do chmury GRYFSMART i otwórz podgląd najnowszej wersji projektu. Sprawdź nazwę i moduły, a następnie wybierz **Włącz monitoring**.\n- Przy istniejącym kluczu wybierz **Mam już klucz**. Weryfikacja obejmuje projekt i konto. Dotychczasowy pilotaż YAML ma zabezpieczenie przed podwójną wysyłką.\n- Panel pokazuje potwierdzenie raportu i pełnego skanu. Monitoring można wstrzymać i wznowić. Odczyt liczników restartów zależy od modelu i firmware.\n\nPo aktualizacji przez HACS uruchom Home Assistant ponownie i odśwież przeglądarkę. Monitoring jest opcjonalny. Uprawnienia do powiadomień na telefonie włącz osobno w [GRYF360](https://retusz.home.pl/gryf360/app/) w zakładce **Konto**. Przed aktualizacją zrób kopię zapasową. Instrukcje są w CLOUD.md i COMPATIBILITY.md.\n",
+        "digest": "sha256:bd7f6f69577202bf795ae4ab3e8c5d318dffd42a2c13b9ec1510aad44e80f675"
+      },
+      {
         "version": "0.3.23",
         "url": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/download/v0.3.23/GRYFSMART-HomeAssistant-0.3.23.zip",
         "release": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/tag/v0.3.23",
@@ -120,14 +128,6 @@
         "date": "2026-12-15",
         "notes": "GRYFSMART Home Assistant 0.3.19 — projekty chmury GRYFSMART w panelu HA.\n\n- Logowanie loginem lub adresem e-mail i hasłem do tego samego konta chmury co GRYFEXPERT. Sesja jest przypisana do administratora HA, przechowywana w pamięci backendu i ważna do 15 minut. Hasło jest używane tylko przy logowaniu; Google OAuth nie jest obsługiwane w HA.\n- Lista projektów i historycznych wersji, podgląd ID/modeli oraz nazw i pomieszczeń. Import nazw i grup do lokalnych ustawień HA nie zmienia konfiguracji fizycznych modułów. Etykiety projektu w HA obsługują do 100 znaków; nazwy w EEPROM zachowują limit 18 znaków.\n- Edycja i dodawanie reguł projektu oraz jawny zapis nowej wersji do chmury. Kontrola rewizji blokuje nadpisanie równoległych zmian; ponowienie niepewnego zapisu zachowuje ten sam identyfikator żądania i przygotowany projekt.\n- Zapis wersji w chmurze jest osobną operacją od zapisu konfiguracji do modułu. Instrukcja logowania, importu, konfliktów wersji i edycji: CLOUD.md.\n- Wydanie wymaga pełnych testów Python, frontendu i CI z minimalnym oraz najnowszym HA. Dane logowania i projekty użytkownika nie są częścią paczki ani wyników publikowanych testów.\n",
         "digest": "sha256:df143498de85445fc8fb0e618ff8ea74590195811fc04443203e0eabcff3df46"
-      },
-      {
-        "version": "0.3.18",
-        "url": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/download/v0.3.18/GRYFSMART-HomeAssistant-0.3.18.zip",
-        "release": "https://github.com/GRYF-SMART/ha-gryfsmart/releases/tag/v0.3.18",
-        "date": "2026-12-04",
-        "notes": "GRYFSMART Home Assistant 0.3.18 — GRYFEXPERT w panelu HA i migracja starej konfiguracji YAML.\n\n- Panel administracyjny GRYFEXPERT działa w Home Assistant i korzysta z istniejącego połączenia integracji. Udostępnia obsługiwane przez panel ustawienia modułów i aktualizacje Flash bez uruchamiania programu Windows.\n- Import starszej konfiguracji YAML zachowuje identyfikatory skonfigurowanych light.*, switch.*, cover.* i sensor.* oraz ich powiązania w rejestrze HA. Migracja nie zapisuje konfiguracji do fizycznych modułów.\n- Zachowano wyłączność połączenia i trwałą blokadę niedokończonego Flash. Po sesji serwisowej HA synchronizuje stany przed wznowieniem sterowania.\n- Flash wymaga właściwego, wcześniej zainstalowanego bootloadera CHAIN1. Obsługiwane modele i procedura odzyskiwania są opisane w BRIDGE.md. Pierwsza instalacja bootloadera AVR wymaga ISP/USBasp.\n- Testy obejmują migrację i rejestr encji HA, panel, komunikację, wyłączność oraz odzyskiwanie. Testy programowe nie zastępują odbioru fizycznej magistrali.\n",
-        "digest": "sha256:5fe912423cabf89e5119479c9567be002601912c6eeb5df53b716ce59a8f8b28"
       }
     ]
   },
