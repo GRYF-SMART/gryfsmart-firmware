@@ -61,7 +61,9 @@ Alternatywnie te same moduły można aktualizować przez RTI w **GRYFEXPERT 0.5.
 
 Dla ETH0606T użyj **ETH przez Ethernet (v12)**. Port aplikacji i port bootloadera to różne usługi: programowanie ETH korzysta z TCP 5001. W oknie **Sieć — RS232 / ETH / RTI** dostępne są wykrywanie CHAIN1 i aktualizacja obsługiwanej linii; wybierz transport i sprawdź wykryte modele przed zapisem.
 
-ETH Mini ma osobny wybór RS-232/Ethernet. Bootloader Mini używa `192.168.1.201:5001`; przez Ethernet uruchom go przyciskiem RESET. AUTO przez RS-232 jest obsługiwane od aplikacji Mini v2. Nie myl portu bootloadera 5001 z portem aplikacji Mini 5002.
+Dla [ETH Mini GATE](../SYSTEM/ETH-Mini-4T.md) wybierz **GitHub — najnowszy HEX**. Standardowy firmware 9 obsługuje cztery wyjścia i cztery czujniki na ID 1. Wersje GATE 1–8 pełnią wyłącznie funkcję mostu. Archiwalny wariant **ETH-Mini-4T v1** z obsługą wyjść i czujników można przywrócić ręcznie przez **Plik z komputera**.
+
+Mini GATE można aktualizować przez RS-232 lub Ethernet. Bootloader pozostaje bez zmian i używa `192.168.1.201:5001`. Przez Ethernet uruchom go przyciskiem RESET. AUTO przez RS-232 działa od aplikacji GATE v2. Po aktualizacji aplikacja korzysta z portu TCP 5002.
 
 Jeżeli bootloader nie jest zainstalowany, zacznij od [instrukcji ISP/USBasp](../BOOTLOADER). Wybór niewłaściwego modelu lub brak komunikacji wymaga wyjaśnienia przed zapisem.
 

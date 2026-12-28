@@ -12,6 +12,14 @@ ETH Mini GATE 9 obsługuje cztery wyjścia i cztery czujniki temperatury. GRYFEX
 | **0.5.128** | 2026-12-24 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.35/GRYFEXPERT-0.5.128-win-x64.zip) | GRYFEXPERT 0.5.128 — uproszczony odczyt BOD W zakładce Informacje przy włączonym BOD widoczny jest zielony próg bez dodatkowego zalecenia dla procesorów AVR. Instrukcja konfiguracji przez USBasp i przycisk „Otwórz Instalator” pozostają dostępne. Wykrywanie spadku napięcia działa jak dotychczas. Firmware modułów bez zmian. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.24-gryfexpert-0.5.128) |
 | **0.5.127** | 2026-12-24 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.24-gryfexpert-0.5.127/GRYFEXPERT-0.5.127-win-x64.zip) | GRYFEXPERT 0.5.127 — wykrywanie spadku napięcia zasilania W zakładce Informacje przycisk „Sprawdź wykrywanie spadku napięcia zasilania” odczytuje próg resetu procesora. Aktywne progi BOD w modułach AVR są widoczne na zielono. Przy niższym progu program osobno wskazuje zalecane 4,3 V dla AVR z zasilaniem 5 V. Wyłączony BOD wyświetla instrukcję podłączenia… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.24-gryfexpert-0.5.127) |
 
+## GRYFEXPERT 0.5.129 — Mini GATE
+
+W oknie **Dodaj moduł offline** wybierz **Mini GATE**. Bramka ma stałe ID 1. Program podpowie ID 2 dla pierwszego sterownika za nią. Adres IP i port TCP wpisz w ustawieniach połączenia. Dodanie urządzenia do projektu nie zmienia jego konfiguracji sprzętowej.
+
+Na płytce 328_v10 z czterema przekaźnikami [Mini GATE od wersji 9](../SYSTEM/ETH-Mini-4T.md) obsługuje cztery wyjścia i cztery czujniki DS18B20. Otwórz **Wyjścia i temperatury** dla bramki ID 1, aby sprawdzić stany i pomiary. Nazwy i grupy są zapisywane w projekcie. Starsze wersje 1–8 pozostają bramkami bez lokalnego sterowania. Program odczytuje także wcześniejsze oznaczenie ETH-Mini-4T z ID 1.
+
+Przed skanem zapisz projekt. Użyj **Rozpoznaj moduły tylko**, aby sprawdzić adresy. Jeśli wcześniej pierwszy sterownik za bramką miał ID 1, zaplanuj zmianę adresów i popraw odwołania w regułach oraz RTI. Funkcja **Rozpoznaj moduły i nadaj ID** zapisuje kolejne ID w urządzeniach. Bramka przyjmuje jednego klienta TCP.
+
 ## GRYFEXPERT 0.5.128 — wykrywanie spadku napięcia i diagnostyka Flash
 
 Diagnostyka zasilania i pamięci Flash

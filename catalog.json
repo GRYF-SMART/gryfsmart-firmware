@@ -140,14 +140,6 @@
       "notes": "ETH Mini GATE 9 obsługuje cztery wyjścia i cztery czujniki temperatury. GRYFEXPERT 0.5.129 pozwala dodać bramkę offline jako ID 1. GRYF Driver 2.36 udostępnia sterowanie i odczyty w RTI.\n\n- W GRYFEXPERT wybierz „Dodaj moduł offline” i ETH Mini GATE. Kolejne sterowniki mają ID od 2 do 35. Dodanie do projektu nie zmienia adresów fizycznych urządzeń.\n- W RTI ustaw komunikację TCP/IP, adres IP bramki i jej port TCP. Domyślny port wynosi 5002. W liczbie modułów uwzględnij bramkę.\n- Programator pobiera aktualny wsad ETH Mini GATE. Przed aktualizacją sprawdź wersję płytki i zgodność sprzętu. Plik ETH-Mini-4T v1 pozostaje dostępny w archiwum do ręcznego przywracania wcześniejszej wersji.\n- Bootloader ETH Mini GATE oraz pozostałe wsady pozostają bez zmian.\n",
       "digest": "sha256:63d18a4385082bf741267a198613868f48e697bbe03feacd1ab2f77c30fc7b5f"
     },
-    "ETH-Mini-4T": {
-      "version": "1",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.36/ETH-Mini-4T-firmware-v1.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.36",
-      "date": "2026-12-28",
-      "notes": "ETH Mini GATE 9 obsługuje cztery wyjścia i cztery czujniki temperatury. GRYFEXPERT 0.5.129 pozwala dodać bramkę offline jako ID 1. GRYF Driver 2.36 udostępnia sterowanie i odczyty w RTI.\n\n- W GRYFEXPERT wybierz „Dodaj moduł offline” i ETH Mini GATE. Kolejne sterowniki mają ID od 2 do 35. Dodanie do projektu nie zmienia adresów fizycznych urządzeń.\n- W RTI ustaw komunikację TCP/IP, adres IP bramki i jej port TCP. Domyślny port wynosi 5002. W liczbie modułów uwzględnij bramkę.\n- Programator pobiera aktualny wsad ETH Mini GATE. Przed aktualizacją sprawdź wersję płytki i zgodność sprzętu. Plik ETH-Mini-4T v1 pozostaje dostępny w archiwum do ręcznego przywracania wcześniejszej wersji.\n- Bootloader ETH Mini GATE oraz pozostałe wsady pozostają bez zmian.\n",
-      "digest": "sha256:e7a8c5000686e2af8894a577a6543e35960b6d03b0c5175ef879d1b83e65f9d9"
-    },
     "ETH0606T": {
       "version": "45",
       "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.36/ETH0606T-firmware.hex",
@@ -211,6 +203,16 @@
       "date": "2026-12-28",
       "notes": "ETH Mini GATE 9 obsługuje cztery wyjścia i cztery czujniki temperatury. GRYFEXPERT 0.5.129 pozwala dodać bramkę offline jako ID 1. GRYF Driver 2.36 udostępnia sterowanie i odczyty w RTI.\n\n- W GRYFEXPERT wybierz „Dodaj moduł offline” i ETH Mini GATE. Kolejne sterowniki mają ID od 2 do 35. Dodanie do projektu nie zmienia adresów fizycznych urządzeń.\n- W RTI ustaw komunikację TCP/IP, adres IP bramki i jej port TCP. Domyślny port wynosi 5002. W liczbie modułów uwzględnij bramkę.\n- Programator pobiera aktualny wsad ETH Mini GATE. Przed aktualizacją sprawdź wersję płytki i zgodność sprzętu. Plik ETH-Mini-4T v1 pozostaje dostępny w archiwum do ręcznego przywracania wcześniejszej wersji.\n- Bootloader ETH Mini GATE oraz pozostałe wsady pozostają bez zmian.\n",
       "digest": "sha256:7b00b9b3dff1edd95a02dd3d95f870a8ba800d93936432d80a3ac74b915b5dd6"
+    }
+  },
+  "archive": {
+    "ETH-Mini-4T": {
+      "version": "1",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.36/ETH-Mini-4T-firmware-v1.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.36",
+      "date": "2026-12-28",
+      "notes": "ETH Mini GATE 9 obsługuje cztery wyjścia i cztery czujniki temperatury. GRYFEXPERT 0.5.129 pozwala dodać bramkę offline jako ID 1. GRYF Driver 2.36 udostępnia sterowanie i odczyty w RTI.\n\n- W GRYFEXPERT wybierz „Dodaj moduł offline” i ETH Mini GATE. Kolejne sterowniki mają ID od 2 do 35. Dodanie do projektu nie zmienia adresów fizycznych urządzeń.\n- W RTI ustaw komunikację TCP/IP, adres IP bramki i jej port TCP. Domyślny port wynosi 5002. W liczbie modułów uwzględnij bramkę.\n- Programator pobiera aktualny wsad ETH Mini GATE. Przed aktualizacją sprawdź wersję płytki i zgodność sprzętu. Plik ETH-Mini-4T v1 pozostaje dostępny w archiwum do ręcznego przywracania wcześniejszej wersji.\n- Bootloader ETH Mini GATE oraz pozostałe wsady pozostają bez zmian.\n",
+      "digest": "sha256:e7a8c5000686e2af8894a577a6543e35960b6d03b0c5175ef879d1b83e65f9d9"
     }
   }
 }
