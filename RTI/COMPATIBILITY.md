@@ -1,8 +1,12 @@
-# Zgodność GRYF Driver 2.36
+# Zgodność GRYF Driver 2.37
 
-Wersja 2.36 zachowuje GUID sterownika oraz identyfikatory funkcji i zmiennych. W Integration Designer wybierz **Driver Utilities → Update Driver** dla każdej używanej instancji. Przed aktualizacją zapisz kopię projektu.
+Wersja 2.37 z 28/12/2026 zachowuje GUID sterownika oraz identyfikatory funkcji i zmiennych. W Integration Designer wybierz **Driver Utilities → Update Driver** dla każdej używanej instancji. Przed aktualizacją zapisz kopię projektu.
 
-**Mini GATE** z firmware 9 i wcześniejszy ETH-Mini-4T v1 korzystają z typu RTI 12 dla ID 1. Port TCP ustawia się w polu Mini4TTCPPort (domyślnie 5002). ID 2–35 są przeznaczone dla modułów za bramką. Starsze projekty z typem 10 zachowują obsługę samego mostu TCP (firmware 1–8).
+Od wersji **2.37** przy uruchomieniu driver przekazuje do RTI stan **ON** lub **OFF** ustawiony w polu **Stan regulatora (On/Off)**. Dzięki temu panel od razu pokazuje, czy regulator jest włączony, jeszcze przed pierwszym naciśnięciem przycisku. Samo przekazanie stanu nie wysyła dodatkowej komendy do przekaźnika.
+
+Zmienna `Stan_Regulatora_N` informuje, czy regulator numer N jest włączony. Stan przekaźnika odczytasz osobno ze zmiennej **Stan Wy** danego modułu. Przykładowo `Stan_Regulatora_1` może mieć wartość **ON**, a przypisane wyjście `O3_ID2` pozostawać wyłączone, gdy pomieszczenie jest już nagrzane.
+
+Obsługa Mini GATE z firmware 9 wymaga GRYF Driver **2.36** lub nowszego. **Mini GATE** z firmware 9 i wcześniejszy ETH-Mini-4T v1 korzystają z typu RTI 12 dla ID 1. Port TCP ustawia się w polu Mini4TTCPPort (domyślnie 5002). ID 2–35 są przeznaczone dla modułów za bramką. Starsze projekty z typem 10 zachowują obsługę samego mostu TCP (firmware 1–8).
 
 | Funkcja | Przykład ramki dla Mini GATE |
 |---|---|
