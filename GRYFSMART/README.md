@@ -1,18 +1,18 @@
 # 1. Aplikacja GRYFEXPERT
 
-**[Pobierz najnowszą wersję 0.5.132](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-0404t-2.0.39/GRYFEXPERT-0.5.132-win-x64.zip)**
+**[Pobierz najnowszą wersję 0.5.133](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-udp-11/GRYFEXPERT-0.5.133-win-x64.zip)**
 
-W menu Narzędzia znajdziesz Programator i Instalator 2.0.39 z profilem ETH Mini 0404T. Zapisane gałęzie i ustawienia połączeń pozostają bez zmian. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-0404t-2.0.39).
+Wykrywanie bramek ETH Mini 0404T i ETH0606T przez UDP 5001. Wspólna lista, adresy MAC i ostrzeżenia o konfliktach IP. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-udp-11).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **0.5.133** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-udp-11/GRYFEXPERT-0.5.133-win-x64.zip) | Wykrywanie bramek ETH Mini 0404T i ETH0606T przez UDP 5001. Wspólna lista, adresy MAC i ostrzeżenia o konfliktach IP. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-udp-11) |
 | **0.5.132** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-0404t-2.0.39/GRYFEXPERT-0.5.132-win-x64.zip) | W menu Narzędzia znajdziesz Programator i Instalator 2.0.39 z profilem ETH Mini 0404T. Zapisane gałęzie i ustawienia połączeń pozostają bez zmian. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-0404t-2.0.39) |
 | **0.5.131** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-gryfexpert-0.5.131/GRYFEXPERT-0.5.131-win-x64.zip) | Wiele gałęzi w jednym projekcie. Każda linia ma własne połączenie i niezależną numerację ID od 1 do 35. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-gryfexpert-0.5.131) |
-| **0.5.130** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-eth-2.0/GRYFEXPERT-0.5.130-win-x64.zip) | ETH Mini 0404T jako pierwszy moduł linii. Stałe ID 1, cztery wyjścia i cztery czujniki temperatury. Dalsze sterowniki mają ID od 2 do 35. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-eth-2.0) |
 
-## GRYFEXPERT 0.5.132 — Gałęzie instalacji
+## GRYFEXPERT 0.5.133 — Gałęzie instalacji
 
 Jeden projekt może zawierać wiele gałęzi. Każda ma własne połączenie oraz niezależną numerację ID od 1 do 35. Nazwa projektu, notatki i grupy pomieszczeń są wspólne.
 
@@ -34,11 +34,17 @@ Przykładowy projekt **Dom**
 
 W oknie **Dodaj moduł offline** wybierz **ETH Mini 0404T**. Bramka ma stałe **ID 1**. Kolejne sterowniki w tej linii otrzymują **ID 2–35**. W ustawieniach połączenia TCP/IP podaj adres IP wybranej bramki oraz port **5002**. Dodanie urządzenia do projektu nie zmienia konfiguracji sprzętowej.
 
-Na płytce 328_v10 [ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md) obsługuje cztery wyjścia i cztery czujniki DS18B20. Otwórz **Wyjścia i temperatury** dla ID 1, aby sprawdzić stany i pomiary. Nazwy i grupy są zapisywane w projekcie. Firmware 10 zgłasza się jako `ETH-Mini-0404T`. Wersja 9 używa wcześniejszego identyfikatora. Wersje 1–8 działają jako most bez lokalnego sterowania.
+Na płytce 328_v10 [ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md) obsługuje cztery wyjścia i cztery czujniki DS18B20. Otwórz **Wyjścia i temperatury** dla ID 1, aby sprawdzić stany i pomiary. Nazwy i grupy są zapisywane w projekcie. Od firmware 10 bramka zgłasza się jako `ETH-Mini-0404T`. Wersja 9 używa wcześniejszego identyfikatora. Wersje 1–8 działają jako most bez lokalnego sterowania.
 
 Przed skanem zapisz projekt. Użyj **Rozpoznaj moduły tylko**, aby sprawdzić adresy. Jeśli wcześniej pierwszy sterownik za bramką miał ID 1, zaplanuj zmianę adresów i popraw odwołania w regułach oraz RTI. Funkcja **Rozpoznaj moduły i nadaj ID** zapisuje kolejne ID w urządzeniach za bramką. ETH Mini 0404T przyjmuje jednego klienta TCP. Przed serwisem zwolnij połączenie z RTI lub Home Assistant. Po serwisie rozłącz GRYFEXPERT.
 
-W menu **Narzędzia** dostępne są **GRYFSMART-Programator i GRYFSMART-Instalator 2.0.39**. Port TCP 5001 służy wyłącznie do wgrywania aplikacji bramki. Bootloader v2 używa adresu IP zapisanego w EEPROM. Starszy bootloader v1 zawsze korzysta z `192.168.1.201`.
+### Wykrywanie bramek Ethernet
+
+Wybierz **Narzędzia → Wyszukaj bramki Ethernet (UDP)**, wskaż kartę sieciową i kliknij **Wykryj moduły ETH po MAC**. Wspólna lista obejmuje ETH Mini 0404T od firmware 11 i ETH0606T z obsługą wykrywania. Skan działa w tym samym segmencie sieci z dostępnym rozgłaszaniem UDP 5001, również przy innej podsieci IP. Nie zmienia ustawień urządzeń.
+
+Przy wspólnym IP i różnych adresach MAC zobaczysz osobne pozycje i ostrzeżenie. Przed połączeniem TCP ustaw różne adresy IP. Dla Mini użyj RS-232. Starsze płytki o tym samym IP i MAC mogą pojawić się jako jeden wynik. Podłączaj je pojedynczo. Moduły za bramką rozpoznaj w jej gałęzi po nawiązaniu połączenia TCP.
+
+W menu **Narzędzia** znajdziesz też **GRYFSMART-Programator i GRYFSMART-Instalator 2.0.40**. Mini używa TCP 5002 w aplikacji i TCP 5001 w bootloaderze. [Instrukcja uruchomienia Mini](../SYSTEM/ETH-Mini-0404T.md).
 
 ## GRYFEXPERT 0.5.128 — wykrywanie spadku napięcia i diagnostyka Flash
 

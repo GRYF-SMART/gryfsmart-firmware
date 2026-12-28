@@ -190,7 +190,7 @@ Temperatury i regulatory mają dodatkowe odczyty zależne od modelu oraz konfigu
 
 | Komenda przez RS-232 | Wynik |
 |---|---|
-| `AT+Find=1` | `AT+Find=1,10,ETH-Mini-0404T` dla firmware 10 |
+| `AT+Find=1` | `AT+Find=1,11,ETH-Mini-0404T` dla firmware 11 |
 | `AT+GetOut=1` | `O=1,1,0,0,0` przy włączonym pierwszym wyjściu |
 | `AT+ReadTemp=1,1,2` | `T=1,1,215` dla 21,5 °C na pierwszym kanale |
 | `AT+ReadTemp=1,4,5` | Odczyt czwartego czujnika. Ostatnie pole to suma ID i numeru kanału |
@@ -200,7 +200,17 @@ Odczyt wyjść i temperatur działa też przez TCP 5002. Gdy czujnik nie dostarc
 
 Polecenie `AT+SetOut=1,1,0,0,0` włącza wyjście 1 i pozostawia pozostałe bez zmian. Polecenie `AT+Pulse=1,4,25,1` włącza wyjście 4 na 2,5 s. Każdy pomiar w ramce `T` jest wyrażony w dziesiątych częściach stopnia. Przy stałej temperaturze bramka ponawia poprawne raporty co około 12 s. Wartość `-1270` oznacza utratę wcześniej dostępnego pomiaru.
 
-Polecenia `AT+NetFind` i `AT+Net=1` wyślij przez RS-232. [ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md) z bootloaderem v2 korzysta z parametrów IP zapisanych w EEPROM. Portem bootloadera jest TCP 5001. Wersja 9 aplikacji zwracała wcześniejszy identyfikator modelu. Wersje 1–8 działają jako most bez lokalnych wyjść i czujników.
+Polecenia `AT+NetFind` i `AT+Net=1` wyślij przez RS-232. [ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md) z bootloaderem v2 lub v3 korzysta z parametrów IP zapisanych w EEPROM. Portem bootloadera jest TCP 5001. Wersja 9 aplikacji zwracała wcześniejszy identyfikator modelu. Wersje 1–8 działają jako most bez lokalnych wyjść i czujników.
+
+#### Wykrywanie Mini od firmware 11
+
+Wyślij dokładnie `GRYF-DISCOVER` jako datagram ASCII bez CR i LF na adres rozgłoszeniowy UDP 5001 w sieci lokalnej. Odbieraj odpowiedzi na porcie źródłowym zapytania. Mini rozgłasza odpowiedź na `255.255.255.255` po opóźnieniu zależnym od MAC. Przykład odpowiedzi dla nowej płytki z produkcyjnym MAC
+
+```text
+MINI=1,MODEL=ETH-Mini-0404T,FW=11,MAC=02:14:25:36:47:58,IP=192.168.1.201,MASK=255.255.255.0,GW=192.168.1.1,DNS=192.168.1.1,LINK=1,IP_OK=1,SAVED=0,TCP=5002,FACTORY=1
+```
+
+`FACTORY=1` oznacza MAC zapisany w EEPROM, a `FACTORY=0` adres wyliczany z IP. Mini nie przyjmuje zmian ustawień przez UDP. Bootloader nie odpowiada na wykrywanie.
 
 ### 4.4. Przykładowa wymiana
 

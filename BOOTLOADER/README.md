@@ -1,24 +1,30 @@
 # 5. Instalator Bootloader
 
-**[Pobierz najnowszą wersję 2.0.39](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-0404t-2.0.39/GRYFSMART-Instalator.zip)**
+**[Pobierz najnowszą wersję 2.0.40](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-udp-11/GRYFSMART-Instalator.zip)**
 
-Dla ETH Mini 0404T użyj ETH-Mini-0404T-bootloader.hex. Bootloader pozostaje w wersji 2. Sama zmiana nazwy pliku nie wymaga ponownej instalacji. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-0404t-2.0.39).
+Produkcja ETH Mini 0404T i ETH0606T z rezerwacją i sprawdzeniem MAC w EEPROM. Bootloader v3 Mini korzysta z MAC nadanego w produkcji. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-udp-11).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **2.0.40** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-udp-11/GRYFSMART-Instalator.zip) | Produkcja ETH Mini 0404T i ETH0606T z rezerwacją i sprawdzeniem MAC w EEPROM. Bootloader v3 Mini korzysta z MAC nadanego w produkcji. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-udp-11) |
 | **2.0.39** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-0404t-2.0.39/GRYFSMART-Instalator.zip) | Dla ETH Mini 0404T użyj ETH-Mini-0404T-bootloader.hex. Bootloader pozostaje w wersji 2. Sama zmiana nazwy pliku nie wymaga ponownej instalacji. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-0404t-2.0.39) |
 | **2.0.38** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-eth-2.0/GRYFSMART-Instalator.zip) | Bootloader v2 dla ETH Mini 0404T korzysta z konfiguracji sieci zapisanej w EEPROM. Przy braku prawidłowych ustawień używa 192.168.1.201 na porcie TCP 5001. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-eth-2.0) |
-| **2.0.37** | 2026-12-23 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.37/GRYFSMART-Instalator.zip) | Kontrola progu BOD przy instalacji bootloadera AVR. Oddzielna opcja „Tylko BOD 4,3 V” zachowuje aplikację i EEPROM na obsługiwanych płytkach AVR zasilanych napięciem 5 V. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.23-bod-0.5.126) |
 
-## GRYFSMART-Instalator 2.0.39 — ETH Mini 0404T
+## GRYFSMART-Instalator 2.0.40 — ETH Mini 0404T
 
-Wybierz profil [ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md). [Bootloader v2](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/ETH-Mini-0404T-bootloader.hex) wgrywa się przez USBasp do ICSP J5. Przed instalacją zapisz projekt i zanotuj ustawienia sieci. **Instalacja bootloadera kasuje aplikację.** Po sprawdzeniu zapisu odłącz USBasp i wgraj aplikację [Programatorem](../AKTUALIZATOR).
+Wybierz profil [ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md). [Bootloader v3](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/ETH-Mini-0404T-bootloader.hex) wgrywa się przez USBasp do ICSP J5. Przed instalacją zapisz projekt i zanotuj ustawienia sieci. **Instalacja bootloadera kasuje aplikację.** Po sprawdzeniu zapisu odłącz USBasp i wgraj aplikację [Programatorem](../AKTUALIZATOR).
 
-Bootloader v2 sprawdza dwa rekordy konfiguracji w EEPROM i wybiera najnowszy poprawny. Działa na adresie IP i MAC aplikacji, na porcie **TCP 5001**. Gdy oba rekordy są nieprawidłowe lub puste, używa `192.168.1.201/24`. Bootloader v1 zawsze używa tego adresu. Obie wersje odpowiadają `GRYFMINI1`. Samo wgranie firmware 10 przez RS-232 lub Ethernet nie aktualizuje bootloadera.
+Bootloader v3 odczytuje z EEPROM adres IP i produkcyjny MAC. Firmware 11 korzysta z tego samego adresu MAC. Bez zapisanego MAC Mini nadal wylicza go z IPv4. Bootloader v2 odczytuje IP, a MAC zawsze wylicza z IP. Wersje v2 i v3 przy braku poprawnej konfiguracji IP używają `192.168.1.201/24`. Wersja v1 zawsze używa tego IP. Wszystkie trzy odpowiadają `GRYFMINI1` na TCP 5001. Aktualizacja aplikacji zachowuje bootloader.
 
-## GRYFEXPERT 0.5.132 — kontrola zasilania
+### Nadawanie adresu MAC w produkcji
+
+W Instalatorze 2.0.40 wybierz **ETH Mini 0404T** lub **ETH0606T** i zaznacz **Produkcja** przed pełną instalacją przez USBasp. Dla nowej płytki program losuje lokalny adres MAC typu unicast, rezerwuje go w rejestrze, zapisuje w EEPROM i sprawdza odczyt. Przy ponownej instalacji zachowuje prawidłowy adres. Na ETH0606T wspólny adres domyślny `02:47:52:06:06:01` jest w produkcji traktowany jako nieprzypisany. Po udanym zapisie sprawdź MAC w pliku `INSTALACJA-OK.txt`. Do zwykłego serwisu pozostaw opcję wyłączoną.
+
+Domyślny rejestr to `%LOCALAPPDATA%\GRYFSMART\MAC`. Dla kilku stanowisk ustaw na wszystkich `GRYFSMART_MAC_REGISTRY` na pełną ścieżkę do tego samego istniejącego, zapisywalnego katalogu. Rejestr chroni przed ponownym przydzieleniem zapisanego adresu. Nie kopiuj pełnego EEPROM między płytkami, bo skopiujesz również MAC.
+
+## GRYFEXPERT 0.5.133 — kontrola zasilania
 
 Wybierz Narzędzia → GRYFSMART-Instalator. Przed serwisem zapisz projekt, zatrzymaj sterowane urządzenia i przygotuj stabilne zasilanie. Programator sprzętowy może zresetować moduł.
 
@@ -34,9 +40,9 @@ Zmiana bootloadera wymaga programatora USBasp dla AVR lub ST-LINK dla STM. W AVR
 
 ## GRYF LED 0812 STM
 
-Pierwsza instalacja na PCB LED v1 wymaga **GRYFSMART-Instalatora 2.0.39** oraz ST-LINK/SWD. Wybierz GRYF LED 0812 STM. Plik [LED0812-STM-bootloader.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/LED0812-STM-bootloader.hex) zawiera bootloader v1-stm32-led. R0808 STM ma inny układ wyprowadzeń i osobny bootloader. Przygotuj kopię Flash. Sprawdź sygnały przy resecie bez zasilania sekcji LED.
+Pierwsza instalacja na PCB LED v1 wymaga **GRYFSMART-Instalatora 2.0.40** oraz ST-LINK/SWD. Wybierz GRYF LED 0812 STM. Plik [LED0812-STM-bootloader.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/LED0812-STM-bootloader.hex) zawiera bootloader v1-stm32-led. R0808 STM ma inny układ wyprowadzeń i osobny bootloader. Przygotuj kopię Flash. Sprawdź sygnały przy resecie bez zasilania sekcji LED.
 
-W drugim kroku użyj **GRYFSMART-Programatora 2.0.39** i portu RS‑232 J5, 115200 8N1. Wybierz [LED0812-STM-firmware.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/LED0812-STM-firmware.hex). Aktualizacje przez CHAIN1 zachowują adres i reguły. [Instrukcja oraz ograniczenia płytki v1](../SYSTEM/LED0812-STM.md).
+W drugim kroku użyj **GRYFSMART-Programatora 2.0.40** i portu RS‑232 J5, 115200 8N1. Wybierz [LED0812-STM-firmware.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/LED0812-STM-firmware.hex). Aktualizacje przez CHAIN1 zachowują adres i reguły. [Instrukcja oraz ograniczenia płytki v1](../SYSTEM/LED0812-STM.md).
 
 ## Pierwsza instalacja bootloadera — GRYFSMART-Instalator
 
