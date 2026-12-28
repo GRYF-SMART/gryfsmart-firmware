@@ -142,7 +142,12 @@ def collect(cache):
     required = {'R0806T', 'R0808', 'R0808-STM', 'S0804', 'ETH0606T', 'ETH Mini'}
     if missing := required - hexes.keys():
         raise ValueError(f'Missing module firmware: {sorted(missing)}')
-    return dict(products=result, firmware=hexes)
+    # Keep the older 4T image available for manual recovery without advertising
+    # a second current Mini model to consumers of catalog.json.
+    archive = {}
+    if 'ETH-Mini-4T' in hexes:
+        archive['ETH-Mini-4T'] = hexes.pop('ETH-Mini-4T')
+    return dict(products=result, firmware=hexes, archive=archive)
 
 def render(out, templates, catalog, mode):
     def write(path, text):
@@ -177,12 +182,16 @@ def render(out, templates, catalog, mode):
     for page in (templates / 'SYSTEM').glob('*.md'):
         write('SYSTEM/' + page.name, page.read_text(encoding='utf-8') + '\n\n' + nav())
     hextable = '# Najnowsze HEX-y aplikacji GRYFSMART\n\n**[Pobierz komplet HEX — aplikacje i bootloadery](https://raw.githubusercontent.com/GRYF-SMART/gryfsmart-firmware/main/HEX/GRYFSMART-HEX.zip)**\n\n| Moduł | Wersja | Pobierz HEX | Wydanie |\n|---|---|---|---|\n'
-    for model in ['R0806T', 'R0808', 'R0808-STM', 'LED0812-STM', 'S0804', 'S0804-OLD', 'S0804-OLD-1284', 'ETH0606T', 'ETH Mini', 'ETH-Mini-4T']:
+    for model in ['R0806T', 'R0808', 'R0808-STM', 'LED0812-STM', 'S0804', 'S0804-OLD', 'S0804-OLD-1284', 'ETH0606T', 'ETH Mini']:
         if model not in catalog['firmware']: continue
         row = catalog['firmware'][model]
-        hextable += f"| {model} | {row['version']} | [**Pobierz HEX**]({row['url']}) | [Opis]({row['release']}) |\n"
-    if 'ETH-Mini-4T' in catalog['firmware']:
-        hextable += '\n**[ETH-Mini-4T](../SYSTEM/ETH-Mini-4T.md)** wymaga płytki z czterema przekaźnikami i czterema liniami czujników. Dla zwykłej bramki wybierz ETH Mini GATE.\n'
+        label = 'ETH Mini GATE' if model == 'ETH Mini' else model
+        hextable += f"| {label} | {row['version']} | [**Pobierz HEX**]({row['url']}) | [Opis]({row['release']}) |\n"
+    legacy = catalog.get('archive', {}).get('ETH-Mini-4T')
+    if legacy:
+        hextable += (f"\n**Archiwum** · [ETH-Mini-4T v{legacy['version']} – pobierz HEX]({legacy['url']}). "
+                     "Ten wariant służy do ręcznego przywracania wcześniejszej wersji. "
+                     "[Opis i zgodność](../SYSTEM/ETH-Mini-4T.md).\n")
     hextable += '\nW komplecie ZIP są osobne katalogi aplikacji i bootloaderów, również dla starszego R0806T-OLD, oraz sumy kontrolne plików. [Lista plików i wersji](manifest.json).\n'
     hextable += '\nPowyższa tabela zawiera aplikacje modułów. Dobierz model dokładnie; plik aplikacji nie zastępuje bootloadera. [Instrukcja aktualizacji](../AKTUALIZATOR).\n\n' + nav()
     write('HEX/README.md', hextable)

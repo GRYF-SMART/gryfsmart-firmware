@@ -1,13 +1,13 @@
-## ETH-Mini-4T w GRYF Driver 2.35
+## Mini GATE w GRYF Driver 2.36
 
-1. W **Driver Properties → Moduł 1 → Typ modułu** wybierz **ETH-Mini-4T** (typ 12). Bramka zajmuje **ID 1**. Wlicz ją do liczby modułów. Dalsze sterowniki mają adresy **2–35**. Dla bramki i jednego sterownika wybierz liczbę modułów **2**.
-2. W **Komunikacja** zaznacz **TCP/IP**, odznacz **RS-232**, podaj adres IP bramki i ustaw **Port TCP ETH-Mini-4T** (domyślnie **5002**). Właściwy model odpowiada na zapytanie o identyfikację ramką `AT+Find=1,1,ETH-Mini-4T` dla firmware 1.
+1. W **Driver Properties → Moduł 1 → Typ modułu** wybierz **Mini GATE** (typ 12). Bramka zajmuje **ID 1**. Wlicz ją do liczby modułów. Dalsze sterowniki mają adresy **2–35**. Dla bramki i jednego sterownika wybierz liczbę modułów **2**.
+2. W **Komunikacja** zaznacz **TCP/IP**, odznacz **RS-232**, podaj adres IP bramki i ustaw **Port TCP Mini GATE** (domyślnie **5002**). Właściwy model odpowiada na zapytanie o identyfikację ramką `AT+Find=1,9,ETH-Mini-GATE` dla firmware 9.
 3. Nadaj nazwy wyjściom **1–4**. W **Sterowanie wyjściami** wybierz jedno wyjście lub wszystkie cztery oraz **WŁĄCZ**, **WYŁĄCZ**, **PRZEŁĄCZ** albo **WŁĄCZ NA CZAS**. Czas wynosi od **0,1** do **6553,5 s** z krokiem 0,1 s. W polu **Reversed** każdego przycisku przypisz stan właściwego wyjścia od `O1_ID1` do `O4_ID1`. Stan zmienia się po odebraniu raportu bramki.
 4. W **Czujniki temperatury** włącz samodzielny pomiar i wybierz **ID 1** oraz czujnik **1–4**. Nadaj mu nazwę. W regulatorze możesz wybrać ten sam czujnik. Driver odczytuje wszystkie cztery kanały przy starcie i po zakończeniu sesji konfiguracji. Bramka wysyła kolejne pomiary przy zmianie temperatury oraz co 12 s przy stałej temperaturze. Po utracie połączenia, po trzech pominiętych raportach (36 s) lub po zgłoszeniu błędu czujnika driver wyświetla „—” i wstrzymuje obliczenia regulatora do powrotu prawidłowego pomiaru. Sam brak odczytu nie powoduje przełączenia przekaźnika.
 
-ETH-Mini-4T wymaga firmware 1 lub nowszego dla tego modelu. Bramka nie obsługuje lokalnych wejść, flag, PWM ani aktualizacji Flash przez RTI. Model **ETH-Mini-GATE** pozostaje osobną opcją typu 10. Projektów starszej bramki IUVO o ID 95 nie należy przełączać na typ 12 bez potwierdzenia adresacji urządzeń.
+Wybór **Mini GATE** obsługuje firmware 9 i nowszy oraz wcześniejszy wariant ETH-Mini-4T v1. Dla bramki ETH-Mini-GATE z firmware 1–8 zachowano ustawienie **Tylko most TCP (FW 1–8)** (typ 10). Mini nie ma lokalnych wejść, flag ani PWM. Do wgrania wsadu użyj Programatora. Przed przejściem ze starszej instalacji IUVO o ID 95 sprawdź adresy i zaktualizuj odwołania w projekcie. Każdy sterownik musi mieć unikatowe ID.
 
-[Opis płytki, instalacja oraz HEX dla ETH-Mini-4T](../SYSTEM/ETH-Mini-4T.md)
+[Opis płytki, instalacja oraz HEX dla Mini GATE](../SYSTEM/ETH-Mini-4T.md)
 
 ## Monitoring GRYF360 w wersji 2.34
 
@@ -92,10 +92,11 @@ Od **GRYF Driver 2.29** synchronizacja przy starcie procesora oraz po zakończen
 | R0808 | 1–2 | 38 lub nowszy |
 | R0808-STM | 1–2 | 4 lub nowszy |
 | ETH0606T | 1–5 | **38 lub nowszy** |
+| Mini GATE (ID 1) | 1–4 | **9 lub nowszy** |
 
 Komenda `AT+ReadTemp=ID,czujnik,suma<CR>` zwraca `T=ID,czujnik,temperatura<CR>`, gdzie temperatura jest liczbą całkowitą w dziesiątych częściach °C, np. `231` oznacza **23,1 °C**, a `-5` oznacza **−0,5 °C**. Suma to ID + numer czujnika. Odpowiedź jest wysyłana także wtedy, gdy temperatura się nie zmieniła. Automatyczne raportowanie zmian pozostaje aktywne. Brak prawidłowego pomiaru nie jest zastępowany zerem.
 
-S0804, S0804-OLD, R0806T-OLD, LED0812-STM i ETH-Mini-GATE nie udostępniają lokalnego pomiaru temperatury w obecnym firmware i są pomijane. Historyczne typy 2/3 oraz mapowanie STM jako R0808 zachowują odczyt dwóch kanałów. Liczba modułów i ich typy muszą odpowiadać instalacji.
+S0804, S0804-OLD, R0806T-OLD, LED0812-STM i starsze bramki ETH-Mini-GATE (FW 1–8) nie udostępniają lokalnego pomiaru temperatury i są pomijane. Historyczne typy 2/3 oraz mapowanie STM jako R0808 zachowują odczyt dwóch kanałów. Liczba modułów i ich typy muszą odpowiadać instalacji.
 
 W **Driver Properties → Regulator temperatury N** przypisz właściwy **moduł pomiaru** i **numer czujnika**. Na stronie OGRZEWANIE połącz pole tekstowe z **Regulatory temperatury → Regulator N → Temperatura mierzona** (`TemperaturaMierzona_RegN`). Aktualizacja drivera nie zmienia przypisania czujników w projekcie. Samo wgranie drivera 2.29 nie dodaje obsługi zapytania do starszego firmware R0806T ani ETH0606T — wymagają wskazanej aktualizacji.
 
@@ -117,7 +118,7 @@ Od wersji 2.30 można wyświetlać do **35 nazwanych pomiarów** bez tworzenia r
 
 Źródła: R0806T/R0808/R0808-STM — kanały **1–2**, ETH0606T — **1–5**. Ten sam kanał może obsługiwać samodzielny wskaźnik i regulator. Przy starcie drivera oraz po sesji GRYFEXPERT odczytywane są wszystkie kanały obsługiwanych modułów. Dalej wskazania aktualizują raporty **T=** wysyłane przez moduły przy zmianach; nie dodano okresowego odpytywania temperatur. Brak wiadomości o zmianie pozostawia ostatni poprawny pomiar. Nieprawidłowe źródło lub wartość poza zakresem −55,0…125,0 °C nie daje pozornego zera.
 
-Odczyt przy starcie wymaga firmware z ReadTemp: **R0806T 40+, R0808 38+, R0808-STM 4+, ETH0606T 38+**. S0804, S0804-OLD, R0806T-OLD, LED0812-STM i ETH-Mini-GATE nie udostępniają lokalnego pomiaru w obecnym firmware.
+Odczyt przy starcie wymaga firmware z ReadTemp: **R0806T 40+, R0808 38+, R0808-STM 4+, ETH0606T 38+, Mini GATE 9+**. S0804, S0804-OLD, R0806T-OLD, LED0812-STM i starsze bramki ETH-Mini-GATE (FW 1–8) nie udostępniają lokalnego pomiaru.
 
 ## Zakres aktualizacji Flash przez bramkę RTI
 
@@ -192,7 +193,7 @@ Regulator działa w procesorze RTI. Zachowano dotychczasową regulację ON/OFF b
 
 Aktualizacja zachowuje identyfikatory funkcji i zmiennych oraz działanie zapisanych akcji ±1/±2 °C i ECO. Po **Driver Utilities → Update Driver** sprawdź wcześniejsze wartości ECO — pole przyjmuje teraz również część dziesiętną — oraz ustaw COMFORT i NOC. Następnie zapisz projekt i prześlij go do procesora RTI.
 
-## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.91 / GRYF Driver 2.34
+## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.91 / GRYF Driver 2.36
 
 Użyj istniejącego ekranu **Aktualizacja firmware**. Połączenie jest zapisane w projekcie; odczyt wersji, pobranie najnowszego HEX, kontrola SHA-256, zapis i weryfikacja mają ten sam przebieg dla obsługiwanych połączeń COM, Ethernet ETH i bramki RTI.
 
@@ -234,17 +235,17 @@ Dla **OTWIERAJ PRZEZ** i **ZAMYKAJ PRZEZ** wpisz czas w sekundach co **0,1 s**, 
 
 W funkcji **Steruj roletą (czas / procent)** wspólne pole wartości przyjmuje tekst. Wpis `10` nadal oznacza 10 sekund. Po aktualizacji istniejącego projektu sprawdź wartości parametrów zapisanych makr.
 
-## Konfiguracja przez GRYFEXPERT — driver RTI 2.34 / GRYFEXPERT 0.5.89 lub nowszy
+## Konfiguracja przez GRYFEXPERT — driver RTI 2.36 / GRYFEXPERT 0.5.89 lub nowszy
 
 <!-- RTI-METADATA:BEGIN -->
-**GRYF Driver v2.34** · Copyright: 27/12/2026 GRYF
+**GRYF Driver v2.36** · Copyright: 28/12/2026 GRYF
 <!-- RTI-METADATA:END -->
 
 Połączenie: **GRYFEXPERT → adres IP procesora RTI + port TCP → RS232 → port 0 pierwszego modułu GRYF**. Odpowiedzi wracają tą samą drogą. Moduł ETH nie jest wymagany. RTI działa jako serwer ze stałym adresem IP; GRYFEXPERT inicjuje połączenie jako klient.
 
 ### Ustawienia drivera RTI
 
-W Integration Designer zaktualizuj driver do **2.34**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
+W Integration Designer zaktualizuj driver do **2.36**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
 
 - włącz konfigurację przez GRYFEXPERT;
 - ustaw **Port TCP konfiguracji GRYFEXPERT**: domyślnie **4211**, z możliwością zmiany na wolny port w zakresie 1024–65535;
@@ -266,7 +267,7 @@ Zmienne **Status bramki** oraz **Tryb programisty: GRYFEXPERT połączony** moż
 
 **Zmiana względem 0.5.51 / 2.13:** kierunek zestawiania połączenia został odwrócony na GRYFEXPERT → RTI. Zaktualizuj obie strony. Stary klucz i numer portu można zachować, ale w projekcie GRYFEXPERT trzeba podać adres RTI i ponownie potwierdzić przypisanie modułów do połączenia. Testy obejmują symulację RTI i rzeczywiste połączenia TCP na komputerze; test instalacyjny na fizycznym RTI pozostaje do wykonania.
 
-## Akcje rolet S0804 — RTI 2.34
+## Akcje rolet S0804 — RTI 2.36
 
 Driver RTI oferuje dziewięć wspólnych akcji: OTWÓRZ, STOP, ZAMKNIJ, ZAMKNIJ-STOP, OTWÓRZ-STOP, STEP (OTWÓRZ → STOP → ZAMKNIJ → STOP), OTWIERAJ PRZEZ, ZAMYKAJ PRZEZ oraz USTAW POZYCJĘ %. Czas obu akcji czasowych podaje się w sekundach co 0,1 s (0,1–655,3 s). Pełny przejazd i STEP zatrzymują się po czasie ustawionym w S0804; STOP i ponowne wywołanie kierunku podczas ruchu zatrzymują napęd. Kod 6 jest zachowany jako zgodny alias STEP.
 

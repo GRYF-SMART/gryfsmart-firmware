@@ -116,10 +116,10 @@
     },
     {
       "model": "ETH-Mini-GATE",
-      "version": "8",
+      "version": "9",
       "kind": "application",
-      "asset": "ETH-Mini-GATE-firmware-v8.hex",
-      "sha256": "eaa520daf229843dec0d51321e4276f600f58f36e324125282e8cd85d422bd0a"
+      "asset": "ETH-Mini-GATE-firmware-v9.hex",
+      "sha256": "63d18a4385082bf741267a198613868f48e697bbe03feacd1ab2f77c30fc7b5f"
     },
     {
       "model": "ETH-Mini-GATE",

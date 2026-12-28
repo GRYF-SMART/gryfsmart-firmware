@@ -1,10 +1,10 @@
-# Zgodność GRYF Driver 2.35
+# Zgodność GRYF Driver 2.36
 
-Wersja 2.35 zachowuje GUID sterownika oraz identyfikatory funkcji i zmiennych. W Integration Designer wybierz **Driver Utilities → Update Driver** dla każdej używanej instancji. Przed aktualizacją zapisz kopię projektu.
+Wersja 2.36 zachowuje GUID sterownika oraz identyfikatory funkcji i zmiennych. W Integration Designer wybierz **Driver Utilities → Update Driver** dla każdej używanej instancji. Przed aktualizacją zapisz kopię projektu.
 
-**ETH-Mini-4T** wymaga firmware 1 lub nowszego. Typ RTI 12 występuje tylko dla ID 1. Połączenie TCP korzysta z osobnego ustawienia Mini4TTCPPort (domyślnie 5002). ID 2–35 obsługują moduły za bramką. Starszy typ 10 ETH-Mini-GATE i jego ustawienia pozostają bez zmian.
+**Mini GATE** z firmware 9 i wcześniejszy ETH-Mini-4T v1 korzystają z typu RTI 12 dla ID 1. Port TCP ustawia się w polu Mini4TTCPPort (domyślnie 5002). ID 2–35 są przeznaczone dla modułów za bramką. Starsze projekty z typem 10 zachowują obsługę samego mostu TCP (firmware 1–8).
 
-| Funkcja | Przykład ramki dla ETH-Mini-4T |
+| Funkcja | Przykład ramki dla Mini GATE |
 |---|---|
 | Odczyt stanu czterech wyjść | AT+GetOut=1 → O=1,0,1,0,0 |
 | Włączenie wyjścia 2 | AT+SetOut=1,0,1,0,0,0,0 |
@@ -40,18 +40,18 @@ Odczyt temperatury przy starcie RTI 2.29 wymaga firmware R0806T 40 oraz ETH0606T
 | R0806T-OLD | 11 |
 | S0804-OLD | 2 |
 | R0808-STM | 4 |
-| ETH-Mini-GATE | 4 |
+| ETH-Mini-GATE | 4 dla mostu TCP, 9 dla Mini GATE z wyjściami i czujnikami |
 
 ## Magistrala i topologia
 
 Komendy adresowane ID 1–35 przechodzą przez moduły przelotowe niezależnie od ich typu i kolejności, przy unikalnych adresach i powyższych firmware. Limit ramki: 199 znaków ASCII bez CR. RS-232: 115200, 8N1. Odwrócenie lub przebudowa łańcucha wymaga poprawnego połączenia par portów i ponownego odczytu pozycji przed aktualizacją CHAIN1.
-ETH0606T, ETH-Mini-GATE i ETH-Mini-4T są początkiem gałęzi, nie dowolnym elementem przelotowym. ETH0606T rezerwuje ID 1; skan CHAIN1 nie liczy bramki jako hop, a Search uwzględnia ją w numeracji. Mini ma jeden klient TCP, domyślnie port 5002. ETH0606T ma domyślnie port 5000 i serwisowy 5002. Dwie integracje nie powinny równocześnie zmieniać tej samej konfiguracji modułu.
+ETH0606T i Mini GATE są początkiem gałęzi, nie dowolnym elementem przelotowym. ETH0606T rezerwuje ID 1; skan CHAIN1 nie liczy bramki jako hop, a Search uwzględnia ją w numeracji. Mini ma jeden klient TCP, domyślnie port 5002. ETH0606T ma domyślnie port 5000 i serwisowy 5002. Dwie integracje nie powinny równocześnie zmieniać tej samej konfiguracji modułu.
 Kolejność wykonywania poleceń nadal ma znaczenie (np. ON i toggle). Transport nie zapewnia bezstratnej obsługi dowolnego przeciążenia. Wymagane są kolejkowanie, potwierdzenia zapisu i odczyt kontrolny; po niepewnym wyniku nie powtarzaj automatycznie mutacji.
 
 ## Zmiany
 
 - HA: RulePulse bez sumy kontrolnej, THERM z histerezą 0, aktualne modele i możliwości, timery przez mieszane modele, akcje rolety 9/8/10, pojedynczy slot S0804-OLD, odczyt GetOut w R0806T-OLD 11, flagi jako osobne encje oraz warunki flag i harmonogramy w edytorze reguł.
-- RTI: 35 slotów z zachowanymi istniejącymi identyfikatorami i GUID; modele 7=R0806T-OLD, 8=S0804-OLD, 9=R0808-STM, 10=ETH-Mini-GATE. OLD nie dostaje komend lokalnego PWM/flag, S0804-OLD nie dostaje pozycji procentowej. Wybór modułu regulatora RTI obejmuje również ID 26–35.
+- RTI: 35 slotów z zachowanymi istniejącymi identyfikatorami i GUID; modele 7=R0806T-OLD, 8=S0804-OLD, 9=R0808-STM, 10=most TCP (FW 1–8), 11=LED0812-STM, 12=Mini GATE. OLD nie dostaje komend lokalnego PWM/flag, S0804-OLD nie dostaje pozycji procentowej. Wybór modułu regulatora RTI obejmuje również ID 26–35.
 - GRYFEXPERT: eksport nazw do RTI dla wszystkich modeli i ID 1–35; zachowane starsze mapowanie STM jako R0808 i typy RTI 2/3.
 
 ## Polecenia zaawansowane

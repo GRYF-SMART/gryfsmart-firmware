@@ -30,7 +30,7 @@ Ten przewodnik pokazuje drogę od połączenia do sterowania i odbioru stanów w
 |---|---|---|
 | RS-232 | 115200 bit/s, 8N1, bez kontroli przepływu | Port logiczny 0 pierwszego modułu; kolejne moduły przez port 1 |
 | ETH0606T | TCP do IP bramki; 5000 dla integracji, 5002 dla konfiguratora w aktualnym firmware | Ta sama składnia AT, bramka do RS-232 |
-| ETH Mini GATE | Domyślnie `192.168.1.201:5002`, jeden klient | Przezroczysty most AT do RS-232 |
+| ETH Mini GATE | Domyślnie `192.168.1.201:5002`, jeden klient | Most AT do RS-232, od firmware 9 także 4 wyjścia i 4 czujniki na ID 1 |
 
 TCP 5001 jest portem bootloadera, **nie** portem normalnego sterowania. RS-232 wymaga właściwego interfejsu elektrycznego, nie bezpośredniego UART TTL.
 
@@ -56,7 +56,7 @@ Niektóre komendy mają **SUMA**: zwykłą sumę wcześniejszych pól liczbowych
 | Ustaw / skasuj / przełącz flagę | `AT+SetFlag=ID,NR,AKCJA,SUMA` | R0806T, R0808, ETH0606T, S0804 z obsługą flag |
 | Otwórz / zamknij / STOP / STEP / procent | `AT+RolAct=ID,NR,AKCJA,PROCENT,SUMA` | S0804 |
 
-Przykłady przyjmują: ID 2 = R0808, ID 3 = R0806T, ID 4 = S0804. ETH Mini przekazuje komendy do modułów — sama nie ma przekaźników, PWM ani rolet. Po każdym poleceniu obsłuż odpowiedź przed wysłaniem następnego. `RuleOK=ID` potwierdza przyjęcie, `RuleERROR=ID` odrzucenie.
+Przykłady przyjmują: ID 2 = R0808, ID 3 = R0806T, ID 4 = S0804. ETH Mini GATE obsługuje lokalne polecenia dla ID 1 i przekazuje komendy do modułów o ID 2–35 przez RS-232. Po każdym poleceniu obsłuż odpowiedź przed wysłaniem następnego. `RuleOK=ID` potwierdza przyjęcie, `RuleERROR=ID` odrzucenie.
 
 ### 3.1. Przekaźniki i czas
 
@@ -190,10 +190,15 @@ Temperatury i regulatory mają dodatkowe odczyty zależne od modelu oraz konfigu
 
 | Komenda przez RS-232 | Wynik |
 |---|---|
-| `AT+Find=1` | Identyfikacja bramki |
+| `AT+Find=1` | `AT+Find=1,9,ETH-Mini-GATE` dla firmware 9 |
+| `AT+GetOut=1` | `O=1,1,0,0,0` przy włączonym pierwszym wyjściu |
+| `AT+ReadTemp=1,1,2` | `T=1,1,215` dla 21,5 °C na pierwszym kanale |
+| `AT+ReadTemp=1,4,5` | Odczyt czwartego czujnika. Ostatnie pole to suma ID i numeru kanału |
 | `AT+Net=1` lub `AT+NetFind` | Adres IP, maska, brama, DNS i stan W5500 |
 
-Stan przekaźników i rolet za Mini odczytuj komendami do ich własnych ID przez TCP 5002. Nie wysyłaj do Mini odczytów wyjść, których nie posiada.
+Odczyt wyjść i temperatur działa też przez TCP 5002. Gdy czujnik nie dostarczył poprawnego pomiaru, `AT+ReadTemp` zwraca `RuleERROR=1`. Stan przekaźników i rolet za Mini odczytuj komendami do ich własnych ID.
+
+Wersje GATE 1–8 działają jako most bez lokalnych wyjść i czujników (typ 10 w RTI). Dla GATE od wersji 9 i archiwalnej aplikacji ETH-Mini-4T v1 wybierz **Mini GATE** (typ 12 w GRYF Driver 2.36).
 
 ### 4.4. Przykładowa wymiana
 

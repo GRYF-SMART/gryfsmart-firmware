@@ -1,8 +1,8 @@
 {
   "name": "GRYF Driver",
-  "version": "2.35",
+  "version": "2.36",
   "date": "2026-12-28",
   "copyright": "28/12/2026 GRYF",
   "asset": "GRYF.rtidriver",
-  "sha256": "33ad74f3607d3990c1ee7ff16b71cfeb08932df98634c6b2505bef8797dca501"
+  "sha256": "36c7385b77561e3aa2512e6c7a8d0d2f068e677891769279b6098ea9f7504eb7"
 }
