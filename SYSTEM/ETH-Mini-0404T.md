@@ -1,6 +1,6 @@
 # ETH Mini 0404T
 
-**[Pobierz aktualny HEX aplikacji](https://raw.githubusercontent.com/GRYF-SMART/gryfsmart-firmware/main/ETH-Mini-GATE/ETH-Mini-GATE-firmware.hex)** · [Programator](../AKTUALIZATOR) · [Instalator bootloadera](../BOOTLOADER) · [Protokół](../PROTOKOL)
+**[Pobierz aktualny HEX aplikacji](https://raw.githubusercontent.com/GRYF-SMART/gryfsmart-firmware/main/ETH-Mini-0404T/ETH-Mini-0404T-firmware.hex)** · **[Pobierz bootloader v2](https://raw.githubusercontent.com/GRYF-SMART/gryfsmart-firmware/main/ETH-Mini-0404T/ETH-Mini-0404T-bootloader.hex)** · [Programator](../AKTUALIZATOR) · [Instalator bootloadera](../BOOTLOADER) · [Protokół](../PROTOKOL)
 
 **ETH Mini 0404T zajmuje zawsze ID 1 w swojej linii.** Łączy Ethernet z RS-232, steruje czterema przekaźnikami i odczytuje cztery czujniki DS18B20. Do każdej linii pomiarowej podłącz jeden czujnik w trybie zasilania pasożytniczego. Numer kanału wynika z numeru zacisku na płytce 328_v10 z ATmega328P 16 MHz i W5500.
 
@@ -18,9 +18,9 @@ Każda bramka w tej samej sieci LAN musi mieć własny adres IPv4. Za każdą z 
 ## Uruchomienie i aktualizacja
 
 1. Zapisz projekt i zanotuj parametry sieci. Sprawdź, czy żaden moduł za bramką nie używa już ID 1. Przy migracji zmień w projekcie odwołania do dawnych numerów, także w regułach i wizualizacjach.
-2. W **GRYFSMART-Programatorze 2.0.38** wybierz **ETH Mini 0404T** i kliknij **Sprawdź bootloader**. Instalację bootloadera v2 przez USBasp wykonuj tylko przy pierwszym uruchomieniu bez bootloadera lub przy jego wymianie. **Instalacja bootloadera kasuje aplikację.** Po weryfikacji odłącz USBasp i wgraj aplikację.
-3. Wybierz **GitHub — najnowszy HEX** albo wskaż plik z komputera. Firmware 10 i bootloader v2 zachowują techniczny prefiks plików `ETH-Mini-GATE`. Przy wgrywaniu przez Ethernet naciśnij RESET na płytce. Przez RS-232 użyj XS2, ustaw SW1 na RS-UART i wybierz 115200, 8N1. Zapewnij ciągłość zasilania do zakończenia weryfikacji.
-4. W **GRYFEXPERT 0.5.130** sprawdź IPv4 przez RS-232, następnie wybierz **TCP/IP** i połącz się z adresem bramki na porcie **5002**. Przed skanem zapisz projekt. **Rozpoznaj moduły tylko** pozostawia adresy sprzętowe bez zmian. **Rozpoznaj moduły i nadaj ID** zapisuje nowe numery w urządzeniach za bramką.
+2. W **GRYFSMART-Programatorze 2.0.39** wybierz **ETH Mini 0404T** i kliknij **Sprawdź bootloader**. Instalację bootloadera v2 przez USBasp wykonuj tylko przy pierwszym uruchomieniu bez bootloadera lub przy jego wymianie. **Instalacja bootloadera kasuje aplikację.** Po weryfikacji odłącz USBasp i wgraj aplikację.
+3. Wybierz **GitHub — najnowszy HEX** albo wskaż plik z komputera. Do aktualizacji aplikacji służy plik `ETH-Mini-0404T-firmware.hex`. Instalator używa pliku `ETH-Mini-0404T-bootloader.hex`. Jeżeli moduł ma już firmware 10 i bootloader v2, sama zmiana nazw plików nie wymaga ponownego wgrywania. Przy wgrywaniu przez Ethernet naciśnij RESET na płytce. Przez RS-232 użyj XS2, ustaw SW1 na RS-UART i wybierz 115200, 8N1. Zapewnij ciągłość zasilania do zakończenia weryfikacji.
+4. W **GRYFEXPERT 0.5.132** sprawdź IPv4 przez RS-232, następnie wybierz **TCP/IP** i połącz się z adresem bramki na porcie **5002**. Przed skanem zapisz projekt. **Rozpoznaj moduły tylko** pozostawia adresy sprzętowe bez zmian. **Rozpoznaj moduły i nadaj ID** zapisuje nowe numery w urządzeniach za bramką.
 5. Wybierz ID 1 i sprawdź stany wyjść oraz temperatury. Bramka obsługuje **jednego klienta TCP**. Przed serwisem zwolnij połączenie RTI lub Home Assistant. Po zakończeniu rozłącz GRYFEXPERT.
 
 | Tryb | Adres IPv4 | Port TCP |
@@ -37,7 +37,7 @@ Dodaj [GRYF ETH Driver 2.0](../RTI/GRYF-ETH.md) dla wybranej bramki. Wybierz **E
 
 ## Zgodność z wcześniejszymi projektami
 
-Firmware 9 zgłaszał się jako `ETH-Mini-GATE` i obsługiwał te same cztery wyjścia i cztery czujniki. Wersje 1–8 działały jako most bez lokalnych wyjść i pomiarów. W dotychczasowych projektach [GRYF Driver 2.37](../RTI/README.md) ustawienie **Mini GATE** (typ 12) odpowiada bramce z czterema wyjściami i czujnikami. Dla firmware 10 sprawdzaj identyfikację bezpośrednio w GRYFEXPERT.
+Firmware 9 obsługiwał te same cztery wyjścia i cztery czujniki pod wcześniejszym identyfikatorem. Wersje 1–8 działały jako most bez lokalnych wyjść i pomiarów. W dotychczasowych projektach [GRYF Driver 2.37](../RTI/README.md) ustawienie typu 12 odpowiada bramce z czterema wyjściami i czujnikami. Dla firmware 10 sprawdzaj identyfikację bezpośrednio w GRYFEXPERT.
 
 ## Diagnostyka
 

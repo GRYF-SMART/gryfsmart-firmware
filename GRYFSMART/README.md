@@ -1,18 +1,18 @@
 # 1. Aplikacja GRYFEXPERT
 
-**[Pobierz najnowszą wersję 0.5.131](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-gryfexpert-0.5.131/GRYFEXPERT-0.5.131-win-x64.zip)**
+**[Pobierz najnowszą wersję 0.5.132](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-0404t-2.0.39/GRYFEXPERT-0.5.132-win-x64.zip)**
 
-GRYFEXPERT 0.5.131 Jedno drzewo projektu obsługuje wiele niezależnych gałęzi. Dla każdej wybierz RTI / RS-232, COM, ETH Mini 0404T, ETH0606T lub most Home Assistant. Każda linia ma osobne ID 1–35. Przy dodawaniu gałęzi Ethernet bramka zajmuje ID 1. Moduły za nią zaczynają się od ID 2. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-gryfexpert-0.5.131).
+W menu Narzędzia znajdziesz Programator i Instalator 2.0.39 z profilem ETH Mini 0404T. Zapisane gałęzie i ustawienia połączeń pozostają bez zmian. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-0404t-2.0.39).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
-| **0.5.131** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-gryfexpert-0.5.131/GRYFEXPERT-0.5.131-win-x64.zip) | GRYFEXPERT 0.5.131 Jedno drzewo projektu obsługuje wiele niezależnych gałęzi. Dla każdej wybierz RTI / RS-232, COM, ETH Mini 0404T, ETH0606T lub most Home Assistant. Każda linia ma osobne ID 1–35. Przy dodawaniu gałęzi Ethernet bramka zajmuje ID 1. Moduły za nią zaczynają się od ID 2. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-gryfexpert-0.5.131) |
+| **0.5.132** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-0404t-2.0.39/GRYFEXPERT-0.5.132-win-x64.zip) | W menu Narzędzia znajdziesz Programator i Instalator 2.0.39 z profilem ETH Mini 0404T. Zapisane gałęzie i ustawienia połączeń pozostają bez zmian. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-0404t-2.0.39) |
+| **0.5.131** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-gryfexpert-0.5.131/GRYFEXPERT-0.5.131-win-x64.zip) | Wiele gałęzi w jednym projekcie. Każda linia ma własne połączenie i niezależną numerację ID od 1 do 35. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-gryfexpert-0.5.131) |
 | **0.5.130** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-eth-2.0/GRYFEXPERT-0.5.130-win-x64.zip) | ETH Mini 0404T jako pierwszy moduł linii. Stałe ID 1, cztery wyjścia i cztery czujniki temperatury. Dalsze sterowniki mają ID od 2 do 35. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-eth-2.0) |
-| **0.5.129** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.37/GRYFEXPERT-0.5.129-win-x64.zip) | ETH Mini GATE 9 obsługuje cztery wyjścia i cztery czujniki temperatury. GRYFEXPERT 0.5.129 pozwala dodać bramkę offline jako ID 1. GRYF Driver 2.36 udostępnia sterowanie i odczyty w RTI. W GRYFEXPERT wybierz „Dodaj moduł offline” i ETH Mini GATE. Kolejne sterowniki mają ID od 2 do 35. Dodanie do projektu nie zmienia adresów fizycznych urządzeń. W RTI ustaw… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.36) |
 
-## GRYFEXPERT 0.5.131 — Gałęzie instalacji
+## GRYFEXPERT 0.5.132 — Gałęzie instalacji
 
 Jeden projekt może zawierać wiele gałęzi. Każda ma własne połączenie oraz niezależną numerację ID od 1 do 35. Nazwa projektu, notatki i grupy pomieszczeń są wspólne.
 
@@ -34,11 +34,11 @@ Przykładowy projekt **Dom**
 
 W oknie **Dodaj moduł offline** wybierz **ETH Mini 0404T**. Bramka ma stałe **ID 1**. Kolejne sterowniki w tej linii otrzymują **ID 2–35**. W ustawieniach połączenia TCP/IP podaj adres IP wybranej bramki oraz port **5002**. Dodanie urządzenia do projektu nie zmienia konfiguracji sprzętowej.
 
-Na płytce 328_v10 [ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md) obsługuje cztery wyjścia i cztery czujniki DS18B20. Otwórz **Wyjścia i temperatury** dla ID 1, aby sprawdzić stany i pomiary. Nazwy i grupy są zapisywane w projekcie. Firmware 10 zgłasza się jako `ETH-Mini-0404T`. W poprzednim firmware 9 identyfikatorem był `ETH-Mini-GATE`. Wersje 1–8 działają jako most bez lokalnego sterowania.
+Na płytce 328_v10 [ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md) obsługuje cztery wyjścia i cztery czujniki DS18B20. Otwórz **Wyjścia i temperatury** dla ID 1, aby sprawdzić stany i pomiary. Nazwy i grupy są zapisywane w projekcie. Firmware 10 zgłasza się jako `ETH-Mini-0404T`. Wersja 9 używa wcześniejszego identyfikatora. Wersje 1–8 działają jako most bez lokalnego sterowania.
 
 Przed skanem zapisz projekt. Użyj **Rozpoznaj moduły tylko**, aby sprawdzić adresy. Jeśli wcześniej pierwszy sterownik za bramką miał ID 1, zaplanuj zmianę adresów i popraw odwołania w regułach oraz RTI. Funkcja **Rozpoznaj moduły i nadaj ID** zapisuje kolejne ID w urządzeniach za bramką. ETH Mini 0404T przyjmuje jednego klienta TCP. Przed serwisem zwolnij połączenie z RTI lub Home Assistant. Po serwisie rozłącz GRYFEXPERT.
 
-W menu **Narzędzia** dostępne są **GRYFSMART-Programator i GRYFSMART-Instalator 2.0.38**. Port TCP 5001 służy wyłącznie do wgrywania aplikacji bramki. Bootloader v2 używa adresu IP zapisanego w EEPROM. Starszy bootloader v1 zawsze korzysta z `192.168.1.201`.
+W menu **Narzędzia** dostępne są **GRYFSMART-Programator i GRYFSMART-Instalator 2.0.39**. Port TCP 5001 służy wyłącznie do wgrywania aplikacji bramki. Bootloader v2 używa adresu IP zapisanego w EEPROM. Starszy bootloader v1 zawsze korzysta z `192.168.1.201`.
 
 ## GRYFEXPERT 0.5.128 — wykrywanie spadku napięcia i diagnostyka Flash
 
@@ -104,7 +104,7 @@ Wybierz w module źródłowym **Reguły → Inne moduły**, a następnie docelow
 
 - **R0808 STM 10 i LED 0812 STM 2** obsługują pojedynczy PWM, RGBW na kanałach 1–4 i CCT na jednej z sześciu par. Każda grupa zajmuje jeden SLOT.
 - **R0808 AVR 42, R0806T 44 i ETH0606T 43** sterują dowolnym kanałem PWM 1–12. Wybierz włączenie ostatniego poziomu, wyłączenie, przełączenie, ustawienie jasności lub przełączenie do zadanej wartości. Rampa wynosi 0–5 s z krokiem 0,1 s.
-- **S0804 43, S0804 OLD 1284 43, S0804 OLD 4, R0806T OLD 13 i ETH Mini GATE 6** przekazują polecenia LED i odpowiedzi. Wszystkie 10 modeli przeszło symulowane testy komunikacji.
+- **S0804 43, S0804 OLD 1284 43, S0804 OLD 4, R0806T OLD 13 i ETH Mini 0404T 6** przekazują polecenia LED i odpowiedzi. Wszystkie 10 modeli przeszło symulowane testy komunikacji.
 - Zachowano motywy i układ kanałów z wydania 0.5.117. GRYFEXPERT sprawdza wersję firmware nadawcy przed zapisem. Projekt można przygotować offline.
 
 ### Przykład reguły LED
@@ -197,7 +197,7 @@ Najedź na kolorową kropkę obok nazwy lub przejdź do niej klawiszem Tab, aby 
 
 **GRYFEXPERT 0.5.101** wstrzymuje automatykę całej wykrytej linii na czas zapisu i odczytu kontrolnego. Czujki ruchu i przyciski nie uruchamiają wtedy reguł, a zdarzenia z czasu zapisu nie są odtwarzane. Potwierdzenia mają identyfikator sesji, numer polecenia i CRC. Po utracie połączenia ochrona wygasa do 60 sekund od ostatniego podtrzymania.
 
-Wymagane firmware wszystkich modułów linii: **R0806T 43, R0808 41, S0804 42, ETH0606T 42, R0806T OLD 12, S0804 OLD 3, R0808 STM 9, Mini GATE 5**. Program sprawdza zgodność przed zapisem i nie używa starszego trybu w razie braku obsługi. Przerwany zapis nie cofa ustawień już zapisanych w poszczególnych modułach. [Instrukcja ochrony konfiguracji](../BOOTLOADER/TRYB-KONFIGURACJI-INSTRUKCJA.txt).
+Wymagane firmware wszystkich modułów linii: **R0806T 43, R0808 41, S0804 42, ETH0606T 42, R0806T OLD 12, S0804 OLD 3, R0808 STM 9, ETH Mini 0404T 5**. Program sprawdza zgodność przed zapisem i nie używa starszego trybu w razie braku obsługi. Przerwany zapis nie cofa ustawień już zapisanych w poszczególnych modułach. [Instrukcja ochrony konfiguracji](../BOOTLOADER/TRYB-KONFIGURACJI-INSTRUKCJA.txt).
 
 ## Czujniki temperatury
 

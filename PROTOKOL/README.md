@@ -156,7 +156,7 @@ STEP to cykl ruch/STOP/kierunek przeciwny/STOP, nie skok o określony procent. R
 
 ### 4.1. Wspólne dla modułów wykonawczych
 
-Poniższe komendy dotyczą R0806T, R0808, S0804 i ETH0606T z firmware obsługującym daną funkcję. **Nie oznacza to broadcastu** — podaj ID jednego modułu i powtórz zapytanie dla kolejnych ID. ETH Mini jest bramką i ma osobne komendy lokalne w tabeli 4.3.
+Poniższe komendy dotyczą R0806T, R0808, S0804 i ETH0606T z firmware obsługującym daną funkcję. **Nie oznacza to broadcastu** — podaj ID jednego modułu i powtórz zapytanie dla kolejnych ID. ETH Mini 0404T jest bramką i ma osobne komendy lokalne w tabeli 4.3.
 
 | Odczyt | Przykład wysłania | Odpowiedź / wynik |
 |---|---|---|
@@ -196,11 +196,11 @@ Temperatury i regulatory mają dodatkowe odczyty zależne od modelu oraz konfigu
 | `AT+ReadTemp=1,4,5` | Odczyt czwartego czujnika. Ostatnie pole to suma ID i numeru kanału |
 | `AT+Net=1` lub `AT+NetFind` | Adres IP, maska, brama, DNS i stan W5500 |
 
-Odczyt wyjść i temperatur działa też przez TCP 5002. Gdy czujnik nie dostarczył poprawnego pomiaru, `AT+ReadTemp` zwraca `RuleERROR=1`. Stan przekaźników i rolet za Mini odczytuj komendami do ich własnych ID.
+Odczyt wyjść i temperatur działa też przez TCP 5002. Gdy czujnik nie dostarczył poprawnego pomiaru, `AT+ReadTemp` zwraca `RuleERROR=1`. Stan przekaźników i rolet za bramką odczytuj komendami do ich własnych ID.
 
 Polecenie `AT+SetOut=1,1,0,0,0` włącza wyjście 1 i pozostawia pozostałe bez zmian. Polecenie `AT+Pulse=1,4,25,1` włącza wyjście 4 na 2,5 s. Każdy pomiar w ramce `T` jest wyrażony w dziesiątych częściach stopnia. Przy stałej temperaturze bramka ponawia poprawne raporty co około 12 s. Wartość `-1270` oznacza utratę wcześniej dostępnego pomiaru.
 
-Polecenia `AT+NetFind` i `AT+Net=1` wyślij przez RS-232. [ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md) z bootloaderem v2 korzysta z parametrów IP zapisanych w EEPROM. Portem bootloadera jest TCP 5001. Wersja 9 aplikacji odpowiadała ramką `AT+Find=1,9,ETH-Mini-GATE`. Wersje 1–8 działają jako most bez lokalnych wyjść i czujników.
+Polecenia `AT+NetFind` i `AT+Net=1` wyślij przez RS-232. [ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md) z bootloaderem v2 korzysta z parametrów IP zapisanych w EEPROM. Portem bootloadera jest TCP 5001. Wersja 9 aplikacji zwracała wcześniejszy identyfikator modelu. Wersje 1–8 działają jako most bez lokalnych wyjść i czujników.
 
 ### 4.4. Przykładowa wymiana
 
@@ -231,7 +231,7 @@ Każde polecenie zakończ CR. Podstaw ID 1–35, dla ETH Mini 0404T użyj ID 1. 
 
 CRC32 (wariant ZIP) obejmuje obraz aplikacji z pustymi bajtami 0xFF do rozmiaru LEN. Dla STM początek to 0x08008000, a zastrzeżone obszary użytkownika w zakresie transportowym są traktowane jak 0xFF. Bootloader, konfiguracja i programy BASIC nie podlegają kontroli. Porównuj wyłącznie z obrazem dokładnie tego samego modelu, wariantu i wersji po weryfikacji SHA-256. Niezgodność wskazuje różne dane. Do potwierdzenia fizycznej usterki potrzebne są dalsze testy.
 
-Obsługa od wersji R0806T 46, R0808 44, S0804 i S0804 OLD 1284 45, R0806T OLD 15, S0804 OLD 6, ETH0606T 45, ETH Mini GATE 8, R0808 STM 12 i LED 0812 STM 4.
+Obsługa od wersji R0806T 46, R0808 44, S0804 i S0804 OLD 1284 45, R0806T OLD 15, S0804 OLD 6, ETH0606T 45, ETH Mini 0404T 8, R0808 STM 12 i LED 0812 STM 4.
 
 ## 5. Szybkie przykłady — polecenia z zewnętrznego systemu
 
@@ -322,7 +322,7 @@ AT+KeyTime=2,7,4,20,33<CR>
 AT+KeyTime=2,8,4,20,34<CR>
 ```
 
-Dla **ETH0606T** wykonaj tylko pierwsze sześć komend, ponieważ ten model ma sześć wejść. ETH Mini nie ma takich wejść przyciskowych. Po każdej komendzie oczekuj `RuleOK=2`; jeżeli wystąpi RuleERROR, sprawdź model i numer wejścia. Po poprawnym ustawieniu wszystkich wejść zapisz konfigurację jednym poleceniem:
+Dla **ETH0606T** wykonaj tylko pierwsze sześć komend, ponieważ ten model ma sześć wejść. ETH Mini 0404T nie ma takich wejść przyciskowych. Po każdej komendzie oczekuj `RuleOK=2`; jeżeli wystąpi RuleERROR, sprawdź model i numer wejścia. Po poprawnym ustawieniu wszystkich wejść zapisz konfigurację jednym poleceniem:
 
 ```text
 TX: AT+SaveConfig=2,2<CR>

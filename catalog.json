@@ -2,11 +2,19 @@
   "products": {
     "GRYFSMART": [
       {
+        "version": "0.5.132",
+        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-0404t-2.0.39/GRYFEXPERT-0.5.132-win-x64.zip",
+        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-0404t-2.0.39",
+        "date": "2026-12-28",
+        "notes": "W menu Narzędzia znajdziesz Programator i Instalator 2.0.39 z profilem ETH Mini 0404T. Zapisane gałęzie i ustawienia połączeń pozostają bez zmian.",
+        "digest": "sha256:247295a28be7cb6e3f6956c5620eda44e9600e49d42cef549d242e66a44d6c75"
+      },
+      {
         "version": "0.5.131",
         "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-gryfexpert-0.5.131/GRYFEXPERT-0.5.131-win-x64.zip",
         "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-gryfexpert-0.5.131",
         "date": "2026-12-28",
-        "notes": "GRYFEXPERT 0.5.131\n\n- Jedno drzewo projektu obsługuje wiele niezależnych gałęzi. Dla każdej wybierz RTI / RS-232, COM, ETH Mini 0404T, ETH0606T lub most Home Assistant.\n- Każda linia ma osobne ID 1–35. Przy dodawaniu gałęzi Ethernet bramka zajmuje ID 1. Moduły za nią zaczynają się od ID 2.\n- Skanowanie, odczyty, eksport AT i RTI, zapis do modułów oraz aktualizacja firmware dotyczą aktywnej gałęzi. Po przełączeniu program zamyka poprzednią sesję i usuwa jej bieżące wskazania.\n- Wcześniejsze pliki otwierają się jako jedna gałąź. Projekty z gałęziami zapisuj na dysku w formacie 2 i otwieraj w GRYFEXPERT 0.5.131 lub nowszym. Zapis w Cloud wymaga obsługi tego formatu przez serwer.\n\nPozostałe programy, sterowniki, bootloadery i wsady bez zmian. Testy wykonano na symulatorach oraz w aplikacji Windows.\n",
+        "notes": "Wiele gałęzi w jednym projekcie. Każda linia ma własne połączenie i niezależną numerację ID od 1 do 35.",
         "digest": "sha256:d77bdbfa36708622dcbf2fbb2ed412393174cc152e26f31401313341f5b753fa"
       },
       {
@@ -16,17 +24,17 @@
         "date": "2026-12-28",
         "notes": "ETH Mini 0404T jako pierwszy moduł linii. Stałe ID 1, cztery wyjścia i cztery czujniki temperatury. Dalsze sterowniki mają ID od 2 do 35.",
         "digest": "sha256:d27efb4a3d90e32a7baeede8565341e70892085c288345edf7599004a832f4d2"
-      },
-      {
-        "version": "0.5.129",
-        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.37/GRYFEXPERT-0.5.129-win-x64.zip",
-        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.36",
-        "date": "2026-12-28",
-        "notes": "ETH Mini GATE 9 obsługuje cztery wyjścia i cztery czujniki temperatury. GRYFEXPERT 0.5.129 pozwala dodać bramkę offline jako ID 1. GRYF Driver 2.36 udostępnia sterowanie i odczyty w RTI.\n\n- W GRYFEXPERT wybierz „Dodaj moduł offline” i ETH Mini GATE. Kolejne sterowniki mają ID od 2 do 35. Dodanie do projektu nie zmienia adresów fizycznych urządzeń.\n- W RTI ustaw komunikację TCP/IP, adres IP bramki i jej port TCP. Domyślny port wynosi 5002. W liczbie modułów uwzględnij bramkę.\n- Programator pobiera aktualny wsad ETH Mini GATE. Przed aktualizacją sprawdź wersję płytki i zgodność sprzętu. Plik ETH-Mini-4T v1 pozostaje dostępny w archiwum do ręcznego przywracania wcześniejszej wersji.\n- Bootloader ETH Mini GATE oraz pozostałe wsady pozostają bez zmian.\n",
-        "digest": "sha256:4dd88f8e618e193595834d827db2ed7854bedfc2c62a4937cd6fb42014ac87fa"
       }
     ],
     "AKTUALIZATOR": [
+      {
+        "version": "2.0.39",
+        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-0404t-2.0.39/GRYFSMART-Programator.exe",
+        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-0404t-2.0.39",
+        "date": "2026-12-28",
+        "notes": "Dla ETH Mini 0404T wybierz ETH-Mini-0404T-firmware.hex. Wersja aplikacji modułu pozostaje 10.",
+        "digest": "sha256:aa08c7e821b34e58500f9e250fd1b5cf9f4021f7ed5eab0e0b3e464f92504d92"
+      },
       {
         "version": "2.0.38",
         "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-eth-2.0/GRYFSMART-Programator.exe",
@@ -40,19 +48,19 @@
         "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-chain2-0.5.123/GRYFSMART-Programator.exe",
         "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-chain2-0.5.123",
         "date": "2026-12-21",
-        "notes": "GRYFEXPERT 0.5.123 — szybsza aktualizacja CHAIN2 i narzędzia serwisowe\n\nW menu Narzędzia znajdziesz GRYFSMART-Programator 2.0.37 oraz GRYFSMART-Instalator 2.0.36. Oba programy są osadzone w GRYFEXPERT i otwierają się we własnych oknach Windows. Zawierają te same funkcje co samodzielne wersje. Rozpakuj całą paczkę z folderem programator. Po zamknięciu narzędzia połącz się ponownie.\n\nPrzed rozpoczęciem zapisu GRYFEXPERT i Programator sprawdzają bootloader i drogę do modułu. CHAIN2 zmniejsza liczbę potwierdzeń i lokalnie czyści puste obszary aplikacji. Kontrola modelu i CRC całego obrazu pozostaje aktywna. Starsze bootloadery korzystają z CHAIN1. Instalacja nowego bootloadera jest opcjonalna.\n\nNowe aplikacje modułów\n- R0806T 45, R0808 43, S0804 i S0804 OLD 1284 po 44\n- R0806T OLD 14, S0804 OLD 5\n- R0808 STM 11, GRYF LED 0812 STM 3\n- ETH0606T 44 i ETH Mini GATE 7\n\nPrzez TCP z ETH0606T najpierw zaktualizuj aplikację bramki do wersji 44. Starsze wersje bramki, RTI i HA zachowują CHAIN1 dla obsługiwanych modeli. Same bramki korzystają z dotychczasowych protokołów. Nowe bootloadery bramek pomijają ponowny zapis identycznych stron w trybie GFN1.\n\nZmiana bootloadera wymaga programatora USBasp dla AVR lub ST-LINK dla STM. W AVR po instalacji wgraj ponownie aplikację. Przed serwisem zapisz projekt i kopię konfiguracji. Instalator ostrzega, jeśli nie może odczytać EEPROM. Nie wyłączaj zasilania w trakcie zapisu.\n\nTesty przeprowadzono w symulacji i emulacji. Przed wdrożeniem na całej instalacji zalecamy próbę na pojedynczym module danego modelu wraz z odczytem wersji, kontrolą konfiguracji i działania wyjść.\n",
+        "notes": "Szybsze aktualizacje przez CHAIN2 z kontrolą modelu i CRC całego obrazu. Starsze bootloadery korzystają z CHAIN1.",
         "digest": "sha256:595b90c7d2dc2bf876595b4756faf8cd56a9060fd47f75035df95e0fb6b7c01e"
-      },
-      {
-        "version": "2.0.36",
-        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.17-led0812-stm/GRYFSMART-Programator.exe",
-        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.17-led0812-stm",
-        "date": "2026-12-17",
-        "notes": "GRYFEXPERT 0.5.110 i GRYF LED 0812 STM v1 — 12 kanałów PWM, 16 reguł i 4 SLOT-y\n\n- GRYFEXPERT rozpoznaje moduł LED w środku łańcucha, obsługuje nadawanie adresu, dodawanie offline i zapis pozycji w projekcie.\n- W układzie R0808 STM → GRYF LED 0812 STM → R0808 STM można przesyłać polecenia w obie strony i zapisywać konfigurację kolejnych sterowników. LED uczestniczy w chronionej sesji konfiguracji i przekazuje ramki CHAIN1.\n- 8 wejść z PS, PL i oboma zboczami. Każda z 16 reguł ma 12 niezależnych akcji PWM i 4 zdalne SLOT-y, w tym sterowanie kanałem drugiego modułu LED. Obsługa panelu J14 pozostaje wyłączona.\n- W zakładce Online możesz sterować każdym kanałem PWM osobno. Poziomy 0–100%, pamięć poziomu i przełączanie jak w R0806T. Rampy do 5 s z krokiem 0,1 s. Po restarcie wyjścia są wyłączone.\n- Paleta RGBW na PWM 1–4 i mieszanie bieli CCT na każdej z sześciu par, z jasnością i wspólną rampą. Zapis poziomów do reguły i wspólne sterowanie w Online.\n- Osobny bootloader LED v1-stm32-led. Pierwsza instalacja przez ST-LINK/SWD w GRYFSMART-Instalatorze 2.0.35. Następnie wgraj LED0812-STM-firmware.hex przez RS‑232 J5 w GRYFSMART-Programatorze 2.0.36. Aktualizacje CHAIN1 zachowują reguły i ID. Wsadów R0808 STM oraz LED nie wolno zamieniać.\n- GRYFEXPERT odczytuje wersję aplikacji w zakładce Informacje. Sprawdza i pobiera właściwy HEX z GitHuba, a aktualizację można wykonać przez COM albo bramkę ETH.\n- Testy wykonano w emulatorze ARM. Próbę komunikacji wykonaj z odłączonym zasilaniem J11–J13. Przed podłączeniem obciążenia sprawdź sygnały sterujące przy włączaniu i resecie, szczególnie PB3 i PB4. Próg komparatorów z wartości na schemacie to ok. 22,7 A. Nie zapewnia limitu 12 A na sekcję. Zweryfikuj zabezpieczenie prądowe przed próbą obciążeniową.\n- Zachowano pozostałe wsady i RTI.\n",
-        "digest": "sha256:e7c6c89bb68b45027ffcbacfd31b0833fdc962514e8adaa09d437d732b33aa5f"
       }
     ],
     "BOOTLOADER": [
+      {
+        "version": "2.0.39",
+        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-0404t-2.0.39/GRYFSMART-Instalator.zip",
+        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-0404t-2.0.39",
+        "date": "2026-12-28",
+        "notes": "Dla ETH Mini 0404T użyj ETH-Mini-0404T-bootloader.hex. Bootloader pozostaje w wersji 2. Sama zmiana nazwy pliku nie wymaga ponownej instalacji.",
+        "digest": "sha256:779a7ef38a73c9ce2cea1fa8d4555e3e55702786752fd35dc303f43d7e679bf7"
+      },
       {
         "version": "2.0.38",
         "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-eth-2.0/GRYFSMART-Instalator.zip",
@@ -66,16 +74,8 @@
         "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.37/GRYFSMART-Instalator.zip",
         "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.23-bod-0.5.126",
         "date": "2026-12-23",
-        "notes": "GRYFEXPERT 0.5.126 z Instalatorem 2.0.37 — kontrola zasilania i diagnostyka Flash\n\nDiagnostyka zasilania i pamięci Flash\n\nPo wykryciu problemu kliknij trójkąt ostrzegawczy w drzewie modułów. Otworzy zakładkę „Informacje” wybranego modułu. Wyniki pozostają widoczne po przełączeniu zakładki w tym samym połączeniu. Po usunięciu przyczyny ponów odpowiedni test. Kontrolę CRC uruchamiasz ręcznie.\n\nW zakładce „Informacje” wybierz „Sprawdź zasilanie” albo „Sprawdź Flash”. Pierwsza funkcja odczytuje nastawę BOD z procesora AVR lub informację o stałym progu STM32. R0808 STM zwraca też napięcie na wejściu płytki. Druga funkcja porównuje CRC32 aplikacji z HEX-em tego samego modelu i wydania. „Brak wzorca” oznacza, że porównanie wymaga zgodnego pliku i sprawdzonej sumy SHA-256. Wynik nie obejmuje danych użytkownika, programu BASIC ani bootloadera.\n\nNiezgodność może wynikać z innego wsadu. Po sprawdzeniu wersji, zasilania i kopii konfiguracji można zlecić ponowny zapis przy bezpośrednim połączeniu COM lub Ethernet. GRYFEXPERT powtarza kontrolę przed zapisem i po restarcie. Operacja wymaga potwierdzenia i może wyłączyć wyjścia. Dla ETH Mini GATE użyj GRYFSMART-Programatora. Jeśli błąd wróci, sprawdź pamięć programatorem sprzętowym.\n\nWybierz Narzędzia → GRYFSMART-Instalator. Przed serwisem zapisz projekt, zatrzymaj sterowane urządzenia i przygotuj stabilne zasilanie. Programator sprzętowy może zresetować moduł.\n\nNa płytkach AVR z procesorem zasilanym napięciem 5 V pełna instalacja ustawia BOD na typowo 4,3 V i weryfikuje odczyt przed zapisem bootloadera. Kasuje aplikację. W działającym module wybierz „Tylko BOD 4,3 V”, aby przez USBasp ustawić sam próg bez kasowania Flash i EEPROM. Dla S0804 OLD 1284 wybierz S0804. Gdy układ jest zablokowany, tryb „Tylko BOD” zatrzyma się bez kasowania. Aktualizacja HEX przez RS-232 lub Ethernet nie ustawia fuse bitów.\n\nR0808 STM i GRYF LED 0812 STM mają stały sprzętowy próg resetu. Instalator sprawdza przed zapisem napięcie referencyjne ST-LINK. Dla tych płytek 3,3 V przyjęto zakres serwisowy 3,0–3,6 V. Odczyt spoza zakresu, uszkodzony lub sprzeczny blokuje zapis. Przy braku odczytu potwierdź własny pomiar albo anuluj. Kontrola dotyczy chwili instalacji. Program nie zmienia Option Bytes.\n\nZaktualizowano HEX-y wszystkich dziesięciu aplikacji. Bootloadery, Programator oraz sterownik RTI pozostają bez zmian. Weryfikacja obejmuje testy programowe i symulacje, bez zapisu fizycznych modułów.\n\nNowe komendy `AT+Power=ID` i `AT+FlashCRC=ID`. Obsługa od wersji R0806T 46, R0808 44, S0804 i S0804 OLD 1284 45, R0806T OLD 15, S0804 OLD 6, ETH0606T 45, ETH Mini GATE 8, R0808 STM 12 i LED 0812 STM 4.\n",
+        "notes": "Kontrola progu BOD przy instalacji bootloadera AVR. Oddzielna opcja „Tylko BOD 4,3 V” zachowuje aplikację i EEPROM na obsługiwanych płytkach AVR zasilanych napięciem 5 V.",
         "digest": "sha256:6d02113e8f7a1d527a3285cb38053917cda3f01f806fb09208a7bd612e5d0550"
-      },
-      {
-        "version": "2.0.36",
-        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-chain2-0.5.123/GRYFSMART-Instalator.zip",
-        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-chain2-0.5.123",
-        "date": "2026-12-21",
-        "notes": "GRYFEXPERT 0.5.123 — szybsza aktualizacja CHAIN2 i narzędzia serwisowe\n\nW menu Narzędzia znajdziesz GRYFSMART-Programator 2.0.37 oraz GRYFSMART-Instalator 2.0.36. Oba programy są osadzone w GRYFEXPERT i otwierają się we własnych oknach Windows. Zawierają te same funkcje co samodzielne wersje. Rozpakuj całą paczkę z folderem programator. Po zamknięciu narzędzia połącz się ponownie.\n\nPrzed rozpoczęciem zapisu GRYFEXPERT i Programator sprawdzają bootloader i drogę do modułu. CHAIN2 zmniejsza liczbę potwierdzeń i lokalnie czyści puste obszary aplikacji. Kontrola modelu i CRC całego obrazu pozostaje aktywna. Starsze bootloadery korzystają z CHAIN1. Instalacja nowego bootloadera jest opcjonalna.\n\nNowe aplikacje modułów\n- R0806T 45, R0808 43, S0804 i S0804 OLD 1284 po 44\n- R0806T OLD 14, S0804 OLD 5\n- R0808 STM 11, GRYF LED 0812 STM 3\n- ETH0606T 44 i ETH Mini GATE 7\n\nPrzez TCP z ETH0606T najpierw zaktualizuj aplikację bramki do wersji 44. Starsze wersje bramki, RTI i HA zachowują CHAIN1 dla obsługiwanych modeli. Same bramki korzystają z dotychczasowych protokołów. Nowe bootloadery bramek pomijają ponowny zapis identycznych stron w trybie GFN1.\n\nZmiana bootloadera wymaga programatora USBasp dla AVR lub ST-LINK dla STM. W AVR po instalacji wgraj ponownie aplikację. Przed serwisem zapisz projekt i kopię konfiguracji. Instalator ostrzega, jeśli nie może odczytać EEPROM. Nie wyłączaj zasilania w trakcie zapisu.\n\nTesty przeprowadzono w symulacji i emulacji. Przed wdrożeniem na całej instalacji zalecamy próbę na pojedynczym module danego modelu wraz z odczytem wersji, kontrolą konfiguracji i działania wyjść.\n",
-        "digest": "sha256:addd7d88ec4de027c81b39be8d438444803506d1537049b8d4c2f9dcdfe97a05"
       }
     ],
     "RTI": [
@@ -84,7 +84,7 @@
         "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.37/GRYF.rtidriver",
         "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.37",
         "date": "2026-12-28",
-        "notes": "GRYF Driver 2.37 ustawia wskaźniki ON/OFF wszystkich regulatorów temperatury od razu po uruchomieniu procesora RTI. Przyciski i warunki makr od pierwszego użycia odczytują stan zapisany w projekcie. Sama inicjalizacja wskaźników nie przełącza przekaźników.\n\n- W Integration Designer zaktualizuj istniejący driver plikiem GRYF.rtidriver. Zachowano identyfikatory akcji, zdarzeń i zmiennych.\n- Raporty GRYF360 podają wersję 2.37. Obsługa Mini GATE z firmware 9 i archiwalnego wariantu 4T pozostaje bez zmian.\n- GRYFEXPERT 0.5.129, programy serwisowe 2.0.37, firmware i bootloadery zachowują poprzednie wersje. Ta poprawka nie wymaga aktualizacji Flash w modułach.\n",
+        "notes": "Po uruchomieniu procesora wskaźniki ON/OFF regulatorów temperatury pokazują stan zapisany w projekcie. Sama inicjalizacja wskaźników nie przełącza przekaźników.",
         "digest": "sha256:2061a4c1ed164cac000c38f73db5379f009e10a8ce968a41ebe44c5c842e4ad7"
       },
       {
@@ -92,7 +92,7 @@
         "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.36/GRYF.rtidriver",
         "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.36",
         "date": "2026-12-28",
-        "notes": "ETH Mini GATE 9 obsługuje cztery wyjścia i cztery czujniki temperatury. GRYFEXPERT 0.5.129 pozwala dodać bramkę offline jako ID 1. GRYF Driver 2.36 udostępnia sterowanie i odczyty w RTI.\n\n- W GRYFEXPERT wybierz „Dodaj moduł offline” i ETH Mini GATE. Kolejne sterowniki mają ID od 2 do 35. Dodanie do projektu nie zmienia adresów fizycznych urządzeń.\n- W RTI ustaw komunikację TCP/IP, adres IP bramki i jej port TCP. Domyślny port wynosi 5002. W liczbie modułów uwzględnij bramkę.\n- Programator pobiera aktualny wsad ETH Mini GATE. Przed aktualizacją sprawdź wersję płytki i zgodność sprzętu. Plik ETH-Mini-4T v1 pozostaje dostępny w archiwum do ręcznego przywracania wcześniejszej wersji.\n- Bootloader ETH Mini GATE oraz pozostałe wsady pozostają bez zmian.\n",
+        "notes": "Sterowanie czterema wyjściami i odczyt czterech temperatur z ETH Mini 0404T z firmware 9. Bramka ma ID 1 i domyślny port TCP 5002.",
         "digest": "sha256:36c7385b77561e3aa2512e6c7a8d0d2f068e677891769279b6098ea9f7504eb7"
       },
       {
@@ -134,74 +134,74 @@
   "firmware": {
     "ETH Mini": {
       "version": "10",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-gryfexpert-0.5.131/ETH-Mini-GATE-firmware-v10.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-gryfexpert-0.5.131",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-0404t-2.0.39/ETH-Mini-0404T-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-0404t-2.0.39",
       "date": "2026-12-28",
-      "notes": "GRYFEXPERT 0.5.131\n\n- Jedno drzewo projektu obsługuje wiele niezależnych gałęzi. Dla każdej wybierz RTI / RS-232, COM, ETH Mini 0404T, ETH0606T lub most Home Assistant.\n- Każda linia ma osobne ID 1–35. Przy dodawaniu gałęzi Ethernet bramka zajmuje ID 1. Moduły za nią zaczynają się od ID 2.\n- Skanowanie, odczyty, eksport AT i RTI, zapis do modułów oraz aktualizacja firmware dotyczą aktywnej gałęzi. Po przełączeniu program zamyka poprzednią sesję i usuwa jej bieżące wskazania.\n- Wcześniejsze pliki otwierają się jako jedna gałąź. Projekty z gałęziami zapisuj na dysku w formacie 2 i otwieraj w GRYFEXPERT 0.5.131 lub nowszym. Zapis w Cloud wymaga obsługi tego formatu przez serwer.\n\nPozostałe programy, sterowniki, bootloadery i wsady bez zmian. Testy wykonano na symulatorach oraz w aplikacji Windows.\n",
+      "notes": "Jedna nazwa ETH Mini 0404T w Instalatorze i Programatorze 2.0.39, obu manifestach i nazwach plików HEX. GRYFEXPERT 0.5.132 zawiera te same narzędzia i sprawdza poprawność nowego oraz poprzedniego pakietu diagnostycznego.\n\n- Do pierwszej instalacji bootloadera v2 przez ISP służy ETH-Mini-0404T-bootloader.hex. Pełna instalacja kasuje aplikację.\n- Do wgrania aplikacji 10 przy zainstalowanym bootloaderze użyj ETH-Mini-0404T-firmware.hex. Przed automatycznym pobraniem wsadu zaktualizuj Programator do 2.0.39.\n- Oba wsady zbudowano ponownie i są identyczne bajtowo z v2 i 10 z poprzedniego wydania. Jeśli urządzenie ma już te wersje, zmiana nazwy nie wymaga ponownego zapisu.\n- Płytka 328_v10, ATmega328P 16 MHz, cztery wyjścia i cztery kanały DS18B20. Bramka ma ID 1, kolejne sterowniki ID 2–35. Aplikacja używa TCP 5002, bootloader TCP 5001.\n\nSprawdzono w emulatorze i w testach aplikacji, bez programowania urządzeń.",
       "digest": "sha256:682834f2b2feeb1a6337d91d053744fe744d61bb17ec3a84435ec5558428e15c"
     },
     "ETH0606T": {
       "version": "45",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-gryfexpert-0.5.131/ETH0606T-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-gryfexpert-0.5.131",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-0404t-2.0.39/ETH0606T-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-0404t-2.0.39",
       "date": "2026-12-28",
-      "notes": "GRYFEXPERT 0.5.131\n\n- Jedno drzewo projektu obsługuje wiele niezależnych gałęzi. Dla każdej wybierz RTI / RS-232, COM, ETH Mini 0404T, ETH0606T lub most Home Assistant.\n- Każda linia ma osobne ID 1–35. Przy dodawaniu gałęzi Ethernet bramka zajmuje ID 1. Moduły za nią zaczynają się od ID 2.\n- Skanowanie, odczyty, eksport AT i RTI, zapis do modułów oraz aktualizacja firmware dotyczą aktywnej gałęzi. Po przełączeniu program zamyka poprzednią sesję i usuwa jej bieżące wskazania.\n- Wcześniejsze pliki otwierają się jako jedna gałąź. Projekty z gałęziami zapisuj na dysku w formacie 2 i otwieraj w GRYFEXPERT 0.5.131 lub nowszym. Zapis w Cloud wymaga obsługi tego formatu przez serwer.\n\nPozostałe programy, sterowniki, bootloadery i wsady bez zmian. Testy wykonano na symulatorach oraz w aplikacji Windows.\n",
+      "notes": "Jedna nazwa ETH Mini 0404T w Instalatorze i Programatorze 2.0.39, obu manifestach i nazwach plików HEX. GRYFEXPERT 0.5.132 zawiera te same narzędzia i sprawdza poprawność nowego oraz poprzedniego pakietu diagnostycznego.\n\n- Do pierwszej instalacji bootloadera v2 przez ISP służy ETH-Mini-0404T-bootloader.hex. Pełna instalacja kasuje aplikację.\n- Do wgrania aplikacji 10 przy zainstalowanym bootloaderze użyj ETH-Mini-0404T-firmware.hex. Przed automatycznym pobraniem wsadu zaktualizuj Programator do 2.0.39.\n- Oba wsady zbudowano ponownie i są identyczne bajtowo z v2 i 10 z poprzedniego wydania. Jeśli urządzenie ma już te wersje, zmiana nazwy nie wymaga ponownego zapisu.\n- Płytka 328_v10, ATmega328P 16 MHz, cztery wyjścia i cztery kanały DS18B20. Bramka ma ID 1, kolejne sterowniki ID 2–35. Aplikacja używa TCP 5002, bootloader TCP 5001.\n\nSprawdzono w emulatorze i w testach aplikacji, bez programowania urządzeń.",
       "digest": "sha256:e5878c719481d49727a092d3e6afc2a3e8c607e3b2f854a549183a897d0ba873"
     },
     "R0808": {
       "version": "44",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-gryfexpert-0.5.131/R0808-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-gryfexpert-0.5.131",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-0404t-2.0.39/R0808-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-0404t-2.0.39",
       "date": "2026-12-28",
-      "notes": "GRYFEXPERT 0.5.131\n\n- Jedno drzewo projektu obsługuje wiele niezależnych gałęzi. Dla każdej wybierz RTI / RS-232, COM, ETH Mini 0404T, ETH0606T lub most Home Assistant.\n- Każda linia ma osobne ID 1–35. Przy dodawaniu gałęzi Ethernet bramka zajmuje ID 1. Moduły za nią zaczynają się od ID 2.\n- Skanowanie, odczyty, eksport AT i RTI, zapis do modułów oraz aktualizacja firmware dotyczą aktywnej gałęzi. Po przełączeniu program zamyka poprzednią sesję i usuwa jej bieżące wskazania.\n- Wcześniejsze pliki otwierają się jako jedna gałąź. Projekty z gałęziami zapisuj na dysku w formacie 2 i otwieraj w GRYFEXPERT 0.5.131 lub nowszym. Zapis w Cloud wymaga obsługi tego formatu przez serwer.\n\nPozostałe programy, sterowniki, bootloadery i wsady bez zmian. Testy wykonano na symulatorach oraz w aplikacji Windows.\n",
+      "notes": "Jedna nazwa ETH Mini 0404T w Instalatorze i Programatorze 2.0.39, obu manifestach i nazwach plików HEX. GRYFEXPERT 0.5.132 zawiera te same narzędzia i sprawdza poprawność nowego oraz poprzedniego pakietu diagnostycznego.\n\n- Do pierwszej instalacji bootloadera v2 przez ISP służy ETH-Mini-0404T-bootloader.hex. Pełna instalacja kasuje aplikację.\n- Do wgrania aplikacji 10 przy zainstalowanym bootloaderze użyj ETH-Mini-0404T-firmware.hex. Przed automatycznym pobraniem wsadu zaktualizuj Programator do 2.0.39.\n- Oba wsady zbudowano ponownie i są identyczne bajtowo z v2 i 10 z poprzedniego wydania. Jeśli urządzenie ma już te wersje, zmiana nazwy nie wymaga ponownego zapisu.\n- Płytka 328_v10, ATmega328P 16 MHz, cztery wyjścia i cztery kanały DS18B20. Bramka ma ID 1, kolejne sterowniki ID 2–35. Aplikacja używa TCP 5002, bootloader TCP 5001.\n\nSprawdzono w emulatorze i w testach aplikacji, bez programowania urządzeń.",
       "digest": "sha256:810a357a7e8d3e716ed03d07ec209752c23d978f3f1b93959ab13b8818308193"
     },
     "R0806T": {
       "version": "46",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-gryfexpert-0.5.131/R0806T-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-gryfexpert-0.5.131",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-0404t-2.0.39/R0806T-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-0404t-2.0.39",
       "date": "2026-12-28",
-      "notes": "GRYFEXPERT 0.5.131\n\n- Jedno drzewo projektu obsługuje wiele niezależnych gałęzi. Dla każdej wybierz RTI / RS-232, COM, ETH Mini 0404T, ETH0606T lub most Home Assistant.\n- Każda linia ma osobne ID 1–35. Przy dodawaniu gałęzi Ethernet bramka zajmuje ID 1. Moduły za nią zaczynają się od ID 2.\n- Skanowanie, odczyty, eksport AT i RTI, zapis do modułów oraz aktualizacja firmware dotyczą aktywnej gałęzi. Po przełączeniu program zamyka poprzednią sesję i usuwa jej bieżące wskazania.\n- Wcześniejsze pliki otwierają się jako jedna gałąź. Projekty z gałęziami zapisuj na dysku w formacie 2 i otwieraj w GRYFEXPERT 0.5.131 lub nowszym. Zapis w Cloud wymaga obsługi tego formatu przez serwer.\n\nPozostałe programy, sterowniki, bootloadery i wsady bez zmian. Testy wykonano na symulatorach oraz w aplikacji Windows.\n",
+      "notes": "Jedna nazwa ETH Mini 0404T w Instalatorze i Programatorze 2.0.39, obu manifestach i nazwach plików HEX. GRYFEXPERT 0.5.132 zawiera te same narzędzia i sprawdza poprawność nowego oraz poprzedniego pakietu diagnostycznego.\n\n- Do pierwszej instalacji bootloadera v2 przez ISP służy ETH-Mini-0404T-bootloader.hex. Pełna instalacja kasuje aplikację.\n- Do wgrania aplikacji 10 przy zainstalowanym bootloaderze użyj ETH-Mini-0404T-firmware.hex. Przed automatycznym pobraniem wsadu zaktualizuj Programator do 2.0.39.\n- Oba wsady zbudowano ponownie i są identyczne bajtowo z v2 i 10 z poprzedniego wydania. Jeśli urządzenie ma już te wersje, zmiana nazwy nie wymaga ponownego zapisu.\n- Płytka 328_v10, ATmega328P 16 MHz, cztery wyjścia i cztery kanały DS18B20. Bramka ma ID 1, kolejne sterowniki ID 2–35. Aplikacja używa TCP 5002, bootloader TCP 5001.\n\nSprawdzono w emulatorze i w testach aplikacji, bez programowania urządzeń.",
       "digest": "sha256:772a69e744b48a6991694767932bf60904ed051817e00f187d2f95e45ff6e4ef"
     },
     "S0804": {
       "version": "45",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-gryfexpert-0.5.131/S0804-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-gryfexpert-0.5.131",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-0404t-2.0.39/S0804-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-0404t-2.0.39",
       "date": "2026-12-28",
-      "notes": "GRYFEXPERT 0.5.131\n\n- Jedno drzewo projektu obsługuje wiele niezależnych gałęzi. Dla każdej wybierz RTI / RS-232, COM, ETH Mini 0404T, ETH0606T lub most Home Assistant.\n- Każda linia ma osobne ID 1–35. Przy dodawaniu gałęzi Ethernet bramka zajmuje ID 1. Moduły za nią zaczynają się od ID 2.\n- Skanowanie, odczyty, eksport AT i RTI, zapis do modułów oraz aktualizacja firmware dotyczą aktywnej gałęzi. Po przełączeniu program zamyka poprzednią sesję i usuwa jej bieżące wskazania.\n- Wcześniejsze pliki otwierają się jako jedna gałąź. Projekty z gałęziami zapisuj na dysku w formacie 2 i otwieraj w GRYFEXPERT 0.5.131 lub nowszym. Zapis w Cloud wymaga obsługi tego formatu przez serwer.\n\nPozostałe programy, sterowniki, bootloadery i wsady bez zmian. Testy wykonano na symulatorach oraz w aplikacji Windows.\n",
+      "notes": "Jedna nazwa ETH Mini 0404T w Instalatorze i Programatorze 2.0.39, obu manifestach i nazwach plików HEX. GRYFEXPERT 0.5.132 zawiera te same narzędzia i sprawdza poprawność nowego oraz poprzedniego pakietu diagnostycznego.\n\n- Do pierwszej instalacji bootloadera v2 przez ISP służy ETH-Mini-0404T-bootloader.hex. Pełna instalacja kasuje aplikację.\n- Do wgrania aplikacji 10 przy zainstalowanym bootloaderze użyj ETH-Mini-0404T-firmware.hex. Przed automatycznym pobraniem wsadu zaktualizuj Programator do 2.0.39.\n- Oba wsady zbudowano ponownie i są identyczne bajtowo z v2 i 10 z poprzedniego wydania. Jeśli urządzenie ma już te wersje, zmiana nazwy nie wymaga ponownego zapisu.\n- Płytka 328_v10, ATmega328P 16 MHz, cztery wyjścia i cztery kanały DS18B20. Bramka ma ID 1, kolejne sterowniki ID 2–35. Aplikacja używa TCP 5002, bootloader TCP 5001.\n\nSprawdzono w emulatorze i w testach aplikacji, bez programowania urządzeń.",
       "digest": "sha256:68ed18220b10b35efc109c65568fde1bf69a9386057d30007db5f53bdf728611"
     },
     "S0804-OLD": {
       "version": "6",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-gryfexpert-0.5.131/S0804-OLD-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-gryfexpert-0.5.131",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-0404t-2.0.39/S0804-OLD-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-0404t-2.0.39",
       "date": "2026-12-28",
-      "notes": "GRYFEXPERT 0.5.131\n\n- Jedno drzewo projektu obsługuje wiele niezależnych gałęzi. Dla każdej wybierz RTI / RS-232, COM, ETH Mini 0404T, ETH0606T lub most Home Assistant.\n- Każda linia ma osobne ID 1–35. Przy dodawaniu gałęzi Ethernet bramka zajmuje ID 1. Moduły za nią zaczynają się od ID 2.\n- Skanowanie, odczyty, eksport AT i RTI, zapis do modułów oraz aktualizacja firmware dotyczą aktywnej gałęzi. Po przełączeniu program zamyka poprzednią sesję i usuwa jej bieżące wskazania.\n- Wcześniejsze pliki otwierają się jako jedna gałąź. Projekty z gałęziami zapisuj na dysku w formacie 2 i otwieraj w GRYFEXPERT 0.5.131 lub nowszym. Zapis w Cloud wymaga obsługi tego formatu przez serwer.\n\nPozostałe programy, sterowniki, bootloadery i wsady bez zmian. Testy wykonano na symulatorach oraz w aplikacji Windows.\n",
+      "notes": "Jedna nazwa ETH Mini 0404T w Instalatorze i Programatorze 2.0.39, obu manifestach i nazwach plików HEX. GRYFEXPERT 0.5.132 zawiera te same narzędzia i sprawdza poprawność nowego oraz poprzedniego pakietu diagnostycznego.\n\n- Do pierwszej instalacji bootloadera v2 przez ISP służy ETH-Mini-0404T-bootloader.hex. Pełna instalacja kasuje aplikację.\n- Do wgrania aplikacji 10 przy zainstalowanym bootloaderze użyj ETH-Mini-0404T-firmware.hex. Przed automatycznym pobraniem wsadu zaktualizuj Programator do 2.0.39.\n- Oba wsady zbudowano ponownie i są identyczne bajtowo z v2 i 10 z poprzedniego wydania. Jeśli urządzenie ma już te wersje, zmiana nazwy nie wymaga ponownego zapisu.\n- Płytka 328_v10, ATmega328P 16 MHz, cztery wyjścia i cztery kanały DS18B20. Bramka ma ID 1, kolejne sterowniki ID 2–35. Aplikacja używa TCP 5002, bootloader TCP 5001.\n\nSprawdzono w emulatorze i w testach aplikacji, bez programowania urządzeń.",
       "digest": "sha256:2687a2569c08d99a8c5b20828e5cbd20e06aa3be9596f2421e0fe6cb28ad37eb"
     },
     "R0808-STM": {
       "version": "12",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-gryfexpert-0.5.131/R0808-STM-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-gryfexpert-0.5.131",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-0404t-2.0.39/R0808-STM-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-0404t-2.0.39",
       "date": "2026-12-28",
-      "notes": "GRYFEXPERT 0.5.131\n\n- Jedno drzewo projektu obsługuje wiele niezależnych gałęzi. Dla każdej wybierz RTI / RS-232, COM, ETH Mini 0404T, ETH0606T lub most Home Assistant.\n- Każda linia ma osobne ID 1–35. Przy dodawaniu gałęzi Ethernet bramka zajmuje ID 1. Moduły za nią zaczynają się od ID 2.\n- Skanowanie, odczyty, eksport AT i RTI, zapis do modułów oraz aktualizacja firmware dotyczą aktywnej gałęzi. Po przełączeniu program zamyka poprzednią sesję i usuwa jej bieżące wskazania.\n- Wcześniejsze pliki otwierają się jako jedna gałąź. Projekty z gałęziami zapisuj na dysku w formacie 2 i otwieraj w GRYFEXPERT 0.5.131 lub nowszym. Zapis w Cloud wymaga obsługi tego formatu przez serwer.\n\nPozostałe programy, sterowniki, bootloadery i wsady bez zmian. Testy wykonano na symulatorach oraz w aplikacji Windows.\n",
+      "notes": "Jedna nazwa ETH Mini 0404T w Instalatorze i Programatorze 2.0.39, obu manifestach i nazwach plików HEX. GRYFEXPERT 0.5.132 zawiera te same narzędzia i sprawdza poprawność nowego oraz poprzedniego pakietu diagnostycznego.\n\n- Do pierwszej instalacji bootloadera v2 przez ISP służy ETH-Mini-0404T-bootloader.hex. Pełna instalacja kasuje aplikację.\n- Do wgrania aplikacji 10 przy zainstalowanym bootloaderze użyj ETH-Mini-0404T-firmware.hex. Przed automatycznym pobraniem wsadu zaktualizuj Programator do 2.0.39.\n- Oba wsady zbudowano ponownie i są identyczne bajtowo z v2 i 10 z poprzedniego wydania. Jeśli urządzenie ma już te wersje, zmiana nazwy nie wymaga ponownego zapisu.\n- Płytka 328_v10, ATmega328P 16 MHz, cztery wyjścia i cztery kanały DS18B20. Bramka ma ID 1, kolejne sterowniki ID 2–35. Aplikacja używa TCP 5002, bootloader TCP 5001.\n\nSprawdzono w emulatorze i w testach aplikacji, bez programowania urządzeń.",
       "digest": "sha256:25789b67c9395c2ddf364aa87d7aa4d271539cf3053fd17c8aea0bd7b19e97ef"
     },
     "S0804-OLD-1284": {
       "version": "45",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-gryfexpert-0.5.131/S0804-OLD-1284-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-gryfexpert-0.5.131",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-0404t-2.0.39/S0804-OLD-1284-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-0404t-2.0.39",
       "date": "2026-12-28",
-      "notes": "GRYFEXPERT 0.5.131\n\n- Jedno drzewo projektu obsługuje wiele niezależnych gałęzi. Dla każdej wybierz RTI / RS-232, COM, ETH Mini 0404T, ETH0606T lub most Home Assistant.\n- Każda linia ma osobne ID 1–35. Przy dodawaniu gałęzi Ethernet bramka zajmuje ID 1. Moduły za nią zaczynają się od ID 2.\n- Skanowanie, odczyty, eksport AT i RTI, zapis do modułów oraz aktualizacja firmware dotyczą aktywnej gałęzi. Po przełączeniu program zamyka poprzednią sesję i usuwa jej bieżące wskazania.\n- Wcześniejsze pliki otwierają się jako jedna gałąź. Projekty z gałęziami zapisuj na dysku w formacie 2 i otwieraj w GRYFEXPERT 0.5.131 lub nowszym. Zapis w Cloud wymaga obsługi tego formatu przez serwer.\n\nPozostałe programy, sterowniki, bootloadery i wsady bez zmian. Testy wykonano na symulatorach oraz w aplikacji Windows.\n",
+      "notes": "Jedna nazwa ETH Mini 0404T w Instalatorze i Programatorze 2.0.39, obu manifestach i nazwach plików HEX. GRYFEXPERT 0.5.132 zawiera te same narzędzia i sprawdza poprawność nowego oraz poprzedniego pakietu diagnostycznego.\n\n- Do pierwszej instalacji bootloadera v2 przez ISP służy ETH-Mini-0404T-bootloader.hex. Pełna instalacja kasuje aplikację.\n- Do wgrania aplikacji 10 przy zainstalowanym bootloaderze użyj ETH-Mini-0404T-firmware.hex. Przed automatycznym pobraniem wsadu zaktualizuj Programator do 2.0.39.\n- Oba wsady zbudowano ponownie i są identyczne bajtowo z v2 i 10 z poprzedniego wydania. Jeśli urządzenie ma już te wersje, zmiana nazwy nie wymaga ponownego zapisu.\n- Płytka 328_v10, ATmega328P 16 MHz, cztery wyjścia i cztery kanały DS18B20. Bramka ma ID 1, kolejne sterowniki ID 2–35. Aplikacja używa TCP 5002, bootloader TCP 5001.\n\nSprawdzono w emulatorze i w testach aplikacji, bez programowania urządzeń.",
       "digest": "sha256:edbac5ac48abbc685823f42f6671abff7ee7775f1252caf35fb6b2b90347a1a5"
     },
     "LED0812-STM": {
       "version": "4",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-gryfexpert-0.5.131/LED0812-STM-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-gryfexpert-0.5.131",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-0404t-2.0.39/LED0812-STM-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-0404t-2.0.39",
       "date": "2026-12-28",
-      "notes": "GRYFEXPERT 0.5.131\n\n- Jedno drzewo projektu obsługuje wiele niezależnych gałęzi. Dla każdej wybierz RTI / RS-232, COM, ETH Mini 0404T, ETH0606T lub most Home Assistant.\n- Każda linia ma osobne ID 1–35. Przy dodawaniu gałęzi Ethernet bramka zajmuje ID 1. Moduły za nią zaczynają się od ID 2.\n- Skanowanie, odczyty, eksport AT i RTI, zapis do modułów oraz aktualizacja firmware dotyczą aktywnej gałęzi. Po przełączeniu program zamyka poprzednią sesję i usuwa jej bieżące wskazania.\n- Wcześniejsze pliki otwierają się jako jedna gałąź. Projekty z gałęziami zapisuj na dysku w formacie 2 i otwieraj w GRYFEXPERT 0.5.131 lub nowszym. Zapis w Cloud wymaga obsługi tego formatu przez serwer.\n\nPozostałe programy, sterowniki, bootloadery i wsady bez zmian. Testy wykonano na symulatorach oraz w aplikacji Windows.\n",
+      "notes": "Jedna nazwa ETH Mini 0404T w Instalatorze i Programatorze 2.0.39, obu manifestach i nazwach plików HEX. GRYFEXPERT 0.5.132 zawiera te same narzędzia i sprawdza poprawność nowego oraz poprzedniego pakietu diagnostycznego.\n\n- Do pierwszej instalacji bootloadera v2 przez ISP służy ETH-Mini-0404T-bootloader.hex. Pełna instalacja kasuje aplikację.\n- Do wgrania aplikacji 10 przy zainstalowanym bootloaderze użyj ETH-Mini-0404T-firmware.hex. Przed automatycznym pobraniem wsadu zaktualizuj Programator do 2.0.39.\n- Oba wsady zbudowano ponownie i są identyczne bajtowo z v2 i 10 z poprzedniego wydania. Jeśli urządzenie ma już te wersje, zmiana nazwy nie wymaga ponownego zapisu.\n- Płytka 328_v10, ATmega328P 16 MHz, cztery wyjścia i cztery kanały DS18B20. Bramka ma ID 1, kolejne sterowniki ID 2–35. Aplikacja używa TCP 5002, bootloader TCP 5001.\n\nSprawdzono w emulatorze i w testach aplikacji, bez programowania urządzeń.",
       "digest": "sha256:7b00b9b3dff1edd95a02dd3d95f870a8ba800d93936432d80a3ac74b915b5dd6"
     }
   },
