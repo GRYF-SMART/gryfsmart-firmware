@@ -190,7 +190,7 @@ Temperatury i regulatory mają dodatkowe odczyty zależne od modelu oraz konfigu
 
 | Komenda przez RS-232 | Wynik |
 |---|---|
-| `AT+Find=1` | `AT+Find=1,11,ETH-Mini-0404T` dla firmware 11 |
+| `AT+Find=1` | `AT+Find=1,12,ETH-Mini-0404T` dla firmware 12 |
 | `AT+GetOut=1` | `O=1,1,0,0,0` przy włączonym pierwszym wyjściu |
 | `AT+ReadTemp=1,1,2` | `T=1,1,215` dla 21,5 °C na pierwszym kanale |
 | `AT+ReadTemp=1,4,5` | Odczyt czwartego czujnika. Ostatnie pole to suma ID i numeru kanału |
@@ -202,15 +202,36 @@ Polecenie `AT+SetOut=1,1,0,0,0` włącza wyjście 1 i pozostawia pozostałe bez 
 
 Polecenia `AT+NetFind` i `AT+Net=1` wyślij przez RS-232. [ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md) z bootloaderem v2 lub v3 korzysta z parametrów IP zapisanych w EEPROM. Portem bootloadera jest TCP 5001. Wersja 9 aplikacji zwracała wcześniejszy identyfikator modelu. Wersje 1–8 działają jako most bez lokalnych wyjść i czujników.
 
-#### Wykrywanie Mini od firmware 11
+#### Wykrywanie i konfiguracja bramek Ethernet
 
-Wyślij dokładnie `GRYF-DISCOVER` jako datagram ASCII bez CR i LF na adres rozgłoszeniowy UDP 5001 w sieci lokalnej. Odbieraj odpowiedzi na porcie źródłowym zapytania. Mini rozgłasza odpowiedź na `255.255.255.255` po opóźnieniu zależnym od MAC. Przykład odpowiedzi dla nowej płytki z produkcyjnym MAC
+[ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md) od firmware 11 i [ETH0606T](../SYSTEM/ETH0606T.md) z obsługą UDP odpowiadają na `GRYF-DISCOVER`. Wyślij ten datagram ASCII bez CR i LF na adres rozgłoszeniowy UDP 5001 w sieci lokalnej. Odbieraj odpowiedzi rozgłoszeniowe na porcie źródłowym zapytania. Uruchom aplikację bramki, ponieważ bootloader na TCP 5001 nie realizuje wykrywania UDP.
+
+Przykład odpowiedzi Mini z firmware 12 i produkcyjnym MAC
 
 ```text
-MINI=1,MODEL=ETH-Mini-0404T,FW=11,MAC=02:14:25:36:47:58,IP=192.168.1.201,MASK=255.255.255.0,GW=192.168.1.1,DNS=192.168.1.1,LINK=1,IP_OK=1,SAVED=0,TCP=5002,FACTORY=1
+MINI=1,MODEL=ETH-Mini-0404T,FW=12,MAC=02:14:25:36:47:58,IP=192.168.1.201,MASK=255.255.255.0,GW=192.168.1.1,DNS=192.168.1.1,LINK=1,IP_OK=1,SAVED=0,TCP=5002,FACTORY=1,N=00000000
 ```
 
-`FACTORY=1` oznacza MAC zapisany w EEPROM, a `FACTORY=0` adres wyliczany z IP. Mini nie przyjmuje zmian ustawień przez UDP. Bootloader nie odpowiada na wykrywanie.
+W Mini `FACTORY=1` oznacza MAC zapisany w EEPROM, a `FACTORY=0` adres wyliczany z IP. W ETH0606T odpowiedź zaczyna się od `NET=1,MAC=`. Pole `TCP` wskazuje port integracji, `SERVICE` port konfiguratora i `HTTP` port strony WWW. Na obu bramkach `SAVED` informuje o zapisie konfiguracji w EEPROM, `IP_OK` o zastosowaniu IP i `LINK` o aktywnym łączu. Test TCP wysyła `AT+Find=0<CR>` na port konfiguratora i sprawdza model oraz ID 1.
+
+**ETH Mini 0404T od firmware 12 i ETH0606T od firmware 46** obsługują identyfikację diodą i autoryzowany zapis IP. Przed zapisem potwierdź, że bramka ma indywidualny, stały MAC. Dla Mini wymagane jest `FACTORY=1`, dla ETH0606T MAC inny niż wspólny `02:47:52:06:06:01`. Przy kolizji MAC podłączaj bramki pojedynczo.
+
+| Transport | Polecenie | Wynik |
+|---|---|---|
+| UDP 5001 | `GRYF-BLINK,<MAC>` | Miganie diody przez 10 s. Stany wyjść pozostają bez zmian. |
+| Kabel, komenda zakończona CR | `AT+NetSet=1,<IP>,<maska>,<brama>,<DNS>` | Lokalny zapis IPv4 bez klucza UDP. Po zapisie odczytaj `AT+Net=1`. |
+| Kabel, komenda zakończona CR | `AT+NetPair=1,<klucz>` | `NETPAIR=1,OK` po zapisaniu klucza lub `NETERROR=1` po odrzuceniu. |
+| UDP 5001 | `GRYF-SET,<MAC>,<IP>,<maska>,<brama>,<DNS>,<N>,<podpis>` | Zapis statycznych parametrów IPv4. Po zmianie adresu połączenia TCP zostaną przerwane. |
+| UDP 5001, tylko ETH0606T | `GRYF-PORTS,<MAC>,<TCP>,<SERVICE>,<HTTP>,<N>,<podpis>` | Oddzielny zapis trzech różnych portów TCP. Port 5001 jest zarezerwowany. |
+
+Parowanie wykonaj bezpośrednio przez RS-232 lub w ETH0606T także przez USB. Użyj losowego klucza 16-bajtowego zapisanego jako 32 znaki szesnastkowe. Ponowne parowanie zastępuje poprzedni klucz. Klucz nie jest częścią datagramu. Chroń dostęp do złączy serwisowych i kopii EEPROM. [Parowanie w GRYFEXPERT](../GRYFSMART#bramki-ethernet).
+
+**Zapis przez UDP**
+
+1. Odczytaj bieżące `N` przez `GRYF-DISCOVER`. Pole zawiera osiem cyfr szesnastkowych. `N=00000000` oznacza brak aktywnego parowania. Każdy przyjęty zapis zużywa numer. Zmienia się on także po restarcie i co 30 s. Poprzedni niewykorzystany numer pozostaje ważny do następnej zmiany czasowej.
+2. Zbuduj datagram ASCII bez CR i LF. MAC zapisz jako sześć par cyfr szesnastkowych rozdzielonych dwukropkami. Używaj wielkich liter A–F. Pola oddziel przecinkami bez spacji.
+3. Oblicz HMAC-SHA-256 kluczem w postaci 16 bajtów dla tekstu od początku `GRYF-SET` lub `GRYF-PORTS` do końca pola `N` włącznie. Dopisz przecinek i pierwsze 16 bajtów wyniku jako 32 wielkie znaki szesnastkowe.
+4. Wyślij jedną ramkę. Ponownie wykryj bramkę i porównaj MAC, parametry oraz stan zapisu. Dla IP sprawdź `SAVED=1` i `IP_OK=1`, dla portów `PORTSAVED=1`. Mini nie wysyła osobnego potwierdzenia UDP. Odpowiedź ETH0606T `NETSAVE=1,PENDING` oznacza rozpoczęcie zapisu. Przy braku potwierdzenia sprawdź ustawienia przez kabel przed kolejną próbą.
 
 ### 4.4. Przykładowa wymiana
 

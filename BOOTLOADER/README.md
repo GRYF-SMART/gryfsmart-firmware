@@ -1,6 +1,6 @@
 # 5. Instalator Bootloader
 
-**[Pobierz najnowszą wersję 2.0.40](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-udp-11/GRYFSMART-Instalator.zip)**
+**[Pobierz najnowszą wersję 2.0.40](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-bramki-ethernet/GRYFSMART-Instalator.zip)**
 
 Produkcja ETH Mini 0404T i ETH0606T z rezerwacją i sprawdzeniem MAC w EEPROM. Bootloader v3 Mini korzysta z MAC nadanego w produkcji. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-udp-11).
 
@@ -8,7 +8,7 @@ Produkcja ETH Mini 0404T i ETH0606T z rezerwacją i sprawdzeniem MAC w EEPROM. B
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
-| **2.0.40** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-udp-11/GRYFSMART-Instalator.zip) | Produkcja ETH Mini 0404T i ETH0606T z rezerwacją i sprawdzeniem MAC w EEPROM. Bootloader v3 Mini korzysta z MAC nadanego w produkcji. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-udp-11) |
+| **2.0.40** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-bramki-ethernet/GRYFSMART-Instalator.zip) | Produkcja ETH Mini 0404T i ETH0606T z rezerwacją i sprawdzeniem MAC w EEPROM. Bootloader v3 Mini korzysta z MAC nadanego w produkcji. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-udp-11) |
 | **2.0.39** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-0404t-2.0.39/GRYFSMART-Instalator.zip) | Dla ETH Mini 0404T użyj ETH-Mini-0404T-bootloader.hex. Bootloader pozostaje w wersji 2. Sama zmiana nazwy pliku nie wymaga ponownej instalacji. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-0404t-2.0.39) |
 | **2.0.38** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-eth-2.0/GRYFSMART-Instalator.zip) | Bootloader v2 dla ETH Mini 0404T korzysta z konfiguracji sieci zapisanej w EEPROM. Przy braku prawidłowych ustawień używa 192.168.1.201 na porcie TCP 5001. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-eth-2.0) |
 
@@ -16,7 +16,7 @@ Produkcja ETH Mini 0404T i ETH0606T z rezerwacją i sprawdzeniem MAC w EEPROM. B
 
 Wybierz profil [ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md). [Bootloader v3](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/ETH-Mini-0404T-bootloader.hex) wgrywa się przez USBasp do ICSP J5. Przed instalacją zapisz projekt i zanotuj ustawienia sieci. **Instalacja bootloadera kasuje aplikację.** Po sprawdzeniu zapisu odłącz USBasp i wgraj aplikację [Programatorem](../AKTUALIZATOR).
 
-Bootloader v3 odczytuje z EEPROM adres IP i produkcyjny MAC. Firmware 11 korzysta z tego samego adresu MAC. Bez zapisanego MAC Mini nadal wylicza go z IPv4. Bootloader v2 odczytuje IP, a MAC zawsze wylicza z IP. Wersje v2 i v3 przy braku poprawnej konfiguracji IP używają `192.168.1.201/24`. Wersja v1 zawsze używa tego IP. Wszystkie trzy odpowiadają `GRYFMINI1` na TCP 5001. Aktualizacja aplikacji zachowuje bootloader.
+Bootloader v3 odczytuje z EEPROM adres IP i produkcyjny MAC. Od wersji 11 aplikacja korzysta z tego samego adresu MAC. Bez zapisanego MAC Mini nadal wylicza go z IPv4. Bootloader v2 odczytuje IP, a MAC zawsze wylicza z IP. Wersje v2 i v3 przy braku poprawnej konfiguracji IP używają `192.168.1.201/24`. Wersja v1 zawsze używa tego IP. Wszystkie trzy odpowiadają `GRYFMINI1` na TCP 5001. Aktualizacja aplikacji zachowuje bootloader.
 
 ### Nadawanie adresu MAC w produkcji
 
@@ -24,7 +24,11 @@ W Instalatorze 2.0.40 wybierz **ETH Mini 0404T** lub **ETH0606T** i zaznacz **Pr
 
 Domyślny rejestr to `%LOCALAPPDATA%\GRYFSMART\MAC`. Dla kilku stanowisk ustaw na wszystkich `GRYFSMART_MAC_REGISTRY` na pełną ścieżkę do tego samego istniejącego, zapisywalnego katalogu. Rejestr chroni przed ponownym przydzieleniem zapisanego adresu. Nie kopiuj pełnego EEPROM między płytkami, bo skopiujesz również MAC.
 
-## GRYFEXPERT 0.5.133 — kontrola zasilania
+### Parowanie bramki z GRYFEXPERT
+
+Do zmiany IP przez UDP użyj **ETH Mini 0404T z firmware 12** lub **ETH0606T z firmware 46** z indywidualnym MAC. Funkcja działa w aplikacji modułu. Nie wymaga wymiany bootloadera. Po wgraniu aplikacji wybierz **Narzędzia → Bramki Ethernet → RS-232 / USB** w GRYFEXPERT 0.5.134. Podłącz jedną bramkę, odczytaj ustawienia i kliknij **Sparuj przez kabel**. Skopiuj klucz do menedżera haseł. Projekt go nie przechowuje. Chroń kopie EEPROM, które mogą zawierać ten klucz. [Konfiguracja bramek Ethernet](../GRYFSMART#bramki-ethernet).
+
+## GRYFEXPERT 0.5.134 — kontrola zasilania
 
 Wybierz Narzędzia → GRYFSMART-Instalator. Przed serwisem zapisz projekt, zatrzymaj sterowane urządzenia i przygotuj stabilne zasilanie. Programator sprzętowy może zresetować moduł.
 
