@@ -1,3 +1,14 @@
+## ETH-Mini-4T w GRYF Driver 2.35
+
+1. W **Driver Properties → Moduł 1 → Typ modułu** wybierz **ETH-Mini-4T** (typ 12). Bramka zajmuje **ID 1**. Wlicz ją do liczby modułów. Dalsze sterowniki mają adresy **2–35**. Dla bramki i jednego sterownika wybierz liczbę modułów **2**.
+2. W **Komunikacja** zaznacz **TCP/IP**, odznacz **RS-232**, podaj adres IP bramki i ustaw **Port TCP ETH-Mini-4T** (domyślnie **5002**). Właściwy model odpowiada na zapytanie o identyfikację ramką `AT+Find=1,1,ETH-Mini-4T` dla firmware 1.
+3. Nadaj nazwy wyjściom **1–4**. W **Sterowanie wyjściami** wybierz jedno wyjście lub wszystkie cztery oraz **WŁĄCZ**, **WYŁĄCZ**, **PRZEŁĄCZ** albo **WŁĄCZ NA CZAS**. Czas wynosi od **0,1** do **6553,5 s** z krokiem 0,1 s. W polu **Reversed** każdego przycisku przypisz stan właściwego wyjścia od `O1_ID1` do `O4_ID1`. Stan zmienia się po odebraniu raportu bramki.
+4. W **Czujniki temperatury** włącz samodzielny pomiar i wybierz **ID 1** oraz czujnik **1–4**. Nadaj mu nazwę. W regulatorze możesz wybrać ten sam czujnik. Driver odczytuje wszystkie cztery kanały przy starcie i po zakończeniu sesji konfiguracji. Bramka wysyła kolejne pomiary przy zmianie temperatury oraz co 12 s przy stałej temperaturze. Po utracie połączenia, po trzech pominiętych raportach (36 s) lub po zgłoszeniu błędu czujnika driver wyświetla „—” i wstrzymuje obliczenia regulatora do powrotu prawidłowego pomiaru. Sam brak odczytu nie powoduje przełączenia przekaźnika.
+
+ETH-Mini-4T wymaga firmware 1 lub nowszego dla tego modelu. Bramka nie obsługuje lokalnych wejść, flag, PWM ani aktualizacji Flash przez RTI. Model **ETH-Mini-GATE** pozostaje osobną opcją typu 10. Projektów starszej bramki IUVO o ID 95 nie należy przełączać na typ 12 bez potwierdzenia adresacji urządzeń.
+
+[Opis płytki, instalacja oraz HEX dla ETH-Mini-4T](../SYSTEM/ETH-Mini-4T.md)
+
 ## Monitoring GRYF360 w wersji 2.34
 
 Monitoring jest **domyślnie wyłączony**. Po włączeniu GRYF Driver wysyła raporty wyłącznie do GRYF360 przez HTTPS. W jednej inwestycji możesz obserwować osobno obie odnogi procesora XP-3. Moduły o takim samym ID na różnych odnogach mają odrębne stany i historie.

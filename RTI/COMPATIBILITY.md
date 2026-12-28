@@ -1,8 +1,19 @@
-# Zgodność GRYF Driver 2.34
+# Zgodność GRYF Driver 2.35
 
-Wersja 2.34 zachowuje GUID sterownika oraz identyfikatory funkcji i zmiennych. W Integration Designer wybierz **Driver Utilities → Update Driver** dla każdej używanej instancji. Przed aktualizacją zapisz kopię projektu.
+Wersja 2.35 zachowuje GUID sterownika oraz identyfikatory funkcji i zmiennych. W Integration Designer wybierz **Driver Utilities → Update Driver** dla każdej używanej instancji. Przed aktualizacją zapisz kopię projektu.
 
-**Zmiana w istniejących makrach.** Akcja `SendStatusMail` zachowuje identyfikator, ale przestaje wysyłać e-maile. Po włączeniu monitoringu wywołuje raport do GRYF360. Przy wyłączonym monitoringu niczego nie wysyła. Sprawdź makra, które dotąd uruchamiały tę akcję.
+**ETH-Mini-4T** wymaga firmware 1 lub nowszego. Typ RTI 12 występuje tylko dla ID 1. Połączenie TCP korzysta z osobnego ustawienia Mini4TTCPPort (domyślnie 5002). ID 2–35 obsługują moduły za bramką. Starszy typ 10 ETH-Mini-GATE i jego ustawienia pozostają bez zmian.
+
+| Funkcja | Przykład ramki dla ETH-Mini-4T |
+|---|---|
+| Odczyt stanu czterech wyjść | AT+GetOut=1 → O=1,0,1,0,0 |
+| Włączenie wyjścia 2 | AT+SetOut=1,0,1,0,0,0,0 |
+| Włączenie wyjścia 4 na 5,0 s | AT+Pulse=1,4,50,1 |
+| Odczyt czujnika 3 | AT+ReadTemp=1,3,4 → T=1,3,214 |
+
+SetOut zawsze wysyła sześć pól akcji. Dwa ostatnie są zerami. Temperatura może mieć postać T=1,3,-24 albo T=1,3,-2,4. Obie oznaczają −2,4 °C. Ułamek może mieć od 1 do 4 cyfr. Po odłączeniu TCP, przy braku raportu przez 36 s lub po wartości −127,0 °C albo 85,0 °C driver unieważnia odczyt i usuwa go z pamięci regulatora. Wznowienie obliczeń wymaga prawidłowego pomiaru. Driver obsługuje raporty bramki oraz osobny wybór czujników i regulatorów. Lokalnie nie obsługuje wejść, flag, PWM ani programowania Flash. Monitor GRYF360 pobiera identyfikację bramki przez Find.
+
+**Zmiana w istniejących makrach od 2.34.** Akcja `SendStatusMail` zachowuje identyfikator, ale przestaje wysyłać e-maile. Po włączeniu monitoringu wywołuje raport do GRYF360. Przy wyłączonym monitoringu niczego nie wysyła. Sprawdź makra, które dotąd uruchamiały tę akcję.
 
 Monitoring GRYF360 jest domyślnie wyłączony. Wymaga procesora z Runtime 15 lub nowszym, dostępu do Internetu oraz obsługi HTTPS. Dla każdej instancji w **Driver Properties → GRYF360** wprowadź klucz właściwej odnogi i zaznacz **Włącz monitoring**. Odnogi RS-232 i ETH jednej inwestycji używają osobnych kluczy, dzięki czemu moduły o tych samych ID mają oddzielne historie. Chroń projekt oraz jego kopie, ponieważ zawierają klucze.
 
@@ -34,7 +45,7 @@ Odczyt temperatury przy starcie RTI 2.29 wymaga firmware R0806T 40 oraz ETH0606T
 ## Magistrala i topologia
 
 Komendy adresowane ID 1–35 przechodzą przez moduły przelotowe niezależnie od ich typu i kolejności, przy unikalnych adresach i powyższych firmware. Limit ramki: 199 znaków ASCII bez CR. RS-232: 115200, 8N1. Odwrócenie lub przebudowa łańcucha wymaga poprawnego połączenia par portów i ponownego odczytu pozycji przed aktualizacją CHAIN1.
-ETH0606T i ETH-Mini-GATE są początkiem gałęzi, nie dowolnym elementem przelotowym. ETH0606T rezerwuje ID 1; skan CHAIN1 nie liczy bramki jako hop, a Search uwzględnia ją w numeracji. Mini ma jeden klient TCP, domyślnie port 5002. ETH0606T ma domyślnie port 5000 i serwisowy 5002. Dwie integracje nie powinny równocześnie zmieniać tej samej konfiguracji modułu.
+ETH0606T, ETH-Mini-GATE i ETH-Mini-4T są początkiem gałęzi, nie dowolnym elementem przelotowym. ETH0606T rezerwuje ID 1; skan CHAIN1 nie liczy bramki jako hop, a Search uwzględnia ją w numeracji. Mini ma jeden klient TCP, domyślnie port 5002. ETH0606T ma domyślnie port 5000 i serwisowy 5002. Dwie integracje nie powinny równocześnie zmieniać tej samej konfiguracji modułu.
 Kolejność wykonywania poleceń nadal ma znaczenie (np. ON i toggle). Transport nie zapewnia bezstratnej obsługi dowolnego przeciążenia. Wymagane są kolejkowanie, potwierdzenia zapisu i odczyt kontrolny; po niepewnym wyniku nie powtarzaj automatycznie mutacji.
 
 ## Zmiany

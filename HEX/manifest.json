@@ -218,6 +218,17 @@
       "application_code_limit": 196608,
       "build": "2026.12.21",
       "transport": "CHAIN1+CHAIN2"
+    },
+    {
+      "model": "ETH-Mini-4T",
+      "version": "1",
+      "kind": "application",
+      "asset": "ETH-Mini-4T-firmware-v1.hex",
+      "sha256": "e7a8c5000686e2af8894a577a6543e35960b6d03b0c5175ef879d1b83e65f9d9",
+      "mcu": "atmega328p",
+      "clock_hz": 16000000,
+      "bootloaderModel": "ETH-Mini-GATE",
+      "manualOnly": true
     }
   ]
 }

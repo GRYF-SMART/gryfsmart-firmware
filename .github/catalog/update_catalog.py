@@ -96,6 +96,9 @@ def collect(cache):
             match = re.fullmatch(r'ETH-Mini-GATE-firmware-v(\d+)\.hex', a['name'])
             if match and (not hexes.get('ETH Mini') or int(match[1]) >= int(hexes['ETH Mini']['version'])):
                 hexes['ETH Mini'] = item(match[1], a, r)
+            mini4t = re.fullmatch(r'ETH-Mini-4T-firmware-v(\d+)\.hex', a['name'])
+            if mini4t and (not hexes.get('ETH-Mini-4T') or int(mini4t[1]) >= int(hexes['ETH-Mini-4T']['version'])):
+                hexes['ETH-Mini-4T'] = item(mini4t[1], a, r)
     manifests = [(r, a) for r in fw for a in r['assets'] if a['name'] == 'gryfsmart-update.json']
     def load_manifest(pair):
         r, a = pair
@@ -174,10 +177,12 @@ def render(out, templates, catalog, mode):
     for page in (templates / 'SYSTEM').glob('*.md'):
         write('SYSTEM/' + page.name, page.read_text(encoding='utf-8') + '\n\n' + nav())
     hextable = '# Najnowsze HEX-y aplikacji GRYFSMART\n\n**[Pobierz komplet HEX — aplikacje i bootloadery](https://raw.githubusercontent.com/GRYF-SMART/gryfsmart-firmware/main/HEX/GRYFSMART-HEX.zip)**\n\n| Moduł | Wersja | Pobierz HEX | Wydanie |\n|---|---|---|---|\n'
-    for model in ['R0806T', 'R0808', 'R0808-STM', 'LED0812-STM', 'S0804', 'S0804-OLD', 'S0804-OLD-1284', 'ETH0606T', 'ETH Mini']:
+    for model in ['R0806T', 'R0808', 'R0808-STM', 'LED0812-STM', 'S0804', 'S0804-OLD', 'S0804-OLD-1284', 'ETH0606T', 'ETH Mini', 'ETH-Mini-4T']:
         if model not in catalog['firmware']: continue
         row = catalog['firmware'][model]
         hextable += f"| {model} | {row['version']} | [**Pobierz HEX**]({row['url']}) | [Opis]({row['release']}) |\n"
+    if 'ETH-Mini-4T' in catalog['firmware']:
+        hextable += '\n**[ETH-Mini-4T](../SYSTEM/ETH-Mini-4T.md)** wymaga płytki z czterema przekaźnikami i czterema liniami czujników. Dla zwykłej bramki wybierz ETH Mini GATE.\n'
     hextable += '\nW komplecie ZIP są osobne katalogi aplikacji i bootloaderów, również dla starszego R0806T-OLD, oraz sumy kontrolne plików. [Lista plików i wersji](manifest.json).\n'
     hextable += '\nPowyższa tabela zawiera aplikacje modułów. Dobierz model dokładnie; plik aplikacji nie zastępuje bootloadera. [Instrukcja aktualizacji](../AKTUALIZATOR).\n\n' + nav()
     write('HEX/README.md', hextable)
