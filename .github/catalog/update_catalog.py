@@ -16,6 +16,9 @@ SECTIONS = [('GRYFSMART', '1. Aplikacja GRYFEXPERT'), ('AKTUALIZATOR', '2. GRYFS
             ('BOOTLOADER', '5. Instalator Bootloader'), ('PROTOKOL', '6. Protokół GRYFSMART'),
             ('SYSTEM', '7. System i moduły GRYFSMART')]
 NOTES = {
+    ('GRYFSMART', '0.5.133'): 'Wykrywanie bramek ETH Mini 0404T i ETH0606T przez UDP 5001. Wspólna lista, adresy MAC i ostrzeżenia o konfliktach IP.',
+    ('AKTUALIZATOR', '2.0.40'): 'Wgrywanie firmware 11 do ETH Mini 0404T. Nowa aplikacja udostępnia wykrywanie przez UDP 5001.',
+    ('BOOTLOADER', '2.0.40'): 'Produkcja ETH Mini 0404T i ETH0606T z rezerwacją i sprawdzeniem MAC w EEPROM. Bootloader v3 Mini korzysta z MAC nadanego w produkcji.',
     ('GRYFSMART', '0.5.132'): 'W menu Narzędzia znajdziesz Programator i Instalator 2.0.39 z profilem ETH Mini 0404T. Zapisane gałęzie i ustawienia połączeń pozostają bez zmian.',
     ('GRYFSMART', '0.5.131'): 'Wiele gałęzi w jednym projekcie. Każda linia ma własne połączenie i niezależną numerację ID od 1 do 35.',
     ('AKTUALIZATOR', '2.0.39'): 'Dla ETH Mini 0404T wybierz ETH-Mini-0404T-firmware.hex. Wersja aplikacji modułu pozostaje 10.',

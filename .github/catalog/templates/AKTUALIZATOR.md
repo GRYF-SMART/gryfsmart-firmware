@@ -1,6 +1,8 @@
-## GRYFSMART-Programator 2.0.39
+## GRYFSMART-Programator 2.0.40
 
-Dla [ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md) dostępny jest jeden profil. Wybierz **ETH Mini 0404T → GitHub — najnowszy HEX** albo wskaż pobrany plik [ETH-Mini-0404T-firmware.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/ETH-Mini-0404T-firmware.hex) na dysku. Po uruchomieniu moduł odpowiada na `AT+Find=1` ramką `AT+Find=1,10,ETH-Mini-0404T`.
+Dla [ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md) dostępny jest jeden profil. Wybierz **ETH Mini 0404T → GitHub — najnowszy HEX** albo wskaż pobrany plik [ETH-Mini-0404T-firmware.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/ETH-Mini-0404T-firmware.hex) na dysku. Po uruchomieniu moduł odpowiada na `AT+Find=1` ramką `AT+Find=1,11,ETH-Mini-0404T`.
+
+Firmware 11 dodaje wykrywanie bramki w GRYFEXPERT przez UDP 5001. W działającej Mini do samego wykrywania wystarczy aktualizacja aplikacji. Dla produkcyjnego MAC użyj [Instalatora 2.0.40](../BOOTLOADER), bootloadera v3 i aplikacji 11 lub nowszej.
 
 ### Aktualizacja sterowników w linii
 
@@ -10,9 +12,9 @@ Przez TCP z ETH0606T najpierw zaktualizuj aplikację bramki do wersji 44. Starsz
 
 ## GRYF LED 0812 STM
 
-Pierwsza instalacja na PCB LED v1 wymaga **GRYFSMART-Instalatora 2.0.39** oraz ST-LINK/SWD. Wybierz GRYF LED 0812 STM. Plik [LED0812-STM-bootloader.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/LED0812-STM-bootloader.hex) zawiera bootloader v1-stm32-led. R0808 STM ma inny układ wyprowadzeń i osobny bootloader. Przygotuj kopię Flash. Sprawdź sygnały przy resecie bez zasilania sekcji LED.
+Pierwsza instalacja na PCB LED v1 wymaga **GRYFSMART-Instalatora 2.0.40** oraz ST-LINK/SWD. Wybierz GRYF LED 0812 STM. Plik [LED0812-STM-bootloader.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/LED0812-STM-bootloader.hex) zawiera bootloader v1-stm32-led. R0808 STM ma inny układ wyprowadzeń i osobny bootloader. Przygotuj kopię Flash. Sprawdź sygnały przy resecie bez zasilania sekcji LED.
 
-W drugim kroku użyj **GRYFSMART-Programatora 2.0.39** i portu RS‑232 J5, 115200 8N1. Wybierz [LED0812-STM-firmware.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/LED0812-STM-firmware.hex). Aktualizacje przez CHAIN1 zachowują adres i reguły. [Instrukcja oraz ograniczenia płytki v1](../SYSTEM/LED0812-STM.md).
+W drugim kroku użyj **GRYFSMART-Programatora 2.0.40** i portu RS‑232 J5, 115200 8N1. Wybierz [LED0812-STM-firmware.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/LED0812-STM-firmware.hex). Aktualizacje przez CHAIN1 zachowują adres i reguły. [Instrukcja oraz ograniczenia płytki v1](../SYSTEM/LED0812-STM.md).
 
 ## S0804 OLD 1284
 
@@ -51,7 +53,7 @@ Alternatywnie te same moduły można aktualizować przez RTI w **GRYFEXPERT 0.5.
 
 Dla ETH0606T użyj **ETH przez Ethernet (v12)**. Port aplikacji i port bootloadera to różne usługi: programowanie ETH korzysta z TCP 5001. W oknie **Sieć — RS232 / ETH / RTI** dostępne są wykrywanie CHAIN1 i aktualizacja obsługiwanej linii; wybierz transport i sprawdź wykryte modele przed zapisem.
 
-W **ETH Mini 0404T** przed wgrywaniem przez Ethernet użyj przycisku RESET i portu **TCP 5001**. Bootloader v2 używa adresu zapisanego w EEPROM. Przy braku poprawnej konfiguracji oraz ze starszym bootloaderem v1 użyj `192.168.1.201`. Przy pierwszym uruchomieniu podłączaj pojedynczą bramkę. Przez RS-232 funkcja AUTO działa od wersji 2 aplikacji.
+W **ETH Mini 0404T** przed wgrywaniem przez Ethernet użyj przycisku RESET i portu **TCP 5001**. Bootloadery v2 i v3 używają adresu IP zapisanego w EEPROM. Przy braku poprawnej konfiguracji oraz ze starszym bootloaderem v1 użyj `192.168.1.201`. Przy pierwszym uruchomieniu podłączaj pojedynczą bramkę. Przez RS-232 funkcja AUTO działa od wersji 2 aplikacji.
 
 Po aktualizacji aplikacja korzysta z **TCP 5002** i udostępnia cztery wyjścia oraz cztery czujniki na ID 1. Aktualizacja HEX aplikacji pozostawia dotychczasową wersję bootloadera.
 

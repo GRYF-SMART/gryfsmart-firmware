@@ -210,9 +210,9 @@
       "mcu": "atmega328p",
       "clock_hz": 16000000,
       "asset": "ETH-Mini-0404T-firmware.hex",
-      "version": "10",
+      "version": "11",
       "kind": "application",
-      "sha256": "682834f2b2feeb1a6337d91d053744fe744d61bb17ec3a84435ec5558428e15c"
+      "sha256": "7d9554709d6e3e286f1be1cf457c48ba5162f9a3348b256d0fff286517583942"
     },
     {
       "model": "ETH-Mini-0404T",
@@ -220,14 +220,14 @@
       "mcu": "atmega328p",
       "clock_hz": 16000000,
       "asset": "ETH-Mini-0404T-bootloader.hex",
-      "version": "2",
+      "version": "3",
       "kind": "bootloader",
       "transport": "GFN1",
       "build": "2026.12.28",
       "uarts": [
         0
       ],
-      "sha256": "2859b8ba878ef089bbcecc8d96990d405e65c017a9e328d270d8e3c03e007578"
+      "sha256": "7bef9f47364edb0b8e95198cd40185a281650918edf2687478c8317c1e3cf24d"
     }
   ]
 }

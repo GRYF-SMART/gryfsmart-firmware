@@ -1,4 +1,4 @@
-## GRYFEXPERT 0.5.132 — Gałęzie instalacji
+## GRYFEXPERT 0.5.133 — Gałęzie instalacji
 
 Jeden projekt może zawierać wiele gałęzi. Każda ma własne połączenie oraz niezależną numerację ID od 1 do 35. Nazwa projektu, notatki i grupy pomieszczeń są wspólne.
 
@@ -20,11 +20,17 @@ Przykładowy projekt **Dom**
 
 W oknie **Dodaj moduł offline** wybierz **ETH Mini 0404T**. Bramka ma stałe **ID 1**. Kolejne sterowniki w tej linii otrzymują **ID 2–35**. W ustawieniach połączenia TCP/IP podaj adres IP wybranej bramki oraz port **5002**. Dodanie urządzenia do projektu nie zmienia konfiguracji sprzętowej.
 
-Na płytce 328_v10 [ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md) obsługuje cztery wyjścia i cztery czujniki DS18B20. Otwórz **Wyjścia i temperatury** dla ID 1, aby sprawdzić stany i pomiary. Nazwy i grupy są zapisywane w projekcie. Firmware 10 zgłasza się jako `ETH-Mini-0404T`. Wersja 9 używa wcześniejszego identyfikatora. Wersje 1–8 działają jako most bez lokalnego sterowania.
+Na płytce 328_v10 [ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md) obsługuje cztery wyjścia i cztery czujniki DS18B20. Otwórz **Wyjścia i temperatury** dla ID 1, aby sprawdzić stany i pomiary. Nazwy i grupy są zapisywane w projekcie. Od firmware 10 bramka zgłasza się jako `ETH-Mini-0404T`. Wersja 9 używa wcześniejszego identyfikatora. Wersje 1–8 działają jako most bez lokalnego sterowania.
 
 Przed skanem zapisz projekt. Użyj **Rozpoznaj moduły tylko**, aby sprawdzić adresy. Jeśli wcześniej pierwszy sterownik za bramką miał ID 1, zaplanuj zmianę adresów i popraw odwołania w regułach oraz RTI. Funkcja **Rozpoznaj moduły i nadaj ID** zapisuje kolejne ID w urządzeniach za bramką. ETH Mini 0404T przyjmuje jednego klienta TCP. Przed serwisem zwolnij połączenie z RTI lub Home Assistant. Po serwisie rozłącz GRYFEXPERT.
 
-W menu **Narzędzia** dostępne są **GRYFSMART-Programator i GRYFSMART-Instalator 2.0.39**. Port TCP 5001 służy wyłącznie do wgrywania aplikacji bramki. Bootloader v2 używa adresu IP zapisanego w EEPROM. Starszy bootloader v1 zawsze korzysta z `192.168.1.201`.
+### Wykrywanie bramek Ethernet
+
+Wybierz **Narzędzia → Wyszukaj bramki Ethernet (UDP)**, wskaż kartę sieciową i kliknij **Wykryj moduły ETH po MAC**. Wspólna lista obejmuje ETH Mini 0404T od firmware 11 i ETH0606T z obsługą wykrywania. Skan działa w tym samym segmencie sieci z dostępnym rozgłaszaniem UDP 5001, również przy innej podsieci IP. Nie zmienia ustawień urządzeń.
+
+Przy wspólnym IP i różnych adresach MAC zobaczysz osobne pozycje i ostrzeżenie. Przed połączeniem TCP ustaw różne adresy IP. Dla Mini użyj RS-232. Starsze płytki o tym samym IP i MAC mogą pojawić się jako jeden wynik. Podłączaj je pojedynczo. Moduły za bramką rozpoznaj w jej gałęzi po nawiązaniu połączenia TCP.
+
+W menu **Narzędzia** znajdziesz też **GRYFSMART-Programator i GRYFSMART-Instalator 2.0.40**. Mini używa TCP 5002 w aplikacji i TCP 5001 w bootloaderze. [Instrukcja uruchomienia Mini](../SYSTEM/ETH-Mini-0404T.md).
 
 ## GRYFEXPERT 0.5.128 — wykrywanie spadku napięcia i diagnostyka Flash
 
