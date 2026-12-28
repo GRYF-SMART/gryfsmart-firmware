@@ -115,21 +115,6 @@
       "transport": "CHAIN1+CHAIN2"
     },
     {
-      "model": "ETH-Mini-GATE",
-      "version": "9",
-      "kind": "application",
-      "asset": "ETH-Mini-GATE-firmware-v9.hex",
-      "sha256": "63d18a4385082bf741267a198613868f48e697bbe03feacd1ab2f77c30fc7b5f"
-    },
-    {
-      "model": "ETH-Mini-GATE",
-      "kind": "bootloader",
-      "asset": "ETH-Mini-GATE-bootloader.hex",
-      "sha256": "8b9d5e503440ce604289132c23536b5f89dc0349dba1ace2e2f7fa92a25cda7b",
-      "build": "2026.12.21",
-      "transport": "GFN1"
-    },
-    {
       "model": "S0804-OLD",
       "mcu": "atmega644pa",
       "clock_hz": 11059200,
@@ -220,15 +205,29 @@
       "transport": "CHAIN1+CHAIN2"
     },
     {
-      "model": "ETH-Mini-4T",
-      "version": "1",
-      "kind": "application",
-      "asset": "ETH-Mini-4T-firmware-v1.hex",
-      "sha256": "e7a8c5000686e2af8894a577a6543e35960b6d03b0c5175ef879d1b83e65f9d9",
+      "model": "ETH-Mini-GATE",
+      "displayName": "ETH Mini 0404T",
       "mcu": "atmega328p",
       "clock_hz": 16000000,
-      "bootloaderModel": "ETH-Mini-GATE",
-      "manualOnly": true
+      "asset": "ETH-Mini-GATE-firmware-v10.hex",
+      "version": "10",
+      "kind": "application",
+      "sha256": "682834f2b2feeb1a6337d91d053744fe744d61bb17ec3a84435ec5558428e15c"
+    },
+    {
+      "model": "ETH-Mini-GATE",
+      "displayName": "ETH Mini 0404T",
+      "mcu": "atmega328p",
+      "clock_hz": 16000000,
+      "asset": "ETH-Mini-GATE-bootloader.hex",
+      "version": "2",
+      "kind": "bootloader",
+      "transport": "GFN1",
+      "build": "2026.12.28",
+      "uarts": [
+        0
+      ],
+      "sha256": "2859b8ba878ef089bbcecc8d96990d405e65c017a9e328d270d8e3c03e007578"
     }
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "name": "GRYF ETH Driver",
+  "version": "2.0",
+  "date": "2026-12-28",
+  "copyrightHolder": "GRYF",
+  "guid": "{17d9b7a0-52d5-4d98-b46f-e3ac15d9b6b2}",
+  "changes": "Oddzielny driver TCP dla każdej gałęzi. ID 1 to ETH Mini 0404T albo ETH0606T. Pozostałe moduły mają ID 2–35. Przed włączeniem sterowania driver weryfikuje tożsamość bramki. Zachowuje oddzielne połączenie i stan każdej instancji.",
+  "asset": "GRYF-ETH.rtidriver",
+  "sha256": "ddcd1df58d99c11c69a2d435ab1020f72690766ed1c7dcf8fb984f87c6ccae74"
+}

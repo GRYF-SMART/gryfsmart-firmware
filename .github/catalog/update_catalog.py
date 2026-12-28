@@ -9,11 +9,16 @@ import urllib.request
 
 ORG = 'GRYF-SMART'
 BASE = 'https://github.com/GRYF-SMART/gryfsmart-firmware'
+ETH_DRIVER = f'{BASE}/raw/main/RTI/GRYF-ETH.rtidriver'
+ETH_GUIDE = f'{BASE}/blob/main/RTI/GRYF-ETH.md'
 SECTIONS = [('GRYFSMART', '1. Aplikacja GRYFEXPERT'), ('AKTUALIZATOR', '2. GRYFSMART-Programator'),
             ('HOME-ASSISTANT', '3. Driver Home Assistant'), ('RTI', '4. Driver RTI'),
             ('BOOTLOADER', '5. Instalator Bootloader'), ('PROTOKOL', '6. Protokół GRYFSMART'),
             ('SYSTEM', '7. System i moduły GRYFSMART')]
 NOTES = {
+    ('GRYFSMART', '0.5.130'): 'ETH Mini 0404T jako pierwszy moduł linii. Stałe ID 1, cztery wyjścia i cztery czujniki temperatury. Dalsze sterowniki mają ID od 2 do 35.',
+    ('AKTUALIZATOR', '2.0.38'): 'Jeden profil ETH Mini 0404T. Wgrywanie aplikacji przez RS-232 lub Ethernet z uwzględnieniem adresu IP bootloadera v2.',
+    ('BOOTLOADER', '2.0.38'): 'Bootloader v2 dla ETH Mini 0404T korzysta z konfiguracji sieci zapisanej w EEPROM. Przy braku prawidłowych ustawień używa 192.168.1.201 na porcie TCP 5001.',
     ('AKTUALIZATOR', '2.0.21'): 'Obsługa ETH Mini GATE przez RS-232 i Ethernet, pobieranie HEX z GitHub. Czytelny log: błędy na czerwono, zakończenie weryfikacji na zielono.',
     ('AKTUALIZATOR', '2.0.14'): 'Wydanie narzędzi z obsługą pakietu modułów i bootloadera R0806T-OLD v13; aktualizacja przez USB/RS-232 oraz sieć CHAIN1.',
     ('AKTUALIZATOR', '2.0.13'): 'Poprawka wejścia ETH przez USB w bootloader: oddzielny CR i odstęp przed AT+BOOT zapobiegają utracie komendy.',
@@ -73,7 +78,12 @@ def table(rows):
             '\n'.join(f"| **{r['version']}** | {r['date']} | [Pobierz]({r['url']}) | {summary(r)} [Pełny opis]({r['release']}) |" for r in rows) + '\n')
 
 def nav():
-    return ' · '.join(f'[{label}]({BASE}/tree/main/{path})' for path, label in SECTIONS)
+    links = []
+    for path, label in SECTIONS:
+        links.append(f'[{label}]({BASE}/tree/main/{path})')
+        if path == 'RTI':
+            links.append(f'[GRYF ETH Driver]({ETH_GUIDE})')
+    return ' · '.join(links)
 
 def collect(cache):
     fw = releases('gryfsmart-firmware', cache)
@@ -96,9 +106,6 @@ def collect(cache):
             match = re.fullmatch(r'ETH-Mini-GATE-firmware-v(\d+)\.hex', a['name'])
             if match and (not hexes.get('ETH Mini') or int(match[1]) >= int(hexes['ETH Mini']['version'])):
                 hexes['ETH Mini'] = item(match[1], a, r)
-            mini4t = re.fullmatch(r'ETH-Mini-4T-firmware-v(\d+)\.hex', a['name'])
-            if mini4t and (not hexes.get('ETH-Mini-4T') or int(mini4t[1]) >= int(hexes['ETH-Mini-4T']['version'])):
-                hexes['ETH-Mini-4T'] = item(mini4t[1], a, r)
     manifests = [(r, a) for r in fw for a in r['assets'] if a['name'] == 'gryfsmart-update.json']
     def load_manifest(pair):
         r, a = pair
@@ -142,12 +149,9 @@ def collect(cache):
     required = {'R0806T', 'R0808', 'R0808-STM', 'S0804', 'ETH0606T', 'ETH Mini'}
     if missing := required - hexes.keys():
         raise ValueError(f'Missing module firmware: {sorted(missing)}')
-    # Keep the older 4T image available for manual recovery without advertising
-    # a second current Mini model to consumers of catalog.json.
-    archive = {}
-    if 'ETH-Mini-4T' in hexes:
-        archive['ETH-Mini-4T'] = hexes.pop('ETH-Mini-4T')
-    return dict(products=result, firmware=hexes, archive=archive)
+    # Keep the catalog schema stable. Historical Mini variants remain only in
+    # their original GitHub Releases, even if an old release still lists them.
+    return dict(products=result, firmware=hexes, archive={})
 
 def render(out, templates, catalog, mode):
     def write(path, text):
@@ -158,7 +162,12 @@ def render(out, templates, catalog, mode):
     downloads = '| Program / integracja | Najnowsza wersja — pobierz | Instrukcja |\n|---|---|---|\n'
     for path, label in SECTIONS[:5]:
         row = products[path][0]
-        downloads += f"| {label} | [**{row['version']} — pobierz**]({row['url']}) | [Otwórz]({BASE}/tree/main/{path}) |\n"
+        if path == 'RTI':
+            downloads += (f"| {label} | [**GRYF Driver {row['version']}**]({row['url']})<br>"
+                          f"[**GRYF ETH Driver**]({ETH_DRIVER}) | [GRYF Driver]({BASE}/tree/main/RTI)<br>"
+                          f"[GRYF ETH Driver]({ETH_GUIDE}) |\n")
+        else:
+            downloads += f"| {label} | [**{row['version']} — pobierz**]({row['url']}) | [Otwórz]({BASE}/tree/main/{path}) |\n"
     downloads += f'| 6. Protokół GRYFSMART | [**Opis i przykłady**]({BASE}/tree/main/PROTOKOL) | [Komendy i konfiguracja]({BASE}/tree/main/PROTOKOL) |\n'
     downloads += f'| 7. System i moduły GRYFSMART | [**Opis systemu i tabela modułów**]({BASE}/tree/main/SYSTEM) | [Peryferia i połączenia]({BASE}/tree/main/SYSTEM) |\n'
     home = '# GRYFSMART — pobieranie i dokumentacja\n\n' + downloads + '\n'
@@ -173,29 +182,37 @@ def render(out, templates, catalog, mode):
     write('README.md', home)
     for path, label in SECTIONS[:5]:
         row = products[path][0]
-        body = f"# {label}\n\n**[Pobierz najnowszą wersję {row['version']}]({row['url']})**\n\n"
+        if path == 'RTI':
+            body = (f"# {label}\n\n**[Pobierz GRYF Driver {row['version']}]({row['url']})** · "
+                    f"**[Pobierz GRYF ETH Driver]({ETH_DRIVER})** · [Instrukcja dla Ethernet]({ETH_GUIDE})\n\n")
+        else:
+            body = f"# {label}\n\n**[Pobierz najnowszą wersję {row['version']}]({row['url']})**\n\n"
         body += f"{summary(row)} [Pełny opis wydania]({row['release']}).\n\n"
-        body += '## Trzy ostatnie wersje\n\n' + table(products[path]) + '\n'
+        heading = 'Trzy ostatnie wersje GRYF Driver' if path == 'RTI' else 'Trzy ostatnie wersje'
+        body += f'## {heading}\n\n' + table(products[path]) + '\n'
         body += (templates / (path + '.md')).read_text(encoding='utf-8')
         write(path + '/README.md', body + '\n\n' + nav())
     write('PROTOKOL/README.md', (templates / 'PROTOKOL.md').read_text(encoding='utf-8') + '\n\n' + nav())
     for page in (templates / 'SYSTEM').glob('*.md'):
+        if page.name == 'ETH-Mini-4T.md' and (page.parent / 'ETH-Mini-0404T.md').exists():
+            continue  # Do not recreate the retired page from a stale staging folder.
         write('SYSTEM/' + page.name, page.read_text(encoding='utf-8') + '\n\n' + nav())
     hextable = '# Najnowsze HEX-y aplikacji GRYFSMART\n\n**[Pobierz komplet HEX — aplikacje i bootloadery](https://raw.githubusercontent.com/GRYF-SMART/gryfsmart-firmware/main/HEX/GRYFSMART-HEX.zip)**\n\n| Moduł | Wersja | Pobierz HEX | Wydanie |\n|---|---|---|---|\n'
     for model in ['R0806T', 'R0808', 'R0808-STM', 'LED0812-STM', 'S0804', 'S0804-OLD', 'S0804-OLD-1284', 'ETH0606T', 'ETH Mini']:
         if model not in catalog['firmware']: continue
         row = catalog['firmware'][model]
-        label = 'ETH Mini GATE' if model == 'ETH Mini' else model
+        label = model
+        if model == 'ETH Mini':
+            label = 'ETH Mini 0404T' if int(row['version']) >= 10 else 'ETH Mini GATE'
         hextable += f"| {label} | {row['version']} | [**Pobierz HEX**]({row['url']}) | [Opis]({row['release']}) |\n"
-    legacy = catalog.get('archive', {}).get('ETH-Mini-4T')
-    if legacy:
-        hextable += (f"\n**Archiwum** · [ETH-Mini-4T v{legacy['version']} – pobierz HEX]({legacy['url']}). "
-                     "Ten wariant służy do ręcznego przywracania wcześniejszej wersji. "
-                     "[Opis i zgodność](../SYSTEM/ETH-Mini-4T.md).\n")
+    if int(catalog['firmware']['ETH Mini']['version']) >= 10:
+        hextable += '\n[ETH Mini 0404T — konfiguracja i aktualizacja](../SYSTEM/ETH-Mini-0404T.md). Pliki HEX zachowują techniczny prefiks `ETH-Mini-GATE`.\n'
     hextable += '\nW komplecie ZIP są osobne katalogi aplikacji i bootloaderów, również dla starszego R0806T-OLD, oraz sumy kontrolne plików. [Lista plików i wersji](manifest.json).\n'
     hextable += '\nPowyższa tabela zawiera aplikacje modułów. Dobierz model dokładnie; plik aplikacji nie zastępuje bootloadera. [Instrukcja aktualizacji](../AKTUALIZATOR).\n\n' + nav()
     write('HEX/README.md', hextable)
-    write('catalog.json', json.dumps(catalog, ensure_ascii=False, indent=2))
+    # --catalog can supply a snapshot made before the single Mini model.
+    archive = {k: v for k, v in catalog.get('archive', {}).items() if k != 'ETH-Mini-4T'}
+    write('catalog.json', json.dumps(dict(catalog, archive=archive), ensure_ascii=False, indent=2))
 
 def main():
     parser = argparse.ArgumentParser()

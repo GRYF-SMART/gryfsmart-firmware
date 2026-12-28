@@ -1,10 +1,12 @@
-## GRYFEXPERT 0.5.129 — Mini GATE
+## GRYFEXPERT 0.5.130 — ETH Mini 0404T
 
-W oknie **Dodaj moduł offline** wybierz **Mini GATE**. Bramka ma stałe ID 1. Program podpowie ID 2 dla pierwszego sterownika za nią. Adres IP i port TCP wpisz w ustawieniach połączenia. Dodanie urządzenia do projektu nie zmienia jego konfiguracji sprzętowej.
+W oknie **Dodaj moduł offline** wybierz **ETH Mini 0404T**. Bramka ma stałe **ID 1**. Kolejne sterowniki w tej linii otrzymują **ID 2–35**. W ustawieniach połączenia TCP/IP podaj adres IP wybranej bramki oraz port **5002**. Dodanie urządzenia do projektu nie zmienia konfiguracji sprzętowej.
 
-Na płytce 328_v10 z czterema przekaźnikami [Mini GATE od wersji 9](../SYSTEM/ETH-Mini-4T.md) obsługuje cztery wyjścia i cztery czujniki DS18B20. Otwórz **Wyjścia i temperatury** dla bramki ID 1, aby sprawdzić stany i pomiary. Nazwy i grupy są zapisywane w projekcie. Starsze wersje 1–8 pozostają bramkami bez lokalnego sterowania. Program odczytuje także wcześniejsze oznaczenie ETH-Mini-4T z ID 1.
+Na płytce 328_v10 [ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md) obsługuje cztery wyjścia i cztery czujniki DS18B20. Otwórz **Wyjścia i temperatury** dla ID 1, aby sprawdzić stany i pomiary. Nazwy i grupy są zapisywane w projekcie. Firmware 10 zgłasza się jako `ETH-Mini-0404T`. W poprzednim firmware 9 identyfikatorem był `ETH-Mini-GATE`. Wersje 1–8 działają jako most bez lokalnego sterowania.
 
-Przed skanem zapisz projekt. Użyj **Rozpoznaj moduły tylko**, aby sprawdzić adresy. Jeśli wcześniej pierwszy sterownik za bramką miał ID 1, zaplanuj zmianę adresów i popraw odwołania w regułach oraz RTI. Funkcja **Rozpoznaj moduły i nadaj ID** zapisuje kolejne ID w urządzeniach. Bramka przyjmuje jednego klienta TCP.
+Przed skanem zapisz projekt. Użyj **Rozpoznaj moduły tylko**, aby sprawdzić adresy. Jeśli wcześniej pierwszy sterownik za bramką miał ID 1, zaplanuj zmianę adresów i popraw odwołania w regułach oraz RTI. Funkcja **Rozpoznaj moduły i nadaj ID** zapisuje kolejne ID w urządzeniach za bramką. ETH Mini 0404T przyjmuje jednego klienta TCP. Przed serwisem zwolnij połączenie z RTI lub Home Assistant. Po serwisie rozłącz GRYFEXPERT.
+
+W menu **Narzędzia** dostępne są **GRYFSMART-Programator i GRYFSMART-Instalator 2.0.38**. Port TCP 5001 służy wyłącznie do wgrywania aplikacji bramki. Bootloader v2 używa adresu IP zapisanego w EEPROM. Starszy bootloader v1 zawsze korzysta z `192.168.1.201`.
 
 ## GRYFEXPERT 0.5.128 — wykrywanie spadku napięcia i diagnostyka Flash
 
@@ -16,9 +18,9 @@ W zakładce „Informacje” kliknij „Sprawdź wykrywanie spadku napięcia zas
 
 „Sprawdź Flash” porównuje CRC32 aplikacji z HEX-em tego samego modelu i wydania. „Brak wzorca” oznacza, że porównanie wymaga zgodnego pliku i sprawdzonej sumy SHA-256. Wynik nie obejmuje danych użytkownika, programu BASIC ani bootloadera.
 
-Niezgodność może wynikać z innego wsadu. Po sprawdzeniu wersji, zasilania i kopii konfiguracji można zlecić ponowny zapis przy bezpośrednim połączeniu COM lub Ethernet. GRYFEXPERT powtarza kontrolę przed zapisem i po restarcie. Operacja wymaga potwierdzenia i może wyłączyć wyjścia. Dla ETH Mini GATE użyj GRYFSMART-Programatora. Jeśli błąd wróci, sprawdź pamięć programatorem sprzętowym.
+Niezgodność może wynikać z innego wsadu. Po sprawdzeniu wersji, zasilania i kopii konfiguracji można zlecić ponowny zapis przy bezpośrednim połączeniu COM lub Ethernet. GRYFEXPERT powtarza kontrolę przed zapisem i po restarcie. Operacja wymaga potwierdzenia i może wyłączyć wyjścia. Dla ETH Mini 0404T użyj GRYFSMART-Programatora. Jeśli błąd wróci, sprawdź pamięć programatorem sprzętowym.
 
-Przed serwisem zapisz projekt, zatrzymaj urządzenia i sprawdź zasilanie procesora AVR (5 V). USBasp resetuje moduł. Użyj jednego źródła zasilania. Podłącz USBasp do złącza ISP modułu. Dla ETH Mini GATE wyłącz zasilanie z USBasp i użyj złącza XS1. Wybierz „Otwórz Instalator” lub Narzędzia → GRYFSMART-Instalator, a następnie profil modułu.
+Przed serwisem zapisz projekt, zatrzymaj urządzenia i sprawdź zasilanie procesora AVR (5 V). USBasp resetuje moduł. Użyj jednego źródła zasilania. Podłącz USBasp do złącza ISP modułu. Dla ETH Mini 0404T wyłącz zasilanie z USBasp i użyj złącza XS1. Wybierz „Otwórz Instalator” lub Narzędzia → GRYFSMART-Instalator, a następnie profil modułu.
 
 Na płytkach AVR z procesorem zasilanym napięciem 5 V pełna instalacja ustawia BOD na typowo 4,3 V i weryfikuje odczyt przed zapisem bootloadera. Kasuje aplikację. W działającym module wybierz „Tylko BOD 4,3 V”, aby przez USBasp ustawić sam próg bez kasowania Flash i EEPROM. Dla S0804 OLD 1284 wybierz S0804. Gdy układ jest zablokowany, tryb „Tylko BOD” zatrzyma się bez kasowania. Aktualizacja HEX przez RS-232 lub Ethernet nie ustawia fuse bitów.
 
@@ -40,13 +42,13 @@ Wybór **Włącz**, **Wyłącz** lub **Przełącz** w części **Akcja reguły**
 
 ## GRYFEXPERT 0.5.123 — szybsza aktualizacja CHAIN2 i narzędzia serwisowe
 
-W menu Narzędzia znajdziesz GRYFSMART-Programator 2.0.37 oraz GRYFSMART-Instalator 2.0.37. Oba programy są osadzone w GRYFEXPERT i otwierają się we własnych oknach Windows. Zawierają te same funkcje co samodzielne wersje. Rozpakuj całą paczkę z folderem programator. Po zamknięciu narzędzia połącz się ponownie.
+Programator i Instalator są osadzone w GRYFEXPERT i otwierają się we własnych oknach Windows. Zawierają te same funkcje co samodzielne wersje. Rozpakuj całą paczkę z folderem programator. Po zamknięciu narzędzia połącz się ponownie.
 
 Przed rozpoczęciem zapisu GRYFEXPERT i Programator sprawdzają bootloader i drogę do modułu. CHAIN2 zmniejsza liczbę potwierdzeń i lokalnie czyści puste obszary aplikacji. Kontrola modelu i CRC całego obrazu pozostaje aktywna. Starsze bootloadery korzystają z CHAIN1. Instalacja nowego bootloadera jest opcjonalna.
 
 ## GRYFEXPERT 0.5.122 — Ikony w menu Narzędzia
 
-Menu **Narzędzia** i **Plik** korzystają z jednego zestawu ikon. Termometr prowadzi do czujników temperatury, lupa do wyszukiwania sterowników RTI, a gniazdo i bramka do konfiguracji ETH0606T i ETH Mini GATE.
+Menu **Narzędzia** i **Plik** korzystają z jednego zestawu ikon. Termometr prowadzi do czujników temperatury, lupa do wyszukiwania sterowników RTI, a gniazdo i bramka do konfiguracji ETH0606T i ETH Mini 0404T.
 
 ## GRYFEXPERT 0.5.121 — Spójne ikony w menu Plik
 
@@ -210,7 +212,7 @@ Panel działa samodzielnie w Home Assistant i korzysta z jego istniejącego poł
 
 ### Połączenie z GRYFEXPERT
 
-1. Udostępnij adapter USB/RS-232 systemowi Home Assistant. W integracji GRYFSMART wybierz RS-232 i stałą ścieżkę `/dev/serial/by-id/...`. Parametry portu to 115200 bit/s, 8N1, bez kontroli przepływu. Most może też używać istniejącego połączenia integracji z ETH0606T lub ETH-Mini-GATE.
+1. Udostępnij adapter USB/RS-232 systemowi Home Assistant. W integracji GRYFSMART wybierz RS-232 i stałą ścieżkę `/dev/serial/by-id/...`. Parametry portu to 115200 bit/s, 8N1, bez kontroli przepływu. Most może też używać istniejącego połączenia integracji z ETH0606T lub ETH Mini 0404T.
 2. Otwórz **Ustawienia → Urządzenia i usługi → GRYFSMART → Konfiguruj → GRYFEXPERT — most serwisowy**. Włącz most, wybierz wolny port TCP, domyślnie **4212**, identyfikator, domyślnie **HA-1**, i klucz parowania złożony z 32 znaków hex. Zachowaj wygenerowany losowy klucz. Każda instancja integracji wymaga własnego portu.
 3. W GRYFEXPERT wybierz **Home Assistant**. Podaj adres komputera HA, np. `homeassistant.local`, port mostu, identyczny identyfikator oraz klucz. Port 4212 jest oddzielny od portu panelu HA 8123. Jeżeli HA działa w kontenerze, udostępnij również port mostu w konfiguracji sieci kontenera.
 4. Wybierz **Połącz**, następnie rozpoznaj moduły i odczytaj konfigurację. Dostępne są konfiguracja reguł, nazwy i zapis konfiguracji. Aby wgrać firmware, wybierz moduł, otwórz **Informacje → Oprogramowanie modułu**, pobierz zweryfikowany HEX z GitHub lub wskaż lokalny plik i wybierz **Aktualizuj soft**. Potwierdź wybrany model i pozycję. Zapis wyłącza wyjścia modułu i wymaga ciągłego zasilania.
@@ -218,7 +220,7 @@ Panel działa samodzielnie w Home Assistant i korzysta z jego istniejącego poł
 
 Podczas sesji tylko GRYFEXPERT korzysta z komunikacji. HA wstrzymuje odpytywanie, a próba sterowania z HA zwraca błąd sesji serwisowej. Takie komendy nie są odkładane do późniejszego wykonania. Encje modułów są tymczasowo niedostępne. Czujnik diagnostyczny **GRYFEXPERT — sesja serwisowa** pokazuje `disabled`, `ready`, `active`, `flashing` lub `recovery_required`. Drugi klient otrzymuje odmowę. Utrata połączenia lub brak heartbeat przez 8 sekund kończy sesję. Po konfiguracji HA przywraca odczyty. Jeżeli rozpoczęto Flash, trwała blokada pozostaje aktywna również po restarcie HA. Połącz ponownie GRYFEXPERT, wybierz ten sam moduł i ponów wgrywanie od początku. Zakończenie wymaga potwierdzenia CRC całego obrazu, startu aplikacji i jej tożsamości. Samo rozłączenie lub restart nie usuwa blokady. Nie zmieniaj kolejności modułów ani ich adresów w trakcie odzyskiwania. Wyładowanie integracji i zatrzymanie HA zamykają sesję oraz serwer mostu.
 
-Flash przez most HA obsługuje **R0806T, R0808 i S0804** z bootloaderem **v11-chain1 lub v13-chain1-jtag-off**, S0804 także **v12-chain1-led-on**, **S0804-OLD** z **v1-s0804-old** oraz **R0806T-OLD** z **v12–v15-old644p**. Pierwsza instalacja bootloadera AVR wymaga ISP/USBasp. Obsługiwane są adapter przy HA i trasowanie do tych modułów przez ETH0606T lub ETH-Mini-GATE. Firmware samych bramek ETH oraz R0808 STM aktualizuj dotychczasową obsługiwaną metodą. Zwykły terminal nie udostępnia operacji Flash. Komendy CHAIN zapisu są dopuszczane wyłącznie w uzgodnionej sesji i dla przypisanego celu.
+Flash przez most HA obsługuje **R0806T, R0808 i S0804** z bootloaderem **v11-chain1 lub v13-chain1-jtag-off**, S0804 także **v12-chain1-led-on**, **S0804-OLD** z **v1-s0804-old** oraz **R0806T-OLD** z **v12–v15-old644p**. Pierwsza instalacja bootloadera AVR wymaga ISP/USBasp. Obsługiwane są adapter przy HA i trasowanie do tych modułów przez ETH0606T lub ETH Mini 0404T. Firmware samych bramek ETH oraz R0808 STM aktualizuj dotychczasową obsługiwaną metodą. Zwykły terminal nie udostępnia operacji Flash. Komendy CHAIN zapisu są dopuszczane wyłącznie w uzgodnionej sesji i dla przypisanego celu.
 
 Most TCP przesyła klucz i komendy bez szyfrowania. Korzystaj z zaufanej sieci lokalnej lub VPN, bez przekierowania portu do Internetu. Zmiana klucza lub wyłączenie mostu w opcjach przeładowuje integrację i kończy dotychczasową sesję.
 
@@ -255,7 +257,7 @@ Użyj istniejącego ekranu **Aktualizacja firmware**. Połączenie jest zapisane
 4. Dla całej linii wybierz **Sprawdź całą sieć i pobierz najnowsze wsady**, a następnie **Aktualizuj wszystkie wymagające aktualizacji**. Moduły aktualizują się pojedynczo, od najdalszej fizycznej pozycji. Pozycja w przewodzie i ID modułu to odrębne wartości, obie w zakresie 1–35.
 5. Po zakończeniu odczytaj konfigurację i zapisz projekt. Rozłącz GRYFEXPERT, aby RTI wznowiło sterowanie i synchronizację stanów.
 
-Przez RTI obsługiwane są **R0806T, R0808 i S0804** z bootloaderem **v11-chain1 lub v13-chain1-jtag-off**, a S0804 także **v12-chain1-led-on**. **S0804-OLD** wymaga drivera 2.24+ i bootloadera **v1-s0804-old**. **R0806T-OLD** wymaga GRYFEXPERT 0.5.91+, drivera 2.31+ i bootloadera **v12–v15-old644p**. Pierwsza instalacja bootloadera nadal wymaga ISP/USBasp. Przez RTI nie aktualizuje się ETH0606T ani ETH Mini; dotychczasowe sposoby ich aktualizacji pozostają dostępne.
+Przez RTI obsługiwane są **R0806T, R0808 i S0804** z bootloaderem **v11-chain1 lub v13-chain1-jtag-off**, a S0804 także **v12-chain1-led-on**. **S0804-OLD** wymaga drivera 2.24+ i bootloadera **v1-s0804-old**. **R0806T-OLD** wymaga GRYFEXPERT 0.5.91+, drivera 2.31+ i bootloadera **v12–v15-old644p**. Pierwsza instalacja bootloadera nadal wymaga ISP/USBasp. Przez RTI nie aktualizuje się ETH0606T ani ETH Mini 0404T. Użyj Programatora.
 
 **Podczas zapisu zapewnij ciągłe zasilanie.** Driver wstrzymuje swoje komendy i odpytywanie. Potwierdzenie CRC całego obrazu, uruchomienie aplikacji i odczyt jej tożsamości są wymagane do zakończenia sesji. Utracone potwierdzenie zapisu strony jest sprawdzane przez odczyt tej strony.
 
@@ -298,14 +300,14 @@ Zmienne **Status bramki** oraz **Trwa konfiguracja GRYFEXPERT** można umieści�
 ## Uruchomienie
 
 1. Pobierz ZIP z linku na górze, rozpakuj cały katalog i uruchom GRYFEXPERT. Przed podmianą starszej instalacji zapisz projekt i zamknij program; zachowaj swoje projekty.
-2. Wybierz **TCP/IP** i adres bramki ETH0606T lub ETH Mini. Dla aktualnego ETH0606T port 5002 służy konfiguratorowi; port 5000 może obsługiwać integrację. ETH Mini domyślnie używa `192.168.1.201:5002` i jednego klienta.
+2. Wybierz **TCP/IP** i adres bramki ETH0606T lub ETH Mini 0404T. Dla aktualnego ETH0606T port 5002 służy konfiguratorowi; port 5000 może obsługiwać integrację. ETH Mini domyślnie używa `192.168.1.201:5002` i jednego klienta.
 3. Przy połączeniu **RS-232** wybierz port COM, 115200 bit/s, 8N1, bez kontroli przepływu. Port nie może być otwarty w drugim programie.
 4. Odczytaj moduły i ich konfigurację. Nadaj nazwy wejściom, wyjściom, roletom i flagom. Zapisz projekt na komputerze; zapis konfiguracji do modułów jest osobną czynnością.
 5. Skonfiguruj funkcje odpowiednie dla modelu i wersji firmware, następnie zapisz ustawienia do modułów.
 
 ## Nazwy w RTI
 
-W RTI wyeksportuj konfigurację instancji GRYF do `.driverconfig`. W GRYFEXPERT wybierz eksport nazw RTI w menu **Plik**, wskaż ten plik i zapisz wynik. Zaimportuj wynik do tej samej instancji w Integration Designer. ID i typy modułów w obu projektach muszą się zgadzać. [Dokładna instrukcja](../RTI/INSTRUKCJA.md#jak-przenieść-nazwy-z-gryfexpert-do-rti).
+W RTI wyeksportuj konfigurację właściwej instancji GRYF Driver albo [GRYF ETH Driver](../RTI/GRYF-ETH.md) do `.driverconfig`. W GRYFEXPERT wybierz eksport nazw RTI w menu **Plik**, wskaż ten plik i zapisz wynik. Zaimportuj wynik do tej samej instancji w Integration Designer. ID i typy modułów w obu projektach muszą się zgadzać. Dla kolejnej bramki powtórz eksport i import z plikiem jej własnej instancji. [Dokładna instrukcja](../RTI/INSTRUKCJA.md#jak-przenieść-nazwy-z-gryfexpert-do-rti).
 
 [Protokół i przykłady](../PROTOKOL) · [Najnowsze firmware modułów](../HEX)
 

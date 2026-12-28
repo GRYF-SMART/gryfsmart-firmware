@@ -49,7 +49,7 @@ Kliknij nazwę, aby zobaczyć zdjęcie, zastosowanie, opis peryferiów, złączy
 | **[S0804 OLD](S0804-OLD.md)** | Starszy sterownik rolet: 16 reguł, 1 slot, 5 akcji | 8 | 4 pary zasilanie/kierunek | — | 2 × RS-232 |
 | **[S0804 OLD 1284](S0804-OLD-1284.md)** | Stare mapowanie PCB, ATmega1284P / 18,432 MHz; pełne funkcje S0804, 16 reguł i 4 sloty | 8 | 4 pary zasilanie/kierunek | — | 2 × RS-232 |
 | **[ETH0606T](ETH0606T.md)** | Sterowanie lokalne i bramka Ethernet | 6 | 6 przekaźników | Do 5 × DS18B20 | Ethernet, RS-232, USB; sprzętowo RS-485 |
-| **[ETH Mini GATE](ETH-Mini-4T.md)** | Bramka Ethernet z pomiarem temperatury | — | 4 przekaźniki | 4 × DS18B20 | Ethernet, RS-232 |
+| **[ETH Mini 0404T](ETH-Mini-0404T.md)** | Bramka Ethernet z pomiarem temperatury | — | 4 przekaźniki | 4 × DS18B20 | Ethernet, RS-232 |
 
 
 
@@ -95,7 +95,7 @@ Osobną parą doprowadź **+12 V i 0 V do wejścia 12V DC każdego modułu**. Tr
 
 ETH0606T łączy sieć komputerową z modułami RS-232: **komputer / HA / RTI → Ethernet → ETH0606T → RS-232 → PORT 0 pierwszego modułu → kolejne moduły**. Wpisz rzeczywisty adres IP i port zgodny z konfiguracją bramki. [Opis ETH0606T](ETH0606T.md).
 
-[ETH Mini GATE](ETH-Mini-4T.md) ma stałe **ID 1**. Moduły podłączone za bramką przez RS-232 mają **ID 2–35**. Od firmware 9 Mini GATE obsługuje cztery przekaźniki i cztery czujniki DS18B20. W GRYF Driver 2.36 wybierz **Mini GATE** (typ 12). Typ 10 służy do obsługi starszego mostu z firmware 1–8.
+[ETH Mini 0404T](ETH-Mini-0404T.md) ma stałe **ID 1**. Moduły podłączone za bramką przez RS-232 mają **ID 2–35**. Dla każdej bramki ustaw osobny adres IP. Do sterowania i konfiguracji używaj TCP 5002. Port TCP 5001 służy do wgrywania aplikacji przez bootloader.
 
 
 
