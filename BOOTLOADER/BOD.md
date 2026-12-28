@@ -54,18 +54,18 @@ CRC32 (wariant ZIP) obejmuje obraz aplikacji z pustymi bajtami 0xFF do rozmiaru 
 
 Obsługa od wersji R0806T 46, R0808 44, S0804 i S0804 OLD 1284 45, R0806T OLD 15, S0804 OLD 6, ETH0606T 45, ETH Mini 0404T 10, R0808 STM 12 i LED 0812 STM 4.
 
-## Wzorce CRC32 do wydania GRYFEXPERT 0.5.133
+## Wzorce CRC32 do wydania GRYFEXPERT 0.5.134
 
 Te wartości dotyczą dokładnie aplikacji z tego wydania. W HA lub RTI integracja może porównać pole CRC ze wzorcem po zgodności modelu, wersji FW i długości LEN. Brak odpowiedzi albo właściwego wzorca oznacza brak wyniku. Do pamięci modułu zapisuj wyłącznie po świadomym potwierdzeniu operatora.
 
 | Model | FW | LEN w bajtach | CRC32 |
 |---|---:|---:|---|
-| ETH0606T | 45 | 253952 | `3AB9C656` |
+| ETH0606T | 46 | 253952 | `605BC7B0` |
 | R0808 | 44 | 253952 | `97AB96A7` |
 | R0806T | 46 | 122880 | `589BB730` |
 | S0804 | 45 | 122880 | `32B5BDDB` |
 | R0806T-OLD | 15 | 61440 | `A3DC8ED6` |
-| ETH Mini 0404T | 11 | 28672 | `C6BDACBD` |
+| ETH Mini 0404T | 12 | 28672 | `939D4152` |
 | S0804-OLD | 6 | 57344 | `0F853164` |
 | R0808-STM | 12 | 458752 | `D0992D0F` |
 | S0804-OLD-1284 | 45 | 122880 | `901572DB` |

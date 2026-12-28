@@ -1,8 +1,8 @@
 ## GRYFSMART-Programator 2.0.40
 
-Dla [ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md) dostępny jest jeden profil. Wybierz **ETH Mini 0404T → GitHub — najnowszy HEX** albo wskaż pobrany plik [ETH-Mini-0404T-firmware.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/ETH-Mini-0404T-firmware.hex) na dysku. Po uruchomieniu moduł odpowiada na `AT+Find=1` ramką `AT+Find=1,11,ETH-Mini-0404T`.
+Dla [ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md) dostępny jest jeden profil. Wybierz **ETH Mini 0404T → GitHub — najnowszy HEX** albo wskaż pobrany plik [ETH-Mini-0404T-firmware.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/ETH-Mini-0404T-firmware.hex) na dysku. Po uruchomieniu moduł odpowiada na `AT+Find=1` ramką `AT+Find=1,12,ETH-Mini-0404T`.
 
-Firmware 11 dodaje wykrywanie bramki w GRYFEXPERT przez UDP 5001. W działającej Mini do samego wykrywania wystarczy aktualizacja aplikacji. Dla produkcyjnego MAC użyj [Instalatora 2.0.40](../BOOTLOADER), bootloadera v3 i aplikacji 11 lub nowszej.
+Mini z firmware 11 obsługuje wyszukiwanie przez UDP 5001. **ETH Mini 0404T z firmware 12** i **ETH0606T z firmware 46** obsługują także identyfikację diodą i autoryzowany zapis IP przez UDP. Wystarczy aktualizacja aplikacji, bootloader pozostaje bez zmian. Zapis przez UDP wymaga indywidualnego MAC oraz parowania przez kabel. W **GRYFEXPERT 0.5.134** wybierz **Narzędzia → Bramki Ethernet**. [Instrukcja konfiguracji](../GRYFSMART#bramki-ethernet) · [Nadawanie MAC w produkcji](../BOOTLOADER#nadawanie-adresu-mac-w-produkcji).
 
 ### Aktualizacja sterowników w linii
 

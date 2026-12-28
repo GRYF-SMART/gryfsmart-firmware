@@ -3,10 +3,10 @@
   "files": [
     {
       "model": "ETH0606T",
-      "version": "45",
+      "version": "46",
       "kind": "application",
       "asset": "ETH0606T-firmware.hex",
-      "sha256": "e5878c719481d49727a092d3e6afc2a3e8c607e3b2f854a549183a897d0ba873",
+      "sha256": "99cbfe6f1e30a99f854209f8db950fb63130b6b880344748d2043a1a3543ae94",
       "mcu": "atmega2560",
       "clock_hz": 16000000
     },
@@ -210,9 +210,9 @@
       "mcu": "atmega328p",
       "clock_hz": 16000000,
       "asset": "ETH-Mini-0404T-firmware.hex",
-      "version": "11",
+      "version": "12",
       "kind": "application",
-      "sha256": "7d9554709d6e3e286f1be1cf457c48ba5162f9a3348b256d0fff286517583942"
+      "sha256": "ff0726702fb3bbbdb2d56c5ea22e8446857a1af18d39b7616c054b5d119fd7df"
     },
     {
       "model": "ETH-Mini-0404T",

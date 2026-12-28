@@ -19,8 +19,8 @@ Każda bramka w tej samej sieci LAN musi mieć własny adres IPv4. Za każdą z 
 
 1. Zapisz projekt i zanotuj parametry sieci. Sprawdź, czy żaden moduł za bramką nie używa już ID 1. Przy migracji zmień w projekcie odwołania do dawnych numerów, także w regułach i wizualizacjach.
 2. W **GRYFSMART-Programatorze 2.0.40** wybierz **ETH Mini 0404T** i kliknij **Sprawdź bootloader**. Instalację bootloadera v3 przez USBasp wykonuj tylko przy pierwszym uruchomieniu bez bootloadera lub przy jego wymianie. **Instalacja bootloadera kasuje aplikację.** Po weryfikacji odłącz USBasp i wgraj aplikację.
-3. Wybierz **GitHub — najnowszy HEX** albo wskaż plik z komputera. Do aktualizacji aplikacji służy plik `ETH-Mini-0404T-firmware.hex`. Instalator używa pliku `ETH-Mini-0404T-bootloader.hex`. Do wykrywania przez UDP wystarczy aktualizacja aplikacji do wersji 11. Przy wgrywaniu przez Ethernet naciśnij RESET na płytce. Przez RS-232 użyj XS2, ustaw SW1 na RS-UART i wybierz 115200, 8N1. Zapewnij ciągłość zasilania do zakończenia weryfikacji.
-4. W **GRYFEXPERT 0.5.133** wyszukaj bramkę przez UDP i w razie potrzeby ustaw IPv4 przez RS-232, następnie wybierz **TCP/IP** i połącz się z adresem bramki na porcie **5002**. Przed skanem zapisz projekt. **Rozpoznaj moduły tylko** pozostawia adresy sprzętowe bez zmian. **Rozpoznaj moduły i nadaj ID** zapisuje nowe numery w urządzeniach za bramką.
+3. Wybierz **GitHub — najnowszy HEX** albo wskaż plik z komputera. Do aktualizacji aplikacji służy plik `ETH-Mini-0404T-firmware.hex`. Instalator używa pliku `ETH-Mini-0404T-bootloader.hex`. Do identyfikacji diodą i zapisu IP przez UDP wgraj firmware 12. Przy wgrywaniu przez Ethernet naciśnij RESET na płytce. Przez RS-232 użyj XS2, ustaw SW1 na RS-UART i wybierz 115200, 8N1. Zapewnij ciągłość zasilania do zakończenia weryfikacji.
+4. Otwórz **GRYFEXPERT 0.5.134 → Narzędzia → Bramki Ethernet**. Sprawdź adres i połączenie według instrukcji poniżej. Przed skanem zapisz projekt. **Rozpoznaj moduły tylko** pozostawia adresy sprzętowe bez zmian. **Rozpoznaj moduły i nadaj ID** zapisuje nowe numery w urządzeniach za bramką.
 5. Wybierz ID 1 i sprawdź stany wyjść oraz temperatury. Bramka obsługuje **jednego klienta TCP**. Przed serwisem zwolnij połączenie RTI lub Home Assistant. Po zakończeniu rozłącz GRYFEXPERT.
 
 | Tryb | Adres IPv4 | Port TCP |
@@ -29,13 +29,19 @@ Każda bramka w tej samej sieci LAN musi mieć własny adres IPv4. Za każdą z 
 | Bootloader v3 i v2 | Jak w aplikacji, przy braku poprawnej konfiguracji `192.168.1.201` | 5001 |
 | Starszy bootloader v1 | Zawsze `192.168.1.201` | 5001 |
 
-Bootloader v3 odczytuje z EEPROM adres IP i produkcyjny MAC. Firmware 11 korzysta z tego samego adresu MAC. Bez zapisanego MAC Mini nadal wylicza go z IPv4. Bootloader v2 odczytuje IP, a MAC zawsze wylicza z IP. Wersje v2 i v3 przy braku poprawnej konfiguracji IP używają `192.168.1.201/24`. Wersja v1 zawsze używa tego IP. Wszystkie trzy odpowiadają `GRYFMINI1` na TCP 5001. Aktualizacja aplikacji zachowuje bootloader.
+Bootloader v3 odczytuje z EEPROM adres IP i produkcyjny MAC. Od wersji 11 aplikacja korzysta z tego samego adresu MAC. Bez zapisanego MAC Mini nadal wylicza go z IPv4. Bootloader v2 odczytuje IP, a MAC zawsze wylicza z IP. Wersje v2 i v3 przy braku poprawnej konfiguracji IP używają `192.168.1.201/24`. Wersja v1 zawsze używa tego IP. Wszystkie trzy odpowiadają `GRYFMINI1` na TCP 5001. Aktualizacja aplikacji zachowuje bootloader.
 
-## Wykrywanie bramek
+## Wykrywanie bramek i ustawianie IP
 
-Wybierz **Narzędzia → Wyszukaj bramki Ethernet (UDP)**, wskaż kartę sieciową i kliknij **Wykryj moduły ETH po MAC**. Wspólna lista obejmuje ETH Mini 0404T od firmware 11 i ETH0606T z obsługą wykrywania. Skan działa w tym samym segmencie sieci z dostępnym rozgłaszaniem UDP 5001, również przy innej podsieci IP. Nie zmienia ustawień urządzeń.
+Mini z firmware 11 odpowiada na wyszukiwanie UDP. **Firmware 12** dodaje identyfikację diodą i zapis IP z kluczem. W GRYFEXPERT zapisz projekt, rozłącz aktywne połączenie i wybierz **Narzędzia → Bramki Ethernet**.
 
-Przy wspólnym IP i różnych adresach MAC zobaczysz osobne pozycje i ostrzeżenie. Przed połączeniem TCP ustaw różne adresy IP. Dla Mini użyj RS-232. Starsze płytki o tym samym IP i MAC mogą pojawić się jako jeden wynik. Podłączaj je pojedynczo. Moduły za bramką rozpoznaj w jej gałęzi po nawiązaniu połączenia TCP.
+1. W zakładce **Wyszukiwanie UDP** wybierz kartę sieciową i kliknij **Wykryj bramki**. Rozgłaszanie na UDP 5001 musi działać w tym samym segmencie sieci. Możesz wykryć urządzenie z innej podsieci IPv4. Dla bramki z indywidualnym, stałym MAC wybierz **Identyfikuj · 10 s**. Dioda RUN_UDP miga przez 10 s. Stany przekaźników pozostają bez zmian.
+2. Przy pierwszym uruchomieniu podłącz komputer bezpośrednio do XS2, ustaw SW1 na RS-UART i wybierz **RS-232 / USB** oraz port COM (115200 bit/s, 8N1). Odczytaj bramkę. Przez kabel możesz ustawić statyczny adres IP, maskę, bramę i DNS bez klucza.
+3. Aby zapisywać IP przez UDP, Mini musi mieć produkcyjny MAC (`FACTORY=1`). Kliknij **Sparuj przez kabel** i skopiuj wygenerowany klucz do menedżera haseł. Klucz nie trafia do projektu. Po zamknięciu okna podaj go ponownie w polu **Klucz UDP**. Ponowne parowanie zastępuje poprzedni klucz. Przy `FACTORY=0` adres MAC zależy od IP. Wtedy konfiguruj IP przez RS-232.
+4. W zakładce **Wyszukiwanie UDP** ponownie wykryj bramkę, wybierz ją po MAC i wybierz **Konfiguruj IP**, podaj parametry i kliknij **Zapisz IP i sprawdź**. Po zapisie połączenie TCP zostanie przerwane. Sprawdź nowy adres, **EEPROM**, **IP_OK** i **LINK**. Zwolnij połączenie RTI lub HA i użyj **Test połączenia**. Sprawdzenie TCP wysyła `AT+Find=0`.
+5. Wybierz **Dodaj do projektu / aktualizuj gałąź** i potwierdź utworzenie gałęzi lub aktualizację istniejącej według stałego MAC. Program zachowuje moduły i reguły. Bez stałego MAC program zapisze IP i port. Po zmianie adresu wskaż gałąź ręcznie. Rozpoznawanie urządzeń za bramką i nadawanie ID uruchamiasz osobno. Po zmianie IP zaktualizuj także RTI lub HA.
+
+**Każdej bramce nadaj osobny adres IP.** Przy jednakowych MAC podłączaj urządzenia pojedynczo. Dwie płytki o tym samym MAC i IP mogą być widoczne jako jeden wpis.
 
 ### Nadawanie adresu MAC w produkcji
 
@@ -49,7 +55,7 @@ Dodaj [GRYF ETH Driver 2.0](../RTI/GRYF-ETH.md) dla wybranej bramki. Wybierz **E
 
 ## Zgodność z wcześniejszymi projektami
 
-Firmware 9 obsługiwał te same cztery wyjścia i cztery czujniki pod wcześniejszym identyfikatorem. Wersje 1–8 działały jako most bez lokalnych wyjść i pomiarów. W dotychczasowych projektach [GRYF Driver 2.37](../RTI/README.md) ustawienie typu 12 odpowiada bramce z czterema wyjściami i czujnikami. Dla firmware 10 i 11 sprawdzaj identyfikację bezpośrednio w GRYFEXPERT.
+Firmware 9 obsługiwał te same cztery wyjścia i cztery czujniki pod wcześniejszym identyfikatorem. Wersje 1–8 działały jako most bez lokalnych wyjść i pomiarów. W dotychczasowych projektach [GRYF Driver 2.37](../RTI/README.md) ustawienie typu 12 odpowiada bramce z czterema wyjściami i czujnikami. Od firmware 10 sprawdzaj identyfikację bezpośrednio w GRYFEXPERT.
 
 ## Diagnostyka
 
@@ -57,7 +63,7 @@ Komendy ASCII kończy znak CR. Przykłady dotyczą standardowego wariantu ID 1.
 
 | Zapytanie | Oczekiwana odpowiedź |
 |---|---|
-| `AT+Find=1` | `AT+Find=1,11,ETH-Mini-0404T` dla firmware 11 |
+| `AT+Find=1` | `AT+Find=1,12,ETH-Mini-0404T` dla firmware 12 |
 | `AT+NetFind` przez RS-232 | Parametry sieci, w tym IP, maska, brama i stan W5500 |
 | `AT+GetOut=1` | np. `O=1,1,0,0,0` przy włączonym pierwszym wyjściu |
 | `AT+ReadTemp=1,1,2` | np. `T=1,1,215` dla 21,5 °C |

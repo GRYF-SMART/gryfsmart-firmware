@@ -1,4 +1,4 @@
-## GRYFEXPERT 0.5.133 — Gałęzie instalacji
+## GRYFEXPERT 0.5.134 — bramki Ethernet i gałęzie instalacji
 
 Jeden projekt może zawierać wiele gałęzi. Każda ma własne połączenie oraz niezależną numerację ID od 1 do 35. Nazwa projektu, notatki i grupy pomieszczeń są wspólne.
 
@@ -24,11 +24,36 @@ Na płytce 328_v10 [ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md) obsługuje czte
 
 Przed skanem zapisz projekt. Użyj **Rozpoznaj moduły tylko**, aby sprawdzić adresy. Jeśli wcześniej pierwszy sterownik za bramką miał ID 1, zaplanuj zmianę adresów i popraw odwołania w regułach oraz RTI. Funkcja **Rozpoznaj moduły i nadaj ID** zapisuje kolejne ID w urządzeniach za bramką. ETH Mini 0404T przyjmuje jednego klienta TCP. Przed serwisem zwolnij połączenie z RTI lub Home Assistant. Po serwisie rozłącz GRYFEXPERT.
 
-### Wykrywanie bramek Ethernet
+### Bramki Ethernet
 
-Wybierz **Narzędzia → Wyszukaj bramki Ethernet (UDP)**, wskaż kartę sieciową i kliknij **Wykryj moduły ETH po MAC**. Wspólna lista obejmuje ETH Mini 0404T od firmware 11 i ETH0606T z obsługą wykrywania. Skan działa w tym samym segmencie sieci z dostępnym rozgłaszaniem UDP 5001, również przy innej podsieci IP. Nie zmienia ustawień urządzeń.
+Wybierz **Narzędzia → Bramki Ethernet**. Zapisz projekt i rozłącz główne połączenie. Do identyfikacji diodą i zapisu IP przez UDP użyj **ETH Mini 0404T z firmware 12** lub **ETH0606T z firmware 46** z indywidualnym, stałym MAC. W Mini z firmware 11 przez UDP działa tylko wyszukiwanie.
 
-Przy wspólnym IP i różnych adresach MAC zobaczysz osobne pozycje i ostrzeżenie. Przed połączeniem TCP ustaw różne adresy IP. Dla Mini użyj RS-232. Starsze płytki o tym samym IP i MAC mogą pojawić się jako jeden wynik. Podłączaj je pojedynczo. Moduły za bramką rozpoznaj w jej gałęzi po nawiązaniu połączenia TCP.
+#### Wykrywanie i identyfikacja
+
+1. W zakładce **Wyszukiwanie UDP** wybierz kartę sieciową podłączoną do instalacji i kliknij **Wykryj bramki**. Program wykrywa także urządzenia z innej podsieci IPv4, jeśli w tym samym segmencie sieci działa rozgłaszanie na UDP 5001. Wyszukiwanie pozostawia projekt i urządzenia bez zmian.
+2. Wybierz bramkę według MAC. Kliknij **Identyfikuj · 10 s**. Na wybranej bramce miga dioda, a stany przekaźników pozostają bez zmian. Do identyfikacji nie potrzebujesz klucza.
+3. Jeżeli kilka bramek zgłasza to samo IP, nadaj im różne adresy przed połączeniem TCP. Przy jednakowych MAC podłączaj urządzenia pojedynczo. Dwa urządzenia z tym samym MAC i IP mogą wyglądać jak jedna bramka.
+
+#### Ustawienie IP i parowanie
+
+- **Przez przewód** podłącz jedną bramkę bezpośrednio do komputera. Dla Mini użyj XS2 i ustaw SW1 na RS-UART. Dla ETH0606T użyj USB lub PORT 1 po odłączeniu dalszej linii. Wybierz **RS-232 / USB**, wskaż COM i kliknij **Odczytaj bramkę** (115200 bit/s, 8N1). Przez przewód można ustawić IP bez klucza, również bez stałego MAC.
+- **Przed pierwszym zapisem przez UDP** wybierz **Sparuj przez kabel**. GRYFEXPERT wygeneruje klucz. Kliknij **Kopiuj klucz** i zachowaj go w menedżerze haseł razem z MAC bramki. Klucz nie trafia do projektu. Po zamknięciu okna lub zmianie bramki wpisz go ponownie w polu **Klucz UDP**. Jeśli go utracisz, ponów parowanie przez kabel. Nowy klucz zastąpi poprzedni.
+- **Przez UDP** wróć do zakładki **Wyszukiwanie UDP**, wykryj bramki i wybierz właściwy MAC. Brak indywidualnego MAC wyklucza parowanie i zapis przez UDP. Dotyczy to Mini z `FACTORY=0` i ETH0606T ze wspólnym MAC `02:47:52:06:06:01`. [Nadawanie MAC w produkcji](../BOOTLOADER#nadawanie-adresu-mac-w-produkcji).
+
+W obu zakładkach wybierz **Konfiguruj IP**, wpisz wolny adres, maskę, bramę i DNS. Kliknij **Zapisz IP i sprawdź**. Zmiana IP przerywa bieżące połączenia TCP. Program potwierdza wynik ponownym odczytem. Jeśli nie uzyskasz potwierdzenia, wykryj bramkę ponownie lub odczytaj ją przez kabel. W ETH0606T porty TCP zapisujesz osobno przyciskiem **Zapisz porty i sprawdź**.
+
+#### Test połączenia i dodanie gałęzi
+
+Przywróć połączenie bramki z linią i podłącz Ethernet. Przed testem zwolnij połączenie RTI lub HA z Mini, która obsługuje jednego klienta TCP. Kliknij **Test połączenia** i sprawdź cztery kontrolki.
+
+| Kontrolka | Co potwierdza |
+|---|---|
+| Zapisano w EEPROM | Parametry sieci są zapisane w pamięci bramki (`SAVED`). |
+| Zastosowano adres IP | Układ Ethernet przyjął parametry IP (`IP_OK`). |
+| Podłączono przewód Ethernet | Aktywne łącze fizyczne (`LINK`). |
+| Potwierdzono komunikację TCP | Na zapytanie `AT+Find=0` na porcie konfiguracji odpowiedział oczekiwany model z ID 1. |
+
+Kliknij **Dodaj do projektu / aktualizuj gałąź** i potwierdź operację. Dla nowej bramki powstaje osobna gałąź z ID 1. Przy znanym stałym MAC program aktualizuje połączenie i zachowuje moduły, nazwy, pomieszczenia oraz reguły. Bez stałego MAC program zapisze IP i port. Po zmianie adresu wskaż gałąź ręcznie. Dodanie gałęzi nie uruchamia skanowania linii ani nadawania ID. Zapisz projekt, a po zmianie adresu uaktualnij go również w RTI lub Home Assistant.
 
 W menu **Narzędzia** znajdziesz też **GRYFSMART-Programator i GRYFSMART-Instalator 2.0.40**. Mini używa TCP 5002 w aplikacji i TCP 5001 w bootloaderze. [Instrukcja uruchomienia Mini](../SYSTEM/ETH-Mini-0404T.md).
 
@@ -72,7 +97,7 @@ Przed rozpoczęciem zapisu GRYFEXPERT i Programator sprawdzają bootloader i dro
 
 ## GRYFEXPERT 0.5.122 — Ikony w menu Narzędzia
 
-Menu **Narzędzia** i **Plik** korzystają z jednego zestawu ikon. Termometr prowadzi do czujników temperatury, lupa do wyszukiwania sterowników RTI, a gniazdo i bramka do konfiguracji ETH0606T i ETH Mini 0404T.
+W menu **Narzędzia** termometr prowadzi do czujników temperatury, a lupa do wyszukiwania sterowników RTI. Wybierz **Bramki Ethernet**, aby skonfigurować ETH0606T lub ETH Mini 0404T.
 
 ## GRYFEXPERT 0.5.121 — Spójne ikony w menu Plik
 
@@ -324,7 +349,7 @@ Zmienne **Status bramki** oraz **Trwa konfiguracja GRYFEXPERT** można umieści�
 ## Uruchomienie
 
 1. Pobierz ZIP z linku na górze, rozpakuj cały katalog i uruchom GRYFEXPERT. Przed podmianą starszej instalacji zapisz projekt i zamknij program; zachowaj swoje projekty.
-2. Wybierz **TCP/IP** i adres bramki ETH0606T lub ETH Mini 0404T. Dla aktualnego ETH0606T port 5002 służy konfiguratorowi; port 5000 może obsługiwać integrację. ETH Mini domyślnie używa `192.168.1.201:5002` i jednego klienta.
+2. Wybierz **TCP/IP** i adres bramki. Dla ETH0606T domyślny port GRYFEXPERT to 5002, a port integracji to 5000. ETH Mini 0404T domyślnie używa `192.168.1.201:5002` i obsługuje jednego klienta TCP.
 3. Przy połączeniu **RS-232** wybierz port COM, 115200 bit/s, 8N1, bez kontroli przepływu. Port nie może być otwarty w drugim programie.
 4. Odczytaj moduły i ich konfigurację. Nadaj nazwy wejściom, wyjściom, roletom i flagom. Zapisz projekt na komputerze; zapis konfiguracji do modułów jest osobną czynnością.
 5. Skonfiguruj funkcje odpowiednie dla modelu i wersji firmware, następnie zapisz ustawienia do modułów.
