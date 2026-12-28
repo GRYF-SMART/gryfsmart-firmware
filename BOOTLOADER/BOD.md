@@ -1,4 +1,4 @@
-# Kontrola zasilania w GRYFSMART-Instalatorze 2.0.37
+# Kontrola zasilania w GRYFSMART-Instalatorze 2.0.39
 
 Wybierz Narzędzia → GRYFSMART-Instalator. Przed serwisem zapisz projekt, zatrzymaj sterowane urządzenia i przygotuj stabilne zasilanie. Programator sprzętowy może zresetować moduł.
 
@@ -17,14 +17,14 @@ R0808 STM i GRYF LED 0812 STM mają stały sprzętowy próg resetu. Instalator s
 | S0804 OLD 1284 | ATmega1284P | S0804 do instalacji bootloadera, osobny HEX aplikacji OLD 1284 | BOD 4,3 V |
 | R0806T OLD | ATmega644P | R0806T-OLD | BOD 4,3 V |
 | S0804 OLD | ATmega644PA | S0804-OLD | BOD 4,3 V |
-| ETH Mini GATE | ATmega328P | ETH Mini GATE | BOD 4,3 V |
+| ETH Mini 0404T | ATmega328P | ETH Mini 0404T | BOD 4,3 V |
 | R0808 STM | STM32F103RE | R0808 STM | ST-LINK przed zapisem |
 | GRYF LED 0812 STM | STM32F103RE | GRYF LED 0812 STM | ST-LINK przed zapisem |
 
 ## Działające moduły AVR
 
 1. Zaplanuj przerwę w pracy urządzeń. Podłączenie ISP i odczyt mogą wywołać reset oraz zmianę stanu wyjść. Zapisz projekt i wykonaj kopię konfiguracji.
-2. Sprawdź, czy procesor jest zasilany stabilnym napięciem 5 V. USBasp nie mierzy tego napięcia. Nie stosuj tych ustawień do płytki z AVR zasilanym napięciem 3,3 V. Użyj jednego źródła zasilania. Dla ETH Mini GATE użyj XS1 i wyłącz zasilanie z USBasp, ponieważ szyna +5MC jest osobna.
+2. Sprawdź, czy procesor jest zasilany stabilnym napięciem 5 V. USBasp nie mierzy tego napięcia. Nie stosuj tych ustawień do płytki z AVR zasilanym napięciem 3,3 V. Użyj jednego źródła zasilania. Dla ETH Mini 0404T użyj XS1 i wyłącz zasilanie z USBasp, ponieważ szyna +5MC jest osobna.
 3. Podłącz USBasp do właściwego ISP, wybierz model i kliknij **Tylko BOD 4,3 V**. Instalator sprawdza sygnaturę, blokadę zapisu i EXTENDED. Przy prawidłowej wartości pomija zapis. Zmienia wyłącznie EFUSE, a następnie odczytuje go w nowej sesji. Zachowuje LOW, HIGH, blokady, bootloader, aplikację i EEPROM. Nie wyrażaj zgody na kasowanie pamięci w celu obejścia blokady.
 4. Sprawdź komunikat potwierdzenia. Log jest w Dokumenty/GRYFSMART/Kopie-bootloadera. Odłącz USBasp zgodnie z instrukcją płytki. Sprawdź start programu, ustawienia i wyjścia.
 
@@ -48,13 +48,13 @@ W GRYFEXPERT wybierz moduł → **Informacje** → **Sprawdź zasilanie** lub **
 | `AT+Power=1` | `POWER=1,BOD=FIXED` | STM32 z fabrycznym progiem resetu. R0808 STM może dodać np. `,SUPPLY_MV=12000` dla wejścia zasilania płytki. |
 | `AT+FlashCRC=1` | `FLASHCRC=1,FW=44,LEN=253952,CRC=97AB96A7` | R0808 AVR, wersja, liczba bajtów i CRC32 aplikacji. |
 
-Każde polecenie zakończ CR. Podstaw ID 1–35, dla samej ETH Mini GATE użyj ID 1. Dopasuj odpowiedź po typie, ID, wersji i długości. Poczekaj na wynik do 20 s. W trakcie obliczeń mogą nadejść inne raporty.
+Każde polecenie zakończ CR. Podstaw ID 1–35, dla samej ETH Mini 0404T użyj ID 1. Dopasuj odpowiedź po typie, ID, wersji i długości. Poczekaj na wynik do 20 s. W trakcie obliczeń mogą nadejść inne raporty.
 
 CRC32 (wariant ZIP) obejmuje obraz aplikacji z pustymi bajtami 0xFF do rozmiaru LEN. Dla STM początek to 0x08008000, a zastrzeżone obszary użytkownika w zakresie transportowym są traktowane jak 0xFF. Bootloader, konfiguracja i programy BASIC nie podlegają kontroli. Porównuj wyłącznie z obrazem dokładnie tego samego modelu, wariantu i wersji po weryfikacji SHA-256. Niezgodność wskazuje różne dane. Do potwierdzenia fizycznej usterki potrzebne są dalsze testy.
 
-Obsługa od wersji R0806T 46, R0808 44, S0804 i S0804 OLD 1284 45, R0806T OLD 15, S0804 OLD 6, ETH0606T 45, ETH Mini GATE 8, R0808 STM 12 i LED 0812 STM 4.
+Obsługa od wersji R0806T 46, R0808 44, S0804 i S0804 OLD 1284 45, R0806T OLD 15, S0804 OLD 6, ETH0606T 45, ETH Mini 0404T 10, R0808 STM 12 i LED 0812 STM 4.
 
-## Wzorce CRC32 do wydania GRYFEXPERT 0.5.126
+## Wzorce CRC32 do wydania GRYFEXPERT 0.5.132
 
 Te wartości dotyczą dokładnie aplikacji z tego wydania. W HA lub RTI integracja może porównać pole CRC ze wzorcem po zgodności modelu, wersji FW i długości LEN. Brak odpowiedzi albo właściwego wzorca oznacza brak wyniku. Do pamięci modułu zapisuj wyłącznie po świadomym potwierdzeniu operatora.
 
@@ -65,7 +65,7 @@ Te wartości dotyczą dokładnie aplikacji z tego wydania. W HA lub RTI integrac
 | R0806T | 46 | 122880 | `589BB730` |
 | S0804 | 45 | 122880 | `32B5BDDB` |
 | R0806T-OLD | 15 | 61440 | `A3DC8ED6` |
-| ETH-Mini-GATE | 8 | 28672 | `16DFD5F9` |
+| ETH Mini 0404T | 10 | 28672 | `D8D6FBC2` |
 | S0804-OLD | 6 | 57344 | `0F853164` |
 | R0808-STM | 12 | 458752 | `D0992D0F` |
 | S0804-OLD-1284 | 45 | 122880 | `901572DB` |

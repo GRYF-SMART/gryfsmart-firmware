@@ -205,21 +205,21 @@
       "transport": "CHAIN1+CHAIN2"
     },
     {
-      "model": "ETH-Mini-GATE",
+      "model": "ETH-Mini-0404T",
       "displayName": "ETH Mini 0404T",
       "mcu": "atmega328p",
       "clock_hz": 16000000,
-      "asset": "ETH-Mini-GATE-firmware-v10.hex",
+      "asset": "ETH-Mini-0404T-firmware.hex",
       "version": "10",
       "kind": "application",
       "sha256": "682834f2b2feeb1a6337d91d053744fe744d61bb17ec3a84435ec5558428e15c"
     },
     {
-      "model": "ETH-Mini-GATE",
+      "model": "ETH-Mini-0404T",
       "displayName": "ETH Mini 0404T",
       "mcu": "atmega328p",
       "clock_hz": 16000000,
-      "asset": "ETH-Mini-GATE-bootloader.hex",
+      "asset": "ETH-Mini-0404T-bootloader.hex",
       "version": "2",
       "kind": "bootloader",
       "transport": "GFN1",

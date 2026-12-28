@@ -8,7 +8,7 @@ Ochrona obejmuje całą wykrytą linię, także moduły niewybrane do zapisu.
 
 WYMAGANE WERSJE
 ETH0606T 42; R0808 41; R0806T 43; S0804 42;
-R0806T OLD 12; S0804 OLD 3; R0808 STM 9; ETH Mini GATE 5.
+R0806T OLD 12; S0804 OLD 3; R0808 STM 9; ETH Mini 0404T 5.
 Wszystkie fizyczne moduły linii muszą potwierdzić obsługę nowego protokołu.
 Program nie przełącza się automatycznie na starszy, niechroniony zapis.
 Wymiana bootloaderów nie jest wymagana przez tę aktualizację.

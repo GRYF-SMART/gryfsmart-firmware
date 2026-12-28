@@ -20,16 +20,16 @@ Zmienna `Stan_Regulatora_N` informuje, czy regulator numer N jest włączony. St
 
 ## ETH Mini 0404T — dotychczasowe projekty w GRYF Driver 2.37
 
-W istniejących projektach GRYF Driver **2.37** profil z czterema wyjściami i czterema czujnikami ma nazwę **Mini GATE**. Nazwa na liście w Integration Designer pochodzi z drivera. Wgranie firmware 10 do bramki nie zmienia tej listy.
+W istniejących projektach GRYF Driver **2.37** profil ETH Mini 0404T ma **typ 12**. W tej wersji drivera Integration Designer pokazuje wcześniejszą nazwę. Wgranie firmware 10 do bramki nie zmienia listy w driverze.
 
-1. W **Driver Properties → Moduł 1 → Typ modułu** wybierz **Mini GATE** (typ 12). Bramka zajmuje **ID 1**. Wlicz ją do liczby modułów. Dalsze sterowniki mają adresy **2–35**. Dla bramki i jednego sterownika wybierz liczbę modułów **2**.
-2. W **Komunikacja** zaznacz **TCP/IP**, odznacz **RS-232**, podaj adres IP bramki i ustaw **Port TCP Mini GATE** (domyślnie **5002**). Firmware 10 odpowiada ramką `AT+Find=1,10,ETH-Mini-0404T`. Firmware 9 zwracał `AT+Find=1,9,ETH-Mini-GATE`.
+1. W **Driver Properties → Moduł 1 → Typ modułu** wybierz profil z czterema wyjściami i czterema czujnikami (typ 12). Bramka zajmuje **ID 1**. Wlicz ją do liczby modułów. Dalsze sterowniki mają adresy **2–35**. Dla bramki i jednego sterownika wybierz liczbę modułów **2**.
+2. W **Komunikacja** zaznacz **TCP/IP**, odznacz **RS-232**, podaj adres IP bramki i ustaw port TCP bramki (domyślnie **5002**). Firmware 10 odpowiada ramką `AT+Find=1,10,ETH-Mini-0404T`.
 3. Nadaj nazwy wyjściom **1–4**. W **Sterowanie wyjściami** wybierz jedno wyjście lub wszystkie cztery oraz **WŁĄCZ**, **WYŁĄCZ**, **PRZEŁĄCZ** albo **WŁĄCZ NA CZAS**. Czas wynosi od **0,1** do **6553,5 s** z krokiem 0,1 s. W polu **Reversed** każdego przycisku przypisz stan właściwego wyjścia od `O1_ID1` do `O4_ID1`. Stan zmienia się po odebraniu raportu bramki.
 4. W **Czujniki temperatury** włącz samodzielny pomiar i wybierz **ID 1** oraz czujnik **1–4**. Nadaj mu nazwę. W regulatorze możesz wybrać ten sam czujnik. Driver odczytuje wszystkie cztery kanały przy starcie i po zakończeniu sesji konfiguracji. Bramka wysyła kolejne pomiary przy zmianie temperatury oraz co 12 s przy stałej temperaturze. Po utracie połączenia, po trzech pominiętych raportach (36 s) lub po zgłoszeniu błędu czujnika driver wyświetla „—” i wstrzymuje obliczenia regulatora do powrotu prawidłowego pomiaru. Sam brak odczytu nie powoduje przełączenia przekaźnika.
 
 Katalog poleceń diagnostycznych drivera 2.37 nie rozpoznaje nowej nazwy urządzenia z firmware 10. Weryfikuj model bezpośrednio w GRYFEXPERT. Bramka przyjmuje jednego klienta TCP, dlatego przed połączeniem serwisowym zwolnij sesję RTI. Po serwisie rozłącz GRYFEXPERT.
 
-Ustawienie **Tylko most TCP (FW 1–8)** (typ 10) dotyczy starszych urządzeń bez lokalnych wyjść i czujników. Mini nie ma lokalnych wejść, flag ani PWM. Do wgrania wsadu użyj Programatora. Przed przejściem ze starszej instalacji IUVO o ID 95 sprawdź adresy i zaktualizuj odwołania w projekcie.
+Ustawienie **Tylko most TCP (FW 1–8)** (typ 10) dotyczy starszych urządzeń bez lokalnych wyjść i czujników. ETH Mini 0404T nie ma lokalnych wejść, flag ani PWM. Do wgrania wsadu użyj Programatora. Przed przejściem ze starszej instalacji IUVO o ID 95 sprawdź adresy i zaktualizuj odwołania w projekcie.
 
 [Opis płytki, instalacja oraz HEX dla ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md)
 
@@ -116,11 +116,11 @@ Od **GRYF Driver 2.29** synchronizacja przy starcie procesora oraz po zakończen
 | R0808 | 1–2 | 38 lub nowszy |
 | R0808-STM | 1–2 | 4 lub nowszy |
 | ETH0606T | 1–5 | **38 lub nowszy** |
-| Mini GATE (ID 1) | 1–4 | **9 lub nowszy** |
+| ETH Mini 0404T (ID 1) | 1–4 | **9 lub nowszy** |
 
 Komenda `AT+ReadTemp=ID,czujnik,suma<CR>` zwraca `T=ID,czujnik,temperatura<CR>`, gdzie temperatura jest liczbą całkowitą w dziesiątych częściach °C, np. `231` oznacza **23,1 °C**, a `-5` oznacza **−0,5 °C**. Suma to ID + numer czujnika. Odpowiedź jest wysyłana także wtedy, gdy temperatura się nie zmieniła. Automatyczne raportowanie zmian pozostaje aktywne. Brak prawidłowego pomiaru nie jest zastępowany zerem.
 
-S0804, S0804-OLD, R0806T-OLD, LED0812-STM i starsze bramki ETH-Mini-GATE (FW 1–8) nie udostępniają lokalnego pomiaru temperatury i są pomijane. Historyczne typy 2/3 oraz mapowanie STM jako R0808 zachowują odczyt dwóch kanałów. Liczba modułów i ich typy muszą odpowiadać instalacji.
+S0804, S0804-OLD, R0806T-OLD, LED0812-STM i starsze bramki ETH Mini 0404T (FW 1–8) nie udostępniają lokalnego pomiaru temperatury i są pomijane. Historyczne typy 2/3 oraz mapowanie STM jako R0808 zachowują odczyt dwóch kanałów. Liczba modułów i ich typy muszą odpowiadać instalacji.
 
 W **Driver Properties → Regulator temperatury N** przypisz właściwy **moduł pomiaru** i **numer czujnika**. Na stronie OGRZEWANIE połącz pole tekstowe z **Regulatory temperatury → Regulator N → Temperatura mierzona** (`TemperaturaMierzona_RegN`). Aktualizacja drivera nie zmienia przypisania czujników w projekcie. Samo wgranie drivera 2.29 nie dodaje obsługi zapytania do starszego firmware R0806T ani ETH0606T — wymagają wskazanej aktualizacji.
 
@@ -142,7 +142,7 @@ Od wersji 2.30 można wyświetlać do **35 nazwanych pomiarów** bez tworzenia r
 
 R0806T, R0808 i R0808-STM udostępniają kanały **1–2**, ETH Mini 0404T **1–4**, a ETH0606T **1–5**. Ten sam kanał może obsługiwać samodzielny wskaźnik i regulator. Przy starcie drivera oraz po sesji GRYFEXPERT odczytywane są wszystkie kanały obsługiwanych modułów. Dalej wskazania aktualizują raporty **T=** wysyłane przez moduły przy zmianach. ETH Mini 0404T ponawia raporty co około 12 s także przy stałej temperaturze. Nieprawidłowe źródło lub wartość poza zakresem −55,0…125,0 °C nie daje pozornego zera.
 
-Odczyt przy starcie wymaga firmware z ReadTemp: **R0806T 40+, R0808 38+, R0808-STM 4+, ETH0606T 38+, Mini GATE 9+**. S0804, S0804-OLD, R0806T-OLD, LED0812-STM i starsze bramki ETH-Mini-GATE (FW 1–8) nie udostępniają lokalnego pomiaru.
+Odczyt przy starcie wymaga firmware z ReadTemp: **R0806T 40+, R0808 38+, R0808-STM 4+, ETH0606T 38+, ETH Mini 0404T 9+**. S0804, S0804-OLD, R0806T-OLD, LED0812-STM i starsze bramki ETH Mini 0404T (FW 1–8) nie udostępniają lokalnego pomiaru.
 
 ## Zakres aktualizacji Flash przez bramkę RTI
 
@@ -227,7 +227,7 @@ Użyj istniejącego ekranu **Aktualizacja firmware**. Połączenie jest zapisane
 4. Dla całej linii wybierz **Sprawdź całą sieć i pobierz najnowsze wsady**, a następnie **Aktualizuj wszystkie wymagające aktualizacji**. Moduły aktualizują się pojedynczo, od najdalszej fizycznej pozycji. Pozycja w przewodzie i ID modułu to odrębne wartości, obie w zakresie 1–35.
 5. Po zakończeniu odczytaj konfigurację i zapisz projekt. Rozłącz GRYFEXPERT, aby RTI wznowiło sterowanie i synchronizację stanów.
 
-Przez RTI obsługiwane są **R0806T, R0808 i S0804** z bootloaderem **v11-chain1 lub v13-chain1-jtag-off**, a S0804 także **v12-chain1-led-on**. Od GRYFEXPERT **0.5.88** i drivera **2.24** obsługiwany jest również **S0804-OLD**, ATmega644PA, z bootloaderem **v1-s0804-old**. Firmware 1 można zaktualizować do istniejącej wersji 2; nowy HEX ani bootloader nie są potrzebne. Pierwsza instalacja brakującego bootloadera nadal wymaga ISP/USBasp. R0806T-OLD jest obsługiwany od drivera 2.31 i GRYFEXPERT 0.5.91 (lub Programatora 2.0.33), z bootloaderem v12–v15-old644p. ETH0606T, ETH Mini i R0808-STM zachowują dotychczasowe sposoby aktualizacji.
+Przez RTI obsługiwane są **R0806T, R0808 i S0804** z bootloaderem **v11-chain1 lub v13-chain1-jtag-off**, a S0804 także **v12-chain1-led-on**. Od GRYFEXPERT **0.5.88** i drivera **2.24** obsługiwany jest również **S0804-OLD**, ATmega644PA, z bootloaderem **v1-s0804-old**. Firmware 1 można zaktualizować do istniejącej wersji 2; nowy HEX ani bootloader nie są potrzebne. Pierwsza instalacja brakującego bootloadera nadal wymaga ISP/USBasp. R0806T-OLD jest obsługiwany od drivera 2.31 i GRYFEXPERT 0.5.91 (lub Programatora 2.0.33), z bootloaderem v12–v15-old644p. ETH0606T, ETH Mini 0404T i R0808-STM zachowują dotychczasowe sposoby aktualizacji.
 
 **Podczas zapisu zapewnij ciągłe zasilanie.** Driver wstrzymuje swoje komendy i odpytywanie. Potwierdzenie CRC całego obrazu, uruchomienie aplikacji i odczyt jej tożsamości są wymagane do zakończenia sesji. Utracone potwierdzenie zapisu strony jest sprawdzane przez odczyt tej strony.
 

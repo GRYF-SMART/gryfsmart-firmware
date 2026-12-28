@@ -48,7 +48,7 @@ dzienne/tygodniowe. STM z wlasnym RTC nadal obsluguje pelna date i astronomie.
 Odbiornik czasu sieciowego nie oblicza astronomii. Otrzymuje osobne zdarzenia
 wschodu i zachodu od Dawcy. Nie obsluguje konkretnej daty ani przesuniecia
 przed/po zdarzeniu; takie opcje pozostaja lokalnie w STM z wlasnym RTC.
-R0806T OLD, S0804 OLD i ETH Mini GATE: przezroczyste przekazywanie ramek,
+R0806T OLD, S0804 OLD i ETH Mini 0404T: przezroczyste przekazywanie ramek,
 bez dodawania harmonogramow. Ich dotychczasowe firmware juz przekazuje te ramki;
 potwierdzono to testami. Bootloadery nie wymagaja wymiany.
 
@@ -96,7 +96,7 @@ lub Zachod slonca od Dawcy czasu. Ustaw zwykle akcje lokalne / SLOT i wlacz
 regule. Warunki flag nadal obowiazuja. Nie podawaj lokalizacji w odbiorniku.
 Nie ma przesuniecia astronomicznego w odbiorniku: dowiaduje sie o zdarzeniu
 dopiero w chwili nadejscia komunikatu. Pelne przesuniecia pozostaja w STM
-pracujacym na wlasnym RTC. Moduly OLD i Mini GATE tylko przekazuja komunikaty.
+pracujacym na wlasnym RTC. Moduly OLD i Mini 0404T tylko przekazuja komunikaty.
 
 Odbiornik zapamietuje wykonane zdarzenie i ignoruje jego druga kopie oraz
 starsze daty. Nie zeruje tej informacji przy zwyklej synchronizacji Time=.

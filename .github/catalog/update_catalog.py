@@ -16,10 +16,18 @@ SECTIONS = [('GRYFSMART', '1. Aplikacja GRYFEXPERT'), ('AKTUALIZATOR', '2. GRYFS
             ('BOOTLOADER', '5. Instalator Bootloader'), ('PROTOKOL', '6. Protokół GRYFSMART'),
             ('SYSTEM', '7. System i moduły GRYFSMART')]
 NOTES = {
+    ('GRYFSMART', '0.5.132'): 'W menu Narzędzia znajdziesz Programator i Instalator 2.0.39 z profilem ETH Mini 0404T. Zapisane gałęzie i ustawienia połączeń pozostają bez zmian.',
+    ('GRYFSMART', '0.5.131'): 'Wiele gałęzi w jednym projekcie. Każda linia ma własne połączenie i niezależną numerację ID od 1 do 35.',
+    ('AKTUALIZATOR', '2.0.39'): 'Dla ETH Mini 0404T wybierz ETH-Mini-0404T-firmware.hex. Wersja aplikacji modułu pozostaje 10.',
+    ('BOOTLOADER', '2.0.39'): 'Dla ETH Mini 0404T użyj ETH-Mini-0404T-bootloader.hex. Bootloader pozostaje w wersji 2. Sama zmiana nazwy pliku nie wymaga ponownej instalacji.',
+    ('RTI', '2.37'): 'Po uruchomieniu procesora wskaźniki ON/OFF regulatorów temperatury pokazują stan zapisany w projekcie. Sama inicjalizacja wskaźników nie przełącza przekaźników.',
+    ('RTI', '2.36'): 'Sterowanie czterema wyjściami i odczyt czterech temperatur z ETH Mini 0404T z firmware 9. Bramka ma ID 1 i domyślny port TCP 5002.',
     ('GRYFSMART', '0.5.130'): 'ETH Mini 0404T jako pierwszy moduł linii. Stałe ID 1, cztery wyjścia i cztery czujniki temperatury. Dalsze sterowniki mają ID od 2 do 35.',
     ('AKTUALIZATOR', '2.0.38'): 'Jeden profil ETH Mini 0404T. Wgrywanie aplikacji przez RS-232 lub Ethernet z uwzględnieniem adresu IP bootloadera v2.',
     ('BOOTLOADER', '2.0.38'): 'Bootloader v2 dla ETH Mini 0404T korzysta z konfiguracji sieci zapisanej w EEPROM. Przy braku prawidłowych ustawień używa 192.168.1.201 na porcie TCP 5001.',
-    ('AKTUALIZATOR', '2.0.21'): 'Obsługa ETH Mini GATE przez RS-232 i Ethernet, pobieranie HEX z GitHub. Czytelny log: błędy na czerwono, zakończenie weryfikacji na zielono.',
+    ('AKTUALIZATOR', '2.0.37'): 'Szybsze aktualizacje przez CHAIN2 z kontrolą modelu i CRC całego obrazu. Starsze bootloadery korzystają z CHAIN1.',
+    ('BOOTLOADER', '2.0.37'): 'Kontrola progu BOD przy instalacji bootloadera AVR. Oddzielna opcja „Tylko BOD 4,3 V” zachowuje aplikację i EEPROM na obsługiwanych płytkach AVR zasilanych napięciem 5 V.',
+    ('AKTUALIZATOR', '2.0.21'): 'Obsługa wcześniejszego firmware bramki ETH Mini 0404T przez RS-232 i Ethernet. Pobieranie HEX z GitHuba i wyróżnienie wyniku weryfikacji w dzienniku.',
     ('AKTUALIZATOR', '2.0.14'): 'Wydanie narzędzi z obsługą pakietu modułów i bootloadera R0806T-OLD v13; aktualizacja przez USB/RS-232 oraz sieć CHAIN1.',
     ('AKTUALIZATOR', '2.0.13'): 'Poprawka wejścia ETH przez USB w bootloader: oddzielny CR i odstęp przed AT+BOOT zapobiegają utracie komendy.',
     ('BOOTLOADER', '2.0.14'): 'Pakiet instalatora z bootloaderem R0806T-OLD v13-old644p. Pozostałe bootloadery bez zmian.',
@@ -65,6 +73,32 @@ def remember(rows, version, asset, release):
     if candidate['digest'] and candidate['digest'] != original.get('digest'):
         original.update(url=candidate['url'], digest=candidate['digest'])
 
+# Preserve the existing catalog key. A release may contain only an unversioned
+# HEX in its manifest, only a versioned HEX, or both during migration.
+MINI_HEX = re.compile(r'ETH-Mini-(0404T|GATE)-firmware(?:-v(\d+))?\.hex')
+MINI_MODELS = {'ETH-Mini-0404T', 'ETH-Mini-GATE'}
+
+def mini_firmware(releases, manifests):
+    candidates = []
+    for r in releases:
+        versions = {a['asset']: str(a['version']) for a in manifests.get(r['html_url'], [])
+                    if a.get('model', a.get('name')) in MINI_MODELS and a.get('kind', 'application') == 'application'
+                    and a.get('asset') and str(a.get('version', '')).isdigit()}
+        for asset in r['assets']:
+            match = MINI_HEX.fullmatch(asset['name'])
+            if not match:
+                continue
+            model, suffix = match.groups()
+            version = versions.get(asset['name'], suffix)
+            if not version or (suffix and suffix != version):
+                continue
+            # At equal versions, prefer the 0404T filename, then the stable
+            # downloader filename, even if a later archive contains an old alias.
+            rank = (int(version), model == '0404T', not suffix, r['published_at'])
+            candidates.append((rank, item(version, asset, r)))
+    if candidates:
+        return max(candidates, key=lambda x: x[0])[1]
+
 def summary(row):
     lines = [s.strip().lstrip('-* ').strip() for s in row['notes'].splitlines()]
     lines = [s for s in lines if s and not s.startswith(('#', '[', '|', 'http', '```'))]
@@ -103,9 +137,6 @@ def collect(cache):
                 match = re.search(r'rti-(\d+\.\d+)', r['tag_name'], re.I)
                 if match:
                     remember(groups['RTI'], match[1], a, r)
-            match = re.fullmatch(r'ETH-Mini-GATE-firmware-v(\d+)\.hex', a['name'])
-            if match and (not hexes.get('ETH Mini') or int(match[1]) >= int(hexes['ETH Mini']['version'])):
-                hexes['ETH Mini'] = item(match[1], a, r)
     manifests = [(r, a) for r in fw for a in r['assets'] if a['name'] == 'gryfsmart-update.json']
     def load_manifest(pair):
         r, a = pair
@@ -119,6 +150,9 @@ def collect(cache):
         return r, data
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         loaded = list(pool.map(load_manifest, manifests))
+    mini = mini_firmware(fw, {r['html_url']: m.get('applications', []) for r, m in loaded})
+    if mini:
+        hexes['ETH Mini'] = mini
     for r, manifest in reversed(loaded):
         assets = {a['name']: a for a in r['assets']}
         for program in manifest.get('programs', []):
@@ -194,7 +228,7 @@ def render(out, templates, catalog, mode):
         write(path + '/README.md', body + '\n\n' + nav())
     write('PROTOKOL/README.md', (templates / 'PROTOKOL.md').read_text(encoding='utf-8') + '\n\n' + nav())
     for page in (templates / 'SYSTEM').glob('*.md'):
-        if page.name == 'ETH-Mini-4T.md' and (page.parent / 'ETH-Mini-0404T.md').exists():
+        if page.name in {'ETH-Mini-4T.md', 'ETH-Mini-GATE.md'}:
             continue  # Do not recreate the retired page from a stale staging folder.
         write('SYSTEM/' + page.name, page.read_text(encoding='utf-8') + '\n\n' + nav())
     hextable = '# Najnowsze HEX-y aplikacji GRYFSMART\n\n**[Pobierz komplet HEX — aplikacje i bootloadery](https://raw.githubusercontent.com/GRYF-SMART/gryfsmart-firmware/main/HEX/GRYFSMART-HEX.zip)**\n\n| Moduł | Wersja | Pobierz HEX | Wydanie |\n|---|---|---|---|\n'
@@ -203,15 +237,14 @@ def render(out, templates, catalog, mode):
         row = catalog['firmware'][model]
         label = model
         if model == 'ETH Mini':
-            label = 'ETH Mini 0404T' if int(row['version']) >= 10 else 'ETH Mini GATE'
+            label = 'ETH Mini 0404T'
         hextable += f"| {label} | {row['version']} | [**Pobierz HEX**]({row['url']}) | [Opis]({row['release']}) |\n"
-    if int(catalog['firmware']['ETH Mini']['version']) >= 10:
-        hextable += '\n[ETH Mini 0404T — konfiguracja i aktualizacja](../SYSTEM/ETH-Mini-0404T.md). Pliki HEX zachowują techniczny prefiks `ETH-Mini-GATE`.\n'
+    hextable += '\n[ETH Mini 0404T — konfiguracja i aktualizacja](../SYSTEM/ETH-Mini-0404T.md). [Instalacja bootloadera](../BOOTLOADER).\n'
     hextable += '\nW komplecie ZIP są osobne katalogi aplikacji i bootloaderów, również dla starszego R0806T-OLD, oraz sumy kontrolne plików. [Lista plików i wersji](manifest.json).\n'
     hextable += '\nPowyższa tabela zawiera aplikacje modułów. Dobierz model dokładnie; plik aplikacji nie zastępuje bootloadera. [Instrukcja aktualizacji](../AKTUALIZATOR).\n\n' + nav()
     write('HEX/README.md', hextable)
     # --catalog can supply a snapshot made before the single Mini model.
-    archive = {k: v for k, v in catalog.get('archive', {}).items() if k != 'ETH-Mini-4T'}
+    archive = {k: v for k, v in catalog.get('archive', {}).items() if k not in {'ETH-Mini-4T', 'ETH-Mini-GATE'}}
     write('catalog.json', json.dumps(dict(catalog, archive=archive), ensure_ascii=False, indent=2))
 
 def main():
