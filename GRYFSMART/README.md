@@ -1,16 +1,16 @@
 # 1. Aplikacja GRYFEXPERT
 
-**[Pobierz najnowszą wersję 0.5.128](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.35/GRYFEXPERT-0.5.128-win-x64.zip)**
+**[Pobierz najnowszą wersję 0.5.129](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.36/GRYFEXPERT-0.5.129-win-x64.zip)**
 
-GRYFEXPERT 0.5.128 — uproszczony odczyt BOD W zakładce Informacje przy włączonym BOD widoczny jest zielony próg bez dodatkowego zalecenia dla procesorów AVR. Instrukcja konfiguracji przez USBasp i przycisk „Otwórz Instalator” pozostają dostępne. Wykrywanie spadku napięcia działa jak dotychczas. Firmware modułów bez zmian. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.24-gryfexpert-0.5.128).
+ETH Mini GATE 9 obsługuje cztery wyjścia i cztery czujniki temperatury. GRYFEXPERT 0.5.129 pozwala dodać bramkę offline jako ID 1. GRYF Driver 2.36 udostępnia sterowanie i odczyty w RTI. W GRYFEXPERT wybierz „Dodaj moduł offline” i ETH Mini GATE. Kolejne sterowniki mają ID od 2 do 35. Dodanie do projektu nie zmienia adresów fizycznych urządzeń. W RTI ustaw… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.36).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **0.5.129** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.36/GRYFEXPERT-0.5.129-win-x64.zip) | ETH Mini GATE 9 obsługuje cztery wyjścia i cztery czujniki temperatury. GRYFEXPERT 0.5.129 pozwala dodać bramkę offline jako ID 1. GRYF Driver 2.36 udostępnia sterowanie i odczyty w RTI. W GRYFEXPERT wybierz „Dodaj moduł offline” i ETH Mini GATE. Kolejne sterowniki mają ID od 2 do 35. Dodanie do projektu nie zmienia adresów fizycznych urządzeń. W RTI ustaw… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.36) |
 | **0.5.128** | 2026-12-24 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.35/GRYFEXPERT-0.5.128-win-x64.zip) | GRYFEXPERT 0.5.128 — uproszczony odczyt BOD W zakładce Informacje przy włączonym BOD widoczny jest zielony próg bez dodatkowego zalecenia dla procesorów AVR. Instrukcja konfiguracji przez USBasp i przycisk „Otwórz Instalator” pozostają dostępne. Wykrywanie spadku napięcia działa jak dotychczas. Firmware modułów bez zmian. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.24-gryfexpert-0.5.128) |
 | **0.5.127** | 2026-12-24 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.24-gryfexpert-0.5.127/GRYFEXPERT-0.5.127-win-x64.zip) | GRYFEXPERT 0.5.127 — wykrywanie spadku napięcia zasilania W zakładce Informacje przycisk „Sprawdź wykrywanie spadku napięcia zasilania” odczytuje próg resetu procesora. Aktywne progi BOD w modułach AVR są widoczne na zielono. Przy niższym progu program osobno wskazuje zalecane 4,3 V dla AVR z zasilaniem 5 V. Wyłączony BOD wyświetla instrukcję podłączenia… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.24-gryfexpert-0.5.127) |
-| **0.5.126** | 2026-12-23 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.23-bod-0.5.126/GRYFEXPERT-0.5.126-win-x64.zip) | GRYFEXPERT 0.5.126 z Instalatorem 2.0.37 — kontrola zasilania i diagnostyka Flash Diagnostyka zasilania i pamięci Flash Po wykryciu problemu kliknij trójkąt ostrzegawczy w drzewie modułów. Otworzy zakładkę „Informacje” wybranego modułu. Wyniki pozostają widoczne po przełączeniu zakładki w tym samym połączeniu. Po usunięciu przyczyny ponów odpowiedni test.… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.23-bod-0.5.126) |
 
 ## GRYFEXPERT 0.5.128 — wykrywanie spadku napięcia i diagnostyka Flash
 

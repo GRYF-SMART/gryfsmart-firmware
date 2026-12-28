@@ -1,16 +1,16 @@
 # 4. Driver RTI
 
-**[Pobierz najnowszą wersję 2.35](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.35/GRYF.rtidriver)**
+**[Pobierz najnowszą wersję 2.36](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.36/GRYF.rtidriver)**
 
-GRYF Driver 2.35 obsługuje ETH-Mini-4T z czterema przekaźnikami i czterema czujnikami DS18B20. Zachowano identyfikatory wcześniejszych akcji i zmiennych RTI. W Integration Designer wybierz ETH-Mini-4T dla ID 1. TCP 5002, kolejne sterowniki mają ID 2–35. Wskaźniki wyjść działają również przy sterowaniu czasowym. Możesz wyświetlić każdy pomiar osobno albo… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.35).
+ETH Mini GATE 9 obsługuje cztery wyjścia i cztery czujniki temperatury. GRYFEXPERT 0.5.129 pozwala dodać bramkę offline jako ID 1. GRYF Driver 2.36 udostępnia sterowanie i odczyty w RTI. W GRYFEXPERT wybierz „Dodaj moduł offline” i ETH Mini GATE. Kolejne sterowniki mają ID od 2 do 35. Dodanie do projektu nie zmienia adresów fizycznych urządzeń. W RTI ustaw… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.36).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **2.36** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.36/GRYF.rtidriver) | ETH Mini GATE 9 obsługuje cztery wyjścia i cztery czujniki temperatury. GRYFEXPERT 0.5.129 pozwala dodać bramkę offline jako ID 1. GRYF Driver 2.36 udostępnia sterowanie i odczyty w RTI. W GRYFEXPERT wybierz „Dodaj moduł offline” i ETH Mini GATE. Kolejne sterowniki mają ID od 2 do 35. Dodanie do projektu nie zmienia adresów fizycznych urządzeń. W RTI ustaw… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.36) |
 | **2.35** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.35/GRYF.rtidriver) | GRYF Driver 2.35 obsługuje ETH-Mini-4T z czterema przekaźnikami i czterema czujnikami DS18B20. Zachowano identyfikatory wcześniejszych akcji i zmiennych RTI. W Integration Designer wybierz ETH-Mini-4T dla ID 1. TCP 5002, kolejne sterowniki mają ID 2–35. Wskaźniki wyjść działają również przy sterowaniu czasowym. Możesz wyświetlić każdy pomiar osobno albo… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.35) |
 | **2.34** | 2026-12-27 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.27-rti-2.34/GRYF.rtidriver) | GRYF360 pokazuje stan połączenia, modele, wersje oprogramowania i dostępne liczniki restartów modułów. W jednej inwestycji możesz śledzić osobno odnogi RS-232 i ETH, również gdy mają moduły o tych samych ID. Monitoring jest domyślnie wyłączony. Akcja SendStatusMail po włączeniu monitoringu wywołuje raport do GRYF360. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.27-rti-2.34) |
-| **2.33** | 2026-12-21 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/GRYF.rtidriver) | GRYF Driver 2.33 przywraca podświetlenie przycisków powiązanych ze stanami wyjść przekaźnikowych dla ID 1–35. Uzupełnia stany dla R0806T-OLD, ETH0606T, R0808 i R0808-STM oraz poprawia nazwy wyjść 7 i 8. W Integration Designer użyj Driver Utilities → Update Driver na istniejącym driverze. Wybierz GRYF.rtidriver. Sprawdź zmienną Reversed przy przyciskach, dla… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-rti-2.33) |
 
 ## ETH-Mini-4T w GRYF Driver 2.35
 
