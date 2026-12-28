@@ -1,6 +1,6 @@
 # ETH Mini 0404T
 
-**[Pobierz aktualny HEX aplikacji](https://raw.githubusercontent.com/GRYF-SMART/gryfsmart-firmware/main/ETH-Mini-GATE/ETH-Mini-GATE-firmware.hex)** · [Programator](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/AKTUALIZATOR) · [Instalator bootloadera](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/BOOTLOADER) · [Protokół](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/PROTOKOL)
+**[Pobierz aktualny HEX aplikacji](https://raw.githubusercontent.com/GRYF-SMART/gryfsmart-firmware/main/ETH-Mini-GATE/ETH-Mini-GATE-firmware.hex)** · [Programator](../AKTUALIZATOR) · [Instalator bootloadera](../BOOTLOADER) · [Protokół](../PROTOKOL)
 
 **ETH Mini 0404T zajmuje zawsze ID 1 w swojej linii.** Łączy Ethernet z RS-232, steruje czterema przekaźnikami i odczytuje cztery czujniki DS18B20. Do każdej linii pomiarowej podłącz jeden czujnik w trybie zasilania pasożytniczego. Numer kanału wynika z numeru zacisku na płytce 328_v10 z ATmega328P 16 MHz i W5500.
 
@@ -33,11 +33,11 @@ Bootloader v2 odczytuje dwa rekordy EEPROM i wybiera najnowszy poprawny adres, m
 
 ## Konfiguracja w RTI
 
-Dodaj [GRYF ETH Driver 2.0](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/RTI/GRYF-ETH.md) dla wybranej bramki. Wybierz **ETH Mini 0404T**, jej adres IP i port **5002**. Wlicz ID 1 do liczby modułów. Wybierz czujniki 1–4 dla ID 1 i przypisz stany wyjść z tabeli do podświetleń przycisków. Każda dodatkowa bramka wymaga własnej instancji drivera z osobnym IP.
+Dodaj [GRYF ETH Driver 2.0](../RTI/GRYF-ETH.md) dla wybranej bramki. Wybierz **ETH Mini 0404T**, jej adres IP i port **5002**. Wlicz ID 1 do liczby modułów. Wybierz czujniki 1–4 dla ID 1 i przypisz stany wyjść z tabeli do podświetleń przycisków. Każda dodatkowa bramka wymaga własnej instancji drivera z osobnym IP.
 
 ## Zgodność z wcześniejszymi projektami
 
-Firmware 9 zgłaszał się jako `ETH-Mini-GATE` i obsługiwał te same cztery wyjścia i cztery czujniki. Wersje 1–8 działały jako most bez lokalnych wyjść i pomiarów. W dotychczasowych projektach [GRYF Driver 2.37](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/RTI/README.md) ustawienie **Mini GATE** (typ 12) odpowiada bramce z czterema wyjściami i czujnikami. Dla firmware 10 sprawdzaj identyfikację bezpośrednio w GRYFEXPERT.
+Firmware 9 zgłaszał się jako `ETH-Mini-GATE` i obsługiwał te same cztery wyjścia i cztery czujniki. Wersje 1–8 działały jako most bez lokalnych wyjść i pomiarów. W dotychczasowych projektach [GRYF Driver 2.37](../RTI/README.md) ustawienie **Mini GATE** (typ 12) odpowiada bramce z czterema wyjściami i czujnikami. Dla firmware 10 sprawdzaj identyfikację bezpośrednio w GRYFEXPERT.
 
 ## Diagnostyka
 
@@ -54,3 +54,6 @@ Komendy ASCII kończy znak CR. Przykłady dotyczą standardowego wariantu ID 1.
 Driver odczytuje cztery kanały po połączeniu. Bramka przekazuje pierwszy poprawny pomiar, zmiany i ponowne potwierdzenia co około 12 s. RTI rozpoznaje zarówno `T=1,1,215`, jak i wcześniejsze `T=1,1,21,5`. Odczyt przed pierwszym poprawnym pomiarem lub bez czujnika zwraca `RuleERROR=1`. Po utracie zgłaszanego wcześniej pomiaru bramka wysyła jednorazowo wartość diagnostyczną `-1270`. Driver wtedy wygasza wskazanie. Wartość rozruchowa +85,0 °C jest odrzucana, dlatego ten wariant nie służy do pomiarów wymagających wskazania dokładnie +85,0 °C.
 
 Przed uruchomieniem automatyki zweryfikuj kanały i reakcję na utratę pomiaru na docelowej instalacji. ETH Mini 0404T nie udostępnia lokalnego PWM, wejść logicznych ani zapisu własnego firmware przez RTI.
+
+
+[1. Aplikacja GRYFEXPERT](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/GRYFSMART) · [2. GRYFSMART-Programator](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/AKTUALIZATOR) · [3. Driver Home Assistant](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/HOME-ASSISTANT) · [4. Driver RTI](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/RTI) · [GRYF ETH Driver](https://github.com/GRYF-SMART/gryfsmart-firmware/blob/main/RTI/GRYF-ETH.md) · [5. Instalator Bootloader](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/BOOTLOADER) · [6. Protokół GRYFSMART](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/PROTOKOL) · [7. System i moduły GRYFSMART](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/SYSTEM)

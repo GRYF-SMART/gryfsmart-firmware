@@ -2,6 +2,14 @@
   "products": {
     "GRYFSMART": [
       {
+        "version": "0.5.130",
+        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-eth-2.0/GRYFEXPERT-0.5.130-win-x64.zip",
+        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-eth-2.0",
+        "date": "2026-12-28",
+        "notes": "ETH Mini 0404T jako pierwszy moduł linii. Stałe ID 1, cztery wyjścia i cztery czujniki temperatury. Dalsze sterowniki mają ID od 2 do 35.",
+        "digest": "sha256:d27efb4a3d90e32a7baeede8565341e70892085c288345edf7599004a832f4d2"
+      },
+      {
         "version": "0.5.129",
         "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.37/GRYFEXPERT-0.5.129-win-x64.zip",
         "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.36",
@@ -16,17 +24,17 @@
         "date": "2026-12-24",
         "notes": "GRYFEXPERT 0.5.128 — uproszczony odczyt BOD\n\nW zakładce Informacje przy włączonym BOD widoczny jest zielony próg bez dodatkowego zalecenia dla procesorów AVR. Instrukcja konfiguracji przez USBasp i przycisk „Otwórz Instalator” pozostają dostępne. Wykrywanie spadku napięcia działa jak dotychczas. Firmware modułów bez zmian.\n",
         "digest": "sha256:295f768761e19917b902f4cdce3341aa662ce668ceeb7ea0a692c0a8c4da52ba"
-      },
-      {
-        "version": "0.5.127",
-        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.24-gryfexpert-0.5.127/GRYFEXPERT-0.5.127-win-x64.zip",
-        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.24-gryfexpert-0.5.127",
-        "date": "2026-12-24",
-        "notes": "GRYFEXPERT 0.5.127 — wykrywanie spadku napięcia zasilania\n\nW zakładce Informacje przycisk „Sprawdź wykrywanie spadku napięcia zasilania” odczytuje próg resetu procesora. Aktywne progi BOD w modułach AVR są widoczne na zielono. Przy niższym progu program osobno wskazuje zalecane 4,3 V dla AVR z zasilaniem 5 V.\n\nWyłączony BOD wyświetla instrukcję podłączenia USBasp, profil modułu i przycisk „Otwórz Instalator”. Opcja „Tylko BOD 4,3 V” zachowuje program i EEPROM. Otwarcie Instalatora wymaga rozłączenia aktywnej sesji i nie uruchamia zapisu.\n\nBrak poprawnego odczytu i stały próg STM32 mają osobne komunikaty. Firmware, Instalator, Programator i sterownik RTI pozostają bez zmian.\n",
-        "digest": "sha256:f5622acb4979eec9aaee7ddee95b9478bc121173efa404db0779d5d60f70af17"
       }
     ],
     "AKTUALIZATOR": [
+      {
+        "version": "2.0.38",
+        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-eth-2.0/GRYFSMART-Programator.exe",
+        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-eth-2.0",
+        "date": "2026-12-28",
+        "notes": "Jeden profil ETH Mini 0404T. Wgrywanie aplikacji przez RS-232 lub Ethernet z uwzględnieniem adresu IP bootloadera v2.",
+        "digest": "sha256:7e7d11968dcbbed6e8e4ae81ea903e6636f8d80187445c39ed01b6804b0aff4c"
+      },
       {
         "version": "2.0.37",
         "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-chain2-0.5.123/GRYFSMART-Programator.exe",
@@ -42,17 +50,17 @@
         "date": "2026-12-17",
         "notes": "GRYFEXPERT 0.5.110 i GRYF LED 0812 STM v1 — 12 kanałów PWM, 16 reguł i 4 SLOT-y\n\n- GRYFEXPERT rozpoznaje moduł LED w środku łańcucha, obsługuje nadawanie adresu, dodawanie offline i zapis pozycji w projekcie.\n- W układzie R0808 STM → GRYF LED 0812 STM → R0808 STM można przesyłać polecenia w obie strony i zapisywać konfigurację kolejnych sterowników. LED uczestniczy w chronionej sesji konfiguracji i przekazuje ramki CHAIN1.\n- 8 wejść z PS, PL i oboma zboczami. Każda z 16 reguł ma 12 niezależnych akcji PWM i 4 zdalne SLOT-y, w tym sterowanie kanałem drugiego modułu LED. Obsługa panelu J14 pozostaje wyłączona.\n- W zakładce Online możesz sterować każdym kanałem PWM osobno. Poziomy 0–100%, pamięć poziomu i przełączanie jak w R0806T. Rampy do 5 s z krokiem 0,1 s. Po restarcie wyjścia są wyłączone.\n- Paleta RGBW na PWM 1–4 i mieszanie bieli CCT na każdej z sześciu par, z jasnością i wspólną rampą. Zapis poziomów do reguły i wspólne sterowanie w Online.\n- Osobny bootloader LED v1-stm32-led. Pierwsza instalacja przez ST-LINK/SWD w GRYFSMART-Instalatorze 2.0.35. Następnie wgraj LED0812-STM-firmware.hex przez RS‑232 J5 w GRYFSMART-Programatorze 2.0.36. Aktualizacje CHAIN1 zachowują reguły i ID. Wsadów R0808 STM oraz LED nie wolno zamieniać.\n- GRYFEXPERT odczytuje wersję aplikacji w zakładce Informacje. Sprawdza i pobiera właściwy HEX z GitHuba, a aktualizację można wykonać przez COM albo bramkę ETH.\n- Testy wykonano w emulatorze ARM. Próbę komunikacji wykonaj z odłączonym zasilaniem J11–J13. Przed podłączeniem obciążenia sprawdź sygnały sterujące przy włączaniu i resecie, szczególnie PB3 i PB4. Próg komparatorów z wartości na schemacie to ok. 22,7 A. Nie zapewnia limitu 12 A na sekcję. Zweryfikuj zabezpieczenie prądowe przed próbą obciążeniową.\n- Zachowano pozostałe wsady i RTI.\n",
         "digest": "sha256:e7c6c89bb68b45027ffcbacfd31b0833fdc962514e8adaa09d437d732b33aa5f"
-      },
-      {
-        "version": "2.0.35",
-        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.11-s0804-old-1284/GRYFSMART-Programator.exe",
-        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.11-s0804-old-1284",
-        "date": "2026-12-11",
-        "notes": "Dodano S0804 OLD 1284: pełny firmware S0804 42 dla ATmega1284P i kwarcu 18,432 MHz ze starym mapowaniem przekaźników. Roleta 1: PC0/PC1, 2: PC2/PC3, 3: PC4/PC5, 4: PC6/PC7 (zasilanie/kierunek). STOP odcina zasilanie, a zmiana kierunku zachowuje przerwę 300 ms. JTAG wyłączany programowo.\n\nGRYFEXPERT 0.5.102 rozpoznaje wariant jako osobny model: 8 wejść, 4 rolety, 16 reguł, 4 sloty, STEP, procent, ruch na czas, flagi, harmonogramy i chroniony zapis konfiguracji. Programator 2.0.35 udostępnia osobny wybór, HEX z GitHub oraz kontrolowane pierwsze przejście ze zwykłego S0804 przez bezpośredni RS232. Kontrola modelu wsadu zapobiega pomyleniu wariantów. Aktualizacje rozpoznanego modelu: COM / bramka ETH; Flash przez most RTI/HA pozostaje blokowany do rozszerzenia mostów.\n\nBootloader S0804 i instalator 2.0.34 pozostają bez zmian. Nie trzeba ponownie instalować bootloadera z powodu mapowania wyjść. Pozostałe firmware oraz GRYF Driver 2.31 zachowano bez zmian. Końcówka 1284 oznacza procesor; numer firmware wariantu to 42, zgodny z bazą S0804.\n\nTesty symulatora AVR: 12920 kontroli wariantu, 8774 regresji zwykłego S0804, 1026 bezpiecznego startu. Testy programatora: 77255 kontroli, w tym pełne 480-stronicowe transfery nowego wariantu przez niezmieniony bootloader S0804, CRC i potwierdzenie APP. Nie programowano fizycznego modułu. Dodatkowe wyniki GRYFEXPERT i SHA-256 w plikach wydania.\n\nGRYFEXPERT: SELF-TEST PASS 6953, test interfejsu nowego modelu PASS 9. Sprawdzone przywracanie przez wspólny bootloader S0804 oraz odrzucanie innego modelu lub ID aplikacji. Pakiety sprawdzone pod kątem integralności, sum SHA-256 i braku prywatnych źródeł.\n",
-        "digest": "sha256:40baa865e54e604575d22b3dd99bfcf1b8a25ded08d51507a7ed5b8696b1ebad"
       }
     ],
     "BOOTLOADER": [
+      {
+        "version": "2.0.38",
+        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-eth-2.0/GRYFSMART-Instalator.zip",
+        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-eth-2.0",
+        "date": "2026-12-28",
+        "notes": "Bootloader v2 dla ETH Mini 0404T korzysta z konfiguracji sieci zapisanej w EEPROM. Przy braku prawidłowych ustawień używa 192.168.1.201 na porcie TCP 5001.",
+        "digest": "sha256:be2ddc7d593120bbfddbd6671d0306d9f89a8d4d40405d3e27680d0a8379a634"
+      },
       {
         "version": "2.0.37",
         "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.37/GRYFSMART-Instalator.zip",
@@ -68,14 +76,6 @@
         "date": "2026-12-21",
         "notes": "GRYFEXPERT 0.5.123 — szybsza aktualizacja CHAIN2 i narzędzia serwisowe\n\nW menu Narzędzia znajdziesz GRYFSMART-Programator 2.0.37 oraz GRYFSMART-Instalator 2.0.36. Oba programy są osadzone w GRYFEXPERT i otwierają się we własnych oknach Windows. Zawierają te same funkcje co samodzielne wersje. Rozpakuj całą paczkę z folderem programator. Po zamknięciu narzędzia połącz się ponownie.\n\nPrzed rozpoczęciem zapisu GRYFEXPERT i Programator sprawdzają bootloader i drogę do modułu. CHAIN2 zmniejsza liczbę potwierdzeń i lokalnie czyści puste obszary aplikacji. Kontrola modelu i CRC całego obrazu pozostaje aktywna. Starsze bootloadery korzystają z CHAIN1. Instalacja nowego bootloadera jest opcjonalna.\n\nNowe aplikacje modułów\n- R0806T 45, R0808 43, S0804 i S0804 OLD 1284 po 44\n- R0806T OLD 14, S0804 OLD 5\n- R0808 STM 11, GRYF LED 0812 STM 3\n- ETH0606T 44 i ETH Mini GATE 7\n\nPrzez TCP z ETH0606T najpierw zaktualizuj aplikację bramki do wersji 44. Starsze wersje bramki, RTI i HA zachowują CHAIN1 dla obsługiwanych modeli. Same bramki korzystają z dotychczasowych protokołów. Nowe bootloadery bramek pomijają ponowny zapis identycznych stron w trybie GFN1.\n\nZmiana bootloadera wymaga programatora USBasp dla AVR lub ST-LINK dla STM. W AVR po instalacji wgraj ponownie aplikację. Przed serwisem zapisz projekt i kopię konfiguracji. Instalator ostrzega, jeśli nie może odczytać EEPROM. Nie wyłączaj zasilania w trakcie zapisu.\n\nTesty przeprowadzono w symulacji i emulacji. Przed wdrożeniem na całej instalacji zalecamy próbę na pojedynczym module danego modelu wraz z odczytem wersji, kontrolą konfiguracji i działania wyjść.\n",
         "digest": "sha256:addd7d88ec4de027c81b39be8d438444803506d1537049b8d4c2f9dcdfe97a05"
-      },
-      {
-        "version": "2.0.35",
-        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/GRYFSMART-Instalator.zip",
-        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.17-led0812-stm",
-        "date": "2026-12-17",
-        "notes": "GRYFEXPERT 0.5.110 i GRYF LED 0812 STM v1 — 12 kanałów PWM, 16 reguł i 4 SLOT-y\n\n- GRYFEXPERT rozpoznaje moduł LED w środku łańcucha, obsługuje nadawanie adresu, dodawanie offline i zapis pozycji w projekcie.\n- W układzie R0808 STM → GRYF LED 0812 STM → R0808 STM można przesyłać polecenia w obie strony i zapisywać konfigurację kolejnych sterowników. LED uczestniczy w chronionej sesji konfiguracji i przekazuje ramki CHAIN1.\n- 8 wejść z PS, PL i oboma zboczami. Każda z 16 reguł ma 12 niezależnych akcji PWM i 4 zdalne SLOT-y, w tym sterowanie kanałem drugiego modułu LED. Obsługa panelu J14 pozostaje wyłączona.\n- W zakładce Online możesz sterować każdym kanałem PWM osobno. Poziomy 0–100%, pamięć poziomu i przełączanie jak w R0806T. Rampy do 5 s z krokiem 0,1 s. Po restarcie wyjścia są wyłączone.\n- Paleta RGBW na PWM 1–4 i mieszanie bieli CCT na każdej z sześciu par, z jasnością i wspólną rampą. Zapis poziomów do reguły i wspólne sterowanie w Online.\n- Osobny bootloader LED v1-stm32-led. Pierwsza instalacja przez ST-LINK/SWD w GRYFSMART-Instalatorze 2.0.35. Następnie wgraj LED0812-STM-firmware.hex przez RS‑232 J5 w GRYFSMART-Programatorze 2.0.36. Aktualizacje CHAIN1 zachowują reguły i ID. Wsadów R0808 STM oraz LED nie wolno zamieniać.\n- GRYFEXPERT odczytuje wersję aplikacji w zakładce Informacje. Sprawdza i pobiera właściwy HEX z GitHuba, a aktualizację można wykonać przez COM albo bramkę ETH.\n- Testy wykonano w emulatorze ARM. Próbę komunikacji wykonaj z odłączonym zasilaniem J11–J13. Przed podłączeniem obciążenia sprawdź sygnały sterujące przy włączaniu i resecie, szczególnie PB3 i PB4. Próg komparatorów z wartości na schemacie to ok. 22,7 A. Nie zapewnia limitu 12 A na sekcję. Zweryfikuj zabezpieczenie prądowe przed próbą obciążeniową.\n- Zachowano pozostałe wsady i RTI.\n",
-        "digest": "sha256:39b9b9902c816322caeaa9ee9be691d6b0c5511f6b1e8bc68d7ce8b26fa5d809"
       }
     ],
     "RTI": [
@@ -133,86 +133,77 @@
   },
   "firmware": {
     "ETH Mini": {
-      "version": "9",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.37/ETH-Mini-GATE-firmware-v9.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.37",
+      "version": "10",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-eth-2.0/ETH-Mini-GATE-firmware-v10.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-eth-2.0",
       "date": "2026-12-28",
-      "notes": "GRYF Driver 2.37 ustawia wskaźniki ON/OFF wszystkich regulatorów temperatury od razu po uruchomieniu procesora RTI. Przyciski i warunki makr od pierwszego użycia odczytują stan zapisany w projekcie. Sama inicjalizacja wskaźników nie przełącza przekaźników.\n\n- W Integration Designer zaktualizuj istniejący driver plikiem GRYF.rtidriver. Zachowano identyfikatory akcji, zdarzeń i zmiennych.\n- Raporty GRYF360 podają wersję 2.37. Obsługa Mini GATE z firmware 9 i archiwalnego wariantu 4T pozostaje bez zmian.\n- GRYFEXPERT 0.5.129, programy serwisowe 2.0.37, firmware i bootloadery zachowują poprzednie wersje. Ta poprawka nie wymaga aktualizacji Flash w modułach.\n",
-      "digest": "sha256:63d18a4385082bf741267a198613868f48e697bbe03feacd1ab2f77c30fc7b5f"
+      "notes": "ETH Mini 0404T dla płytki 328_v10. Jedna bramka z czterema wyjściami i czterema kanałami DS18B20. Bramka ma ID 1, kolejne sterowniki mają ID od 2 do 35. Adres IP jest niezależny od ID.\n\n- Firmware 10 zgłasza ETH-Mini-0404T. Port aplikacji to TCP 5002. Pliki HEX mają dotychczasowe oznaczenie techniczne ETH-Mini-GATE dla zgodności z aktualizatorem.\n- Bootloader v2 używa adresu IP i parametrów zapisanych w EEPROM. Aktualizacja aplikacji nie wymienia bootloadera. Do instalacji bootloadera wymagany jest ISP. Port bootloadera to TCP 5001.\n- Programator i Instalator 2.0.38 mają jeden profil ETH Mini 0404T. Programator sprawdza model, wersję i SHA-256 pobranego pliku.\n- GRYFEXPERT 0.5.130 rozpoznaje nową nazwę i otwiera starsze projekty. Starszy GATE do wersji 8 obsługuje tylko most. Wcześniejsze pliki 4T są dostępne w archiwalnych wydaniach.\n- GRYF ETH Driver 2.0 obsługuje osobną gałąź ETH Mini 0404T lub ETH0606T. Użyj osobnej instancji na każdy adres IP. Dotychczasowy GRYF Driver 2.37 pozostaje w paczce. Nie zamieniaj automatycznie starego wariantu ID 95.\n- Mini przyjmuje jednego klienta TCP. Przed serwisem zwolnij połączenie. Nie uruchamiaj dwóch niezależnych klientów na tym samym porcie.\n\nWeryfikacja w emulatorze i testach oprogramowania. Nie wykonano programowania fizycznej płytki.\n",
+      "digest": "sha256:682834f2b2feeb1a6337d91d053744fe744d61bb17ec3a84435ec5558428e15c"
     },
     "ETH0606T": {
       "version": "45",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.37/ETH0606T-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.37",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-eth-2.0/ETH0606T-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-eth-2.0",
       "date": "2026-12-28",
-      "notes": "GRYF Driver 2.37 ustawia wskaźniki ON/OFF wszystkich regulatorów temperatury od razu po uruchomieniu procesora RTI. Przyciski i warunki makr od pierwszego użycia odczytują stan zapisany w projekcie. Sama inicjalizacja wskaźników nie przełącza przekaźników.\n\n- W Integration Designer zaktualizuj istniejący driver plikiem GRYF.rtidriver. Zachowano identyfikatory akcji, zdarzeń i zmiennych.\n- Raporty GRYF360 podają wersję 2.37. Obsługa Mini GATE z firmware 9 i archiwalnego wariantu 4T pozostaje bez zmian.\n- GRYFEXPERT 0.5.129, programy serwisowe 2.0.37, firmware i bootloadery zachowują poprzednie wersje. Ta poprawka nie wymaga aktualizacji Flash w modułach.\n",
+      "notes": "ETH Mini 0404T dla płytki 328_v10. Jedna bramka z czterema wyjściami i czterema kanałami DS18B20. Bramka ma ID 1, kolejne sterowniki mają ID od 2 do 35. Adres IP jest niezależny od ID.\n\n- Firmware 10 zgłasza ETH-Mini-0404T. Port aplikacji to TCP 5002. Pliki HEX mają dotychczasowe oznaczenie techniczne ETH-Mini-GATE dla zgodności z aktualizatorem.\n- Bootloader v2 używa adresu IP i parametrów zapisanych w EEPROM. Aktualizacja aplikacji nie wymienia bootloadera. Do instalacji bootloadera wymagany jest ISP. Port bootloadera to TCP 5001.\n- Programator i Instalator 2.0.38 mają jeden profil ETH Mini 0404T. Programator sprawdza model, wersję i SHA-256 pobranego pliku.\n- GRYFEXPERT 0.5.130 rozpoznaje nową nazwę i otwiera starsze projekty. Starszy GATE do wersji 8 obsługuje tylko most. Wcześniejsze pliki 4T są dostępne w archiwalnych wydaniach.\n- GRYF ETH Driver 2.0 obsługuje osobną gałąź ETH Mini 0404T lub ETH0606T. Użyj osobnej instancji na każdy adres IP. Dotychczasowy GRYF Driver 2.37 pozostaje w paczce. Nie zamieniaj automatycznie starego wariantu ID 95.\n- Mini przyjmuje jednego klienta TCP. Przed serwisem zwolnij połączenie. Nie uruchamiaj dwóch niezależnych klientów na tym samym porcie.\n\nWeryfikacja w emulatorze i testach oprogramowania. Nie wykonano programowania fizycznej płytki.\n",
       "digest": "sha256:e5878c719481d49727a092d3e6afc2a3e8c607e3b2f854a549183a897d0ba873"
     },
     "R0808": {
       "version": "44",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.37/R0808-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.37",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-eth-2.0/R0808-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-eth-2.0",
       "date": "2026-12-28",
-      "notes": "GRYF Driver 2.37 ustawia wskaźniki ON/OFF wszystkich regulatorów temperatury od razu po uruchomieniu procesora RTI. Przyciski i warunki makr od pierwszego użycia odczytują stan zapisany w projekcie. Sama inicjalizacja wskaźników nie przełącza przekaźników.\n\n- W Integration Designer zaktualizuj istniejący driver plikiem GRYF.rtidriver. Zachowano identyfikatory akcji, zdarzeń i zmiennych.\n- Raporty GRYF360 podają wersję 2.37. Obsługa Mini GATE z firmware 9 i archiwalnego wariantu 4T pozostaje bez zmian.\n- GRYFEXPERT 0.5.129, programy serwisowe 2.0.37, firmware i bootloadery zachowują poprzednie wersje. Ta poprawka nie wymaga aktualizacji Flash w modułach.\n",
+      "notes": "ETH Mini 0404T dla płytki 328_v10. Jedna bramka z czterema wyjściami i czterema kanałami DS18B20. Bramka ma ID 1, kolejne sterowniki mają ID od 2 do 35. Adres IP jest niezależny od ID.\n\n- Firmware 10 zgłasza ETH-Mini-0404T. Port aplikacji to TCP 5002. Pliki HEX mają dotychczasowe oznaczenie techniczne ETH-Mini-GATE dla zgodności z aktualizatorem.\n- Bootloader v2 używa adresu IP i parametrów zapisanych w EEPROM. Aktualizacja aplikacji nie wymienia bootloadera. Do instalacji bootloadera wymagany jest ISP. Port bootloadera to TCP 5001.\n- Programator i Instalator 2.0.38 mają jeden profil ETH Mini 0404T. Programator sprawdza model, wersję i SHA-256 pobranego pliku.\n- GRYFEXPERT 0.5.130 rozpoznaje nową nazwę i otwiera starsze projekty. Starszy GATE do wersji 8 obsługuje tylko most. Wcześniejsze pliki 4T są dostępne w archiwalnych wydaniach.\n- GRYF ETH Driver 2.0 obsługuje osobną gałąź ETH Mini 0404T lub ETH0606T. Użyj osobnej instancji na każdy adres IP. Dotychczasowy GRYF Driver 2.37 pozostaje w paczce. Nie zamieniaj automatycznie starego wariantu ID 95.\n- Mini przyjmuje jednego klienta TCP. Przed serwisem zwolnij połączenie. Nie uruchamiaj dwóch niezależnych klientów na tym samym porcie.\n\nWeryfikacja w emulatorze i testach oprogramowania. Nie wykonano programowania fizycznej płytki.\n",
       "digest": "sha256:810a357a7e8d3e716ed03d07ec209752c23d978f3f1b93959ab13b8818308193"
     },
     "R0806T": {
       "version": "46",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.37/R0806T-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.37",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-eth-2.0/R0806T-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-eth-2.0",
       "date": "2026-12-28",
-      "notes": "GRYF Driver 2.37 ustawia wskaźniki ON/OFF wszystkich regulatorów temperatury od razu po uruchomieniu procesora RTI. Przyciski i warunki makr od pierwszego użycia odczytują stan zapisany w projekcie. Sama inicjalizacja wskaźników nie przełącza przekaźników.\n\n- W Integration Designer zaktualizuj istniejący driver plikiem GRYF.rtidriver. Zachowano identyfikatory akcji, zdarzeń i zmiennych.\n- Raporty GRYF360 podają wersję 2.37. Obsługa Mini GATE z firmware 9 i archiwalnego wariantu 4T pozostaje bez zmian.\n- GRYFEXPERT 0.5.129, programy serwisowe 2.0.37, firmware i bootloadery zachowują poprzednie wersje. Ta poprawka nie wymaga aktualizacji Flash w modułach.\n",
+      "notes": "ETH Mini 0404T dla płytki 328_v10. Jedna bramka z czterema wyjściami i czterema kanałami DS18B20. Bramka ma ID 1, kolejne sterowniki mają ID od 2 do 35. Adres IP jest niezależny od ID.\n\n- Firmware 10 zgłasza ETH-Mini-0404T. Port aplikacji to TCP 5002. Pliki HEX mają dotychczasowe oznaczenie techniczne ETH-Mini-GATE dla zgodności z aktualizatorem.\n- Bootloader v2 używa adresu IP i parametrów zapisanych w EEPROM. Aktualizacja aplikacji nie wymienia bootloadera. Do instalacji bootloadera wymagany jest ISP. Port bootloadera to TCP 5001.\n- Programator i Instalator 2.0.38 mają jeden profil ETH Mini 0404T. Programator sprawdza model, wersję i SHA-256 pobranego pliku.\n- GRYFEXPERT 0.5.130 rozpoznaje nową nazwę i otwiera starsze projekty. Starszy GATE do wersji 8 obsługuje tylko most. Wcześniejsze pliki 4T są dostępne w archiwalnych wydaniach.\n- GRYF ETH Driver 2.0 obsługuje osobną gałąź ETH Mini 0404T lub ETH0606T. Użyj osobnej instancji na każdy adres IP. Dotychczasowy GRYF Driver 2.37 pozostaje w paczce. Nie zamieniaj automatycznie starego wariantu ID 95.\n- Mini przyjmuje jednego klienta TCP. Przed serwisem zwolnij połączenie. Nie uruchamiaj dwóch niezależnych klientów na tym samym porcie.\n\nWeryfikacja w emulatorze i testach oprogramowania. Nie wykonano programowania fizycznej płytki.\n",
       "digest": "sha256:772a69e744b48a6991694767932bf60904ed051817e00f187d2f95e45ff6e4ef"
     },
     "S0804": {
       "version": "45",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.37/S0804-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.37",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-eth-2.0/S0804-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-eth-2.0",
       "date": "2026-12-28",
-      "notes": "GRYF Driver 2.37 ustawia wskaźniki ON/OFF wszystkich regulatorów temperatury od razu po uruchomieniu procesora RTI. Przyciski i warunki makr od pierwszego użycia odczytują stan zapisany w projekcie. Sama inicjalizacja wskaźników nie przełącza przekaźników.\n\n- W Integration Designer zaktualizuj istniejący driver plikiem GRYF.rtidriver. Zachowano identyfikatory akcji, zdarzeń i zmiennych.\n- Raporty GRYF360 podają wersję 2.37. Obsługa Mini GATE z firmware 9 i archiwalnego wariantu 4T pozostaje bez zmian.\n- GRYFEXPERT 0.5.129, programy serwisowe 2.0.37, firmware i bootloadery zachowują poprzednie wersje. Ta poprawka nie wymaga aktualizacji Flash w modułach.\n",
+      "notes": "ETH Mini 0404T dla płytki 328_v10. Jedna bramka z czterema wyjściami i czterema kanałami DS18B20. Bramka ma ID 1, kolejne sterowniki mają ID od 2 do 35. Adres IP jest niezależny od ID.\n\n- Firmware 10 zgłasza ETH-Mini-0404T. Port aplikacji to TCP 5002. Pliki HEX mają dotychczasowe oznaczenie techniczne ETH-Mini-GATE dla zgodności z aktualizatorem.\n- Bootloader v2 używa adresu IP i parametrów zapisanych w EEPROM. Aktualizacja aplikacji nie wymienia bootloadera. Do instalacji bootloadera wymagany jest ISP. Port bootloadera to TCP 5001.\n- Programator i Instalator 2.0.38 mają jeden profil ETH Mini 0404T. Programator sprawdza model, wersję i SHA-256 pobranego pliku.\n- GRYFEXPERT 0.5.130 rozpoznaje nową nazwę i otwiera starsze projekty. Starszy GATE do wersji 8 obsługuje tylko most. Wcześniejsze pliki 4T są dostępne w archiwalnych wydaniach.\n- GRYF ETH Driver 2.0 obsługuje osobną gałąź ETH Mini 0404T lub ETH0606T. Użyj osobnej instancji na każdy adres IP. Dotychczasowy GRYF Driver 2.37 pozostaje w paczce. Nie zamieniaj automatycznie starego wariantu ID 95.\n- Mini przyjmuje jednego klienta TCP. Przed serwisem zwolnij połączenie. Nie uruchamiaj dwóch niezależnych klientów na tym samym porcie.\n\nWeryfikacja w emulatorze i testach oprogramowania. Nie wykonano programowania fizycznej płytki.\n",
       "digest": "sha256:68ed18220b10b35efc109c65568fde1bf69a9386057d30007db5f53bdf728611"
     },
     "S0804-OLD": {
       "version": "6",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.37/S0804-OLD-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.37",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-eth-2.0/S0804-OLD-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-eth-2.0",
       "date": "2026-12-28",
-      "notes": "GRYF Driver 2.37 ustawia wskaźniki ON/OFF wszystkich regulatorów temperatury od razu po uruchomieniu procesora RTI. Przyciski i warunki makr od pierwszego użycia odczytują stan zapisany w projekcie. Sama inicjalizacja wskaźników nie przełącza przekaźników.\n\n- W Integration Designer zaktualizuj istniejący driver plikiem GRYF.rtidriver. Zachowano identyfikatory akcji, zdarzeń i zmiennych.\n- Raporty GRYF360 podają wersję 2.37. Obsługa Mini GATE z firmware 9 i archiwalnego wariantu 4T pozostaje bez zmian.\n- GRYFEXPERT 0.5.129, programy serwisowe 2.0.37, firmware i bootloadery zachowują poprzednie wersje. Ta poprawka nie wymaga aktualizacji Flash w modułach.\n",
+      "notes": "ETH Mini 0404T dla płytki 328_v10. Jedna bramka z czterema wyjściami i czterema kanałami DS18B20. Bramka ma ID 1, kolejne sterowniki mają ID od 2 do 35. Adres IP jest niezależny od ID.\n\n- Firmware 10 zgłasza ETH-Mini-0404T. Port aplikacji to TCP 5002. Pliki HEX mają dotychczasowe oznaczenie techniczne ETH-Mini-GATE dla zgodności z aktualizatorem.\n- Bootloader v2 używa adresu IP i parametrów zapisanych w EEPROM. Aktualizacja aplikacji nie wymienia bootloadera. Do instalacji bootloadera wymagany jest ISP. Port bootloadera to TCP 5001.\n- Programator i Instalator 2.0.38 mają jeden profil ETH Mini 0404T. Programator sprawdza model, wersję i SHA-256 pobranego pliku.\n- GRYFEXPERT 0.5.130 rozpoznaje nową nazwę i otwiera starsze projekty. Starszy GATE do wersji 8 obsługuje tylko most. Wcześniejsze pliki 4T są dostępne w archiwalnych wydaniach.\n- GRYF ETH Driver 2.0 obsługuje osobną gałąź ETH Mini 0404T lub ETH0606T. Użyj osobnej instancji na każdy adres IP. Dotychczasowy GRYF Driver 2.37 pozostaje w paczce. Nie zamieniaj automatycznie starego wariantu ID 95.\n- Mini przyjmuje jednego klienta TCP. Przed serwisem zwolnij połączenie. Nie uruchamiaj dwóch niezależnych klientów na tym samym porcie.\n\nWeryfikacja w emulatorze i testach oprogramowania. Nie wykonano programowania fizycznej płytki.\n",
       "digest": "sha256:2687a2569c08d99a8c5b20828e5cbd20e06aa3be9596f2421e0fe6cb28ad37eb"
     },
     "R0808-STM": {
       "version": "12",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.37/R0808-STM-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.37",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-eth-2.0/R0808-STM-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-eth-2.0",
       "date": "2026-12-28",
-      "notes": "GRYF Driver 2.37 ustawia wskaźniki ON/OFF wszystkich regulatorów temperatury od razu po uruchomieniu procesora RTI. Przyciski i warunki makr od pierwszego użycia odczytują stan zapisany w projekcie. Sama inicjalizacja wskaźników nie przełącza przekaźników.\n\n- W Integration Designer zaktualizuj istniejący driver plikiem GRYF.rtidriver. Zachowano identyfikatory akcji, zdarzeń i zmiennych.\n- Raporty GRYF360 podają wersję 2.37. Obsługa Mini GATE z firmware 9 i archiwalnego wariantu 4T pozostaje bez zmian.\n- GRYFEXPERT 0.5.129, programy serwisowe 2.0.37, firmware i bootloadery zachowują poprzednie wersje. Ta poprawka nie wymaga aktualizacji Flash w modułach.\n",
+      "notes": "ETH Mini 0404T dla płytki 328_v10. Jedna bramka z czterema wyjściami i czterema kanałami DS18B20. Bramka ma ID 1, kolejne sterowniki mają ID od 2 do 35. Adres IP jest niezależny od ID.\n\n- Firmware 10 zgłasza ETH-Mini-0404T. Port aplikacji to TCP 5002. Pliki HEX mają dotychczasowe oznaczenie techniczne ETH-Mini-GATE dla zgodności z aktualizatorem.\n- Bootloader v2 używa adresu IP i parametrów zapisanych w EEPROM. Aktualizacja aplikacji nie wymienia bootloadera. Do instalacji bootloadera wymagany jest ISP. Port bootloadera to TCP 5001.\n- Programator i Instalator 2.0.38 mają jeden profil ETH Mini 0404T. Programator sprawdza model, wersję i SHA-256 pobranego pliku.\n- GRYFEXPERT 0.5.130 rozpoznaje nową nazwę i otwiera starsze projekty. Starszy GATE do wersji 8 obsługuje tylko most. Wcześniejsze pliki 4T są dostępne w archiwalnych wydaniach.\n- GRYF ETH Driver 2.0 obsługuje osobną gałąź ETH Mini 0404T lub ETH0606T. Użyj osobnej instancji na każdy adres IP. Dotychczasowy GRYF Driver 2.37 pozostaje w paczce. Nie zamieniaj automatycznie starego wariantu ID 95.\n- Mini przyjmuje jednego klienta TCP. Przed serwisem zwolnij połączenie. Nie uruchamiaj dwóch niezależnych klientów na tym samym porcie.\n\nWeryfikacja w emulatorze i testach oprogramowania. Nie wykonano programowania fizycznej płytki.\n",
       "digest": "sha256:25789b67c9395c2ddf364aa87d7aa4d271539cf3053fd17c8aea0bd7b19e97ef"
     },
     "S0804-OLD-1284": {
       "version": "45",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.37/S0804-OLD-1284-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.37",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-eth-2.0/S0804-OLD-1284-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-eth-2.0",
       "date": "2026-12-28",
-      "notes": "GRYF Driver 2.37 ustawia wskaźniki ON/OFF wszystkich regulatorów temperatury od razu po uruchomieniu procesora RTI. Przyciski i warunki makr od pierwszego użycia odczytują stan zapisany w projekcie. Sama inicjalizacja wskaźników nie przełącza przekaźników.\n\n- W Integration Designer zaktualizuj istniejący driver plikiem GRYF.rtidriver. Zachowano identyfikatory akcji, zdarzeń i zmiennych.\n- Raporty GRYF360 podają wersję 2.37. Obsługa Mini GATE z firmware 9 i archiwalnego wariantu 4T pozostaje bez zmian.\n- GRYFEXPERT 0.5.129, programy serwisowe 2.0.37, firmware i bootloadery zachowują poprzednie wersje. Ta poprawka nie wymaga aktualizacji Flash w modułach.\n",
+      "notes": "ETH Mini 0404T dla płytki 328_v10. Jedna bramka z czterema wyjściami i czterema kanałami DS18B20. Bramka ma ID 1, kolejne sterowniki mają ID od 2 do 35. Adres IP jest niezależny od ID.\n\n- Firmware 10 zgłasza ETH-Mini-0404T. Port aplikacji to TCP 5002. Pliki HEX mają dotychczasowe oznaczenie techniczne ETH-Mini-GATE dla zgodności z aktualizatorem.\n- Bootloader v2 używa adresu IP i parametrów zapisanych w EEPROM. Aktualizacja aplikacji nie wymienia bootloadera. Do instalacji bootloadera wymagany jest ISP. Port bootloadera to TCP 5001.\n- Programator i Instalator 2.0.38 mają jeden profil ETH Mini 0404T. Programator sprawdza model, wersję i SHA-256 pobranego pliku.\n- GRYFEXPERT 0.5.130 rozpoznaje nową nazwę i otwiera starsze projekty. Starszy GATE do wersji 8 obsługuje tylko most. Wcześniejsze pliki 4T są dostępne w archiwalnych wydaniach.\n- GRYF ETH Driver 2.0 obsługuje osobną gałąź ETH Mini 0404T lub ETH0606T. Użyj osobnej instancji na każdy adres IP. Dotychczasowy GRYF Driver 2.37 pozostaje w paczce. Nie zamieniaj automatycznie starego wariantu ID 95.\n- Mini przyjmuje jednego klienta TCP. Przed serwisem zwolnij połączenie. Nie uruchamiaj dwóch niezależnych klientów na tym samym porcie.\n\nWeryfikacja w emulatorze i testach oprogramowania. Nie wykonano programowania fizycznej płytki.\n",
       "digest": "sha256:edbac5ac48abbc685823f42f6671abff7ee7775f1252caf35fb6b2b90347a1a5"
     },
     "LED0812-STM": {
       "version": "4",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.37/LED0812-STM-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.37",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-eth-2.0/LED0812-STM-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-eth-2.0",
       "date": "2026-12-28",
-      "notes": "GRYF Driver 2.37 ustawia wskaźniki ON/OFF wszystkich regulatorów temperatury od razu po uruchomieniu procesora RTI. Przyciski i warunki makr od pierwszego użycia odczytują stan zapisany w projekcie. Sama inicjalizacja wskaźników nie przełącza przekaźników.\n\n- W Integration Designer zaktualizuj istniejący driver plikiem GRYF.rtidriver. Zachowano identyfikatory akcji, zdarzeń i zmiennych.\n- Raporty GRYF360 podają wersję 2.37. Obsługa Mini GATE z firmware 9 i archiwalnego wariantu 4T pozostaje bez zmian.\n- GRYFEXPERT 0.5.129, programy serwisowe 2.0.37, firmware i bootloadery zachowują poprzednie wersje. Ta poprawka nie wymaga aktualizacji Flash w modułach.\n",
+      "notes": "ETH Mini 0404T dla płytki 328_v10. Jedna bramka z czterema wyjściami i czterema kanałami DS18B20. Bramka ma ID 1, kolejne sterowniki mają ID od 2 do 35. Adres IP jest niezależny od ID.\n\n- Firmware 10 zgłasza ETH-Mini-0404T. Port aplikacji to TCP 5002. Pliki HEX mają dotychczasowe oznaczenie techniczne ETH-Mini-GATE dla zgodności z aktualizatorem.\n- Bootloader v2 używa adresu IP i parametrów zapisanych w EEPROM. Aktualizacja aplikacji nie wymienia bootloadera. Do instalacji bootloadera wymagany jest ISP. Port bootloadera to TCP 5001.\n- Programator i Instalator 2.0.38 mają jeden profil ETH Mini 0404T. Programator sprawdza model, wersję i SHA-256 pobranego pliku.\n- GRYFEXPERT 0.5.130 rozpoznaje nową nazwę i otwiera starsze projekty. Starszy GATE do wersji 8 obsługuje tylko most. Wcześniejsze pliki 4T są dostępne w archiwalnych wydaniach.\n- GRYF ETH Driver 2.0 obsługuje osobną gałąź ETH Mini 0404T lub ETH0606T. Użyj osobnej instancji na każdy adres IP. Dotychczasowy GRYF Driver 2.37 pozostaje w paczce. Nie zamieniaj automatycznie starego wariantu ID 95.\n- Mini przyjmuje jednego klienta TCP. Przed serwisem zwolnij połączenie. Nie uruchamiaj dwóch niezależnych klientów na tym samym porcie.\n\nWeryfikacja w emulatorze i testach oprogramowania. Nie wykonano programowania fizycznej płytki.\n",
       "digest": "sha256:7b00b9b3dff1edd95a02dd3d95f870a8ba800d93936432d80a3ac74b915b5dd6"
     }
   },
-  "archive": {
-    "ETH-Mini-4T": {
-      "version": "1",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.37/ETH-Mini-4T-firmware-v1.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.37",
-      "date": "2026-12-28",
-      "notes": "GRYF Driver 2.37 ustawia wskaźniki ON/OFF wszystkich regulatorów temperatury od razu po uruchomieniu procesora RTI. Przyciski i warunki makr od pierwszego użycia odczytują stan zapisany w projekcie. Sama inicjalizacja wskaźników nie przełącza przekaźników.\n\n- W Integration Designer zaktualizuj istniejący driver plikiem GRYF.rtidriver. Zachowano identyfikatory akcji, zdarzeń i zmiennych.\n- Raporty GRYF360 podają wersję 2.37. Obsługa Mini GATE z firmware 9 i archiwalnego wariantu 4T pozostaje bez zmian.\n- GRYFEXPERT 0.5.129, programy serwisowe 2.0.37, firmware i bootloadery zachowują poprzednie wersje. Ta poprawka nie wymaga aktualizacji Flash w modułach.\n",
-      "digest": "sha256:e7a8c5000686e2af8894a577a6543e35960b6d03b0c5175ef879d1b83e65f9d9"
-    }
-  }
+  "archive": {}
 }
