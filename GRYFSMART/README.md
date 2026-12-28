@@ -1,18 +1,36 @@
 # 1. Aplikacja GRYFEXPERT
 
-**[Pobierz najnowszą wersję 0.5.130](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-eth-2.0/GRYFEXPERT-0.5.130-win-x64.zip)**
+**[Pobierz najnowszą wersję 0.5.131](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-gryfexpert-0.5.131/GRYFEXPERT-0.5.131-win-x64.zip)**
 
-ETH Mini 0404T jako pierwszy moduł linii. Stałe ID 1, cztery wyjścia i cztery czujniki temperatury. Dalsze sterowniki mają ID od 2 do 35. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-eth-2.0).
+GRYFEXPERT 0.5.131 Jedno drzewo projektu obsługuje wiele niezależnych gałęzi. Dla każdej wybierz RTI / RS-232, COM, ETH Mini 0404T, ETH0606T lub most Home Assistant. Każda linia ma osobne ID 1–35. Przy dodawaniu gałęzi Ethernet bramka zajmuje ID 1. Moduły za nią zaczynają się od ID 2. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-gryfexpert-0.5.131).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **0.5.131** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-gryfexpert-0.5.131/GRYFEXPERT-0.5.131-win-x64.zip) | GRYFEXPERT 0.5.131 Jedno drzewo projektu obsługuje wiele niezależnych gałęzi. Dla każdej wybierz RTI / RS-232, COM, ETH Mini 0404T, ETH0606T lub most Home Assistant. Każda linia ma osobne ID 1–35. Przy dodawaniu gałęzi Ethernet bramka zajmuje ID 1. Moduły za nią zaczynają się od ID 2. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-gryfexpert-0.5.131) |
 | **0.5.130** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-eth-2.0/GRYFEXPERT-0.5.130-win-x64.zip) | ETH Mini 0404T jako pierwszy moduł linii. Stałe ID 1, cztery wyjścia i cztery czujniki temperatury. Dalsze sterowniki mają ID od 2 do 35. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-eth-2.0) |
 | **0.5.129** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.37/GRYFEXPERT-0.5.129-win-x64.zip) | ETH Mini GATE 9 obsługuje cztery wyjścia i cztery czujniki temperatury. GRYFEXPERT 0.5.129 pozwala dodać bramkę offline jako ID 1. GRYF Driver 2.36 udostępnia sterowanie i odczyty w RTI. W GRYFEXPERT wybierz „Dodaj moduł offline” i ETH Mini GATE. Kolejne sterowniki mają ID od 2 do 35. Dodanie do projektu nie zmienia adresów fizycznych urządzeń. W RTI ustaw… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.36) |
-| **0.5.128** | 2026-12-24 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.35/GRYFEXPERT-0.5.128-win-x64.zip) | GRYFEXPERT 0.5.128 — uproszczony odczyt BOD W zakładce Informacje przy włączonym BOD widoczny jest zielony próg bez dodatkowego zalecenia dla procesorów AVR. Instrukcja konfiguracji przez USBasp i przycisk „Otwórz Instalator” pozostają dostępne. Wykrywanie spadku napięcia działa jak dotychczas. Firmware modułów bez zmian. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.24-gryfexpert-0.5.128) |
 
-## GRYFEXPERT 0.5.130 — ETH Mini 0404T
+## GRYFEXPERT 0.5.131 — Gałęzie instalacji
+
+Jeden projekt może zawierać wiele gałęzi. Każda ma własne połączenie oraz niezależną numerację ID od 1 do 35. Nazwa projektu, notatki i grupy pomieszczeń są wspólne.
+
+1. W drzewie instalacji wybierz „Skonfiguruj gałąź”. Dla linii RS-232 za procesorem wybierz RTI i podaj parametry bramki. Dla kabla z komputera wybierz port COM.
+2. Użyj „Dodaj gałąź” dla każdego osobnego połączenia. Wybierz ETH Mini 0404T lub ETH0606T i wpisz adres IP oraz port konfiguracji bramki. Bramka otrzyma ID 1 w projekcie. Kolejne sterowniki dodawaj od ID 2.
+3. Kliknij gałąź lub moduł w drzewie. Sprawdź nazwę przy polu połączenia i wybierz „Połącz”. Możesz też dodawać moduły offline. Przejście z podłączonej linii na inną zapisaną gałąź zamyka poprzednią sesję i próbuje połączyć się z wybraną linią. Nową gałąź podłączasz ręcznie.
+4. Skan, odczyt, podgląd AT, eksport nazw dla RTI, reguły, zapis EEPROM i aktualizacja firmware dotyczą aktywnej gałęzi. Wybór gałęzi jest wspólny dla otwartych kart tego programu. W trakcie zapisu poczekaj na zakończenie operacji.
+5. „Zapisz projekt” i eksport JSON obejmują całe drzewo. Starszy projekt otwiera się jako jedna gałąź. Po dodaniu lub nazwaniu gałęzi zapisz kopię w formacie 2 i używaj GRYFEXPERT od 0.5.131. Jeżeli serwer Cloud nie obsługuje tego formatu, zapisz projekt na dysku.
+
+Przykładowy projekt **Dom**
+
+```text
+  RTI / RS-232       · 1 R0806T, 2 S0804
+  ETH Mini 0404T     · 1 ETH Mini 0404T, 2 R0806T, 3 R0808 STM
+  ETH0606T           · 1 ETH0606T, 2 LED 0812 STM
+```
+
+### ETH Mini 0404T
 
 W oknie **Dodaj moduł offline** wybierz **ETH Mini 0404T**. Bramka ma stałe **ID 1**. Kolejne sterowniki w tej linii otrzymują **ID 2–35**. W ustawieniach połączenia TCP/IP podaj adres IP wybranej bramki oraz port **5002**. Dodanie urządzenia do projektu nie zmienia konfiguracji sprzętowej.
 
@@ -197,7 +215,7 @@ Nazwy (do 18 znaków, w tym polskie litery) są wspólne z termostatami i reguł
 - **Na dysku i w chmurze** — aktualizuje plik lokalny i zapisuje wersję na zalogowanym koncie.
 - **W modułach (EEPROM)** — zapis wyłącznie nazw czujników, z odczytem kontrolnym każdej zmiany. R0806T/R0808 wymagają firmware 29+, R0808 STM 1+, a ETH0606T **41+**. Moduły OLD są wykluczone. Przed zapisem program sprawdza wszystkie moduły; błąd zatrzymuje serię i wskazuje potwierdzone zapisy.
 
-Rozpoznawanie temperatur samo nie zapisuje nazw do modułów. Zapis projektu oraz zapis EEPROM są oddzielne. Otwarcie projektu wczytuje nazwy z pliku lub chmury, a **Odczytaj instalację** wczytuje nazwy czujników z EEPROM obsługujących je modułów. Osobny odczyt nazw z modułów także pozostaje dostępny. ETH41 dodaje pięć nazw czujników z zachowaniem wcześniejszych nazw i konfiguracji; nie wymaga wymiany bootloadera.
+Rozpoznawanie temperatur samo nie zapisuje nazw do modułów. Zapis projektu oraz zapis EEPROM są oddzielne. Otwarcie projektu wczytuje nazwy z pliku lub chmury, a **Odczytaj gałąź** wczytuje nazwy czujników z EEPROM obsługujących je modułów. Osobny odczyt nazw z modułów także pozostaje dostępny. ETH41 dodaje pięć nazw czujników z zachowaniem wcześniejszych nazw i konfiguracji; nie wymaga wymiany bootloadera.
 
 ## Dawca czasu i harmonogramy tygodniowe
 
@@ -268,7 +286,7 @@ Użyj istniejącego ekranu **Aktualizacja firmware**. Połączenie jest zapisane
 1. W Integration Designer wybierz **Driver Utilities → Update Driver**, wskaż bieżący `GRYF.rtidriver`, a następnie prześlij projekt do procesora RTI. Zachowaj dotychczasową instancję i przypisania.
 2. Włącz **Konfiguracja przez GRYFEXPERT**, wybierz właściwy COM i 115200 bit/s, 8N1. Port TCP pozostaje domyślnie **4211** i jest edytowalny. GRYFEXPERT łączy się do IP procesora RTI tym samym portem, identyfikatorem i kluczem parowania.
 3. W GRYFEXPERT wybierz moduł i **Odczytaj wersję → Sprawdź i pobierz najnowszy wsad → Aktualizuj soft**. Możesz też wskazać lokalny HEX w istniejącej sekcji programatora. Program sprawdza model, MCU, rozmiar i sumy kontrolne przed zapisem.
-4. Dla całej linii wybierz **Sprawdź całą sieć i pobierz najnowsze wsady**, a następnie **Aktualizuj wszystkie wymagające aktualizacji**. Moduły aktualizują się pojedynczo, od najdalszej fizycznej pozycji. Pozycja w przewodzie i ID modułu to odrębne wartości, obie w zakresie 1–35.
+4. Dla całej linii wybierz **Sprawdź gałąź i pobierz najnowsze wsady**, a następnie **Aktualizuj wszystkie wymagające aktualizacji**. Moduły aktualizują się pojedynczo, od najdalszej fizycznej pozycji. Pozycja w przewodzie i ID modułu to odrębne wartości, obie w zakresie 1–35.
 5. Po zakończeniu odczytaj konfigurację i zapisz projekt. Rozłącz GRYFEXPERT, aby RTI wznowiło sterowanie i synchronizację stanów.
 
 Przez RTI obsługiwane są **R0806T, R0808 i S0804** z bootloaderem **v11-chain1 lub v13-chain1-jtag-off**, a S0804 także **v12-chain1-led-on**. **S0804-OLD** wymaga drivera 2.24+ i bootloadera **v1-s0804-old**. **R0806T-OLD** wymaga GRYFEXPERT 0.5.91+, drivera 2.31+ i bootloadera **v12–v15-old644p**. Pierwsza instalacja bootloadera nadal wymaga ISP/USBasp. Przez RTI nie aktualizuje się ETH0606T ani ETH Mini 0404T. Użyj Programatora.
