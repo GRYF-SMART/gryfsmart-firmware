@@ -12,6 +12,17 @@ GRYF Driver 2.35 obsługuje ETH-Mini-4T z czterema przekaźnikami i czterema czu
 | **2.34** | 2026-12-27 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.27-rti-2.34/GRYF.rtidriver) | GRYF360 pokazuje stan połączenia, modele, wersje oprogramowania i dostępne liczniki restartów modułów. W jednej inwestycji możesz śledzić osobno odnogi RS-232 i ETH, również gdy mają moduły o tych samych ID. Monitoring jest domyślnie wyłączony. Akcja SendStatusMail po włączeniu monitoringu wywołuje raport do GRYF360. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.27-rti-2.34) |
 | **2.33** | 2026-12-21 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.21-rti-2.33/GRYF.rtidriver) | GRYF Driver 2.33 przywraca podświetlenie przycisków powiązanych ze stanami wyjść przekaźnikowych dla ID 1–35. Uzupełnia stany dla R0806T-OLD, ETH0606T, R0808 i R0808-STM oraz poprawia nazwy wyjść 7 i 8. W Integration Designer użyj Driver Utilities → Update Driver na istniejącym driverze. Wybierz GRYF.rtidriver. Sprawdź zmienną Reversed przy przyciskach, dla… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.21-rti-2.33) |
 
+## ETH-Mini-4T w GRYF Driver 2.35
+
+1. W **Driver Properties → Moduł 1 → Typ modułu** wybierz **ETH-Mini-4T** (typ 12). Bramka zajmuje **ID 1**. Wlicz ją do liczby modułów. Dalsze sterowniki mają adresy **2–35**. Dla bramki i jednego sterownika wybierz liczbę modułów **2**.
+2. W **Komunikacja** zaznacz **TCP/IP**, odznacz **RS-232**, podaj adres IP bramki i ustaw **Port TCP ETH-Mini-4T** (domyślnie **5002**). Właściwy model odpowiada na zapytanie o identyfikację ramką `AT+Find=1,1,ETH-Mini-4T` dla firmware 1.
+3. Nadaj nazwy wyjściom **1–4**. W **Sterowanie wyjściami** wybierz jedno wyjście lub wszystkie cztery oraz **WŁĄCZ**, **WYŁĄCZ**, **PRZEŁĄCZ** albo **WŁĄCZ NA CZAS**. Czas wynosi od **0,1** do **6553,5 s** z krokiem 0,1 s. W polu **Reversed** każdego przycisku przypisz stan właściwego wyjścia od `O1_ID1` do `O4_ID1`. Stan zmienia się po odebraniu raportu bramki.
+4. W **Czujniki temperatury** włącz samodzielny pomiar i wybierz **ID 1** oraz czujnik **1–4**. Nadaj mu nazwę. W regulatorze możesz wybrać ten sam czujnik. Driver odczytuje wszystkie cztery kanały przy starcie i po zakończeniu sesji konfiguracji. Bramka wysyła kolejne pomiary przy zmianie temperatury oraz co 12 s przy stałej temperaturze. Po utracie połączenia, po trzech pominiętych raportach (36 s) lub po zgłoszeniu błędu czujnika driver wyświetla „—” i wstrzymuje obliczenia regulatora do powrotu prawidłowego pomiaru. Sam brak odczytu nie powoduje przełączenia przekaźnika.
+
+ETH-Mini-4T wymaga firmware 1 lub nowszego dla tego modelu. Bramka nie obsługuje lokalnych wejść, flag, PWM ani aktualizacji Flash przez RTI. Model **ETH-Mini-GATE** pozostaje osobną opcją typu 10. Projektów starszej bramki IUVO o ID 95 nie należy przełączać na typ 12 bez potwierdzenia adresacji urządzeń.
+
+[Opis płytki, instalacja oraz HEX dla ETH-Mini-4T](../SYSTEM/ETH-Mini-4T.md)
+
 ## Monitoring GRYF360 w wersji 2.34
 
 Monitoring jest **domyślnie wyłączony**. Po włączeniu GRYF Driver wysyła raporty wyłącznie do GRYF360 przez HTTPS. W jednej inwestycji możesz obserwować osobno obie odnogi procesora XP-3. Moduły o takim samym ID na różnych odnogach mają odrębne stany i historie.
