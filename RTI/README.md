@@ -1,16 +1,16 @@
 # 4. Driver RTI
 
-**[Pobierz GRYF Driver 2.37](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.37/GRYF.rtidriver)** · **[Pobierz GRYF ETH Driver](https://github.com/GRYF-SMART/gryfsmart-firmware/raw/main/RTI/GRYF-ETH.rtidriver)** · [Instrukcja dla Ethernet](https://github.com/GRYF-SMART/gryfsmart-firmware/blob/main/RTI/GRYF-ETH.md)
+**[Pobierz GRYF Driver 2.39](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-rti-2.39/GRYF.rtidriver)** · **[Pobierz GRYF ETH Driver](https://github.com/GRYF-SMART/gryfsmart-firmware/raw/main/RTI/GRYF-ETH.rtidriver)** · [Instrukcja dla Ethernet](https://github.com/GRYF-SMART/gryfsmart-firmware/blob/main/RTI/GRYF-ETH.md)
 
-Po uruchomieniu procesora wskaźniki ON/OFF regulatorów temperatury pokazują stan zapisany w projekcie. Sama inicjalizacja wskaźników nie przełącza przekaźników. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.37).
+GRYF Driver 2.39 i GRYF ETH Driver 2.2 GRYF360 rozróżnia linię RS-232 i wiele linii Ethernet tego samego procesora RTI. Dodaj osobną instancję GRYF ETH Driver dla każdej bramki ETH0606T lub ETH Mini 0404T. Każda odnoga wymaga własnego klucza. Numery modułów mogą się powtarzać na różnych liniach. Rozszerzono rozpoznawanie modułów. Przy włączonym monitoringu… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-rti-2.39).
 
 ## Trzy ostatnie wersje GRYF Driver
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **2.39** | 2026-12-29 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-rti-2.39/GRYF.rtidriver) | GRYF Driver 2.39 i GRYF ETH Driver 2.2 GRYF360 rozróżnia linię RS-232 i wiele linii Ethernet tego samego procesora RTI. Dodaj osobną instancję GRYF ETH Driver dla każdej bramki ETH0606T lub ETH Mini 0404T. Każda odnoga wymaga własnego klucza. Numery modułów mogą się powtarzać na różnych liniach. Rozszerzono rozpoznawanie modułów. Przy włączonym monitoringu… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-rti-2.39) |
 | **2.37** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.37/GRYF.rtidriver) | Po uruchomieniu procesora wskaźniki ON/OFF regulatorów temperatury pokazują stan zapisany w projekcie. Sama inicjalizacja wskaźników nie przełącza przekaźników. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.37) |
 | **2.36** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.36/GRYF.rtidriver) | Sterowanie czterema wyjściami i odczyt czterech temperatur z ETH Mini 0404T z firmware 9. Bramka ma ID 1 i domyślny port TCP 5002. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.36) |
-| **2.35** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.35/GRYF.rtidriver) | GRYF Driver 2.35 obsługuje ETH-Mini-4T z czterema przekaźnikami i czterema czujnikami DS18B20. Zachowano identyfikatory wcześniejszych akcji i zmiennych RTI. W Integration Designer wybierz ETH-Mini-4T dla ID 1. TCP 5002, kolejne sterowniki mają ID 2–35. Wskaźniki wyjść działają również przy sterowaniu czasowym. Możesz wyświetlić każdy pomiar osobno albo… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.35) |
 
 ## Który driver wybrać
 
