@@ -1,8 +1,8 @@
-# ETH Mini 0404T
+# ETH-Mini-0404T
 
-**[Pobierz aktualny HEX aplikacji](https://raw.githubusercontent.com/GRYF-SMART/gryfsmart-firmware/main/ETH-Mini-0404T/ETH-Mini-0404T-firmware.hex)** · **[Pobierz bootloader v3](https://raw.githubusercontent.com/GRYF-SMART/gryfsmart-firmware/main/ETH-Mini-0404T/ETH-Mini-0404T-bootloader.hex)** · [Programator](../AKTUALIZATOR) · [Instalator bootloadera](../BOOTLOADER) · [Protokół](../PROTOKOL)
+**[Pobierz aktualny HEX aplikacji](https://raw.githubusercontent.com/GRYF-SMART/gryfsmart-firmware/main/ETH-Mini-0404T/ETH-Mini-0404T-firmware.hex)** · **[Pobierz bootloader v4](https://raw.githubusercontent.com/GRYF-SMART/gryfsmart-firmware/main/ETH-Mini-0404T/ETH-Mini-0404T-bootloader.hex)** · [Programator](../AKTUALIZATOR) · [Instalator bootloadera](../BOOTLOADER) · [Protokół](../PROTOKOL)
 
-**ETH Mini 0404T zajmuje zawsze ID 1 w swojej linii.** Łączy Ethernet z RS-232, steruje czterema przekaźnikami i odczytuje cztery czujniki DS18B20. Do każdej linii pomiarowej podłącz jeden czujnik w trybie zasilania pasożytniczego. Numer kanału wynika z numeru zacisku na płytce 328_v10 z ATmega328P 16 MHz i W5500.
+**ETH-Mini-0404T zajmuje zawsze ID 1 w swojej linii.** Łączy Ethernet z RS-232, steruje czterema przekaźnikami i odczytuje cztery czujniki DS18B20. Do każdej linii pomiarowej podłącz jeden czujnik w trybie zasilania pasożytniczego. Numer kanału wynika z numeru zacisku na płytce 328_v10 z ATmega328P 16 MHz i W5500.
 
 Każda bramka w tej samej sieci LAN musi mieć własny adres IPv4. Za każdą z nich nadaj sterownikom kolejne **ID 2–35**. Przykładowo urządzenie o ID 2 za bramką `192.168.1.201` i urządzenie o ID 2 za bramką `192.168.1.202` należą do dwóch odrębnych linii.
 
@@ -18,7 +18,7 @@ Każda bramka w tej samej sieci LAN musi mieć własny adres IPv4. Za każdą z 
 ## Uruchomienie i aktualizacja
 
 1. Zapisz projekt i zanotuj parametry sieci. Sprawdź, czy żaden moduł za bramką nie używa już ID 1. Przy migracji zmień w projekcie odwołania do dawnych numerów, także w regułach i wizualizacjach.
-2. W **GRYFSMART-Programatorze 2.0.40** wybierz **ETH Mini 0404T** i kliknij **Sprawdź bootloader**. Instalację bootloadera v3 przez USBasp wykonuj tylko przy pierwszym uruchomieniu bez bootloadera lub przy jego wymianie. **Instalacja bootloadera kasuje aplikację.** Po weryfikacji odłącz USBasp i wgraj aplikację.
+2. W **GRYFSMART-Programatorze 2.0.41** wybierz **ETH-Mini-0404T** i kliknij **Sprawdź bootloader**. Instalację bootloadera v3 przez USBasp wykonuj tylko przy pierwszym uruchomieniu bez bootloadera lub przy jego wymianie. **Instalacja bootloadera kasuje aplikację.** Po weryfikacji odłącz USBasp i wgraj aplikację.
 3. Wybierz **GitHub — najnowszy HEX** albo wskaż plik z komputera. Do aktualizacji aplikacji służy plik `ETH-Mini-0404T-firmware.hex`. Instalator używa pliku `ETH-Mini-0404T-bootloader.hex`. Do identyfikacji diodą i zapisu IP przez UDP wgraj firmware 12. Przy wgrywaniu przez Ethernet naciśnij RESET na płytce. Przez RS-232 użyj XS2, ustaw SW1 na RS-UART i wybierz 115200, 8N1. Zapewnij ciągłość zasilania do zakończenia weryfikacji.
 4. Otwórz **GRYFEXPERT 0.5.134 → Narzędzia → Bramki Ethernet**. Sprawdź adres i połączenie według instrukcji poniżej. Przed skanem zapisz projekt. **Rozpoznaj moduły tylko** pozostawia adresy sprzętowe bez zmian. **Rozpoznaj moduły i nadaj ID** zapisuje nowe numery w urządzeniach za bramką.
 5. Wybierz ID 1 i sprawdź stany wyjść oraz temperatury. Bramka obsługuje **jednego klienta TCP**. Przed serwisem zwolnij połączenie RTI lub Home Assistant. Po zakończeniu rozłącz GRYFEXPERT.
@@ -26,10 +26,10 @@ Każda bramka w tej samej sieci LAN musi mieć własny adres IPv4. Za każdą z 
 | Tryb | Adres IPv4 | Port TCP |
 |---|---|---|
 | Sterowanie i konfiguracja | Adres zapisany w EEPROM, domyślnie `192.168.1.201` | 5002 |
-| Bootloader v3 i v2 | Jak w aplikacji, przy braku poprawnej konfiguracji `192.168.1.201` | 5001 |
+| Bootloader v4 i v2 | Jak w aplikacji, przy braku poprawnej konfiguracji `192.168.1.201` | 5001 |
 | Starszy bootloader v1 | Zawsze `192.168.1.201` | 5001 |
 
-Bootloader v3 odczytuje z EEPROM adres IP i produkcyjny MAC. Od wersji 11 aplikacja korzysta z tego samego adresu MAC. Bez zapisanego MAC Mini nadal wylicza go z IPv4. Bootloader v2 odczytuje IP, a MAC zawsze wylicza z IP. Wersje v2 i v3 przy braku poprawnej konfiguracji IP używają `192.168.1.201/24`. Wersja v1 zawsze używa tego IP. Wszystkie trzy odpowiadają `GRYFMINI1` na TCP 5001. Aktualizacja aplikacji zachowuje bootloader.
+Bootloader v4 odczytuje z EEPROM adres IP i produkcyjny MAC. Od wersji 11 aplikacja korzysta z tego samego adresu MAC. Bez zapisanego MAC Mini nadal wylicza go z IPv4. Bootloader v2 odczytuje IP, a MAC zawsze wylicza z IP. Wersje v2 i v3 przy braku poprawnej konfiguracji IP używają `192.168.1.201/24`. Wersja v1 zawsze używa tego IP. Wszystkie trzy odpowiadają `GRYFMINI1` na TCP 5001. Aktualizacja aplikacji zachowuje bootloader.
 
 ## Wykrywanie bramek i ustawianie IP
 
@@ -45,13 +45,13 @@ Mini z firmware 11 odpowiada na wyszukiwanie UDP. **Firmware 12** dodaje identyf
 
 ### Nadawanie adresu MAC w produkcji
 
-W Instalatorze 2.0.40 wybierz **ETH Mini 0404T** lub **ETH0606T** i zaznacz **Produkcja** przed pełną instalacją przez USBasp. Dla nowej płytki program losuje lokalny adres MAC typu unicast, rezerwuje go w rejestrze, zapisuje w EEPROM i sprawdza odczyt. Przy ponownej instalacji zachowuje prawidłowy adres. Na ETH0606T wspólny adres domyślny `02:47:52:06:06:01` jest w produkcji traktowany jako nieprzypisany. Po udanym zapisie sprawdź MAC w pliku `INSTALACJA-OK.txt`. Do zwykłego serwisu pozostaw opcję wyłączoną.
+W Instalatorze 2.0.41 wybierz **ETH-Mini-0404T** lub **ETH0606T** i zaznacz **Produkcja** przed pełną instalacją przez USBasp. Dla nowej płytki program losuje lokalny adres MAC typu unicast, rezerwuje go w rejestrze, zapisuje w EEPROM i sprawdza odczyt. Przy ponownej instalacji zachowuje prawidłowy adres. Na ETH0606T wspólny adres domyślny `02:47:52:06:06:01` jest w produkcji traktowany jako nieprzypisany. Po udanym zapisie sprawdź MAC w pliku `INSTALACJA-OK.txt`. Do zwykłego serwisu pozostaw opcję wyłączoną.
 
 Domyślny rejestr to `%LOCALAPPDATA%\GRYFSMART\MAC`. Dla kilku stanowisk ustaw na wszystkich `GRYFSMART_MAC_REGISTRY` na pełną ścieżkę do tego samego istniejącego, zapisywalnego katalogu. Rejestr chroni przed ponownym przydzieleniem zapisanego adresu. Nie kopiuj pełnego EEPROM między płytkami, bo skopiujesz również MAC.
 
 ## Konfiguracja w RTI
 
-Dodaj [GRYF ETH Driver 2.0](../RTI/GRYF-ETH.md) dla wybranej bramki. Wybierz **ETH Mini 0404T**, jej adres IP i port **5002**. Wlicz ID 1 do liczby modułów. Wybierz czujniki 1–4 dla ID 1 i przypisz stany wyjść z tabeli do podświetleń przycisków. Każda dodatkowa bramka wymaga własnej instancji drivera z osobnym IP.
+Dodaj [GRYF ETH Driver 2.0](../RTI/GRYF-ETH.md) dla wybranej bramki. Wybierz **ETH-Mini-0404T**, jej adres IP i port **5002**. Wlicz ID 1 do liczby modułów. Wybierz czujniki 1–4 dla ID 1 i przypisz stany wyjść z tabeli do podświetleń przycisków. Każda dodatkowa bramka wymaga własnej instancji drivera z osobnym IP.
 
 ## Zgodność z wcześniejszymi projektami
 
@@ -71,7 +71,7 @@ Komendy ASCII kończy znak CR. Przykłady dotyczą standardowego wariantu ID 1.
 
 Driver odczytuje cztery kanały po połączeniu. Bramka przekazuje pierwszy poprawny pomiar, zmiany i ponowne potwierdzenia co około 12 s. RTI rozpoznaje zarówno `T=1,1,215`, jak i wcześniejsze `T=1,1,21,5`. Odczyt przed pierwszym poprawnym pomiarem lub bez czujnika zwraca `RuleERROR=1`. Po utracie zgłaszanego wcześniej pomiaru bramka wysyła jednorazowo wartość diagnostyczną `-1270`. Driver wtedy wygasza wskazanie. Wartość rozruchowa +85,0 °C jest odrzucana, dlatego ten wariant nie służy do pomiarów wymagających wskazania dokładnie +85,0 °C.
 
-Przed uruchomieniem automatyki zweryfikuj kanały i reakcję na utratę pomiaru na docelowej instalacji. ETH Mini 0404T nie udostępnia lokalnego PWM, wejść logicznych ani zapisu własnego firmware przez RTI.
+Przed uruchomieniem automatyki zweryfikuj kanały i reakcję na utratę pomiaru na docelowej instalacji. ETH-Mini-0404T nie udostępnia lokalnego PWM, wejść logicznych ani zapisu własnego firmware przez RTI.
 
 
 [1. Aplikacja GRYFEXPERT](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/GRYFSMART) · [2. GRYFSMART-Programator](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/AKTUALIZATOR) · [3. Driver Home Assistant](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/HOME-ASSISTANT) · [4. Driver RTI](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/RTI) · [GRYF ETH Driver](https://github.com/GRYF-SMART/gryfsmart-firmware/blob/main/RTI/GRYF-ETH.md) · [5. Instalator Bootloader](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/BOOTLOADER) · [6. Protokół GRYFSMART](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/PROTOKOL) · [7. System i moduły GRYFSMART](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/SYSTEM)

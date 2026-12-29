@@ -1,23 +1,32 @@
 # 1. Aplikacja GRYFEXPERT
 
-**[Pobierz najnowszą wersję 0.5.134](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-bramki-ethernet/GRYFEXPERT-0.5.134-win-x64.zip)**
+**[Pobierz najnowszą wersję 0.5.135](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-compat-0.5.135/GRYFEXPERT-0.5.135-win-x64.zip)**
 
-Bramki Ethernet w jednym oknie. Parowanie przez kabel, zmiana IP przez UDP z kluczem, diagnostyka i aktualizacja gałęzi po stałym MAC. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-bramki-ethernet).
+CHAIN2 przez RTI i HA, ochrona importu HEX, eksport LED i wskazania bootloadera w Informacjach. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-compat-0.5.135).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **0.5.135** | 2026-12-29 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-compat-0.5.135/GRYFEXPERT-0.5.135-win-x64.zip) | CHAIN2 przez RTI i HA, ochrona importu HEX, eksport LED i wskazania bootloadera w Informacjach. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-compat-0.5.135) |
 | **0.5.134** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-bramki-ethernet/GRYFEXPERT-0.5.134-win-x64.zip) | Bramki Ethernet w jednym oknie. Parowanie przez kabel, zmiana IP przez UDP z kluczem, diagnostyka i aktualizacja gałęzi po stałym MAC. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-bramki-ethernet) |
 | **0.5.133** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-udp-11/GRYFEXPERT-0.5.133-win-x64.zip) | Wykrywanie bramek ETH Mini 0404T i ETH0606T przez UDP 5001. Wspólna lista, adresy MAC i ostrzeżenia o konfliktach IP. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-udp-11) |
-| **0.5.132** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-0404t-2.0.39/GRYFEXPERT-0.5.132-win-x64.zip) | W menu Narzędzia znajdziesz Programator i Instalator 2.0.39 z profilem ETH Mini 0404T. Zapisane gałęzie i ustawienia połączeń pozostają bez zmian. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-0404t-2.0.39) |
 
-## GRYFEXPERT 0.5.134 — bramki Ethernet i gałęzie instalacji
+## GRYFEXPERT 0.5.135 — bramki Ethernet i gałęzie instalacji
+
+1. Najpierw zaktualizuj GRYFEXPERT, Programator oraz Instalator do aktualnego wydania. Oba narzędzia 2.0.41 są też dostępne w menu Narzędzia. Przed zamknięciem poprzedniej wersji zapisz projekt.
+2. Do szybkiego zapisu przez most zainstaluj GRYF Driver 2.38 w projekcie RTI albo integrację Home Assistant 0.3.27. Po zmianie sterownika RTI trzeba wysłać projekt do procesora. GRYF ETH 2.1 to osobny driver dla sterowania przez sieć.
+3. Aktualizacja bootloadera jest opcjonalna. Starsze zgodne wersje pozostają obsługiwane. Starsze narzędzia z zamkniętą listą wersji mogą odrzucić nowy bootloader. Przy pierwszej instalacji użyj USBasp dla AVR lub ST-LINK dla STM32.
+4. W obu programach wybieraj dokładny model płytki. S0804-OLD-1284 współdzieli bootloader z S0804, lecz aplikacja ma inne mapowanie przekaźników. Dla ETH-Mini-0404T zachowano starsze identyfikatory instalacji.
+5. Osiem sterowników RS-232 obsługuje CHAIN2 z powrotem do CHAIN1 przed zapisem. Konfigurator sprawdza trasę oraz odpowiedź Q. Skrót CHAIN1 w Discovery zachowuje zgodność ze starszymi klientami. Po rozpoczęciu zapisu tryb pozostaje stały. Przerwaną aktualizację dokończ na tym samym module. Nie odłączaj zasilania podczas zapisu.
+6. ETH0606T od FW 44 i ETH-Mini-0404T przekazują szybki zapis z TCP do kolejnych modułów. W programie Sieć wybierz właściwą bramkę. Dla aktualizacji samej Mini użyj osobnego trybu GFN1 przez RS-232 albo TCP 5001, port roboczy to TCP 5002. ETH0606T zachowuje STK500v2 i GFN1.
+7. Zakładka Informacje pokazuje ostatnią potwierdzoną wersję bootloadera i tryb zapisu w bieżącym połączeniu. Brak danych nie wywołuje przełączenia urządzenia do bootloadera.
+
 
 Jeden projekt może zawierać wiele gałęzi. Każda ma własne połączenie oraz niezależną numerację ID od 1 do 35. Nazwa projektu, notatki i grupy pomieszczeń są wspólne.
 
 1. W drzewie instalacji wybierz „Skonfiguruj gałąź”. Dla linii RS-232 za procesorem wybierz RTI i podaj parametry bramki. Dla kabla z komputera wybierz port COM.
-2. Użyj „Dodaj gałąź” dla każdego osobnego połączenia. Wybierz ETH Mini 0404T lub ETH0606T i wpisz adres IP oraz port konfiguracji bramki. Bramka otrzyma ID 1 w projekcie. Kolejne sterowniki dodawaj od ID 2.
+2. Użyj „Dodaj gałąź” dla każdego osobnego połączenia. Wybierz ETH-Mini-0404T lub ETH0606T i wpisz adres IP oraz port konfiguracji bramki. Bramka otrzyma ID 1 w projekcie. Kolejne sterowniki dodawaj od ID 2.
 3. Kliknij gałąź lub moduł w drzewie. Sprawdź nazwę przy polu połączenia i wybierz „Połącz”. Możesz też dodawać moduły offline. Przejście z podłączonej linii na inną zapisaną gałąź zamyka poprzednią sesję i próbuje połączyć się z wybraną linią. Nową gałąź podłączasz ręcznie.
 4. Skan, odczyt, podgląd AT, eksport nazw dla RTI, reguły, zapis EEPROM i aktualizacja firmware dotyczą aktywnej gałęzi. Wybór gałęzi jest wspólny dla otwartych kart tego programu. W trakcie zapisu poczekaj na zakończenie operacji.
 5. „Zapisz projekt” i eksport JSON obejmują całe drzewo. Starszy projekt otwiera się jako jedna gałąź. Po dodaniu lub nazwaniu gałęzi zapisz kopię w formacie 2 i używaj GRYFEXPERT od 0.5.131. Jeżeli serwer Cloud nie obsługuje tego formatu, zapisz projekt na dysku.
@@ -26,21 +35,21 @@ Przykładowy projekt **Dom**
 
 ```text
   RTI / RS-232       · 1 R0806T, 2 S0804
-  ETH Mini 0404T     · 1 ETH Mini 0404T, 2 R0806T, 3 R0808 STM
+  ETH-Mini-0404T     · 1 ETH-Mini-0404T, 2 R0806T, 3 R0808-STM
   ETH0606T           · 1 ETH0606T, 2 LED 0812 STM
 ```
 
-### ETH Mini 0404T
+### ETH-Mini-0404T
 
-W oknie **Dodaj moduł offline** wybierz **ETH Mini 0404T**. Bramka ma stałe **ID 1**. Kolejne sterowniki w tej linii otrzymują **ID 2–35**. W ustawieniach połączenia TCP/IP podaj adres IP wybranej bramki oraz port **5002**. Dodanie urządzenia do projektu nie zmienia konfiguracji sprzętowej.
+W oknie **Dodaj moduł offline** wybierz **ETH-Mini-0404T**. Bramka ma stałe **ID 1**. Kolejne sterowniki w tej linii otrzymują **ID 2–35**. W ustawieniach połączenia TCP/IP podaj adres IP wybranej bramki oraz port **5002**. Dodanie urządzenia do projektu nie zmienia konfiguracji sprzętowej.
 
-Na płytce 328_v10 [ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md) obsługuje cztery wyjścia i cztery czujniki DS18B20. Otwórz **Wyjścia i temperatury** dla ID 1, aby sprawdzić stany i pomiary. Nazwy i grupy są zapisywane w projekcie. Od firmware 10 bramka zgłasza się jako `ETH-Mini-0404T`. Wersja 9 używa wcześniejszego identyfikatora. Wersje 1–8 działają jako most bez lokalnego sterowania.
+Na płytce 328_v10 [ETH-Mini-0404T](../SYSTEM/ETH-Mini-0404T.md) obsługuje cztery wyjścia i cztery czujniki DS18B20. Otwórz **Wyjścia i temperatury** dla ID 1, aby sprawdzić stany i pomiary. Nazwy i grupy są zapisywane w projekcie. Od firmware 10 bramka zgłasza się jako `ETH-Mini-0404T`. Wersja 9 używa wcześniejszego identyfikatora. Wersje 1–8 działają jako most bez lokalnego sterowania.
 
-Przed skanem zapisz projekt. Użyj **Rozpoznaj moduły tylko**, aby sprawdzić adresy. Jeśli wcześniej pierwszy sterownik za bramką miał ID 1, zaplanuj zmianę adresów i popraw odwołania w regułach oraz RTI. Funkcja **Rozpoznaj moduły i nadaj ID** zapisuje kolejne ID w urządzeniach za bramką. ETH Mini 0404T przyjmuje jednego klienta TCP. Przed serwisem zwolnij połączenie z RTI lub Home Assistant. Po serwisie rozłącz GRYFEXPERT.
+Przed skanem zapisz projekt. Użyj **Rozpoznaj moduły tylko**, aby sprawdzić adresy. Jeśli wcześniej pierwszy sterownik za bramką miał ID 1, zaplanuj zmianę adresów i popraw odwołania w regułach oraz RTI. Funkcja **Rozpoznaj moduły i nadaj ID** zapisuje kolejne ID w urządzeniach za bramką. ETH-Mini-0404T przyjmuje jednego klienta TCP. Przed serwisem zwolnij połączenie z RTI lub Home Assistant. Po serwisie rozłącz GRYFEXPERT.
 
 ### Bramki Ethernet
 
-Wybierz **Narzędzia → Bramki Ethernet**. Zapisz projekt i rozłącz główne połączenie. Do identyfikacji diodą i zapisu IP przez UDP użyj **ETH Mini 0404T z firmware 12** lub **ETH0606T z firmware 46** z indywidualnym, stałym MAC. W Mini z firmware 11 przez UDP działa tylko wyszukiwanie.
+Wybierz **Narzędzia → Bramki Ethernet**. Zapisz projekt i rozłącz główne połączenie. Do identyfikacji diodą i zapisu IP przez UDP użyj **ETH-Mini-0404T z firmware 12** lub **ETH0606T z firmware 46** z indywidualnym, stałym MAC. W Mini z firmware 11 przez UDP działa tylko wyszukiwanie.
 
 #### Wykrywanie i identyfikacja
 
@@ -69,7 +78,7 @@ Przywróć połączenie bramki z linią i podłącz Ethernet. Przed testem zwoln
 
 Kliknij **Dodaj do projektu / aktualizuj gałąź** i potwierdź operację. Dla nowej bramki powstaje osobna gałąź z ID 1. Przy znanym stałym MAC program aktualizuje połączenie i zachowuje moduły, nazwy, pomieszczenia oraz reguły. Bez stałego MAC program zapisze IP i port. Po zmianie adresu wskaż gałąź ręcznie. Dodanie gałęzi nie uruchamia skanowania linii ani nadawania ID. Zapisz projekt, a po zmianie adresu uaktualnij go również w RTI lub Home Assistant.
 
-W menu **Narzędzia** znajdziesz też **GRYFSMART-Programator i GRYFSMART-Instalator 2.0.40**. Mini używa TCP 5002 w aplikacji i TCP 5001 w bootloaderze. [Instrukcja uruchomienia Mini](../SYSTEM/ETH-Mini-0404T.md).
+W menu **Narzędzia** znajdziesz też **GRYFSMART-Programator i GRYFSMART-Instalator 2.0.41**. Mini używa TCP 5002 w aplikacji i TCP 5001 w bootloaderze. [Instrukcja uruchomienia Mini](../SYSTEM/ETH-Mini-0404T.md).
 
 ## GRYFEXPERT 0.5.128 — wykrywanie spadku napięcia i diagnostyka Flash
 
@@ -77,17 +86,17 @@ Diagnostyka zasilania i pamięci Flash
 
 Po wykryciu problemu kliknij trójkąt ostrzegawczy w drzewie modułów. Otworzy zakładkę „Informacje” wybranego modułu. Wyniki pozostają widoczne po przełączeniu zakładki w tym samym połączeniu. Po usunięciu przyczyny ponów odpowiedni test. Kontrolę CRC uruchamiasz ręcznie.
 
-W zakładce „Informacje” kliknij „Sprawdź wykrywanie spadku napięcia zasilania”. Zielony napis BOD pokazuje aktywny próg resetu procesora AVR. Przy wyłączonym BOD zobaczysz instrukcję i przycisk „Otwórz Instalator”. STM32 ma stały próg resetu. R0808 STM pokazuje też napięcie na wejściu płytki.
+W zakładce „Informacje” kliknij „Sprawdź wykrywanie spadku napięcia zasilania”. Zielony napis BOD pokazuje aktywny próg resetu procesora AVR. Przy wyłączonym BOD zobaczysz instrukcję i przycisk „Otwórz Instalator”. STM32 ma stały próg resetu. R0808-STM pokazuje też napięcie na wejściu płytki.
 
 „Sprawdź Flash” porównuje CRC32 aplikacji z HEX-em tego samego modelu i wydania. „Brak wzorca” oznacza, że porównanie wymaga zgodnego pliku i sprawdzonej sumy SHA-256. Wynik nie obejmuje danych użytkownika, programu BASIC ani bootloadera.
 
-Niezgodność może wynikać z innego wsadu. Po sprawdzeniu wersji, zasilania i kopii konfiguracji można zlecić ponowny zapis przy bezpośrednim połączeniu COM lub Ethernet. GRYFEXPERT powtarza kontrolę przed zapisem i po restarcie. Operacja wymaga potwierdzenia i może wyłączyć wyjścia. Dla ETH Mini 0404T użyj GRYFSMART-Programatora. Jeśli błąd wróci, sprawdź pamięć programatorem sprzętowym.
+Niezgodność może wynikać z innego wsadu. Po sprawdzeniu wersji, zasilania i kopii konfiguracji można zlecić ponowny zapis przy bezpośrednim połączeniu COM lub Ethernet. GRYFEXPERT powtarza kontrolę przed zapisem i po restarcie. Operacja wymaga potwierdzenia i może wyłączyć wyjścia. Dla ETH-Mini-0404T użyj GRYFSMART-Programatora. Jeśli błąd wróci, sprawdź pamięć programatorem sprzętowym.
 
-Przed serwisem zapisz projekt, zatrzymaj urządzenia i sprawdź zasilanie procesora AVR (5 V). USBasp resetuje moduł. Użyj jednego źródła zasilania. Podłącz USBasp do złącza ISP modułu. Dla ETH Mini 0404T wyłącz zasilanie z USBasp i użyj złącza XS1. Wybierz „Otwórz Instalator” lub Narzędzia → GRYFSMART-Instalator, a następnie profil modułu.
+Przed serwisem zapisz projekt, zatrzymaj urządzenia i sprawdź zasilanie procesora AVR (5 V). USBasp resetuje moduł. Użyj jednego źródła zasilania. Podłącz USBasp do złącza ISP modułu. Dla ETH-Mini-0404T wyłącz zasilanie z USBasp i użyj złącza XS1. Wybierz „Otwórz Instalator” lub Narzędzia → GRYFSMART-Instalator, a następnie profil modułu.
 
-Na płytkach AVR z procesorem zasilanym napięciem 5 V pełna instalacja ustawia BOD na typowo 4,3 V i weryfikuje odczyt przed zapisem bootloadera. Kasuje aplikację. W działającym module wybierz „Tylko BOD 4,3 V”, aby przez USBasp ustawić sam próg bez kasowania Flash i EEPROM. Dla S0804 OLD 1284 wybierz S0804. Gdy układ jest zablokowany, tryb „Tylko BOD” zatrzyma się bez kasowania. Aktualizacja HEX przez RS-232 lub Ethernet nie ustawia fuse bitów.
+Na płytkach AVR z procesorem zasilanym napięciem 5 V pełna instalacja ustawia BOD na typowo 4,3 V i weryfikuje odczyt przed zapisem bootloadera. Kasuje aplikację. W działającym module wybierz „Tylko BOD 4,3 V”, aby przez USBasp ustawić sam próg bez kasowania Flash i EEPROM. Dla S0804-OLD-1284 wybierz S0804. Gdy układ jest zablokowany, tryb „Tylko BOD” zatrzyma się bez kasowania. Aktualizacja HEX przez RS-232 lub Ethernet nie ustawia fuse bitów.
 
-R0808 STM i GRYF LED 0812 STM mają stały sprzętowy próg resetu. Instalator sprawdza przed zapisem napięcie referencyjne ST-LINK. Dla tych płytek 3,3 V przyjęto zakres serwisowy 3,0–3,6 V. Odczyt spoza zakresu, uszkodzony lub sprzeczny blokuje zapis. Przy braku odczytu potwierdź własny pomiar albo anuluj. Kontrola dotyczy chwili instalacji. Program nie zmienia Option Bytes.
+R0808-STM i LED0812-STM mają stały sprzętowy próg resetu. Instalator sprawdza przed zapisem napięcie referencyjne ST-LINK. Dla tych płytek 3,3 V przyjęto zakres serwisowy 3,0–3,6 V. Odczyt spoza zakresu, uszkodzony lub sprzeczny blokuje zapis. Przy braku odczytu potwierdź własny pomiar albo anuluj. Kontrola dotyczy chwili instalacji. Program nie zmienia Option Bytes.
 
 ## GRYFEXPERT 0.5.125 — sterowanie roletami na żywo
 
@@ -111,7 +120,7 @@ Przed rozpoczęciem zapisu GRYFEXPERT i Programator sprawdzają bootloader i dro
 
 ## GRYFEXPERT 0.5.122 — Ikony w menu Narzędzia
 
-W menu **Narzędzia** termometr prowadzi do czujników temperatury, a lupa do wyszukiwania sterowników RTI. Wybierz **Bramki Ethernet**, aby skonfigurować ETH0606T lub ETH Mini 0404T.
+W menu **Narzędzia** termometr prowadzi do czujników temperatury, a lupa do wyszukiwania sterowników RTI. Wybierz **Bramki Ethernet**, aby skonfigurować ETH0606T lub ETH-Mini-0404T.
 
 ## GRYFEXPERT 0.5.121 — Spójne ikony w menu Plik
 
@@ -127,20 +136,20 @@ Objaśnienia trybów OFF, ON i AUTO znajdziesz pod ikoną „i”. Do zapisu pro
 
 W Narzędzia → Czujniki temperatury każdy wiersz pokazuje moduł, czujnik, nazwę, temperaturę, stan i czas pomiaru. Przycisk „Odczytaj” dotyczy jednego czujnika. Pod ikoną „i” przy stanie znajdziesz szczegóły zapytania i informacje o obsłudze odczytu.
 
-W GRYF LED 0812 STM każdy kanał PWM ma własny wiersz w zakładkach Reguły, Kanały PWM i Online. Oznaczenia PWM 1–12, sekcja i numer CH ułatwiają identyfikację. W regułach ustawiasz akcję, poziom i rampę. W Online przycisk „Wykonaj” steruje od razu wybranym kanałem.
+W LED0812-STM każdy kanał PWM ma własny wiersz w zakładkach Reguły, Kanały PWM i Online. Oznaczenia PWM 1–12, sekcja i numer CH ułatwiają identyfikację. W regułach ustawiasz akcję, poziom i rampę. W Online przycisk „Wykonaj” steruje od razu wybranym kanałem.
 
-## GRYFEXPERT 0.5.118 — sterowanie GRYF LED 0812 STM ze SLOT-ów
+## GRYFEXPERT 0.5.118 — sterowanie LED0812-STM ze SLOT-ów
 
-Wybierz w module źródłowym **Reguły → Inne moduły**, a następnie docelowy **GRYF LED 0812 STM**. Możesz wybrać ten sam LED w kilku SLOT-ach jednej reguły. Sterowniki zachowują 16 reguł i cztery SLOT-y w każdej. Po zapisaniu konfiguracji do sterownika reguła działa bez komputera.
+Wybierz w module źródłowym **Reguły → Inne moduły**, a następnie docelowy **LED0812-STM**. Możesz wybrać ten sam LED w kilku SLOT-ach jednej reguły. Sterowniki zachowują 16 reguł i cztery SLOT-y w każdej. Po zapisaniu konfiguracji do sterownika reguła działa bez komputera.
 
-- **R0808 STM 10 i LED 0812 STM 2** obsługują pojedynczy PWM, RGBW na kanałach 1–4 i CCT na jednej z sześciu par. Każda grupa zajmuje jeden SLOT.
+- **R0808-STM 10 i LED 0812 STM 2** obsługują pojedynczy PWM, RGBW na kanałach 1–4 i CCT na jednej z sześciu par. Każda grupa zajmuje jeden SLOT.
 - **R0808 AVR 42, R0806T 44 i ETH0606T 43** sterują dowolnym kanałem PWM 1–12. Wybierz włączenie ostatniego poziomu, wyłączenie, przełączenie, ustawienie jasności lub przełączenie do zadanej wartości. Rampa wynosi 0–5 s z krokiem 0,1 s.
-- **S0804 43, S0804 OLD 1284 43, S0804 OLD 4, R0806T OLD 13 i ETH Mini 0404T 6** przekazują polecenia LED i odpowiedzi. Wszystkie 10 modeli przeszło symulowane testy komunikacji.
+- **S0804 43, S0804-OLD-1284 43, S0804-OLD 4, R0806T-OLD 13 i ETH-Mini-0404T 6** przekazują polecenia LED i odpowiedzi. Wszystkie 10 modeli przeszło symulowane testy komunikacji.
 - Zachowano motywy i układ kanałów z wydania 0.5.117. GRYFEXPERT sprawdza wersję firmware nadawcy przed zapisem. Projekt można przygotować offline.
 
 ### Przykład reguły LED
 
-W regule modułu R0808 STM wybierz krótkie naciśnięcie na WE3. W pierwszym slocie ustaw RGBW na LED ID 4. W drugim wybierz ten sam LED, CCT na PWM 5–6, jasność 80% i udział ciepłej bieli 25%. Kanały 5 i 6 otrzymają odpowiednio 60% i 20%. W pozostałych slotach możesz ustawić PWM 9 i PWM 12.
+W regule modułu R0808-STM wybierz krótkie naciśnięcie na WE3. W pierwszym slocie ustaw RGBW na LED ID 4. W drugim wybierz ten sam LED, CCT na PWM 5–6, jasność 80% i udział ciepłej bieli 25%. Kanały 5 i 6 otrzymają odpowiednio 60% i 20%. W pozostałych slotach możesz ustawić PWM 9 i PWM 12.
 
 ## Wygląd aplikacji i kanały
 
@@ -170,9 +179,9 @@ Od wersji **0.5.113** przycisk **Utwórz regułę** przenosi do właściwego mod
 
 Od wersji **0.5.112** kliknięcie **Wykrywanie wejść** przewija stronę do wyników. Lista pokazuje 10 ostatnich krótkich naciśnięć. Najnowszy wpis jest wyróżniony. W każdym wierszu rozpoznanego wejścia zobaczysz godzinę, ID, numer wejścia, nazwę modułu, pole nazwy i przycisk **Utwórz regułę**. Podczas wpisywania nazwy wiersze pozostają na miejscu. Po wyjściu z pola lista uwzględnia kolejne naciśnięcia.
 
-## GRYF LED 0812 STM
+## LED0812-STM
 
-Od wersji **0.5.110** GRYFEXPERT rozpoznaje **GRYF LED 0812 STM** w łańcuchu RS‑232. Możesz go też dodać przez **Dodaj moduł offline**. Moduł obsługuje chroniony zapis, odczyt i przekazywanie poleceń do pozostałych sterowników.
+Od wersji **0.5.110** GRYFEXPERT rozpoznaje **LED0812-STM** w łańcuchu RS‑232. Możesz go też dodać przez **Dodaj moduł offline**. Moduł obsługuje chroniony zapis, odczyt i przekazywanie poleceń do pozostałych sterowników.
 
 Każda z 16 reguł ma 8 wejść z wyzwalaniem PS, PL, zwarciem i rozwarciem, 12 niezależnych akcji PWM oraz 4 SLOT-y. Wybierz **W tym module**, aby ustawić poziomy i rampy kanałów, lub **Inne moduły**, aby wybrać cele zdalne. **Online** pozwala sterować pojedynczym kanałem. Górna płytka J14 pozostaje nieaktywna.
 
@@ -220,21 +229,21 @@ Najedź na kolorową kropkę obok nazwy lub przejdź do niej klawiszem Tab, aby 
 
 **GRYFEXPERT 0.5.103** przy wysyłaniu modułu lub instalacji wyświetla błąd odrzuconej reguły i przechodzi do następnej. Dziennik zawiera ID modułu, numer reguły, polecenie i wynik zapisu. Po odmowie pierwszego polecenia reguły program zachowuje jej bieżący stan i zapisuje pozostałe reguły. Przy częściowej zmianie reguły, błędzie jej weryfikacji lub odrzuceniu wszystkich reguł pomija EEPROM tego modułu i przechodzi do kolejnego. Podsumowanie wskazuje moduły wymagające ponownego zapisu. Utrata łączności lub ochrony sesji nadal przerywa operację.
 
-## S0804 OLD 1284
+## S0804-OLD-1284
 
-**GRYFEXPERT 0.5.102 i programator 2.0.35** dodają osobny wariant S0804 OLD 1284: ATmega1284P, kwarc 18,432 MHz, stare przypisanie przekaźników PC0/PC1 … PC6/PC7. Ma pełne funkcje S0804, 16 reguł i cztery sloty w każdej. Korzysta z dotychczasowego bootloadera S0804. Odrębny model i kontrola HEX chronią przed pomyleniem z S0804 oraz OLD na ATmega644PA. [Opis wariantu i wgrywanie](../SYSTEM/S0804-OLD-1284.md).
+**GRYFEXPERT 0.5.102 i programator 2.0.35** dodają osobny wariant S0804-OLD-1284: ATmega1284P, kwarc 18,432 MHz, stare przypisanie przekaźników PC0/PC1 … PC6/PC7. Ma pełne funkcje S0804, 16 reguł i cztery sloty w każdej. Korzysta z dotychczasowego bootloadera S0804. Odrębny model i kontrola HEX chronią przed pomyleniem z S0804 oraz OLD na ATmega644PA. [Opis wariantu i wgrywanie](../SYSTEM/S0804-OLD-1284.md).
 
 ## Chroniony zapis konfiguracji
 
 **GRYFEXPERT 0.5.101** wstrzymuje automatykę całej wykrytej linii na czas zapisu i odczytu kontrolnego. Czujki ruchu i przyciski nie uruchamiają wtedy reguł, a zdarzenia z czasu zapisu nie są odtwarzane. Potwierdzenia mają identyfikator sesji, numer polecenia i CRC. Po utracie połączenia ochrona wygasa do 60 sekund od ostatniego podtrzymania.
 
-Wymagane firmware wszystkich modułów linii: **R0806T 43, R0808 41, S0804 42, ETH0606T 42, R0806T OLD 12, S0804 OLD 3, R0808 STM 9, ETH Mini 0404T 5**. Program sprawdza zgodność przed zapisem i nie używa starszego trybu w razie braku obsługi. Przerwany zapis nie cofa ustawień już zapisanych w poszczególnych modułach. [Instrukcja ochrony konfiguracji](../BOOTLOADER/TRYB-KONFIGURACJI-INSTRUKCJA.txt).
+Wymagane firmware wszystkich modułów linii: **R0806T 43, R0808 41, S0804 42, ETH0606T 42, R0806T-OLD 12, S0804-OLD 3, R0808-STM 9, ETH-Mini-0404T 5**. Program sprawdza zgodność przed zapisem i nie używa starszego trybu w razie braku obsługi. Przerwany zapis nie cofa ustawień już zapisanych w poszczególnych modułach. [Instrukcja ochrony konfiguracji](../BOOTLOADER/TRYB-KONFIGURACJI-INSTRUKCJA.txt).
 
 ## Czujniki temperatury
 
 **GRYFEXPERT 0.5.100** pokazuje także temperatury wysyłane samoczynnie przez moduły. Okno uwzględnia raporty odebrane w bieżącym połączeniu przed jego otwarciem oraz kolejne raporty. Co **10 sekund** aktualizuje wartości i czas odbioru, zachowując wpisywane nazwy, pozycję przewijania i otwarte okno. Nie przeładowuje strony i nie wysyła dodatkowych zapytań do modułów.
 
-R0806T z firmware **39** może być wyświetlany na podstawie automatycznych raportów `T`. Przycisk odczytu na żądanie wymaga **R0806T 40+, R0808 38+, R0808 STM 4+ lub ETH0606T 38+**. Odrzucone zapytanie nie usuwa ostatniego otrzymanego pomiaru; tabela rozróżnia pomiar z raportu, wynik zapytania i czas odbioru. Po ponownym połączeniu dane pochodzą z nowej sesji.
+R0806T z firmware **39** może być wyświetlany na podstawie automatycznych raportów `T`. Przycisk odczytu na żądanie wymaga **R0806T 40+, R0808 38+, R0808-STM 4+ lub ETH0606T 38+**. Odrzucone zapytanie nie usuwa ostatniego otrzymanego pomiaru; tabela rozróżnia pomiar z raportu, wynik zapytania i czas odbioru. Po ponownym połączeniu dane pochodzą z nowej sesji.
 
 Od GRYFEXPERT **0.5.99** menu **Narzędzia → Czujniki temperatury** pozwala rozpoznać czujniki w modułach projektu, odczytać wszystkie rozpoznane temperatury albo pojedynczy kanał. Tabela pokazuje moduł, numer i nazwę czujnika, temperaturę, czas oraz status odczytu. Pasek postępu i animowany wskaźnik informują o trwającym rozpoznawaniu. Dostępne jest anulowanie i ponowienie odczytu.
 
@@ -244,15 +253,15 @@ Nazwy (do 18 znaków, w tym polskie litery) są wspólne z termostatami i reguł
 
 - **Na dysku** — zapis całego projektu lokalnie.
 - **Na dysku i w chmurze** — aktualizuje plik lokalny i zapisuje wersję na zalogowanym koncie.
-- **W modułach (EEPROM)** — zapis wyłącznie nazw czujników, z odczytem kontrolnym każdej zmiany. R0806T/R0808 wymagają firmware 29+, R0808 STM 1+, a ETH0606T **41+**. Moduły OLD są wykluczone. Przed zapisem program sprawdza wszystkie moduły; błąd zatrzymuje serię i wskazuje potwierdzone zapisy.
+- **W modułach (EEPROM)** — zapis wyłącznie nazw czujników, z odczytem kontrolnym każdej zmiany. R0806T/R0808 wymagają firmware 29+, R0808-STM 1+, a ETH0606T **41+**. Moduły OLD są wykluczone. Przed zapisem program sprawdza wszystkie moduły; błąd zatrzymuje serię i wskazuje potwierdzone zapisy.
 
 Rozpoznawanie temperatur samo nie zapisuje nazw do modułów. Zapis projektu oraz zapis EEPROM są oddzielne. Otwarcie projektu wczytuje nazwy z pliku lub chmury, a **Odczytaj gałąź** wczytuje nazwy czujników z EEPROM obsługujących je modułów. Osobny odczyt nazw z modułów także pozostaje dostępny. ETH41 dodaje pięć nazw czujników z zachowaniem wcześniejszych nazw i konfiguracji; nie wymaga wymiany bootloadera.
 
 ## Dawca czasu i harmonogramy tygodniowe
 
-GRYFEXPERT 0.5.95: R0808 STM z zegarem RTC może być dawcą czasu dla całego systemu.
+GRYFEXPERT 0.5.95: R0808-STM z zegarem RTC może być dawcą czasu dla całego systemu.
 Co 10 sekund rozsyła `Time=liczba` — sekundy od poniedziałku 00:00:00.
-R0806T, R0808, S0804, ETH0606T i R0808 STM mogą korzystać z czasu dawcy,
+R0806T, R0808, S0804, ETH0606T i R0808-STM mogą korzystać z czasu dawcy,
 odliczać czas lokalnie oraz uruchamiać reguły według godziny i dni tygodnia.
 Modele OLD przekazują ramki dalej, bez harmonogramów.
 Zielony wpis „Dawca czasu · pon, 10:20:59” w drzewie odświeża się co 10 sekund,
@@ -275,7 +284,7 @@ Panel działa samodzielnie w Home Assistant i korzysta z jego istniejącego poł
 
 ### Połączenie z GRYFEXPERT
 
-1. Udostępnij adapter USB/RS-232 systemowi Home Assistant. W integracji GRYFSMART wybierz RS-232 i stałą ścieżkę `/dev/serial/by-id/...`. Parametry portu to 115200 bit/s, 8N1, bez kontroli przepływu. Most może też używać istniejącego połączenia integracji z ETH0606T lub ETH Mini 0404T.
+1. Udostępnij adapter USB/RS-232 systemowi Home Assistant. W integracji GRYFSMART wybierz RS-232 i stałą ścieżkę `/dev/serial/by-id/...`. Parametry portu to 115200 bit/s, 8N1, bez kontroli przepływu. Most może też używać istniejącego połączenia integracji z ETH0606T lub ETH-Mini-0404T.
 2. Otwórz **Ustawienia → Urządzenia i usługi → GRYFSMART → Konfiguruj → GRYFEXPERT — most serwisowy**. Włącz most, wybierz wolny port TCP, domyślnie **4212**, identyfikator, domyślnie **HA-1**, i klucz parowania złożony z 32 znaków hex. Zachowaj wygenerowany losowy klucz. Każda instancja integracji wymaga własnego portu.
 3. W GRYFEXPERT wybierz **Home Assistant**. Podaj adres komputera HA, np. `homeassistant.local`, port mostu, identyczny identyfikator oraz klucz. Port 4212 jest oddzielny od portu panelu HA 8123. Jeżeli HA działa w kontenerze, udostępnij również port mostu w konfiguracji sieci kontenera.
 4. Wybierz **Połącz**, następnie rozpoznaj moduły i odczytaj konfigurację. Dostępne są konfiguracja reguł, nazwy i zapis konfiguracji. Aby wgrać firmware, wybierz moduł, otwórz **Informacje → Oprogramowanie modułu**, pobierz zweryfikowany HEX z GitHub lub wskaż lokalny plik i wybierz **Aktualizuj soft**. Potwierdź wybrany model i pozycję. Zapis wyłącza wyjścia modułu i wymaga ciągłego zasilania.
@@ -283,20 +292,20 @@ Panel działa samodzielnie w Home Assistant i korzysta z jego istniejącego poł
 
 Podczas sesji tylko GRYFEXPERT korzysta z komunikacji. HA wstrzymuje odpytywanie, a próba sterowania z HA zwraca błąd sesji serwisowej. Takie komendy nie są odkładane do późniejszego wykonania. Encje modułów są tymczasowo niedostępne. Czujnik diagnostyczny **GRYFEXPERT — sesja serwisowa** pokazuje `disabled`, `ready`, `active`, `flashing` lub `recovery_required`. Drugi klient otrzymuje odmowę. Utrata połączenia lub brak heartbeat przez 8 sekund kończy sesję. Po konfiguracji HA przywraca odczyty. Jeżeli rozpoczęto Flash, trwała blokada pozostaje aktywna również po restarcie HA. Połącz ponownie GRYFEXPERT, wybierz ten sam moduł i ponów wgrywanie od początku. Zakończenie wymaga potwierdzenia CRC całego obrazu, startu aplikacji i jej tożsamości. Samo rozłączenie lub restart nie usuwa blokady. Nie zmieniaj kolejności modułów ani ich adresów w trakcie odzyskiwania. Wyładowanie integracji i zatrzymanie HA zamykają sesję oraz serwer mostu.
 
-Flash przez most HA obsługuje **R0806T, R0808 i S0804** z bootloaderem **v11-chain1 lub v13-chain1-jtag-off**, S0804 także **v12-chain1-led-on**, **S0804-OLD** z **v1-s0804-old** oraz **R0806T-OLD** z **v12–v15-old644p**. Pierwsza instalacja bootloadera AVR wymaga ISP/USBasp. Obsługiwane są adapter przy HA i trasowanie do tych modułów przez ETH0606T lub ETH Mini 0404T. Firmware samych bramek ETH oraz R0808 STM aktualizuj dotychczasową obsługiwaną metodą. Zwykły terminal nie udostępnia operacji Flash. Komendy CHAIN zapisu są dopuszczane wyłącznie w uzgodnionej sesji i dla przypisanego celu.
+Flash przez most HA obsługuje **R0806T, R0808 i S0804** z bootloaderem **v11-chain1 lub v13-chain1-jtag-off**, S0804 także **v12-chain1-led-on**, **S0804-OLD** z **v1-s0804-old** oraz **R0806T-OLD** z **v12–v15-old644p**. Pierwsza instalacja bootloadera AVR wymaga ISP/USBasp. Obsługiwane są adapter przy HA i trasowanie do tych modułów przez ETH0606T lub ETH-Mini-0404T. Firmware samych bramek ETH oraz R0808-STM aktualizuj dotychczasową obsługiwaną metodą. Zwykły terminal nie udostępnia operacji Flash. Komendy CHAIN zapisu są dopuszczane wyłącznie w uzgodnionej sesji i dla przypisanego celu.
 
 Most TCP przesyła klucz i komendy bez szyfrowania. Korzystaj z zaufanej sieci lokalnej lub VPN, bez przekierowania portu do Internetu. Zmiana klucza lub wyłączenie mostu w opcjach przeładowuje integrację i kończy dotychczasową sesję.
 
 Aktualizacja istniejącej integracji zachowuje jej identyfikatory encji. Przy zastępowaniu starszego, odrębnego sterownika wykonaj kopię zapasową HA i zaplanuj mapowanie encji, zwłaszcza istniejących `light.*` na wyjścia `switch.*`. Instalacja mostu sama nie migruje pulpitu ani automatyzacji. Testy wykonano na symulatorach komunikacji. Odbiór fizycznego adaptera i modułów wymaga testu instalacyjnego.
 
-## GRYF BASIC w R0808 STM — GRYFEXPERT 0.5.98
+## GRYF BASIC w R0808-STM — GRYFEXPERT 0.5.98
 
 Przycisk **Zatrzymaj program** kończy wybrany BASIC, także w WHILE i WAIT.
 Wymaga firmware STM **8**. Zwalnia bank pamięci do ponownego wgrania,
 zachowując kod i stany wyjść. Reguła lub kolejny start mogą uruchomić program
 ponownie; STOP nie wyłącza autostartu po restarcie modułu.
 
-R0808 STM z firmware 7 ma cztery niezależne programy, po 14 000 znaków źródła.
+R0808-STM z firmware 7 ma cztery niezależne programy, po 14 000 znaków źródła.
 Edytor kompiluje kod, wskazuje błędy i przesyła sprawdzony program do modułu.
 Program można uruchamiać przy starcie modułu oraz z reguły. `RETURN 0;` kończy
 program także z pętli, a `WAIT(20,1);` czeka 20,1 sekundy bez zatrzymywania
@@ -320,7 +329,7 @@ Użyj istniejącego ekranu **Aktualizacja firmware**. Połączenie jest zapisane
 4. Dla całej linii wybierz **Sprawdź gałąź i pobierz najnowsze wsady**, a następnie **Aktualizuj wszystkie wymagające aktualizacji**. Moduły aktualizują się pojedynczo, od najdalszej fizycznej pozycji. Pozycja w przewodzie i ID modułu to odrębne wartości, obie w zakresie 1–35.
 5. Po zakończeniu odczytaj konfigurację i zapisz projekt. Rozłącz GRYFEXPERT, aby RTI wznowiło sterowanie i synchronizację stanów.
 
-Przez RTI obsługiwane są **R0806T, R0808 i S0804** z bootloaderem **v11-chain1 lub v13-chain1-jtag-off**, a S0804 także **v12-chain1-led-on**. **S0804-OLD** wymaga drivera 2.24+ i bootloadera **v1-s0804-old**. **R0806T-OLD** wymaga GRYFEXPERT 0.5.91+, drivera 2.31+ i bootloadera **v12–v15-old644p**. Pierwsza instalacja bootloadera nadal wymaga ISP/USBasp. Przez RTI nie aktualizuje się ETH0606T ani ETH Mini 0404T. Użyj Programatora.
+Przez RTI obsługiwane są **R0806T, R0808 i S0804** z bootloaderem **v11-chain1 lub v13-chain1-jtag-off**, a S0804 także **v12-chain1-led-on**. **S0804-OLD** wymaga drivera 2.24+ i bootloadera **v1-s0804-old**. **R0806T-OLD** wymaga GRYFEXPERT 0.5.91+, drivera 2.31+ i bootloadera **v12–v15-old644p**. Pierwsza instalacja bootloadera nadal wymaga ISP/USBasp. Przez RTI nie aktualizuje się ETH0606T ani ETH-Mini-0404T. Użyj Programatora.
 
 **Podczas zapisu zapewnij ciągłe zasilanie.** Driver wstrzymuje swoje komendy i odpytywanie. Potwierdzenie CRC całego obrazu, uruchomienie aplikacji i odczyt jej tożsamości są wymagane do zakończenia sesji. Utracone potwierdzenie zapisu strony jest sprawdzane przez odczyt tej strony.
 
@@ -363,7 +372,7 @@ Zmienne **Status bramki** oraz **Trwa konfiguracja GRYFEXPERT** można umieści�
 ## Uruchomienie
 
 1. Pobierz ZIP z linku na górze, rozpakuj cały katalog i uruchom GRYFEXPERT. Przed podmianą starszej instalacji zapisz projekt i zamknij program; zachowaj swoje projekty.
-2. Wybierz **TCP/IP** i adres bramki. Dla ETH0606T domyślny port GRYFEXPERT to 5002, a port integracji to 5000. ETH Mini 0404T domyślnie używa `192.168.1.201:5002` i obsługuje jednego klienta TCP.
+2. Wybierz **TCP/IP** i adres bramki. Dla ETH0606T domyślny port GRYFEXPERT to 5002, a port integracji to 5000. ETH-Mini-0404T domyślnie używa `192.168.1.201:5002` i obsługuje jednego klienta TCP.
 3. Przy połączeniu **RS-232** wybierz port COM, 115200 bit/s, 8N1, bez kontroli przepływu. Port nie może być otwarty w drugim programie.
 4. Odczytaj moduły i ich konfigurację. Nadaj nazwy wejściom, wyjściom, roletom i flagom. Zapisz projekt na komputerze; zapis konfiguracji do modułów jest osobną czynnością.
 5. Skonfiguruj funkcje odpowiednie dla modelu i wersji firmware, następnie zapisz ustawienia do modułów.

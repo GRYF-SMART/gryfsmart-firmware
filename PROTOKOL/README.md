@@ -30,7 +30,7 @@ Ten przewodnik pokazuje drogę od połączenia do sterowania i odbioru stanów w
 |---|---|---|
 | RS-232 | 115200 bit/s, 8N1, bez kontroli przepływu | Port logiczny 0 pierwszego modułu; kolejne moduły przez port 1 |
 | ETH0606T | TCP do IP bramki; 5000 dla integracji, 5002 dla konfiguratora w aktualnym firmware | Ta sama składnia AT, bramka do RS-232 |
-| ETH Mini 0404T | Domyślnie `192.168.1.201:5002`, jeden klient | Most AT do RS-232, 4 wyjścia i 4 czujniki na ID 1 |
+| ETH-Mini-0404T | Domyślnie `192.168.1.201:5002`, jeden klient | Most AT do RS-232, 4 wyjścia i 4 czujniki na ID 1 |
 
 TCP 5001 jest portem bootloadera, **nie** portem normalnego sterowania. RS-232 wymaga właściwego interfejsu elektrycznego, nie bezpośredniego UART TTL.
 
@@ -48,15 +48,15 @@ Niektóre komendy mają **SUMA**: zwykłą sumę wcześniejszych pól liczbowych
 
 | Funkcja | Komenda | Moduły |
 |---|---|---|
-| Włącz / wyłącz / przełącz przekaźniki | `AT+SetOut=ID,A1,...,AN` | R0806T, R0808, ETH0606T, ETH Mini 0404T |
-| Włącz przekaźnik na czas | `AT+Pulse=ID,WY,CZAS,RESTART` | R0806T, R0808, ETH0606T, ETH Mini 0404T |
+| Włącz / wyłącz / przełącz przekaźniki | `AT+SetOut=ID,A1,...,AN` | R0806T, R0808, ETH0606T, ETH-Mini-0404T |
+| Włącz przekaźnik na czas | `AT+Pulse=ID,WY,CZAS,RESTART` | R0806T, R0808, ETH0606T, ETH-Mini-0404T |
 | Wyłącz po czasie / impuls z opóźnieniem | `AT+Timed=ID,WY,TRYB,OPÓŹNIENIE,CZAS_ON,RESTART` | R0806T i R0808 FW33+ |
 | Włącz po czasie i pozostaw ON | `AT+Timed=ID,WY,3,OPÓŹNIENIE,0,RESTART` | R0806T FW35+ |
 | Poziom PWM i rampa | `AT+PWM=ID,AKCJA,WARTOŚĆ[,RAMPA],SUMA` | R0806T |
 | Ustaw / skasuj / przełącz flagę | `AT+SetFlag=ID,NR,AKCJA,SUMA` | R0806T, R0808, ETH0606T, S0804 z obsługą flag |
 | Otwórz / zamknij / STOP / STEP / procent | `AT+RolAct=ID,NR,AKCJA,PROCENT,SUMA` | S0804 |
 
-W przykładach ID 2 oznacza R0808, ID 3 oznacza R0806T, a ID 4 oznacza S0804. ETH Mini 0404T obsługuje lokalne polecenia dla ID 1 i przekazuje komendy do modułów o ID 2–35 przez RS-232. Po każdym poleceniu obsłuż odpowiedź przed wysłaniem następnego. `RuleOK=ID` potwierdza przyjęcie, `RuleERROR=ID` odrzucenie.
+W przykładach ID 2 oznacza R0808, ID 3 oznacza R0806T, a ID 4 oznacza S0804. ETH-Mini-0404T obsługuje lokalne polecenia dla ID 1 i przekazuje komendy do modułów o ID 2–35 przez RS-232. Po każdym poleceniu obsłuż odpowiedź przed wysłaniem następnego. `RuleOK=ID` potwierdza przyjęcie, `RuleERROR=ID` odrzucenie.
 
 ### 3.1. Przekaźniki i czas
 
@@ -72,7 +72,7 @@ AT+Timed=3,1,2,50,7,1<CR>         R0806T: impuls 0,7 s po 5 s
 
 Komentarze po `<CR>` są objaśnieniem — nie wysyłaj ich. `Timed=ID,WY,TRYB,OPÓŹNIENIE,CZAS_ON,RESTART` używa dziesiątych części sekundy: 25 = 2,5 s. Tryb 1 wyłącza po opóźnieniu, 2 wykonuje opóźniony impuls, 3 włącza po opóźnieniu (wymaga firmware z tą funkcją). W trybie 3 obecny stan jest zachowany podczas oczekiwania, a po zakończeniu wyjście pozostaje ON.
 
-Nie zakładaj, że każdy model/firmware obsługuje każdy tryb `Timed`. W przykładach celowo użyto R0806T FW35. `Pulse` jest dostępne także dla przekaźników R0808 i ETH0606T; nie steruj nim napędami S0804. RESTART=1 pozwala odnawiać timer. W ETH Mini 0404T RESTART=0 blokuje ponowienie trwającego impulsu. Bezpośrednie WŁĄCZ, WYŁĄCZ lub PRZEŁĄCZ kończy odliczanie tego kanału. [Szczegóły Pulse](../docs/wyjscia-czasowe.md) · [Wyjścia i raporty](../docs/wyjscia-komendy.md).
+Nie zakładaj, że każdy model/firmware obsługuje każdy tryb `Timed`. W przykładach celowo użyto R0806T FW35. `Pulse` jest dostępne także dla przekaźników R0808 i ETH0606T; nie steruj nim napędami S0804. RESTART=1 pozwala odnawiać timer. W ETH-Mini-0404T RESTART=0 blokuje ponowienie trwającego impulsu. Bezpośrednie WŁĄCZ, WYŁĄCZ lub PRZEŁĄCZ kończy odliczanie tego kanału. [Szczegóły Pulse](../docs/wyjscia-czasowe.md) · [Wyjścia i raporty](../docs/wyjscia-komendy.md).
 
 ### 3.2. PWM — R0806T
 
@@ -156,7 +156,7 @@ STEP to cykl ruch/STOP/kierunek przeciwny/STOP, nie skok o określony procent. R
 
 ### 4.1. Wspólne dla modułów wykonawczych
 
-Poniższe komendy dotyczą R0806T, R0808, S0804 i ETH0606T z firmware obsługującym daną funkcję. **Nie oznacza to broadcastu** — podaj ID jednego modułu i powtórz zapytanie dla kolejnych ID. ETH Mini 0404T jest bramką i ma osobne komendy lokalne w tabeli 4.3.
+Poniższe komendy dotyczą R0806T, R0808, S0804 i ETH0606T z firmware obsługującym daną funkcję. **Nie oznacza to broadcastu** — podaj ID jednego modułu i powtórz zapytanie dla kolejnych ID. ETH-Mini-0404T jest bramką i ma osobne komendy lokalne w tabeli 4.3.
 
 | Odczyt | Przykład wysłania | Odpowiedź / wynik |
 |---|---|---|
@@ -186,7 +186,7 @@ GetRule odczytuje konfigurację, a nie informację o aktualnym wykonywaniu regu�
 
 Temperatury i regulatory mają dodatkowe odczyty zależne od modelu oraz konfiguracji czujników: [R0806T](../docs/R0806T.md), [R0808](../docs/R0808.md), [ETH0606T](../docs/ETH0606T.md). Nie odpytuj funkcji nieobecnej w danym module, np. GetPWM w S0804.
 
-### 4.3. ETH Mini 0404T — lokalny odczyt i sterowanie
+### 4.3. ETH-Mini-0404T — lokalny odczyt i sterowanie
 
 | Komenda przez RS-232 | Wynik |
 |---|---|
@@ -200,11 +200,11 @@ Odczyt wyjść i temperatur działa też przez TCP 5002. Gdy czujnik nie dostarc
 
 Polecenie `AT+SetOut=1,1,0,0,0` włącza wyjście 1 i pozostawia pozostałe bez zmian. Polecenie `AT+Pulse=1,4,25,1` włącza wyjście 4 na 2,5 s. Każdy pomiar w ramce `T` jest wyrażony w dziesiątych częściach stopnia. Przy stałej temperaturze bramka ponawia poprawne raporty co około 12 s. Wartość `-1270` oznacza utratę wcześniej dostępnego pomiaru.
 
-Polecenia `AT+NetFind` i `AT+Net=1` wyślij przez RS-232. [ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md) z bootloaderem v2 lub v3 korzysta z parametrów IP zapisanych w EEPROM. Portem bootloadera jest TCP 5001. Wersja 9 aplikacji zwracała wcześniejszy identyfikator modelu. Wersje 1–8 działają jako most bez lokalnych wyjść i czujników.
+Polecenia `AT+NetFind` i `AT+Net=1` wyślij przez RS-232. [ETH-Mini-0404T](../SYSTEM/ETH-Mini-0404T.md) z bootloaderem v2 lub v3 korzysta z parametrów IP zapisanych w EEPROM. Portem bootloadera jest TCP 5001. Wersja 9 aplikacji zwracała wcześniejszy identyfikator modelu. Wersje 1–8 działają jako most bez lokalnych wyjść i czujników.
 
 #### Wykrywanie i konfiguracja bramek Ethernet
 
-[ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md) od firmware 11 i [ETH0606T](../SYSTEM/ETH0606T.md) z obsługą UDP odpowiadają na `GRYF-DISCOVER`. Wyślij ten datagram ASCII bez CR i LF na adres rozgłoszeniowy UDP 5001 w sieci lokalnej. Odbieraj odpowiedzi rozgłoszeniowe na porcie źródłowym zapytania. Uruchom aplikację bramki, ponieważ bootloader na TCP 5001 nie realizuje wykrywania UDP.
+[ETH-Mini-0404T](../SYSTEM/ETH-Mini-0404T.md) od firmware 11 i [ETH0606T](../SYSTEM/ETH0606T.md) z obsługą UDP odpowiadają na `GRYF-DISCOVER`. Wyślij ten datagram ASCII bez CR i LF na adres rozgłoszeniowy UDP 5001 w sieci lokalnej. Odbieraj odpowiedzi rozgłoszeniowe na porcie źródłowym zapytania. Uruchom aplikację bramki, ponieważ bootloader na TCP 5001 nie realizuje wykrywania UDP.
 
 Przykład odpowiedzi Mini z firmware 12 i produkcyjnym MAC
 
@@ -214,7 +214,7 @@ MINI=1,MODEL=ETH-Mini-0404T,FW=12,MAC=02:14:25:36:47:58,IP=192.168.1.201,MASK=25
 
 W Mini `FACTORY=1` oznacza MAC zapisany w EEPROM, a `FACTORY=0` adres wyliczany z IP. W ETH0606T odpowiedź zaczyna się od `NET=1,MAC=`. Pole `TCP` wskazuje port integracji, `SERVICE` port konfiguratora i `HTTP` port strony WWW. Na obu bramkach `SAVED` informuje o zapisie konfiguracji w EEPROM, `IP_OK` o zastosowaniu IP i `LINK` o aktywnym łączu. Test TCP wysyła `AT+Find=0<CR>` na port konfiguratora i sprawdza model oraz ID 1.
 
-**ETH Mini 0404T od firmware 12 i ETH0606T od firmware 46** obsługują identyfikację diodą i autoryzowany zapis IP. Przed zapisem potwierdź, że bramka ma indywidualny, stały MAC. Dla Mini wymagane jest `FACTORY=1`, dla ETH0606T MAC inny niż wspólny `02:47:52:06:06:01`. Przy kolizji MAC podłączaj bramki pojedynczo.
+**ETH-Mini-0404T od firmware 12 i ETH0606T od firmware 46** obsługują identyfikację diodą i autoryzowany zapis IP. Przed zapisem potwierdź, że bramka ma indywidualny, stały MAC. Dla Mini wymagane jest `FACTORY=1`, dla ETH0606T MAC inny niż wspólny `02:47:52:06:06:01`. Przy kolizji MAC podłączaj bramki pojedynczo.
 
 | Transport | Polecenie | Wynik |
 |---|---|---|
@@ -250,19 +250,19 @@ Wynik: WY1 modułu 2 jest włączone, WE2 zwarte; flagi 1 i 3 modułu 3 są usta
 
 ### Odczyt zabezpieczenia i kontrola Flash
 
-W GRYFEXPERT wybierz moduł → **Informacje** → **Sprawdź zasilanie** lub **Sprawdź Flash**. Po wykryciu niezgodności CRC, nieprawidłowej nastawy BOD lub niskiego napięcia na wejściu R0808 STM kliknij trójkąt obok modułu. Otworzy jego szczegóły. Po usunięciu przyczyny ponów odpowiedni odczyt. Wyniki dotyczą bieżącego połączenia. Kontrolę CRC uruchamiasz ręcznie.
+W GRYFEXPERT wybierz moduł → **Informacje** → **Sprawdź zasilanie** lub **Sprawdź Flash**. Po wykryciu niezgodności CRC, nieprawidłowej nastawy BOD lub niskiego napięcia na wejściu R0808-STM kliknij trójkąt obok modułu. Otworzy jego szczegóły. Po usunięciu przyczyny ponów odpowiedni odczyt. Wyniki dotyczą bieżącego połączenia. Kontrolę CRC uruchamiasz ręcznie.
 
 | Zapytanie dla ID 1 | Przykład odpowiedzi | Znaczenie |
 |---|---|---|
 | `AT+Power=1` | `POWER=1,BOD=4300,EFUSE=FC` | AVR, próg w mV i nastawa EFUSE. Wartość 0 oznacza BOD wyłączony, −1 kod zarezerwowany. |
-| `AT+Power=1` | `POWER=1,BOD=FIXED` | STM32 z fabrycznym progiem resetu. R0808 STM może dodać np. `,SUPPLY_MV=12000` dla wejścia zasilania płytki. |
+| `AT+Power=1` | `POWER=1,BOD=FIXED` | STM32 z fabrycznym progiem resetu. R0808-STM może dodać np. `,SUPPLY_MV=12000` dla wejścia zasilania płytki. |
 | `AT+FlashCRC=1` | `FLASHCRC=1,FW=44,LEN=253952,CRC=97AB96A7` | R0808 AVR, wersja, liczba bajtów i CRC32 aplikacji. |
 
-Każde polecenie zakończ CR. Podstaw ID 1–35, dla ETH Mini 0404T użyj ID 1. Dopasuj odpowiedź po typie, ID, wersji i długości. Poczekaj na wynik do 20 s. W trakcie obliczeń mogą nadejść inne raporty.
+Każde polecenie zakończ CR. Podstaw ID 1–35, dla ETH-Mini-0404T użyj ID 1. Dopasuj odpowiedź po typie, ID, wersji i długości. Poczekaj na wynik do 20 s. W trakcie obliczeń mogą nadejść inne raporty.
 
 CRC32 (wariant ZIP) obejmuje obraz aplikacji z pustymi bajtami 0xFF do rozmiaru LEN. Dla STM początek to 0x08008000, a zastrzeżone obszary użytkownika w zakresie transportowym są traktowane jak 0xFF. Bootloader, konfiguracja i programy BASIC nie podlegają kontroli. Porównuj wyłącznie z obrazem dokładnie tego samego modelu, wariantu i wersji po weryfikacji SHA-256. Niezgodność wskazuje różne dane. Do potwierdzenia fizycznej usterki potrzebne są dalsze testy.
 
-Obsługa od wersji R0806T 46, R0808 44, S0804 i S0804 OLD 1284 45, R0806T OLD 15, S0804 OLD 6, ETH0606T 45, ETH Mini 0404T 8, R0808 STM 12 i LED 0812 STM 4.
+Obsługa od wersji R0806T 46, R0808 44, S0804 i S0804-OLD-1284 45, R0806T-OLD 15, S0804-OLD 6, ETH0606T 45, ETH-Mini-0404T 8, R0808-STM 12 i LED 0812 STM 4.
 
 ## 5. Szybkie przykłady — polecenia z zewnętrznego systemu
 
@@ -353,7 +353,7 @@ AT+KeyTime=2,7,4,20,33<CR>
 AT+KeyTime=2,8,4,20,34<CR>
 ```
 
-Dla **ETH0606T** wykonaj tylko pierwsze sześć komend, ponieważ ten model ma sześć wejść. ETH Mini 0404T nie ma takich wejść przyciskowych. Po każdej komendzie oczekuj `RuleOK=2`; jeżeli wystąpi RuleERROR, sprawdź model i numer wejścia. Po poprawnym ustawieniu wszystkich wejść zapisz konfigurację jednym poleceniem:
+Dla **ETH0606T** wykonaj tylko pierwsze sześć komend, ponieważ ten model ma sześć wejść. ETH-Mini-0404T nie ma takich wejść przyciskowych. Po każdej komendzie oczekuj `RuleOK=2`; jeżeli wystąpi RuleERROR, sprawdź model i numer wejścia. Po poprawnym ustawieniu wszystkich wejść zapisz konfigurację jednym poleceniem:
 
 ```text
 TX: AT+SaveConfig=2,2<CR>
