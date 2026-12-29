@@ -84,8 +84,16 @@
         "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-rti-2.39/GRYF.rtidriver",
         "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-rti-2.39",
         "date": "2026-12-29",
-        "notes": "GRYF Driver 2.39 i GRYF ETH Driver 2.2\n\n- GRYF360 rozróżnia linię RS-232 i wiele linii Ethernet tego samego procesora RTI. Dodaj osobną instancję GRYF ETH Driver dla każdej bramki ETH0606T lub ETH Mini 0404T. Każda odnoga wymaga własnego klucza. Numery modułów mogą się powtarzać na różnych liniach.\n- Rozszerzono rozpoznawanie modułów. Przy włączonym monitoringu driver w tle odpytuje najwyżej jeden moduł na skan poleceniem AT+FlashCRC. Po uzyskaniu wyniku ponawia pomiar po 24 godzinach.\n- GRYF360 porównuje wynik z wzorcem dla danego modelu i wersji firmware. Brak odczytu lub wzorca nie potwierdza spójności. Odczyt nie zapisuje pamięci Flash. Wydanie nie zmienia firmware.\n\nZachowaj kopię projektu. W Integration Designer wybierz GRYF.rtidriver do aktualizacji GRYF Driver, a GRYF-ETH.rtidriver do aktualizacji GRYF ETH Driver. Sprawdź powiązania i ostatni skan każdej linii.",
+        "notes": "GRYF360 porównuje CRC32 pamięci Flash z wzorcem firmware. Osobne klucze i historia dla każdej bramki ETH i ETH Mini na tym samym RTI.",
         "digest": "sha256:4452030ce0187cce26dff428fb16100b012bf53c52118def87e7160acb10ce59"
+      },
+      {
+        "version": "2.38",
+        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-compat-0.5.135/GRYF.rtidriver",
+        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-compat-0.5.135",
+        "date": "2026-12-29",
+        "notes": "CHAIN2 dla ośmiu modeli RS-232. Nowy typ 13 i rozpoznawanie ETH-Mini-0404T.",
+        "digest": "sha256:3982c0820f7dedb4aa7b3775edf300a0d3cb48b43812925e214de1ba87a6e2fa"
       },
       {
         "version": "2.37",
@@ -94,14 +102,6 @@
         "date": "2026-12-28",
         "notes": "Po uruchomieniu procesora wskaźniki ON/OFF regulatorów temperatury pokazują stan zapisany w projekcie. Sama inicjalizacja wskaźników nie przełącza przekaźników.",
         "digest": "sha256:2061a4c1ed164cac000c38f73db5379f009e10a8ce968a41ebe44c5c842e4ad7"
-      },
-      {
-        "version": "2.36",
-        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-rti-2.36/GRYF.rtidriver",
-        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-rti-2.36",
-        "date": "2026-12-28",
-        "notes": "Sterowanie czterema wyjściami i odczyt czterech temperatur z ETH Mini 0404T z firmware 9. Bramka ma ID 1 i domyślny port TCP 5002.",
-        "digest": "sha256:36c7385b77561e3aa2512e6c7a8d0d2f068e677891769279b6098ea9f7504eb7"
       }
     ],
     "HOME-ASSISTANT": [
@@ -171,6 +171,14 @@
       "date": "2026-12-29",
       "notes": "GRYF Driver 2.39 i GRYF ETH Driver 2.2\n\n- GRYF360 rozróżnia linię RS-232 i wiele linii Ethernet tego samego procesora RTI. Dodaj osobną instancję GRYF ETH Driver dla każdej bramki ETH0606T lub ETH Mini 0404T. Każda odnoga wymaga własnego klucza. Numery modułów mogą się powtarzać na różnych liniach.\n- Rozszerzono rozpoznawanie modułów. Przy włączonym monitoringu driver w tle odpytuje najwyżej jeden moduł na skan poleceniem AT+FlashCRC. Po uzyskaniu wyniku ponawia pomiar po 24 godzinach.\n- GRYF360 porównuje wynik z wzorcem dla danego modelu i wersji firmware. Brak odczytu lub wzorca nie potwierdza spójności. Odczyt nie zapisuje pamięci Flash. Wydanie nie zmienia firmware.\n\nZachowaj kopię projektu. W Integration Designer wybierz GRYF.rtidriver do aktualizacji GRYF Driver, a GRYF-ETH.rtidriver do aktualizacji GRYF ETH Driver. Sprawdź powiązania i ostatni skan każdej linii.",
       "digest": "sha256:68ed18220b10b35efc109c65568fde1bf69a9386057d30007db5f53bdf728611"
+    },
+    "R0806T-OLD": {
+      "version": "16",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-rti-2.39/R0806T-OLD-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-rti-2.39",
+      "date": "2026-12-29",
+      "notes": "GRYF Driver 2.39 i GRYF ETH Driver 2.2\n\n- GRYF360 rozróżnia linię RS-232 i wiele linii Ethernet tego samego procesora RTI. Dodaj osobną instancję GRYF ETH Driver dla każdej bramki ETH0606T lub ETH Mini 0404T. Każda odnoga wymaga własnego klucza. Numery modułów mogą się powtarzać na różnych liniach.\n- Rozszerzono rozpoznawanie modułów. Przy włączonym monitoringu driver w tle odpytuje najwyżej jeden moduł na skan poleceniem AT+FlashCRC. Po uzyskaniu wyniku ponawia pomiar po 24 godzinach.\n- GRYF360 porównuje wynik z wzorcem dla danego modelu i wersji firmware. Brak odczytu lub wzorca nie potwierdza spójności. Odczyt nie zapisuje pamięci Flash. Wydanie nie zmienia firmware.\n\nZachowaj kopię projektu. W Integration Designer wybierz GRYF.rtidriver do aktualizacji GRYF Driver, a GRYF-ETH.rtidriver do aktualizacji GRYF ETH Driver. Sprawdź powiązania i ostatni skan każdej linii.",
+      "digest": "sha256:55ced2ef97b3ab566a7346e789c10639c0402e631a069d1b358e28a3e40794e8"
     },
     "S0804-OLD": {
       "version": "6",

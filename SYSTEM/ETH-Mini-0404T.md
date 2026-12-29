@@ -51,7 +51,7 @@ Domyślny rejestr to `%LOCALAPPDATA%\GRYFSMART\MAC`. Dla kilku stanowisk ustaw n
 
 ## Konfiguracja w RTI
 
-Dodaj [GRYF ETH Driver 2.0](../RTI/GRYF-ETH.md) dla wybranej bramki. Wybierz **ETH-Mini-0404T**, jej adres IP i port **5002**. Wlicz ID 1 do liczby modułów. Wybierz czujniki 1–4 dla ID 1 i przypisz stany wyjść z tabeli do podświetleń przycisków. Każda dodatkowa bramka wymaga własnej instancji drivera z osobnym IP.
+Dodaj [GRYF ETH Driver 2.2](../RTI/GRYF-ETH.md) dla wybranej bramki. Wybierz **ETH-Mini-0404T**, jej adres IP i port **5002**. Wlicz ID 1 do liczby modułów. Wybierz czujniki 1–4 dla ID 1 i przypisz stany wyjść z tabeli do podświetleń przycisków. Każda dodatkowa bramka wymaga własnej instancji drivera z osobnym IP. W GRYF360 wybierz **Dodaj źródło → Dodaj ETH Mini** i użyj oddzielnego klucza dla każdej instancji. Przy włączonym monitoringu sprawdź stan Flash na karcie modułu.
 
 ## Zgodność z wcześniejszymi projektami
 
