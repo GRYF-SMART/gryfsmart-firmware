@@ -1,3 +1,7 @@
+## GRYFSMART-Instalator 2.0.42 · GRYF ETH-0812
+
+Pierwszą instalację [ETH-0812](../SYSTEM/ETH-0812.md) wykonaj przez ST-LINK i SWD. Wybierz dedykowany profil STM32F103RE z kwarcem 12 MHz. Bootloader v1-stm32-eth obsługuje J6 oraz Ethernet.
+
 ## GRYFSMART-Instalator 2.0.41 — ETH-Mini-0404T
 
 1. Najpierw zaktualizuj GRYFEXPERT, Programator oraz Instalator do aktualnego wydania. Oba narzędzia 2.0.41 są też dostępne w menu Narzędzia. Przed zamknięciem poprzedniej wersji zapisz projekt.

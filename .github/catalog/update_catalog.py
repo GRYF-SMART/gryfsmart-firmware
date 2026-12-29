@@ -16,6 +16,9 @@ SECTIONS = [('GRYFSMART', '1. Aplikacja GRYFEXPERT'), ('AKTUALIZATOR', '2. GRYFS
             ('BOOTLOADER', '5. Instalator Bootloader'), ('PROTOKOL', '6. Protokół GRYFSMART'),
             ('SYSTEM', '7. System i moduły GRYFSMART')]
 NOTES = {
+    ('GRYFSMART', '0.5.136'): 'GRYF ETH-0812 jako bramka z 8 wejściami i 12 przekaźnikami, pomiarami temperatury oraz RTC i NTP.',
+    ('AKTUALIZATOR', '2.0.42'): 'ETH-0812 przez J6 i Ethernet. Kopia aplikacji STM zachowuje adres początkowy 0x08008000.',
+    ('BOOTLOADER', '2.0.42'): 'Instalacja ETH-0812 v1 przez ST-LINK. Aktualizacje przez CHAIN1, CHAIN2 i Ethernet GFN1.',
     ('GRYFSMART', '0.5.135'): 'CHAIN2 przez RTI i HA, ochrona importu HEX, eksport LED i wskazania bootloadera w Informacjach.',
     ('AKTUALIZATOR', '2.0.41'): 'Dziesięć modeli, rozpoznawanie ETH-Mini-0404T w oknie Sieć i kontrola zgodności HEX.',
     ('BOOTLOADER', '2.0.41'): 'Osobny wybór S0804-OLD-1284, nowe oznaczenia bootloaderów AVR i STM oraz zgodność z CHAIN1.',
@@ -181,7 +184,7 @@ def collect(cache):
                 remember(groups[group], version, download, r)
         for app in manifest.get('applications', []):
             model = app.get('model', app.get('name'))
-            if model in ['R0806T', 'R0806T-OLD', 'R0808', 'R0808-STM', 'LED0812-STM', 'S0804', 'S0804-OLD', 'S0804-OLD-1284', 'ETH0606T'] and app['asset'] in assets:
+            if model in ['R0806T', 'R0806T-OLD', 'R0808', 'R0808-STM', 'LED0812-STM', 'S0804', 'S0804-OLD', 'S0804-OLD-1284', 'ETH0606T', 'ETH-0812'] and app['asset'] in assets:
                 hexes[model] = item(app['version'], assets[app['asset']], r)
     for r in reversed(ha):
         for a in r['assets']:
@@ -248,14 +251,14 @@ def render(out, templates, catalog, mode):
             continue  # Do not recreate the retired page from a stale staging folder.
         write('SYSTEM/' + page.name, page.read_text(encoding='utf-8') + '\n\n' + nav())
     hextable = '# Najnowsze HEX-y aplikacji GRYFSMART\n\n**[Pobierz komplet HEX — aplikacje i bootloadery](https://raw.githubusercontent.com/GRYF-SMART/gryfsmart-firmware/main/HEX/GRYFSMART-HEX.zip)**\n\n| Moduł | Wersja | Pobierz HEX | Wydanie |\n|---|---|---|---|\n'
-    for model in ['R0806T', 'R0806T-OLD', 'R0808', 'R0808-STM', 'LED0812-STM', 'S0804', 'S0804-OLD', 'S0804-OLD-1284', 'ETH0606T', 'ETH Mini']:
+    for model in ['R0806T', 'R0806T-OLD', 'R0808', 'R0808-STM', 'LED0812-STM', 'S0804', 'S0804-OLD', 'S0804-OLD-1284', 'ETH0606T', 'ETH-0812', 'ETH Mini']:
         if model not in catalog['firmware']: continue
         row = catalog['firmware'][model]
         label = model
         if model == 'ETH Mini':
             label = 'ETH-Mini-0404T'
         hextable += f"| {label} | {row['version']} | [**Pobierz HEX**]({row['url']}) | [Opis]({row['release']}) |\n"
-    hextable += '\n[ETH-Mini-0404T — konfiguracja i aktualizacja](../SYSTEM/ETH-Mini-0404T.md). [Instalacja bootloadera](../BOOTLOADER).\n'
+    hextable += '\n[ETH-0812 — uruchomienie](../SYSTEM/ETH-0812.md). [ETH-Mini-0404T — konfiguracja i aktualizacja](../SYSTEM/ETH-Mini-0404T.md). [Instalacja bootloadera](../BOOTLOADER).\n'
     hextable += '\nW komplecie ZIP są osobne katalogi aplikacji i bootloaderów, również dla starszego R0806T-OLD, oraz sumy kontrolne plików. [Lista plików i wersji](manifest.json).\n'
     hextable += '\nPowyższa tabela zawiera aplikacje modułów. Dobierz model dokładnie; plik aplikacji nie zastępuje bootloadera. [Instrukcja aktualizacji](../AKTUALIZATOR).\n\n' + nav()
     write('HEX/README.md', hextable)

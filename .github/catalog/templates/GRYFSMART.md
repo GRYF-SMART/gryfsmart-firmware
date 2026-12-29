@@ -1,3 +1,7 @@
+## GRYFEXPERT 0.5.136 · GRYF ETH-0812
+
+Wybierz [GRYF ETH-0812](../SYSTEM/ETH-0812.md) na początku gałęzi z ID 1. Program obsługuje 8 wejść, 12 wyjść, 16 reguł po 4 sloty i 4 programy BASIC. W zakładce **Czas** włącz RTC i opcjonalnie synchronizację NTP.
+
 ## GRYFEXPERT 0.5.135 — bramki Ethernet i gałęzie instalacji
 
 1. Najpierw zaktualizuj GRYFEXPERT, Programator oraz Instalator do aktualnego wydania. Oba narzędzia 2.0.41 są też dostępne w menu Narzędzia. Przed zamknięciem poprzedniej wersji zapisz projekt.

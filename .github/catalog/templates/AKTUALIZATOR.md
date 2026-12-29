@@ -1,3 +1,7 @@
+## GRYFSMART-Programator 2.0.42 · GRYF ETH-0812
+
+Wybierz [ETH-0812](../SYSTEM/ETH-0812.md) i bezpośrednio J6 lub Ethernet. Port serwisowy aplikacji to domyślnie TCP 5002, a transfer bootloadera używa TCP 5001. Kopia aplikacji STM zachowuje adres 0x08008000. BASIC i ustawienia sieci są oddzielne.
+
 ## GRYFSMART-Programator 2.0.41
 
 1. Najpierw zaktualizuj GRYFEXPERT, Programator oraz Instalator do aktualnego wydania. Oba narzędzia 2.0.41 są też dostępne w menu Narzędzia. Przed zamknięciem poprzedniej wersji zapisz projekt.

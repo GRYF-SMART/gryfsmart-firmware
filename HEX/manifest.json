@@ -228,6 +228,35 @@
         0
       ],
       "sha256": "b405f39698f9ecdae10a2f1d7522412ad8343d8b7af5b734ecae291c7ea80d9b"
+    },
+    {
+      "model": "ETH-0812",
+      "mcu": "stm32f103re",
+      "clock_hz": 12000000,
+      "version": "1",
+      "kind": "application",
+      "asset": "ETH-0812-firmware.hex",
+      "sha256": "a9beb8c8f9413370c733109d4b26f12fff0934d24310b48222a401ef7b95fbb2"
+    },
+    {
+      "model": "ETH-0812",
+      "mcu": "stm32f103re",
+      "clock_hz": 12000000,
+      "version": "v1-stm32-eth",
+      "kind": "bootloader",
+      "asset": "ETH-0812-bootloader.hex",
+      "sha256": "e7088b05f71e6b70a1137fe7310210dcb00bbc6ca5a91e2618c75c1595c3312a",
+      "uarts": [
+        4
+      ],
+      "application_base": 134250496,
+      "application_limit": 458752,
+      "application_code_limit": 196608,
+      "basic_base": 134447104,
+      "basic_end": 134709248,
+      "build": "2026.12.29",
+      "transport": "CHAIN1+CHAIN2+GFN1",
+      "ethernet_port": 5001
     }
   ]
 }

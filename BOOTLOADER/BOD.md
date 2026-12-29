@@ -1,3 +1,5 @@
+GRYF ETH-0812 • STM32F103RE • FW 1 • v1-stm32-eth • J6 CHAIN2/CHAIN1 • Ethernet GFN1 • CRC32 aplikacji 0x70000 bajtów 01A6BF4A. Szczegóły w ETH-0812.md.
+
 # Kontrola zasilania w GRYFSMART-Instalatorze 2.0.41
 
 Wybierz Narzędzia → GRYFSMART-Instalator. Przed serwisem zapisz projekt, zatrzymaj sterowane urządzenia i przygotuj stabilne zasilanie. Programator sprzętowy może zresetować moduł.
