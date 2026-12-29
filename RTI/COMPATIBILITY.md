@@ -1,6 +1,8 @@
-# Zgodność GRYF Driver 2.38
+# Zgodność GRYF Driver 2.39
 
-Wersja 2.38 z 29/12/2026 zachowuje GUID sterownika oraz identyfikatory funkcji i zmiennych. W Integration Designer wybierz **Driver Utilities → Update Driver** dla każdej używanej instancji. Przed aktualizacją zapisz kopię projektu.
+Wersja 2.39 z 29/12/2026 zachowuje GUID sterownika oraz identyfikatory funkcji i zmiennych. W Integration Designer wybierz **Driver Utilities → Update Driver** dla każdej używanej instancji. Przed aktualizacją zapisz kopię projektu.
+
+Od wersji 2.39 GRYF Driver i od wersji 2.2 GRYF ETH Driver dołączają pomiary CRC32 aplikacji do raportów GRYF360. Monitoring jest opcjonalny. Każda instancja wymaga własnego klucza. Zachowaj istniejące klucze i użyj nowego klucza dla każdej kolejnej bramki.
 
 Od wersji **2.37** przy uruchomieniu driver przekazuje do RTI stan **ON** lub **OFF** ustawiony w polu **Stan regulatora (On/Off)**. Dzięki temu panel od razu pokazuje, czy regulator jest włączony, jeszcze przed pierwszym naciśnięciem przycisku. Samo przekazanie stanu nie wysyła dodatkowej komendy do przekaźnika.
 
@@ -35,7 +37,7 @@ Wskazanie `LED12_VALID_ID2` dotyczy kanału 12 modułu 2. W normalnej pracy bez 
 
 Odczyt temperatury przy starcie RTI 2.29 wymaga firmware R0806T 40 oraz ETH0606T 38. Pozostałe firmware pozostają bez zmian. Wersje odczytaj z urządzeń; numer zapisany w projekcie może być nieaktualny.
 
-| Model | Aktualizacja aplikacji przez GRYF Driver 2.38 i GRYFEXPERT 0.5.135 |
+| Model | Aktualizacja aplikacji przez GRYF Driver 2.39 i GRYFEXPERT 0.5.135 |
 |---|---|
 | R0806T, R0808 | v11-chain1, v13-chain1-jtag-off, v14-chain2-jtag-off |
 | S0804, S0804-OLD-1284 | Bootloader S0804. Aplikacja musi odpowiadać układowi wyjść. Wybierz właściwy model z listy. |

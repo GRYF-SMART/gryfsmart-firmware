@@ -29,6 +29,7 @@ NOTES = {
     ('GRYFSMART', '0.5.131'): 'Wiele gałęzi w jednym projekcie. Każda linia ma własne połączenie i niezależną numerację ID od 1 do 35.',
     ('AKTUALIZATOR', '2.0.39'): 'Dla ETH Mini 0404T wybierz ETH-Mini-0404T-firmware.hex. Wersja aplikacji modułu pozostaje 10.',
     ('BOOTLOADER', '2.0.39'): 'Dla ETH Mini 0404T użyj ETH-Mini-0404T-bootloader.hex. Bootloader pozostaje w wersji 2. Sama zmiana nazwy pliku nie wymaga ponownej instalacji.',
+    ('RTI', '2.39'): 'GRYF360 porównuje CRC32 pamięci Flash z wzorcem firmware. Osobne klucze i historia dla każdej bramki ETH i ETH Mini na tym samym RTI.',
     ('RTI', '2.37'): 'Po uruchomieniu procesora wskaźniki ON/OFF regulatorów temperatury pokazują stan zapisany w projekcie. Sama inicjalizacja wskaźników nie przełącza przekaźników.',
     ('RTI', '2.36'): 'Sterowanie czterema wyjściami i odczyt czterech temperatur z ETH Mini 0404T z firmware 9. Bramka ma ID 1 i domyślny port TCP 5002.',
     ('GRYFSMART', '0.5.130'): 'ETH Mini 0404T jako pierwszy moduł linii. Stałe ID 1, cztery wyjścia i cztery czujniki temperatury. Dalsze sterowniki mają ID od 2 do 35.',

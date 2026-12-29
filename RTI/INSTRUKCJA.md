@@ -1,8 +1,8 @@
-## GRYF Driver 2.38 i GRYF ETH Driver 2.1
+## GRYF Driver 2.39 i GRYF ETH Driver 2.2
 
 Wybierz model o nazwie zgodnej z identyfikatorem GRYFEXPERT. Dla S0804-OLD-1284 służy typ 13, z tymi samymi akcjami rolet co w S0804. Starsze projekty przypisujące tę płytkę do typu 1 pozostają obsługiwane. Wariant S0804-OLD z ATmega644PA ma osobny typ 8. LED0812-STM zachowuje typ 11, a ETH-Mini-0404T typ 12.
 
-GRYF Driver 2.38 udostępnia aktualizacje w linii RS-232 przez GRYFEXPERT 0.5.135. Obsługuje osiem modeli oraz automatyczny wybór CHAIN1 lub CHAIN2. Do sterowania oddzielnymi gałęziami Ethernet służy GRYF ETH Driver 2.1.
+GRYF Driver od wersji 2.38 udostępnia aktualizacje w linii RS-232 przez GRYFEXPERT 0.5.135. Obsługuje osiem modeli oraz automatyczny wybór CHAIN1 lub CHAIN2. Do sterowania oddzielnymi gałęziami Ethernet służy GRYF ETH Driver.
 
 ## Stan regulatora po uruchomieniu RTI
 
@@ -10,7 +10,7 @@ Od wersji **2.37** przy uruchomieniu driver przekazuje do RTI stan **ON** lub **
 
 Zmienna `Stan_Regulatora_N` informuje, czy regulator numer N jest włączony. Stan przekaźnika odczytasz osobno ze zmiennej **Stan Wy** danego modułu. Przykładowo `Stan_Regulatora_1` może mieć wartość **ON**, a przypisane wyjście `O3_ID2` pozostawać wyłączone, gdy pomieszczenie jest już nagrzane.
 
-## ETH-Mini-0404T w GRYF Driver 2.38
+## ETH-Mini-0404T w GRYF Driver 2.39
 
 Dla ETH-Mini-0404T od firmware 10 wybierz typ 12 na ID 1. Ten sam profil obsługuje dawne odpowiedzi ETH-Mini-GATE od firmware 9 oraz ETH-Mini-4T w wersji 1. Dla starszego mostu bez lokalnych wyjść wybierz typ 10.
 
@@ -21,17 +21,25 @@ Dla ETH-Mini-0404T od firmware 10 wybierz typ 12 na ID 1. Ten sam profil obsług
 
 Wybierz **ETH-Mini-0404T** także dla wcześniejszych wariantów z wyjściami. Dla bramki ETH-Mini-GATE z firmware 1–8 zachowano ustawienie **Tylko most TCP (FW 1–8)** (typ 10). Mini nie ma lokalnych wejść, flag ani PWM. Do wgrania wsadu użyj Programatora. Przed przejściem ze starszej instalacji IUVO o ID 95 sprawdź adresy i zaktualizuj odwołania w projekcie. Każdy sterownik musi mieć unikatowe ID.
 
-## Monitoring GRYF360 w wersji 2.34
+## Monitoring GRYF360 i spójność Flash
 
-Monitoring jest **domyślnie wyłączony**. Po włączeniu GRYF Driver wysyła raporty wyłącznie do GRYF360 przez HTTPS. W jednej inwestycji możesz obserwować osobno obie odnogi procesora XP-3. Moduły o takim samym ID na różnych odnogach mają odrębne stany i historie.
+Monitoring jest **domyślnie wyłączony**. Po włączeniu GRYF Driver wysyła raporty wyłącznie do GRYF360 przez HTTPS. W jednej inwestycji możesz monitorować RS-232 oraz kilka bramek ETH i ETH Mini na tym samym XP-3. Na każdą bramkę przypada osobna instancja GRYF ETH Driver z własnym adresem IP i kluczem. Moduły o takim samym ID na różnych odnogach mają odrębne stany i historie.
 
 ### Przygotowanie i pierwsze uruchomienie
 
 1. Zapisz kopię projektu RTI. W Integration Designer dla każdej używanej instancji wybierz **GRYF Driver → Driver Utilities → Update Driver** i wskaż plik `GRYF.rtidriver`. Zachowaj istniejące instancje i sprawdź liczbę oraz typy modułów. Procesor wymaga dostępu do Internetu i obsługi HTTPS. Sprawdź aktualność firmware XP-3 oraz wersję Runtime (minimum 15).
-2. W aplikacji GRYF360 wybierz **Dodaj projekt** i właściwą inwestycję z konta chmurowego GRYFSMART. Jeśli masz obie odnogi, wybierz **Przygotuj RTI · RS-232 i ETH → Przygotuj obie odnogi**. Obie pojawią się ze statusem **Bez klucza**. Jeśli widzisz je już na karcie inwestycji, przejdź do następnego kroku.
-3. Przy przygotowanej odnodze wybierz **Odbierz klucz → Wygeneruj klucz**. Dla pojedynczej odnogi możesz od razu wybrać **RTI · RS-232** lub **RTI · ETH** na liście źródeł projektu i potwierdzić wygenerowanie klucza. Klucz jest dostępny tylko na tym ekranie.
+2. W aplikacji GRYF360 wybierz **Dodaj projekt** i właściwą inwestycję z konta chmurowego GRYFSMART. Dla pierwszej pary RS-232 i ETH możesz wybrać **Przygotuj RTI · RS-232 i ETH → Przygotuj obie odnogi**. Każdą dodatkową bramkę dodaj w tej samej inwestycji przez **Dodaj ETH** lub **Dodaj ETH Mini**. Obie odmiany mają wspólną numerację, np. ETH #1 i ETH Mini #2.
+3. Przy przygotowanej odnodze wybierz **Odbierz klucz → Wygeneruj klucz**. Przy dodawaniu pojedynczej odnogi wybierz właściwy interfejs i wygeneruj jej klucz. Zostaw dotychczasowe klucze działających odnóg. Klucz jest dostępny tylko na tym ekranie.
 4. W Integration Designer otwórz **Driver Properties → GRYF360** właściwej instancji. Wklej 64 znaki w pole **Klucz GRYF360** i zaznacz **Włącz monitoring**. Driver rozpoznaje odnogę po ustawieniu **Komunikacja**. Dla portu szeregowego użyj klucza RS-232, dla TCP/IP przez bramkę Ethernet użyj klucza ETH.
-5. W aplikacji wybierz **Klucz zapisany · Przejdź do instalacji**. Powtórz kroki 3 i 4 dla drugiej odnogi, jeśli występuje. Wyczyść schowek, zapisz projekt i prześlij go do procesora. **Chroń plik projektu RTI i jego kopie, ponieważ zawierają klucze.**
+5. W aplikacji wybierz **Klucz zapisany · Przejdź do instalacji**. Powtórz kroki 3 i 4 dla każdej nowej odnogi. Wyczyść schowek, zapisz projekt i prześlij go do procesora. **Chroń plik projektu RTI i jego kopie, ponieważ zawierają klucze.**
+
+### Jak odczytać wynik Flash
+
+Przy włączonym monitoringu driver pyta w tle najwyżej jeden moduł na pełny skan o CRC32 aplikacji. Przy skanie co minutę pierwsze pomiary ośmiu zgodnych modułów zajmą zwykle około ośmiu minut. Po przyjęciu raportu driver ponowi odczyt tego modułu po około 24 godzinach. Po nieudanej próbie spróbuje ponownie najwcześniej po godzinie. Restart drivera rozpoczyna pomiary od nowa.
+
+GRYF360 pokazuje **Flash spójny** po porównaniu odczytu z wzorcem dla danego modelu, wersji firmware i długości aplikacji. **Flash bez wzorca** oznacza brak znanej sumy porównawczej. **Flash bez odczytu** oznacza, że brakuje pomiaru. Po 48 godzinach lub przy utracie łączności potwierdzenie traci aktualność. Niezgodność i powrót zgodności trafiają do historii i powiadomień. Przy **Niezgodności Flash** sprawdź wersję i odczyt modułu w GRYFEXPERT. Ta kontrola nie zapisuje pamięci ani nie restartuje sterownika.
+
+Odczyt obsługują R0806T od FW 46, R0808 od 44, S0804 i S0804-OLD-1284 od 45, R0806T-OLD od 15, S0804-OLD od 6, R0808-STM od 12, LED0812-STM od 4, ETH0606T od 45, ETH-Mini-0404T od 10, ETH-Mini-GATE od 8 i ETH-Mini-4T od 1. Dostępność wzorca zależy od wersji aplikacji.
 
 ### Częstotliwość i kontrola działania
 
@@ -134,7 +142,7 @@ Program sprawdza model, MCU, pozycję i bootloader, a po zapisie CRC całego obr
 
 ## Zakres aktualizacji Flash przez bramkę RTI
 
-| Model | Aktualizacja aplikacji przez GRYF Driver 2.38 i GRYFEXPERT 0.5.135 |
+| Model | Aktualizacja aplikacji przez GRYF Driver 2.39 i GRYFEXPERT 0.5.135 |
 |---|---|
 | R0806T, R0808 | v11-chain1, v13-chain1-jtag-off, v14-chain2-jtag-off |
 | S0804, S0804-OLD-1284 | Bootloader S0804. Aplikacja musi odpowiadać układowi wyjść. Wybierz właściwy model z listy. |
@@ -212,7 +220,7 @@ Regulator działa w procesorze RTI. Zachowano dotychczasową regulację ON/OFF b
 
 Aktualizacja zachowuje identyfikatory funkcji i zmiennych oraz działanie zapisanych akcji ±1/±2 °C i ECO. Po **Driver Utilities → Update Driver** sprawdź wcześniejsze wartości ECO — pole przyjmuje teraz również część dziesiętną — oraz ustaw COMFORT i NOC. Następnie zapisz projekt i prześlij go do procesora RTI.
 
-## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.135 / GRYF Driver 2.38
+## Aktualizacja Flash przez RTI — GRYFEXPERT 0.5.135 / GRYF Driver 2.39
 
 Użyj istniejącego ekranu **Aktualizacja firmware**. Połączenie jest zapisane w projekcie; odczyt wersji, pobranie najnowszego HEX, kontrola SHA-256, zapis i weryfikacja mają ten sam przebieg dla obsługiwanych połączeń COM, Ethernet ETH i bramki RTI.
 
@@ -254,21 +262,21 @@ Dla **OTWIERAJ PRZEZ** i **ZAMYKAJ PRZEZ** wpisz czas w sekundach co **0,1 s**, 
 
 W funkcji **Steruj roletą (czas / procent)** wspólne pole wartości przyjmuje tekst. Wpis `10` nadal oznacza 10 sekund. Po aktualizacji istniejącego projektu sprawdź wartości parametrów zapisanych makr.
 
-## Aktualizacja drivera 2.38
+## Aktualizacja drivera 2.39
 
 <!-- RTI-METADATA:BEGIN -->
-**GRYF Driver v2.38** · Copyright: 29/12/2026 GRYF
+**GRYF Driver v2.39** · Copyright: 29/12/2026 GRYF
 <!-- RTI-METADATA:END -->
 
 Aktualna paczka ma nazwę **GRYF Driver**. Numer wersji w polu Version i nagłówku pomocy oraz data Copyright są synchronizowane przy budowaniu wydania. Zachowano poprawkę importu z wersji 2.17 oraz identyfikatory używane w projektach. Wersja 2.34 zmienia działanie dawnej akcji SendStatusMail. W Integration Designer wybierz istniejącą instancję **GRYF → Driver Utilities → Update Driver** i wskaż nowy `GRYF.rtidriver`. Nie usuwaj istniejącej instancji. Nazwa instancji zapisana wcześniej w projekcie może wymagać osobnej zmiany na **GRYF Driver**.
 
-## Konfiguracja przez GRYFEXPERT — driver RTI 2.38 / GRYFEXPERT 0.5.89
+## Konfiguracja przez GRYFEXPERT — driver RTI 2.39 / GRYFEXPERT 0.5.89
 
 Połączenie: **GRYFEXPERT → adres IP procesora RTI + port TCP → RS232 → port 0 pierwszego modułu GRYF**. Odpowiedzi wracają tą samą drogą. Moduł ETH nie jest wymagany. RTI działa jako serwer ze stałym adresem IP; GRYFEXPERT inicjuje połączenie jako klient.
 
 ### Ustawienia drivera RTI
 
-W Integration Designer zaktualizuj driver do **2.38**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
+W Integration Designer zaktualizuj driver do **2.39**. Wybierz **RS-232**, port procesora połączony z GRYF i **115200, 8N1**. W osobnej sekcji **Konfiguracja przez GRYFEXPERT**:
 
 - włącz konfigurację przez GRYFEXPERT;
 - ustaw **Port TCP konfiguracji GRYFEXPERT**: domyślnie **4211**, z możliwością zmiany na wolny port w zakresie 1024–65535;
@@ -362,7 +370,7 @@ Dopasowanie odbywa się według ID i typu modułu oraz numeru kanału. Ustawieni
 Aktualna wersja i SHA-256 paczki: [manifest drivera](https://github.com/GRYF-SMART/gryfsmart-firmware/blob/main/RTI/manifest.json).
 
 
-## Akcje rolet S0804 w RTI 2.38
+## Akcje rolet S0804 w RTI 2.39
 
 **Steruj roletą**: OTWÓRZ (1), STOP (3), ZAMKNIJ (2), ZAMKNIJ-STOP (9), OTWÓRZ-STOP (4), STEP (5). **Steruj roletą (czas / procent)**: OTWIERAJ PRZEZ (8), ZAMYKAJ PRZEZ (10), USTAW POZYCJĘ % (7). Liczby w nawiasach są kodami protokołu. Kod 6 pozostaje zgodnym aliasem STEP w starszych wywołaniach, ale nie występuje na liście wyboru.
 

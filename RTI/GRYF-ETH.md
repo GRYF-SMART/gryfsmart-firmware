@@ -1,10 +1,14 @@
 # GRYF ETH Driver
 
-<!-- RTI-METADATA:BEGIN -->
-**GRYF ETH Driver v2.1** · Copyright: 29/12/2026 GRYF
-<!-- RTI-METADATA:END -->
+**[Pobierz najnowszy GRYF ETH Driver 2.2](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-rti-2.39/GRYF-ETH.rtidriver)**
 
 Jedna instancja obsługuje jedną gałąź Ethernet. Dla każdej kolejnej bramki dodaj oddzielną instancję i wpisz jej własny adres IPv4. ID modułów w różnych gałęziach mogą się powtarzać.
+
+## Wersja 2.2 i GRYF360
+
+W tej samej inwestycji możesz dodać np. ETH #1 i ETH Mini #2. Dla każdej bramki wybierz w GRYF360 właściwy typ odnogi i wygeneruj oddzielny klucz. W Integration Designer wklej go w polu „Klucz GRYF360” odpowiadającej jej instancji i włącz monitoring. Po przesłaniu projektu sprawdź w aplikacji czas ostatniego skanu i listę modułów każdej odnogi.
+
+Przy włączonym monitoringu driver odczytuje w tle CRC32 aplikacji najwyżej jednego modułu na skan. Po przyjęciu raportu kolejny odczyt tego modułu przypada po około 24 godzinach. GRYF360 potwierdza „Flash spójny” wyłącznie po porównaniu pomiaru z wzorcem dla tej wersji i modelu. Brak odczytu lub wzorca pozostawia spójność niepotwierdzoną. Ta kontrola nie zapisuje pamięci ani nie restartuje modułu.
 
 ## Wersja 2.1
 
