@@ -1,16 +1,20 @@
 # 2. GRYFSMART-Programator
 
-**[Pobierz najnowszą wersję 2.0.41](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-compat-0.5.135/GRYFSMART-Programator.exe)**
+**[Pobierz najnowszą wersję 2.0.42](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/GRYFSMART-Programator.exe)**
 
-Dziesięć modeli, rozpoznawanie ETH-Mini-0404T w oknie Sieć i kontrola zgodności HEX. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-compat-0.5.135).
+ETH-0812 przez J6 i Ethernet. Kopia aplikacji STM zachowuje adres początkowy 0x08008000. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **2.0.42** | 2026-12-29 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/GRYFSMART-Programator.exe) | ETH-0812 przez J6 i Ethernet. Kopia aplikacji STM zachowuje adres początkowy 0x08008000. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812) |
 | **2.0.41** | 2026-12-29 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-compat-0.5.135/GRYFSMART-Programator.exe) | Dziesięć modeli, rozpoznawanie ETH-Mini-0404T w oknie Sieć i kontrola zgodności HEX. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-compat-0.5.135) |
 | **2.0.40** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-udp-11/GRYFSMART-Programator.exe) | Wgrywanie firmware 11 do ETH Mini 0404T. Nowa aplikacja udostępnia wykrywanie przez UDP 5001. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-udp-11) |
-| **2.0.39** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-0404t-2.0.39/GRYFSMART-Programator.exe) | Dla ETH Mini 0404T wybierz ETH-Mini-0404T-firmware.hex. Wersja aplikacji modułu pozostaje 10. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-0404t-2.0.39) |
+
+## GRYFSMART-Programator 2.0.42 · GRYF ETH-0812
+
+Wybierz [ETH-0812](../SYSTEM/ETH-0812.md) i bezpośrednio J6 lub Ethernet. Port serwisowy aplikacji to domyślnie TCP 5002, a transfer bootloadera używa TCP 5001. Kopia aplikacji STM zachowuje adres 0x08008000. BASIC i ustawienia sieci są oddzielne.
 
 ## GRYFSMART-Programator 2.0.41
 

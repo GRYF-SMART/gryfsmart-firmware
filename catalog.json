@@ -2,6 +2,14 @@
   "products": {
     "GRYFSMART": [
       {
+        "version": "0.5.136",
+        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/GRYFEXPERT-0.5.136-win-x64.zip",
+        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812",
+        "date": "2026-12-29",
+        "notes": "GRYF ETH-0812 jako bramka z 8 wejściami i 12 przekaźnikami, pomiarami temperatury oraz RTC i NTP.",
+        "digest": "sha256:9154fe4f4c3afce92e6f544d85a60b5c978bdc7bfcc2d48abab28609a28b9310"
+      },
+      {
         "version": "0.5.135",
         "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-rti-2.39/GRYFEXPERT-0.5.135-win-x64.zip",
         "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-compat-0.5.135",
@@ -16,17 +24,17 @@
         "date": "2026-12-28",
         "notes": "Bramki Ethernet w jednym oknie. Parowanie przez kabel, zmiana IP przez UDP z kluczem, diagnostyka i aktualizacja gałęzi po stałym MAC.",
         "digest": "sha256:b6f209315226b0246a95e0a042e7026172e87fe5bd05ac5d5a7a8a73e183b968"
-      },
-      {
-        "version": "0.5.133",
-        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-udp-11/GRYFEXPERT-0.5.133-win-x64.zip",
-        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-udp-11",
-        "date": "2026-12-28",
-        "notes": "Wykrywanie bramek ETH Mini 0404T i ETH0606T przez UDP 5001. Wspólna lista, adresy MAC i ostrzeżenia o konfliktach IP.",
-        "digest": "sha256:6c6cded7ee3a61bd06d2de9d7b8e9790c9f34cc418ebeb99a1e29d659a7d43c2"
       }
     ],
     "AKTUALIZATOR": [
+      {
+        "version": "2.0.42",
+        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/GRYFSMART-Programator.exe",
+        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812",
+        "date": "2026-12-29",
+        "notes": "ETH-0812 przez J6 i Ethernet. Kopia aplikacji STM zachowuje adres początkowy 0x08008000.",
+        "digest": "sha256:508cb7e427b20675643b8df37e69bd344ee09a5200508499d58262b511d74d4b"
+      },
       {
         "version": "2.0.41",
         "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-compat-0.5.135/GRYFSMART-Programator.exe",
@@ -42,17 +50,17 @@
         "date": "2026-12-28",
         "notes": "Wgrywanie firmware 11 do ETH Mini 0404T. Nowa aplikacja udostępnia wykrywanie przez UDP 5001.",
         "digest": "sha256:e7ff3af3ae2a63b1061d82a45e39c9fc442db6c3a6ab1f91efcbe4190d608b12"
-      },
-      {
-        "version": "2.0.39",
-        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-0404t-2.0.39/GRYFSMART-Programator.exe",
-        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-0404t-2.0.39",
-        "date": "2026-12-28",
-        "notes": "Dla ETH Mini 0404T wybierz ETH-Mini-0404T-firmware.hex. Wersja aplikacji modułu pozostaje 10.",
-        "digest": "sha256:aa08c7e821b34e58500f9e250fd1b5cf9f4021f7ed5eab0e0b3e464f92504d92"
       }
     ],
     "BOOTLOADER": [
+      {
+        "version": "2.0.42",
+        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/GRYFSMART-Instalator.zip",
+        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812",
+        "date": "2026-12-29",
+        "notes": "Instalacja ETH-0812 v1 przez ST-LINK. Aktualizacje przez CHAIN1, CHAIN2 i Ethernet GFN1.",
+        "digest": "sha256:6c18b459c1f14ad1af79d7b6899e35c7543af7dd5754b82c704976cd61b75144"
+      },
       {
         "version": "2.0.41",
         "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-rti-2.39/GRYFSMART-Instalator.zip",
@@ -68,14 +76,6 @@
         "date": "2026-12-28",
         "notes": "Produkcja ETH Mini 0404T i ETH0606T z rezerwacją i sprawdzeniem MAC w EEPROM. Bootloader v3 Mini korzysta z MAC nadanego w produkcji.",
         "digest": "sha256:8f54cadce285d0b3d70c78450e36c593626fd4080a1eec280a2fbea8d995b88b"
-      },
-      {
-        "version": "2.0.39",
-        "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-0404t-2.0.39/GRYFSMART-Instalator.zip",
-        "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-0404t-2.0.39",
-        "date": "2026-12-28",
-        "notes": "Dla ETH Mini 0404T użyj ETH-Mini-0404T-bootloader.hex. Bootloader pozostaje w wersji 2. Sama zmiana nazwy pliku nie wymaga ponownej instalacji.",
-        "digest": "sha256:779a7ef38a73c9ce2cea1fa8d4555e3e55702786752fd35dc303f43d7e679bf7"
       }
     ],
     "RTI": [
@@ -134,83 +134,91 @@
   "firmware": {
     "ETH Mini": {
       "version": "12",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-rti-2.39/ETH-Mini-0404T-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-rti-2.39",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/ETH-Mini-0404T-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812",
       "date": "2026-12-29",
-      "notes": "GRYF Driver 2.39 i GRYF ETH Driver 2.2\n\n- GRYF360 rozróżnia linię RS-232 i wiele linii Ethernet tego samego procesora RTI. Dodaj osobną instancję GRYF ETH Driver dla każdej bramki ETH0606T lub ETH Mini 0404T. Każda odnoga wymaga własnego klucza. Numery modułów mogą się powtarzać na różnych liniach.\n- Rozszerzono rozpoznawanie modułów. Przy włączonym monitoringu driver w tle odpytuje najwyżej jeden moduł na skan poleceniem AT+FlashCRC. Po uzyskaniu wyniku ponawia pomiar po 24 godzinach.\n- GRYF360 porównuje wynik z wzorcem dla danego modelu i wersji firmware. Brak odczytu lub wzorca nie potwierdza spójności. Odczyt nie zapisuje pamięci Flash. Wydanie nie zmienia firmware.\n\nZachowaj kopię projektu. W Integration Designer wybierz GRYF.rtidriver do aktualizacji GRYF Driver, a GRYF-ETH.rtidriver do aktualizacji GRYF ETH Driver. Sprawdź powiązania i ostatni skan każdej linii.",
+      "notes": "GRYF ETH-0812 · pierwsze wydanie · firmware 1 i bootloader v1-stm32-eth\n\n• GRYFEXPERT 0.5.136 dodaje bramkę ETH-0812 na pozycji 1 gałęzi. Obsługuje 8 wejść, 12 przekaźników, 16 reguł po 4 sloty i 4 programy GRYF BASIC.\n• Moduł ma zegar RTC z funkcją dawcy czasu i opcjonalną synchronizacją NTP. Trzy linie 1-Wire obsługują DS18B20. Dla pomiaru temperatury PCB podaj stałą B zamontowanego NTC 10 kΩ.\n• GRYFSMART-Instalator 2.0.42 instaluje bootloader przez ST-LINK. GRYFSMART-Programator 2.0.42 aktualizuje aplikację przez J6 lub Ethernet. Kopia aplikacji STM zachowuje adres 0x08008000. Oba narzędzia są też w GRYFEXPERT.\n• Pobierz ETH-0812.md. Użyj wyłącznie wsadów ETH-0812. Pierwsze uruchomienie wymaga potwierdzenia na rzeczywistej płytce. Sprawdzono oprogramowanie w emulatorach oraz przez lokalne połączenie TCP, bez programowania urządzeń.\n• HEX-y pozostałych dziesięciu modeli, GRYF Driver 2.39 oraz GRYF ETH 2.2 pozostają bez zmian. Nie dodano profilu ETH-0812 do zewnętrznych sterowników RTI ani Home Assistant.\n",
       "digest": "sha256:ff0726702fb3bbbdb2d56c5ea22e8446857a1af18d39b7616c054b5d119fd7df"
     },
     "ETH0606T": {
       "version": "46",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-rti-2.39/ETH0606T-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-rti-2.39",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/ETH0606T-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812",
       "date": "2026-12-29",
-      "notes": "GRYF Driver 2.39 i GRYF ETH Driver 2.2\n\n- GRYF360 rozróżnia linię RS-232 i wiele linii Ethernet tego samego procesora RTI. Dodaj osobną instancję GRYF ETH Driver dla każdej bramki ETH0606T lub ETH Mini 0404T. Każda odnoga wymaga własnego klucza. Numery modułów mogą się powtarzać na różnych liniach.\n- Rozszerzono rozpoznawanie modułów. Przy włączonym monitoringu driver w tle odpytuje najwyżej jeden moduł na skan poleceniem AT+FlashCRC. Po uzyskaniu wyniku ponawia pomiar po 24 godzinach.\n- GRYF360 porównuje wynik z wzorcem dla danego modelu i wersji firmware. Brak odczytu lub wzorca nie potwierdza spójności. Odczyt nie zapisuje pamięci Flash. Wydanie nie zmienia firmware.\n\nZachowaj kopię projektu. W Integration Designer wybierz GRYF.rtidriver do aktualizacji GRYF Driver, a GRYF-ETH.rtidriver do aktualizacji GRYF ETH Driver. Sprawdź powiązania i ostatni skan każdej linii.",
+      "notes": "GRYF ETH-0812 · pierwsze wydanie · firmware 1 i bootloader v1-stm32-eth\n\n• GRYFEXPERT 0.5.136 dodaje bramkę ETH-0812 na pozycji 1 gałęzi. Obsługuje 8 wejść, 12 przekaźników, 16 reguł po 4 sloty i 4 programy GRYF BASIC.\n• Moduł ma zegar RTC z funkcją dawcy czasu i opcjonalną synchronizacją NTP. Trzy linie 1-Wire obsługują DS18B20. Dla pomiaru temperatury PCB podaj stałą B zamontowanego NTC 10 kΩ.\n• GRYFSMART-Instalator 2.0.42 instaluje bootloader przez ST-LINK. GRYFSMART-Programator 2.0.42 aktualizuje aplikację przez J6 lub Ethernet. Kopia aplikacji STM zachowuje adres 0x08008000. Oba narzędzia są też w GRYFEXPERT.\n• Pobierz ETH-0812.md. Użyj wyłącznie wsadów ETH-0812. Pierwsze uruchomienie wymaga potwierdzenia na rzeczywistej płytce. Sprawdzono oprogramowanie w emulatorach oraz przez lokalne połączenie TCP, bez programowania urządzeń.\n• HEX-y pozostałych dziesięciu modeli, GRYF Driver 2.39 oraz GRYF ETH 2.2 pozostają bez zmian. Nie dodano profilu ETH-0812 do zewnętrznych sterowników RTI ani Home Assistant.\n",
       "digest": "sha256:99cbfe6f1e30a99f854209f8db950fb63130b6b880344748d2043a1a3543ae94"
     },
     "R0808": {
       "version": "44",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-rti-2.39/R0808-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-rti-2.39",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/R0808-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812",
       "date": "2026-12-29",
-      "notes": "GRYF Driver 2.39 i GRYF ETH Driver 2.2\n\n- GRYF360 rozróżnia linię RS-232 i wiele linii Ethernet tego samego procesora RTI. Dodaj osobną instancję GRYF ETH Driver dla każdej bramki ETH0606T lub ETH Mini 0404T. Każda odnoga wymaga własnego klucza. Numery modułów mogą się powtarzać na różnych liniach.\n- Rozszerzono rozpoznawanie modułów. Przy włączonym monitoringu driver w tle odpytuje najwyżej jeden moduł na skan poleceniem AT+FlashCRC. Po uzyskaniu wyniku ponawia pomiar po 24 godzinach.\n- GRYF360 porównuje wynik z wzorcem dla danego modelu i wersji firmware. Brak odczytu lub wzorca nie potwierdza spójności. Odczyt nie zapisuje pamięci Flash. Wydanie nie zmienia firmware.\n\nZachowaj kopię projektu. W Integration Designer wybierz GRYF.rtidriver do aktualizacji GRYF Driver, a GRYF-ETH.rtidriver do aktualizacji GRYF ETH Driver. Sprawdź powiązania i ostatni skan każdej linii.",
+      "notes": "GRYF ETH-0812 · pierwsze wydanie · firmware 1 i bootloader v1-stm32-eth\n\n• GRYFEXPERT 0.5.136 dodaje bramkę ETH-0812 na pozycji 1 gałęzi. Obsługuje 8 wejść, 12 przekaźników, 16 reguł po 4 sloty i 4 programy GRYF BASIC.\n• Moduł ma zegar RTC z funkcją dawcy czasu i opcjonalną synchronizacją NTP. Trzy linie 1-Wire obsługują DS18B20. Dla pomiaru temperatury PCB podaj stałą B zamontowanego NTC 10 kΩ.\n• GRYFSMART-Instalator 2.0.42 instaluje bootloader przez ST-LINK. GRYFSMART-Programator 2.0.42 aktualizuje aplikację przez J6 lub Ethernet. Kopia aplikacji STM zachowuje adres 0x08008000. Oba narzędzia są też w GRYFEXPERT.\n• Pobierz ETH-0812.md. Użyj wyłącznie wsadów ETH-0812. Pierwsze uruchomienie wymaga potwierdzenia na rzeczywistej płytce. Sprawdzono oprogramowanie w emulatorach oraz przez lokalne połączenie TCP, bez programowania urządzeń.\n• HEX-y pozostałych dziesięciu modeli, GRYF Driver 2.39 oraz GRYF ETH 2.2 pozostają bez zmian. Nie dodano profilu ETH-0812 do zewnętrznych sterowników RTI ani Home Assistant.\n",
       "digest": "sha256:810a357a7e8d3e716ed03d07ec209752c23d978f3f1b93959ab13b8818308193"
     },
     "R0806T": {
       "version": "46",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-rti-2.39/R0806T-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-rti-2.39",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/R0806T-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812",
       "date": "2026-12-29",
-      "notes": "GRYF Driver 2.39 i GRYF ETH Driver 2.2\n\n- GRYF360 rozróżnia linię RS-232 i wiele linii Ethernet tego samego procesora RTI. Dodaj osobną instancję GRYF ETH Driver dla każdej bramki ETH0606T lub ETH Mini 0404T. Każda odnoga wymaga własnego klucza. Numery modułów mogą się powtarzać na różnych liniach.\n- Rozszerzono rozpoznawanie modułów. Przy włączonym monitoringu driver w tle odpytuje najwyżej jeden moduł na skan poleceniem AT+FlashCRC. Po uzyskaniu wyniku ponawia pomiar po 24 godzinach.\n- GRYF360 porównuje wynik z wzorcem dla danego modelu i wersji firmware. Brak odczytu lub wzorca nie potwierdza spójności. Odczyt nie zapisuje pamięci Flash. Wydanie nie zmienia firmware.\n\nZachowaj kopię projektu. W Integration Designer wybierz GRYF.rtidriver do aktualizacji GRYF Driver, a GRYF-ETH.rtidriver do aktualizacji GRYF ETH Driver. Sprawdź powiązania i ostatni skan każdej linii.",
+      "notes": "GRYF ETH-0812 · pierwsze wydanie · firmware 1 i bootloader v1-stm32-eth\n\n• GRYFEXPERT 0.5.136 dodaje bramkę ETH-0812 na pozycji 1 gałęzi. Obsługuje 8 wejść, 12 przekaźników, 16 reguł po 4 sloty i 4 programy GRYF BASIC.\n• Moduł ma zegar RTC z funkcją dawcy czasu i opcjonalną synchronizacją NTP. Trzy linie 1-Wire obsługują DS18B20. Dla pomiaru temperatury PCB podaj stałą B zamontowanego NTC 10 kΩ.\n• GRYFSMART-Instalator 2.0.42 instaluje bootloader przez ST-LINK. GRYFSMART-Programator 2.0.42 aktualizuje aplikację przez J6 lub Ethernet. Kopia aplikacji STM zachowuje adres 0x08008000. Oba narzędzia są też w GRYFEXPERT.\n• Pobierz ETH-0812.md. Użyj wyłącznie wsadów ETH-0812. Pierwsze uruchomienie wymaga potwierdzenia na rzeczywistej płytce. Sprawdzono oprogramowanie w emulatorach oraz przez lokalne połączenie TCP, bez programowania urządzeń.\n• HEX-y pozostałych dziesięciu modeli, GRYF Driver 2.39 oraz GRYF ETH 2.2 pozostają bez zmian. Nie dodano profilu ETH-0812 do zewnętrznych sterowników RTI ani Home Assistant.\n",
       "digest": "sha256:772a69e744b48a6991694767932bf60904ed051817e00f187d2f95e45ff6e4ef"
     },
     "S0804": {
       "version": "45",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-rti-2.39/S0804-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-rti-2.39",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/S0804-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812",
       "date": "2026-12-29",
-      "notes": "GRYF Driver 2.39 i GRYF ETH Driver 2.2\n\n- GRYF360 rozróżnia linię RS-232 i wiele linii Ethernet tego samego procesora RTI. Dodaj osobną instancję GRYF ETH Driver dla każdej bramki ETH0606T lub ETH Mini 0404T. Każda odnoga wymaga własnego klucza. Numery modułów mogą się powtarzać na różnych liniach.\n- Rozszerzono rozpoznawanie modułów. Przy włączonym monitoringu driver w tle odpytuje najwyżej jeden moduł na skan poleceniem AT+FlashCRC. Po uzyskaniu wyniku ponawia pomiar po 24 godzinach.\n- GRYF360 porównuje wynik z wzorcem dla danego modelu i wersji firmware. Brak odczytu lub wzorca nie potwierdza spójności. Odczyt nie zapisuje pamięci Flash. Wydanie nie zmienia firmware.\n\nZachowaj kopię projektu. W Integration Designer wybierz GRYF.rtidriver do aktualizacji GRYF Driver, a GRYF-ETH.rtidriver do aktualizacji GRYF ETH Driver. Sprawdź powiązania i ostatni skan każdej linii.",
+      "notes": "GRYF ETH-0812 · pierwsze wydanie · firmware 1 i bootloader v1-stm32-eth\n\n• GRYFEXPERT 0.5.136 dodaje bramkę ETH-0812 na pozycji 1 gałęzi. Obsługuje 8 wejść, 12 przekaźników, 16 reguł po 4 sloty i 4 programy GRYF BASIC.\n• Moduł ma zegar RTC z funkcją dawcy czasu i opcjonalną synchronizacją NTP. Trzy linie 1-Wire obsługują DS18B20. Dla pomiaru temperatury PCB podaj stałą B zamontowanego NTC 10 kΩ.\n• GRYFSMART-Instalator 2.0.42 instaluje bootloader przez ST-LINK. GRYFSMART-Programator 2.0.42 aktualizuje aplikację przez J6 lub Ethernet. Kopia aplikacji STM zachowuje adres 0x08008000. Oba narzędzia są też w GRYFEXPERT.\n• Pobierz ETH-0812.md. Użyj wyłącznie wsadów ETH-0812. Pierwsze uruchomienie wymaga potwierdzenia na rzeczywistej płytce. Sprawdzono oprogramowanie w emulatorach oraz przez lokalne połączenie TCP, bez programowania urządzeń.\n• HEX-y pozostałych dziesięciu modeli, GRYF Driver 2.39 oraz GRYF ETH 2.2 pozostają bez zmian. Nie dodano profilu ETH-0812 do zewnętrznych sterowników RTI ani Home Assistant.\n",
       "digest": "sha256:68ed18220b10b35efc109c65568fde1bf69a9386057d30007db5f53bdf728611"
     },
     "R0806T-OLD": {
       "version": "16",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-rti-2.39/R0806T-OLD-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-rti-2.39",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/R0806T-OLD-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812",
       "date": "2026-12-29",
-      "notes": "GRYF Driver 2.39 i GRYF ETH Driver 2.2\n\n- GRYF360 rozróżnia linię RS-232 i wiele linii Ethernet tego samego procesora RTI. Dodaj osobną instancję GRYF ETH Driver dla każdej bramki ETH0606T lub ETH Mini 0404T. Każda odnoga wymaga własnego klucza. Numery modułów mogą się powtarzać na różnych liniach.\n- Rozszerzono rozpoznawanie modułów. Przy włączonym monitoringu driver w tle odpytuje najwyżej jeden moduł na skan poleceniem AT+FlashCRC. Po uzyskaniu wyniku ponawia pomiar po 24 godzinach.\n- GRYF360 porównuje wynik z wzorcem dla danego modelu i wersji firmware. Brak odczytu lub wzorca nie potwierdza spójności. Odczyt nie zapisuje pamięci Flash. Wydanie nie zmienia firmware.\n\nZachowaj kopię projektu. W Integration Designer wybierz GRYF.rtidriver do aktualizacji GRYF Driver, a GRYF-ETH.rtidriver do aktualizacji GRYF ETH Driver. Sprawdź powiązania i ostatni skan każdej linii.",
+      "notes": "GRYF ETH-0812 · pierwsze wydanie · firmware 1 i bootloader v1-stm32-eth\n\n• GRYFEXPERT 0.5.136 dodaje bramkę ETH-0812 na pozycji 1 gałęzi. Obsługuje 8 wejść, 12 przekaźników, 16 reguł po 4 sloty i 4 programy GRYF BASIC.\n• Moduł ma zegar RTC z funkcją dawcy czasu i opcjonalną synchronizacją NTP. Trzy linie 1-Wire obsługują DS18B20. Dla pomiaru temperatury PCB podaj stałą B zamontowanego NTC 10 kΩ.\n• GRYFSMART-Instalator 2.0.42 instaluje bootloader przez ST-LINK. GRYFSMART-Programator 2.0.42 aktualizuje aplikację przez J6 lub Ethernet. Kopia aplikacji STM zachowuje adres 0x08008000. Oba narzędzia są też w GRYFEXPERT.\n• Pobierz ETH-0812.md. Użyj wyłącznie wsadów ETH-0812. Pierwsze uruchomienie wymaga potwierdzenia na rzeczywistej płytce. Sprawdzono oprogramowanie w emulatorach oraz przez lokalne połączenie TCP, bez programowania urządzeń.\n• HEX-y pozostałych dziesięciu modeli, GRYF Driver 2.39 oraz GRYF ETH 2.2 pozostają bez zmian. Nie dodano profilu ETH-0812 do zewnętrznych sterowników RTI ani Home Assistant.\n",
       "digest": "sha256:55ced2ef97b3ab566a7346e789c10639c0402e631a069d1b358e28a3e40794e8"
     },
     "S0804-OLD": {
       "version": "6",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-rti-2.39/S0804-OLD-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-rti-2.39",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/S0804-OLD-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812",
       "date": "2026-12-29",
-      "notes": "GRYF Driver 2.39 i GRYF ETH Driver 2.2\n\n- GRYF360 rozróżnia linię RS-232 i wiele linii Ethernet tego samego procesora RTI. Dodaj osobną instancję GRYF ETH Driver dla każdej bramki ETH0606T lub ETH Mini 0404T. Każda odnoga wymaga własnego klucza. Numery modułów mogą się powtarzać na różnych liniach.\n- Rozszerzono rozpoznawanie modułów. Przy włączonym monitoringu driver w tle odpytuje najwyżej jeden moduł na skan poleceniem AT+FlashCRC. Po uzyskaniu wyniku ponawia pomiar po 24 godzinach.\n- GRYF360 porównuje wynik z wzorcem dla danego modelu i wersji firmware. Brak odczytu lub wzorca nie potwierdza spójności. Odczyt nie zapisuje pamięci Flash. Wydanie nie zmienia firmware.\n\nZachowaj kopię projektu. W Integration Designer wybierz GRYF.rtidriver do aktualizacji GRYF Driver, a GRYF-ETH.rtidriver do aktualizacji GRYF ETH Driver. Sprawdź powiązania i ostatni skan każdej linii.",
+      "notes": "GRYF ETH-0812 · pierwsze wydanie · firmware 1 i bootloader v1-stm32-eth\n\n• GRYFEXPERT 0.5.136 dodaje bramkę ETH-0812 na pozycji 1 gałęzi. Obsługuje 8 wejść, 12 przekaźników, 16 reguł po 4 sloty i 4 programy GRYF BASIC.\n• Moduł ma zegar RTC z funkcją dawcy czasu i opcjonalną synchronizacją NTP. Trzy linie 1-Wire obsługują DS18B20. Dla pomiaru temperatury PCB podaj stałą B zamontowanego NTC 10 kΩ.\n• GRYFSMART-Instalator 2.0.42 instaluje bootloader przez ST-LINK. GRYFSMART-Programator 2.0.42 aktualizuje aplikację przez J6 lub Ethernet. Kopia aplikacji STM zachowuje adres 0x08008000. Oba narzędzia są też w GRYFEXPERT.\n• Pobierz ETH-0812.md. Użyj wyłącznie wsadów ETH-0812. Pierwsze uruchomienie wymaga potwierdzenia na rzeczywistej płytce. Sprawdzono oprogramowanie w emulatorach oraz przez lokalne połączenie TCP, bez programowania urządzeń.\n• HEX-y pozostałych dziesięciu modeli, GRYF Driver 2.39 oraz GRYF ETH 2.2 pozostają bez zmian. Nie dodano profilu ETH-0812 do zewnętrznych sterowników RTI ani Home Assistant.\n",
       "digest": "sha256:2687a2569c08d99a8c5b20828e5cbd20e06aa3be9596f2421e0fe6cb28ad37eb"
     },
     "R0808-STM": {
       "version": "13",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-rti-2.39/R0808-STM-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-rti-2.39",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/R0808-STM-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812",
       "date": "2026-12-29",
-      "notes": "GRYF Driver 2.39 i GRYF ETH Driver 2.2\n\n- GRYF360 rozróżnia linię RS-232 i wiele linii Ethernet tego samego procesora RTI. Dodaj osobną instancję GRYF ETH Driver dla każdej bramki ETH0606T lub ETH Mini 0404T. Każda odnoga wymaga własnego klucza. Numery modułów mogą się powtarzać na różnych liniach.\n- Rozszerzono rozpoznawanie modułów. Przy włączonym monitoringu driver w tle odpytuje najwyżej jeden moduł na skan poleceniem AT+FlashCRC. Po uzyskaniu wyniku ponawia pomiar po 24 godzinach.\n- GRYF360 porównuje wynik z wzorcem dla danego modelu i wersji firmware. Brak odczytu lub wzorca nie potwierdza spójności. Odczyt nie zapisuje pamięci Flash. Wydanie nie zmienia firmware.\n\nZachowaj kopię projektu. W Integration Designer wybierz GRYF.rtidriver do aktualizacji GRYF Driver, a GRYF-ETH.rtidriver do aktualizacji GRYF ETH Driver. Sprawdź powiązania i ostatni skan każdej linii.",
+      "notes": "GRYF ETH-0812 · pierwsze wydanie · firmware 1 i bootloader v1-stm32-eth\n\n• GRYFEXPERT 0.5.136 dodaje bramkę ETH-0812 na pozycji 1 gałęzi. Obsługuje 8 wejść, 12 przekaźników, 16 reguł po 4 sloty i 4 programy GRYF BASIC.\n• Moduł ma zegar RTC z funkcją dawcy czasu i opcjonalną synchronizacją NTP. Trzy linie 1-Wire obsługują DS18B20. Dla pomiaru temperatury PCB podaj stałą B zamontowanego NTC 10 kΩ.\n• GRYFSMART-Instalator 2.0.42 instaluje bootloader przez ST-LINK. GRYFSMART-Programator 2.0.42 aktualizuje aplikację przez J6 lub Ethernet. Kopia aplikacji STM zachowuje adres 0x08008000. Oba narzędzia są też w GRYFEXPERT.\n• Pobierz ETH-0812.md. Użyj wyłącznie wsadów ETH-0812. Pierwsze uruchomienie wymaga potwierdzenia na rzeczywistej płytce. Sprawdzono oprogramowanie w emulatorach oraz przez lokalne połączenie TCP, bez programowania urządzeń.\n• HEX-y pozostałych dziesięciu modeli, GRYF Driver 2.39 oraz GRYF ETH 2.2 pozostają bez zmian. Nie dodano profilu ETH-0812 do zewnętrznych sterowników RTI ani Home Assistant.\n",
       "digest": "sha256:698f126c21808a5e4df363d3d5cdaa3cb6010fec9b3ed67b6c9011e038926702"
     },
     "S0804-OLD-1284": {
       "version": "45",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-rti-2.39/S0804-OLD-1284-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-rti-2.39",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/S0804-OLD-1284-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812",
       "date": "2026-12-29",
-      "notes": "GRYF Driver 2.39 i GRYF ETH Driver 2.2\n\n- GRYF360 rozróżnia linię RS-232 i wiele linii Ethernet tego samego procesora RTI. Dodaj osobną instancję GRYF ETH Driver dla każdej bramki ETH0606T lub ETH Mini 0404T. Każda odnoga wymaga własnego klucza. Numery modułów mogą się powtarzać na różnych liniach.\n- Rozszerzono rozpoznawanie modułów. Przy włączonym monitoringu driver w tle odpytuje najwyżej jeden moduł na skan poleceniem AT+FlashCRC. Po uzyskaniu wyniku ponawia pomiar po 24 godzinach.\n- GRYF360 porównuje wynik z wzorcem dla danego modelu i wersji firmware. Brak odczytu lub wzorca nie potwierdza spójności. Odczyt nie zapisuje pamięci Flash. Wydanie nie zmienia firmware.\n\nZachowaj kopię projektu. W Integration Designer wybierz GRYF.rtidriver do aktualizacji GRYF Driver, a GRYF-ETH.rtidriver do aktualizacji GRYF ETH Driver. Sprawdź powiązania i ostatni skan każdej linii.",
+      "notes": "GRYF ETH-0812 · pierwsze wydanie · firmware 1 i bootloader v1-stm32-eth\n\n• GRYFEXPERT 0.5.136 dodaje bramkę ETH-0812 na pozycji 1 gałęzi. Obsługuje 8 wejść, 12 przekaźników, 16 reguł po 4 sloty i 4 programy GRYF BASIC.\n• Moduł ma zegar RTC z funkcją dawcy czasu i opcjonalną synchronizacją NTP. Trzy linie 1-Wire obsługują DS18B20. Dla pomiaru temperatury PCB podaj stałą B zamontowanego NTC 10 kΩ.\n• GRYFSMART-Instalator 2.0.42 instaluje bootloader przez ST-LINK. GRYFSMART-Programator 2.0.42 aktualizuje aplikację przez J6 lub Ethernet. Kopia aplikacji STM zachowuje adres 0x08008000. Oba narzędzia są też w GRYFEXPERT.\n• Pobierz ETH-0812.md. Użyj wyłącznie wsadów ETH-0812. Pierwsze uruchomienie wymaga potwierdzenia na rzeczywistej płytce. Sprawdzono oprogramowanie w emulatorach oraz przez lokalne połączenie TCP, bez programowania urządzeń.\n• HEX-y pozostałych dziesięciu modeli, GRYF Driver 2.39 oraz GRYF ETH 2.2 pozostają bez zmian. Nie dodano profilu ETH-0812 do zewnętrznych sterowników RTI ani Home Assistant.\n",
       "digest": "sha256:edbac5ac48abbc685823f42f6671abff7ee7775f1252caf35fb6b2b90347a1a5"
     },
     "LED0812-STM": {
       "version": "5",
-      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-rti-2.39/LED0812-STM-firmware.hex",
-      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-rti-2.39",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/LED0812-STM-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812",
       "date": "2026-12-29",
-      "notes": "GRYF Driver 2.39 i GRYF ETH Driver 2.2\n\n- GRYF360 rozróżnia linię RS-232 i wiele linii Ethernet tego samego procesora RTI. Dodaj osobną instancję GRYF ETH Driver dla każdej bramki ETH0606T lub ETH Mini 0404T. Każda odnoga wymaga własnego klucza. Numery modułów mogą się powtarzać na różnych liniach.\n- Rozszerzono rozpoznawanie modułów. Przy włączonym monitoringu driver w tle odpytuje najwyżej jeden moduł na skan poleceniem AT+FlashCRC. Po uzyskaniu wyniku ponawia pomiar po 24 godzinach.\n- GRYF360 porównuje wynik z wzorcem dla danego modelu i wersji firmware. Brak odczytu lub wzorca nie potwierdza spójności. Odczyt nie zapisuje pamięci Flash. Wydanie nie zmienia firmware.\n\nZachowaj kopię projektu. W Integration Designer wybierz GRYF.rtidriver do aktualizacji GRYF Driver, a GRYF-ETH.rtidriver do aktualizacji GRYF ETH Driver. Sprawdź powiązania i ostatni skan każdej linii.",
+      "notes": "GRYF ETH-0812 · pierwsze wydanie · firmware 1 i bootloader v1-stm32-eth\n\n• GRYFEXPERT 0.5.136 dodaje bramkę ETH-0812 na pozycji 1 gałęzi. Obsługuje 8 wejść, 12 przekaźników, 16 reguł po 4 sloty i 4 programy GRYF BASIC.\n• Moduł ma zegar RTC z funkcją dawcy czasu i opcjonalną synchronizacją NTP. Trzy linie 1-Wire obsługują DS18B20. Dla pomiaru temperatury PCB podaj stałą B zamontowanego NTC 10 kΩ.\n• GRYFSMART-Instalator 2.0.42 instaluje bootloader przez ST-LINK. GRYFSMART-Programator 2.0.42 aktualizuje aplikację przez J6 lub Ethernet. Kopia aplikacji STM zachowuje adres 0x08008000. Oba narzędzia są też w GRYFEXPERT.\n• Pobierz ETH-0812.md. Użyj wyłącznie wsadów ETH-0812. Pierwsze uruchomienie wymaga potwierdzenia na rzeczywistej płytce. Sprawdzono oprogramowanie w emulatorach oraz przez lokalne połączenie TCP, bez programowania urządzeń.\n• HEX-y pozostałych dziesięciu modeli, GRYF Driver 2.39 oraz GRYF ETH 2.2 pozostają bez zmian. Nie dodano profilu ETH-0812 do zewnętrznych sterowników RTI ani Home Assistant.\n",
       "digest": "sha256:07f0d837b753d86cffb51ecdba586a42796a9e3393cfd2ce533e90f1a3a25716"
+    },
+    "ETH-0812": {
+      "version": "1",
+      "url": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/ETH-0812-firmware.hex",
+      "release": "https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812",
+      "date": "2026-12-29",
+      "notes": "GRYF ETH-0812 · pierwsze wydanie · firmware 1 i bootloader v1-stm32-eth\n\n• GRYFEXPERT 0.5.136 dodaje bramkę ETH-0812 na pozycji 1 gałęzi. Obsługuje 8 wejść, 12 przekaźników, 16 reguł po 4 sloty i 4 programy GRYF BASIC.\n• Moduł ma zegar RTC z funkcją dawcy czasu i opcjonalną synchronizacją NTP. Trzy linie 1-Wire obsługują DS18B20. Dla pomiaru temperatury PCB podaj stałą B zamontowanego NTC 10 kΩ.\n• GRYFSMART-Instalator 2.0.42 instaluje bootloader przez ST-LINK. GRYFSMART-Programator 2.0.42 aktualizuje aplikację przez J6 lub Ethernet. Kopia aplikacji STM zachowuje adres 0x08008000. Oba narzędzia są też w GRYFEXPERT.\n• Pobierz ETH-0812.md. Użyj wyłącznie wsadów ETH-0812. Pierwsze uruchomienie wymaga potwierdzenia na rzeczywistej płytce. Sprawdzono oprogramowanie w emulatorach oraz przez lokalne połączenie TCP, bez programowania urządzeń.\n• HEX-y pozostałych dziesięciu modeli, GRYF Driver 2.39 oraz GRYF ETH 2.2 pozostają bez zmian. Nie dodano profilu ETH-0812 do zewnętrznych sterowników RTI ani Home Assistant.\n",
+      "digest": "sha256:a9beb8c8f9413370c733109d4b26f12fff0934d24310b48222a401ef7b95fbb2"
     }
   },
   "archive": {}

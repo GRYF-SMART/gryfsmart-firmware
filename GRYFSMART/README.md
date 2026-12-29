@@ -1,16 +1,20 @@
 # 1. Aplikacja GRYFEXPERT
 
-**[Pobierz najnowszą wersję 0.5.135](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-rti-2.39/GRYFEXPERT-0.5.135-win-x64.zip)**
+**[Pobierz najnowszą wersję 0.5.136](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/GRYFEXPERT-0.5.136-win-x64.zip)**
 
-CHAIN2 przez RTI i HA, ochrona importu HEX, eksport LED i wskazania bootloadera w Informacjach. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-compat-0.5.135).
+GRYF ETH-0812 jako bramka z 8 wejściami i 12 przekaźnikami, pomiarami temperatury oraz RTC i NTP. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **0.5.136** | 2026-12-29 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/GRYFEXPERT-0.5.136-win-x64.zip) | GRYF ETH-0812 jako bramka z 8 wejściami i 12 przekaźnikami, pomiarami temperatury oraz RTC i NTP. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812) |
 | **0.5.135** | 2026-12-29 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-rti-2.39/GRYFEXPERT-0.5.135-win-x64.zip) | CHAIN2 przez RTI i HA, ochrona importu HEX, eksport LED i wskazania bootloadera w Informacjach. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-compat-0.5.135) |
 | **0.5.134** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-bramki-ethernet/GRYFEXPERT-0.5.134-win-x64.zip) | Bramki Ethernet w jednym oknie. Parowanie przez kabel, zmiana IP przez UDP z kluczem, diagnostyka i aktualizacja gałęzi po stałym MAC. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-bramki-ethernet) |
-| **0.5.133** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.28-mini-udp-11/GRYFEXPERT-0.5.133-win-x64.zip) | Wykrywanie bramek ETH Mini 0404T i ETH0606T przez UDP 5001. Wspólna lista, adresy MAC i ostrzeżenia o konfliktach IP. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-udp-11) |
+
+## GRYFEXPERT 0.5.136 · GRYF ETH-0812
+
+Wybierz [GRYF ETH-0812](../SYSTEM/ETH-0812.md) na początku gałęzi z ID 1. Program obsługuje 8 wejść, 12 wyjść, 16 reguł po 4 sloty i 4 programy BASIC. W zakładce **Czas** włącz RTC i opcjonalnie synchronizację NTP.
 
 ## GRYFEXPERT 0.5.135 — bramki Ethernet i gałęzie instalacji
 
