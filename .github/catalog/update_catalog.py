@@ -165,6 +165,12 @@ def collect(cache):
         hexes['ETH Mini'] = mini
     for r, manifest in reversed(loaded):
         assets = {a['name']: a for a in r['assets']}
+        # Combined releases also carry the main driver, independently of GRYF-ETH.
+        rti = manifest.get('rti')
+        if isinstance(rti, dict) and rti.get('asset') == 'GRYF.rtidriver' and 'GRYF.rtidriver' in assets:
+            version = str(rti.get('version', ''))
+            if re.fullmatch(r'\d+\.\d+', version):
+                remember(groups['RTI'], version, assets['GRYF.rtidriver'], r)
         for program in manifest.get('programs', []):
             name = program.get('asset', program.get('name', ''))
             group = {'GRYFSMART-Programator.exe': 'AKTUALIZATOR', 'GRYFSMART-Instalator.exe': 'BOOTLOADER'}.get(name)
@@ -175,7 +181,7 @@ def collect(cache):
                 remember(groups[group], version, download, r)
         for app in manifest.get('applications', []):
             model = app.get('model', app.get('name'))
-            if model in ['R0806T', 'R0808', 'R0808-STM', 'LED0812-STM', 'S0804', 'S0804-OLD', 'S0804-OLD-1284', 'ETH0606T'] and app['asset'] in assets:
+            if model in ['R0806T', 'R0806T-OLD', 'R0808', 'R0808-STM', 'LED0812-STM', 'S0804', 'S0804-OLD', 'S0804-OLD-1284', 'ETH0606T'] and app['asset'] in assets:
                 hexes[model] = item(app['version'], assets[app['asset']], r)
     for r in reversed(ha):
         for a in r['assets']:
@@ -242,7 +248,7 @@ def render(out, templates, catalog, mode):
             continue  # Do not recreate the retired page from a stale staging folder.
         write('SYSTEM/' + page.name, page.read_text(encoding='utf-8') + '\n\n' + nav())
     hextable = '# Najnowsze HEX-y aplikacji GRYFSMART\n\n**[Pobierz komplet HEX — aplikacje i bootloadery](https://raw.githubusercontent.com/GRYF-SMART/gryfsmart-firmware/main/HEX/GRYFSMART-HEX.zip)**\n\n| Moduł | Wersja | Pobierz HEX | Wydanie |\n|---|---|---|---|\n'
-    for model in ['R0806T', 'R0808', 'R0808-STM', 'LED0812-STM', 'S0804', 'S0804-OLD', 'S0804-OLD-1284', 'ETH0606T', 'ETH Mini']:
+    for model in ['R0806T', 'R0806T-OLD', 'R0808', 'R0808-STM', 'LED0812-STM', 'S0804', 'S0804-OLD', 'S0804-OLD-1284', 'ETH0606T', 'ETH Mini']:
         if model not in catalog['firmware']: continue
         row = catalog['firmware'][model]
         label = model
