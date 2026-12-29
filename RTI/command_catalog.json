@@ -1,6 +1,18 @@
 {
-  "schema": 1,
+  "schema": 2,
   "current_firmware": {
+    "R0806T": 46,
+    "R0808": 44,
+    "S0804": 45,
+    "ETH0606T": 46,
+    "R0806T-OLD": 16,
+    "S0804-OLD": 6,
+    "S0804-OLD-1284": 45,
+    "R0808-STM": 13,
+    "LED0812-STM": 5,
+    "ETH-Mini-0404T": 12
+  },
+  "minimum_firmware": {
     "R0806T": 40,
     "R0808": 38,
     "S0804": 39,
@@ -8,7 +20,14 @@
     "R0806T-OLD": 11,
     "S0804-OLD": 2,
     "R0808-STM": 4,
-    "ETH-Mini-GATE": 4
+    "ETH-Mini-GATE": 4,
+    "S0804-OLD-1284": 42,
+    "LED0812-STM": 1,
+    "ETH-Mini-0404T": 10
+  },
+  "legacy_mini_identities": {
+    "ETH-Mini-GATE": "FW 1-8 bridge only, FW 9+ I/O",
+    "ETH-Mini-4T": "FW 1 I/O"
   },
   "max_id": 35,
   "max_line": 199,
@@ -18,11 +37,14 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "R0806T-OLD",
         "S0804-OLD",
         "R0808-STM",
-        "ETH-Mini-GATE"
+        "ETH-Mini-GATE",
+        "LED0812-STM",
+        "ETH-Mini-0404T"
       ],
       "checksum": "none",
       "parameters": [
@@ -38,6 +60,7 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "R0806T-OLD",
         "S0804-OLD",
@@ -57,6 +80,7 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "R0806T-OLD",
         "S0804-OLD",
@@ -76,6 +100,7 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "S0804-OLD",
         "R0808-STM"
@@ -94,6 +119,7 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "S0804-OLD",
         "R0808-STM"
@@ -112,6 +138,7 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "S0804-OLD",
         "R0808-STM"
@@ -130,6 +157,7 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "S0804-OLD",
         "R0808-STM"
@@ -149,7 +177,8 @@
         "R0808",
         "ETH0606T",
         "R0806T-OLD",
-        "R0808-STM"
+        "R0808-STM",
+        "ETH-Mini-0404T"
       ],
       "checksum": "none",
       "parameters": [
@@ -165,9 +194,11 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "S0804-OLD",
-        "R0808-STM"
+        "R0808-STM",
+        "LED0812-STM"
       ],
       "checksum": "none",
       "parameters": [
@@ -184,7 +215,8 @@
         "R0808",
         "ETH0606T",
         "R0806T-OLD",
-        "R0808-STM"
+        "R0808-STM",
+        "ETH-Mini-0404T"
       ],
       "checksum": "none",
       "parameters": [
@@ -193,7 +225,13 @@
       ],
       "reply": "RuleOK",
       "mutation": true,
-      "arguments": "akcja1,…,akcja6 lub akcja8 (0 bez zmian, 1 ON, 2 OFF, 3 toggle)"
+      "arguments": "akcja1,…,akcja6 lub akcja8 (0 bez zmian, 1 ON, 2 OFF, 3 toggle)",
+      "model_parameters": {
+        "ETH-Mini-0404T": [
+          6,
+          6
+        ]
+      }
     },
     "Pulse": {
       "models": [
@@ -201,7 +239,8 @@
         "R0808",
         "ETH0606T",
         "R0806T-OLD",
-        "R0808-STM"
+        "R0808-STM",
+        "ETH-Mini-0404T"
       ],
       "checksum": "none",
       "parameters": [
@@ -210,7 +249,13 @@
       ],
       "reply": "RuleOK",
       "mutation": true,
-      "arguments": "wyjście,ticks_0.1s[,restart]"
+      "arguments": "wyjście,ticks_0.1s[,restart]",
+      "model_parameters": {
+        "ETH-Mini-0404T": [
+          3,
+          3
+        ]
+      }
     },
     "Timed": {
       "models": [
@@ -232,6 +277,7 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "R0806T-OLD",
         "S0804-OLD",
@@ -251,6 +297,7 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "S0804-OLD",
         "R0808-STM"
@@ -269,6 +316,7 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "R0806T-OLD",
         "S0804-OLD",
@@ -288,6 +336,7 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "S0804-OLD",
         "R0808-STM"
@@ -362,6 +411,7 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "R0808-STM"
       ],
@@ -379,6 +429,7 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "R0808-STM"
       ],
@@ -422,6 +473,7 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "R0806T-OLD",
         "S0804-OLD",
@@ -441,6 +493,7 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "S0804-OLD",
         "R0808-STM"
@@ -456,7 +509,8 @@
     },
     "PWM": {
       "models": [
-        "R0806T"
+        "R0806T",
+        "LED0812-STM"
       ],
       "checksum": "sum",
       "parameters": [
@@ -465,11 +519,18 @@
       ],
       "reply": "RuleOK",
       "mutation": true,
-      "arguments": "akcja,procent[,rampa_0.1s]"
+      "arguments": "akcja,procent[,rampa_0.1s]",
+      "model_parameters": {
+        "LED0812-STM": [
+          4,
+          4
+        ]
+      }
     },
     "GetPWM": {
       "models": [
-        "R0806T"
+        "R0806T",
+        "LED0812-STM"
       ],
       "checksum": "none",
       "parameters": [
@@ -478,11 +539,18 @@
       ],
       "reply": "PWM",
       "mutation": false,
-      "arguments": "brak"
+      "arguments": "brak",
+      "model_parameters": {
+        "LED0812-STM": [
+          1,
+          1
+        ]
+      }
     },
     "StanRol": {
       "models": [
         "S0804",
+        "S0804-OLD-1284",
         "S0804-OLD"
       ],
       "checksum": "none",
@@ -497,6 +565,7 @@
     "RolAct": {
       "models": [
         "S0804",
+        "S0804-OLD-1284",
         "S0804-OLD"
       ],
       "checksum": "sum",
@@ -511,6 +580,7 @@
     "RolTime": {
       "models": [
         "S0804",
+        "S0804-OLD-1284",
         "S0804-OLD"
       ],
       "checksum": "sum",
@@ -525,6 +595,7 @@
     "GetRolTime": {
       "models": [
         "S0804",
+        "S0804-OLD-1284",
         "S0804-OLD"
       ],
       "checksum": "sum",
@@ -539,6 +610,7 @@
     "GetRolState": {
       "models": [
         "S0804",
+        "S0804-OLD-1284",
         "S0804-OLD"
       ],
       "checksum": "sum",
@@ -552,7 +624,8 @@
     },
     "RolTimed": {
       "models": [
-        "S0804"
+        "S0804",
+        "S0804-OLD-1284"
       ],
       "checksum": "sum",
       "parameters": [
@@ -568,6 +641,7 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "R0806T-OLD",
         "S0804-OLD",
@@ -587,6 +661,7 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "S0804-OLD",
         "R0808-STM"
@@ -605,6 +680,7 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "R0806T-OLD",
         "S0804-OLD",
@@ -624,6 +700,7 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "R0806T-OLD",
         "S0804-OLD",
@@ -643,6 +720,7 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "R0808-STM"
       ],
@@ -660,6 +738,7 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "R0808-STM"
       ],
@@ -677,7 +756,8 @@
         "R0806T",
         "R0808",
         "ETH0606T",
-        "R0808-STM"
+        "R0808-STM",
+        "ETH-Mini-0404T"
       ],
       "checksum": "sum",
       "parameters": [
@@ -752,6 +832,7 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "R0806T-OLD",
         "S0804-OLD",
@@ -771,6 +852,7 @@
         "R0806T",
         "R0808",
         "S0804",
+        "S0804-OLD-1284",
         "ETH0606T",
         "R0806T-OLD",
         "S0804-OLD",
@@ -875,6 +957,25 @@
       "reply": "Astro",
       "mutation": false,
       "arguments": "brak"
+    },
+    "PWMGroup": {
+      "models": [
+        "LED0812-STM"
+      ],
+      "checksum": "sum",
+      "parameters": [
+        5,
+        7
+      ],
+      "reply": "PWM",
+      "mutation": true,
+      "arguments": "CCT: start,2,ramp,cold,warm | RGBW: 1,4,ramp,r,g,b,w",
+      "model_parameters": {
+        "LED0812-STM": [
+          5,
+          7
+        ]
+      }
     }
   },
   "dedicated_session": {

@@ -1,14 +1,14 @@
-# Zgodność GRYF Driver 2.37
+# Zgodność GRYF Driver 2.38
 
-Wersja 2.37 z 28/12/2026 zachowuje GUID sterownika oraz identyfikatory funkcji i zmiennych. W Integration Designer wybierz **Driver Utilities → Update Driver** dla każdej używanej instancji. Przed aktualizacją zapisz kopię projektu.
+Wersja 2.38 z 29/12/2026 zachowuje GUID sterownika oraz identyfikatory funkcji i zmiennych. W Integration Designer wybierz **Driver Utilities → Update Driver** dla każdej używanej instancji. Przed aktualizacją zapisz kopię projektu.
 
 Od wersji **2.37** przy uruchomieniu driver przekazuje do RTI stan **ON** lub **OFF** ustawiony w polu **Stan regulatora (On/Off)**. Dzięki temu panel od razu pokazuje, czy regulator jest włączony, jeszcze przed pierwszym naciśnięciem przycisku. Samo przekazanie stanu nie wysyła dodatkowej komendy do przekaźnika.
 
 Zmienna `Stan_Regulatora_N` informuje, czy regulator numer N jest włączony. Stan przekaźnika odczytasz osobno ze zmiennej **Stan Wy** danego modułu. Przykładowo `Stan_Regulatora_1` może mieć wartość **ON**, a przypisane wyjście `O3_ID2` pozostawać wyłączone, gdy pomieszczenie jest już nagrzane.
 
-Obsługa Mini GATE z firmware 9 wymaga GRYF Driver **2.36** lub nowszego. **Mini GATE** z firmware 9 i wcześniejszy ETH-Mini-4T v1 korzystają z typu RTI 12 dla ID 1. Port TCP ustawia się w polu Mini4TTCPPort (domyślnie 5002). ID 2–35 są przeznaczone dla modułów za bramką. Starsze projekty z typem 10 zachowują obsługę samego mostu TCP (firmware 1–8).
+Dla ETH-Mini-0404T od firmware 10 wybierz typ 12 na ID 1. Ten sam profil obsługuje dawne odpowiedzi ETH-Mini-GATE od firmware 9 oraz ETH-Mini-4T w wersji 1. Dla starszego mostu bez lokalnych wyjść wybierz typ 10.
 
-| Funkcja | Przykład ramki dla Mini GATE |
+| Funkcja | Przykład ramki dla ETH-Mini-0404T |
 |---|---|
 | Odczyt stanu czterech wyjść | AT+GetOut=1 → O=1,0,1,0,0 |
 | Włączenie wyjścia 2 | AT+SetOut=1,0,1,0,0,0,0 |
@@ -25,7 +25,7 @@ Po przesłaniu projektu do procesora sprawdź dla każdej odnogi zmienne **Potwi
 
 Stany wyjść przekaźnikowych są dostępne dla ID 1–35. R0806T, R0806T-OLD i ETH0606T udostępniają 6 stanów, a R0808 i R0808-STM udostępniają 8. Poprawiono nazwy wyjść 7 i 8 oraz ich powiązania. W Tag Editor przypisz stan wyjścia do pola Reversed. Zachowano GUID, identyfikatory i polecenia. Aktualizacja nie wymaga zmiany firmware modułów.
 
-**GRYF LED 0812 STM** ma typ RTI 11. Wymaga firmware w wersji 1 lub nowszej i identyfikuje się jako `LED0812-STM`. Driver zachowuje dotychczasowy GUID, typy 1–10 oraz identyfikatory wcześniejszych funkcji, zmiennych i zdarzeń. Dodaje 12 kanałów PWM i stany 8 wejść dla każdego skonfigurowanego modułu LED. W GRYFEXPERT 0.5.110 eksport nazw do RTI nie obejmuje jeszcze kanałów LED. Ich nazwy ustaw w Driver Properties.
+**LED0812-STM** ma typ RTI 11. Wymaga firmware w wersji 1 lub nowszej i identyfikuje się jako `LED0812-STM`. Driver zachowuje dotychczasowy GUID, typy 1–10 oraz identyfikatory wcześniejszych funkcji, zmiennych i zdarzeń. Dodaje 12 kanałów PWM i stany 8 wejść dla każdego skonfigurowanego modułu LED. Nazwy kanałów można uzupełnić w Driver Properties.
 
 Po rozpoznaniu modelu przez Find funkcja `Komenda protokołu` przyjmuje dla LED polecenia `Find`, `GetInputs`, `GetPWM`, `PWM` i `PWMGroup`. Podaj parametry bez identyfikatora modułu i sumy kontrolnej. Dla ID 2 polecenie `PWM` z parametrami `12,4,65,20` zada 65% na kanale 12 z przejściem 2 s. W poleceniach protokołu czas podaje się w dziesiątych częściach sekundy, a w standardowych akcjach panelu w sekundach. Odpowiedź `PWM=2,12,65,65,65,0,2000` zawiera ID, kanał, poziom bieżący, docelowy i zapamiętany, stan rampy i częstotliwość w Hz. Starszy format R0806T pozostaje bez zmian.
 
@@ -35,27 +35,30 @@ Wskazanie `LED12_VALID_ID2` dotyczy kanału 12 modułu 2. W normalnej pracy bez 
 
 Odczyt temperatury przy starcie RTI 2.29 wymaga firmware R0806T 40 oraz ETH0606T 38. Pozostałe firmware pozostają bez zmian. Wersje odczytaj z urządzeń; numer zapisany w projekcie może być nieaktualny.
 
-| Model | Zweryfikowane firmware |
+| Model | Aktualizacja aplikacji przez GRYF Driver 2.38 i GRYFEXPERT 0.5.135 |
 |---|---|
-| R0806T | 40 |
-| R0808 | 38 |
-| S0804 | 39 |
-| ETH0606T | 38 |
-| R0806T-OLD | 11 |
-| S0804-OLD | 2 |
-| R0808-STM | 4 |
-| ETH-Mini-GATE | 4 dla mostu TCP, 9 dla Mini GATE z wyjściami i czujnikami |
+| R0806T, R0808 | v11-chain1, v13-chain1-jtag-off, v14-chain2-jtag-off |
+| S0804, S0804-OLD-1284 | Bootloader S0804. Aplikacja musi odpowiadać układowi wyjść. Wybierz właściwy model z listy. |
+| R0806T-OLD | v12–v16-old644p, aplikacja do 0xEFFF |
+| S0804-OLD | v1-s0804-old lub v2-s0804-old, aplikacja do 0xDFFF |
+| R0808-STM | v1-stm32-chain1, v2-stm32-basic lub v3-stm32-basic. Do ochrony programów BASIC wymagana wersja co najmniej v2. |
+| LED0812-STM | v1-stm32-led lub v2-stm32-led |
+| ETH0606T, ETH-Mini-0404T | Własną aplikację bramki aktualizuje się osobno w GRYFEXPERT lub Programatorze przez GFN1. |
+
+**Wybór protokołu jest automatyczny.** Driver zachowuje zgodność ze starszymi klientami CHAIN1. GRYFEXPERT 0.5.135 sprawdza obsługę CHAIN2 w driverze i odpowiedź bootloadera na próbę przesłaną rzeczywistą trasą. Brak potwierdzenia oznacza powrót do CHAIN1 przed rozpoczęciem zapisu, po ponownym sprawdzeniu celu. Napis CHAIN1 w Discovery jest prawidłowy także dla szybkich bootloaderów. O użytym protokole informuje dziennik aktualizacji.
+
+W CHAIN2 cztery fragmenty po 64 bajty tworzą jedną stronę. Potwierdzenie dotyczy całej strony. Przy braku odpowiedzi program ponawia ją w całości. Puste odcinki są przesyłane oddzielną komendą. W CHAIN1 po utracie potwierdzenia zapisu program odczytuje stronę. Obie ścieżki wymagają sprawdzenia CRC całej aplikacji i rozpoznania właściwego modułu po jego uruchomieniu.
 
 ## Magistrala i topologia
 
 Komendy adresowane ID 1–35 przechodzą przez moduły przelotowe niezależnie od ich typu i kolejności, przy unikalnych adresach i powyższych firmware. Limit ramki: 199 znaków ASCII bez CR. RS-232: 115200, 8N1. Odwrócenie lub przebudowa łańcucha wymaga poprawnego połączenia par portów i ponownego odczytu pozycji przed aktualizacją CHAIN1.
-ETH0606T i Mini GATE są początkiem gałęzi, nie dowolnym elementem przelotowym. ETH0606T rezerwuje ID 1; skan CHAIN1 nie liczy bramki jako hop, a Search uwzględnia ją w numeracji. Mini ma jeden klient TCP, domyślnie port 5002. ETH0606T ma domyślnie port 5000 i serwisowy 5002. Dwie integracje nie powinny równocześnie zmieniać tej samej konfiguracji modułu.
+ETH0606T i ETH-Mini-0404T są początkiem gałęzi, nie dowolnym elementem przelotowym. ETH0606T rezerwuje ID 1; skan CHAIN1 nie liczy bramki jako hop, a Search uwzględnia ją w numeracji. Mini ma jeden klient TCP, domyślnie port 5002. ETH0606T ma domyślnie port 5000 i serwisowy 5002. Dwie integracje nie powinny równocześnie zmieniać tej samej konfiguracji modułu.
 Kolejność wykonywania poleceń nadal ma znaczenie (np. ON i toggle). Transport nie zapewnia bezstratnej obsługi dowolnego przeciążenia. Wymagane są kolejkowanie, potwierdzenia zapisu i odczyt kontrolny; po niepewnym wyniku nie powtarzaj automatycznie mutacji.
 
 ## Zmiany
 
 - HA: RulePulse bez sumy kontrolnej, THERM z histerezą 0, aktualne modele i możliwości, timery przez mieszane modele, akcje rolety 9/8/10, pojedynczy slot S0804-OLD, odczyt GetOut w R0806T-OLD 11, flagi jako osobne encje oraz warunki flag i harmonogramy w edytorze reguł.
-- RTI: 35 slotów z zachowanymi istniejącymi identyfikatorami i GUID; modele 7=R0806T-OLD, 8=S0804-OLD, 9=R0808-STM, 10=most TCP (FW 1–8), 11=LED0812-STM, 12=Mini GATE. OLD nie dostaje komend lokalnego PWM/flag, S0804-OLD nie dostaje pozycji procentowej. Wybór modułu regulatora RTI obejmuje również ID 26–35.
+- RTI: 35 slotów z zachowanymi istniejącymi identyfikatorami i GUID; modele 7=R0806T-OLD, 8=S0804-OLD, 9=R0808-STM, 10=most TCP (FW 1–8), 11=LED0812-STM, 12=ETH-Mini-0404T. OLD nie dostaje komend lokalnego PWM/flag, S0804-OLD nie dostaje pozycji procentowej. Wybór modułu regulatora RTI obejmuje również ID 26–35.
 - GRYFEXPERT: eksport nazw do RTI dla wszystkich modeli i ID 1–35; zachowane starsze mapowanie STM jako R0808 i typy RTI 2/3.
 
 ## Polecenia zaawansowane
@@ -126,7 +129,7 @@ S0804-OLD ma jeden slot zdalny i nie ma procentowego pozycjonowania ani RolTimed
 
 ## Operacje w osobnej sesji
 
-Search, Discovery, ModuleInfo, Chain, BOOT oraz Net/NetFind/NetSet/NetMAC/NetPorts/NetSave należą do adresowania, konfiguracji sieci i serwisu. Pozostają w obsłudze GRYFEXPERT (HA używa Discovery i Find podczas wykrywania). Nie są zwykłymi poleceniami adresowanymi z dowolnego makra. Flash przez most RTI dotyczy R0806T, R0808 i S0804 od drivera 2.22 oraz S0804-OLD od drivera 2.24 z GRYFEXPERT 0.5.88. Pozostałe modele zachowują własne metody aktualizacji.
+Search, Discovery, ModuleInfo, Chain, BOOT oraz Net/NetFind/NetSet/NetMAC/NetPorts/NetSave należą do adresowania, konfiguracji sieci i serwisu. Pozostają w obsłudze GRYFEXPERT (HA używa Discovery i Find podczas wykrywania). Nie są zwykłymi poleceniami adresowanymi z dowolnego makra. Dostępne ścieżki aktualizacji opisuje tabela modeli.
 
 ## Wdrożenie
 
@@ -142,4 +145,4 @@ GRYFEXPERT 0.5.88 i GRYF Driver 2.24 umożliwiają aktualizację S0804-OLD z fir
 
 ## Aktualizacja R0806T-OLD przez RTI (03.12.2026)
 
-GRYF Driver 2.31, GRYFEXPERT 0.5.91 oraz Programator 2.0.33 dodają R0806T-OLD z bootloaderem v12–v15-old644p. Granica aplikacji to 0xF000 (240 stron), odrębna od 0xE000 dla S0804-OLD. Starszy driver odrzucany jest przed zapisem. Nie zmieniono GUID ani istniejących identyfikatorów makr/zmiennych. ETH0606T, R0808-STM i ETH-Mini-GATE nadal nie są obsługiwane przez tę ścieżkę Flash RTI.
+GRYF Driver 2.31, GRYFEXPERT 0.5.91 oraz Programator 2.0.33 dodają R0806T-OLD z bootloaderem v12–v15-old644p. Granica aplikacji to 0xF000 (240 stron), odrębna od 0xE000 dla S0804-OLD. Starszy driver odrzucany jest przed zapisem. Nie zmieniono GUID ani istniejących identyfikatorów makr/zmiennych. Od 2.38 most obsługuje również R0808-STM, LED0812-STM i S0804-OLD-1284.

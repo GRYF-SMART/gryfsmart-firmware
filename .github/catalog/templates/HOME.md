@@ -12,7 +12,7 @@ Integracja pozwala połączyć system GRYFSMART z Home Assistant. W tej sekcji z
 
 ## 4. Driver RTI
 
-W nowej instalacji wybierz **GRYF Driver** dla linii RS-232 lub [GRYF ETH Driver](https://github.com/GRYF-SMART/gryfsmart-firmware/blob/main/RTI/GRYF-ETH.md) dla bramki ETH Mini 0404T albo ETH0606T. Każda bramka Ethernet obsługuje osobną linię. Zajmuje ID 1, a podłączone za nią moduły mają ID 2–35.
+W nowej instalacji wybierz **GRYF Driver** dla linii RS-232 lub [GRYF ETH Driver](https://github.com/GRYF-SMART/gryfsmart-firmware/blob/main/RTI/GRYF-ETH.md) dla bramki ETH-Mini-0404T albo ETH0606T. Każda bramka Ethernet obsługuje osobną linię. Zajmuje ID 1, a podłączone za nią moduły mają ID 2–35.
 
 ## 5. Instalator Bootloader
 

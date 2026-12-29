@@ -16,6 +16,11 @@ SECTIONS = [('GRYFSMART', '1. Aplikacja GRYFEXPERT'), ('AKTUALIZATOR', '2. GRYFS
             ('BOOTLOADER', '5. Instalator Bootloader'), ('PROTOKOL', '6. Protokół GRYFSMART'),
             ('SYSTEM', '7. System i moduły GRYFSMART')]
 NOTES = {
+    ('GRYFSMART', '0.5.135'): 'CHAIN2 przez RTI i HA, ochrona importu HEX, eksport LED i wskazania bootloadera w Informacjach.',
+    ('AKTUALIZATOR', '2.0.41'): 'Dziesięć modeli, rozpoznawanie ETH-Mini-0404T w oknie Sieć i kontrola zgodności HEX.',
+    ('BOOTLOADER', '2.0.41'): 'Osobny wybór S0804-OLD-1284, nowe oznaczenia bootloaderów AVR i STM oraz zgodność z CHAIN1.',
+    ('RTI', '2.38'): 'CHAIN2 dla ośmiu modeli RS-232. Nowy typ 13 i rozpoznawanie ETH-Mini-0404T.',
+    ('HOME-ASSISTANT', '0.3.27'): 'CHAIN2 w panelu i moście GRYFEXPERT. Obsługa S0804-OLD-1284.',
     ('GRYFSMART', '0.5.134'): 'Bramki Ethernet w jednym oknie. Parowanie przez kabel, zmiana IP przez UDP z kluczem, diagnostyka i aktualizacja gałęzi po stałym MAC.',
     ('GRYFSMART', '0.5.133'): 'Wykrywanie bramek ETH Mini 0404T i ETH0606T przez UDP 5001. Wspólna lista, adresy MAC i ostrzeżenia o konfliktach IP.',
     ('AKTUALIZATOR', '2.0.40'): 'Wgrywanie firmware 11 do ETH Mini 0404T. Nowa aplikacja udostępnia wykrywanie przez UDP 5001.',
@@ -241,9 +246,9 @@ def render(out, templates, catalog, mode):
         row = catalog['firmware'][model]
         label = model
         if model == 'ETH Mini':
-            label = 'ETH Mini 0404T'
+            label = 'ETH-Mini-0404T'
         hextable += f"| {label} | {row['version']} | [**Pobierz HEX**]({row['url']}) | [Opis]({row['release']}) |\n"
-    hextable += '\n[ETH Mini 0404T — konfiguracja i aktualizacja](../SYSTEM/ETH-Mini-0404T.md). [Instalacja bootloadera](../BOOTLOADER).\n'
+    hextable += '\n[ETH-Mini-0404T — konfiguracja i aktualizacja](../SYSTEM/ETH-Mini-0404T.md). [Instalacja bootloadera](../BOOTLOADER).\n'
     hextable += '\nW komplecie ZIP są osobne katalogi aplikacji i bootloaderów, również dla starszego R0806T-OLD, oraz sumy kontrolne plików. [Lista plików i wersji](manifest.json).\n'
     hextable += '\nPowyższa tabela zawiera aplikacje modułów. Dobierz model dokładnie; plik aplikacji nie zastępuje bootloadera. [Instrukcja aktualizacji](../AKTUALIZATOR).\n\n' + nav()
     write('HEX/README.md', hextable)

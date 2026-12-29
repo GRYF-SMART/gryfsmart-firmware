@@ -11,7 +11,7 @@ Wydanie 2026-11-17: instalator/programator 2.0.27, GRYFEXPERT 0.5.67
    Zapisane fuse bity są ponownie odczytywane przed kasowaniem Flash.
    Profile ETH0606T i R0806T-OLD zachowują dotychczasową politykę JTAG.
 
-3. Bootloadery R0806T i R0808 mają teraz wersję v13-chain1-jtag-off,
+3. Bootloadery R0806T i R0808 mają teraz wersję v14-chain2-jtag-off,
    tak jak S0804. Wyłączają JTAG dwiema kolejnymi instrukcjami OUT przy
    zablokowanych przerwaniach, również przed szybkim startem aplikacji.
    Wektor resetu prowadzi do kodu startowego, pomijając teksty PROGMEM.

@@ -44,12 +44,12 @@ Kliknij nazwę, aby zobaczyć zdjęcie, zastosowanie, opis peryferiów, złączy
 |---|---|---|---|---|---|
 | **[R0806T](R0806T.md)** | Oświetlenie, obwody ON/OFF i regulacja LED | 8 | 6 przekaźników + 1 PWM | 1 × DS18B20 | 2 × RS-232 |
 | **[R0808](R0808.md)** | Osiem obwodów ON/OFF | 8 | 8 przekaźników | 1 × DS18B20 | 2 × RS-232; sprzętowo 2 × RS-485 |
-| **[R0808 STM](R0808-STM.md)** | Wariant STM32: te same funkcje i obsługa co R0808 | 8 | 8 przekaźników | 2 × DS18B20; NTC PCB | 2 × RS-232, 2 × RS-485 |
+| **[R0808-STM](R0808-STM.md)** | Wariant STM32: te same funkcje i obsługa co R0808 | 8 | 8 przekaźników | 2 × DS18B20; NTC PCB | 2 × RS-232, 2 × RS-485 |
 | **[S0804](S0804.md)** | Rolety, żaluzje, markizy | 8 | 4 kanały napędów, każdy góra/dół | — | 2 × RS-232 |
-| **[S0804 OLD](S0804-OLD.md)** | Starszy sterownik rolet: 16 reguł, 1 slot, 5 akcji | 8 | 4 pary zasilanie/kierunek | — | 2 × RS-232 |
-| **[S0804 OLD 1284](S0804-OLD-1284.md)** | Stare mapowanie PCB, ATmega1284P / 18,432 MHz; pełne funkcje S0804, 16 reguł i 4 sloty | 8 | 4 pary zasilanie/kierunek | — | 2 × RS-232 |
+| **[S0804-OLD](S0804-OLD.md)** | Starszy sterownik rolet: 16 reguł, 1 slot, 5 akcji | 8 | 4 pary zasilanie/kierunek | — | 2 × RS-232 |
+| **[S0804-OLD-1284](S0804-OLD-1284.md)** | Stare mapowanie PCB, ATmega1284P / 18,432 MHz; pełne funkcje S0804, 16 reguł i 4 sloty | 8 | 4 pary zasilanie/kierunek | — | 2 × RS-232 |
 | **[ETH0606T](ETH0606T.md)** | Sterowanie lokalne i bramka Ethernet | 6 | 6 przekaźników | Do 5 × DS18B20 | Ethernet, RS-232, USB; sprzętowo RS-485 |
-| **[ETH Mini 0404T](ETH-Mini-0404T.md)** | Bramka Ethernet z pomiarem temperatury | — | 4 przekaźniki | 4 × DS18B20 | Ethernet, RS-232 |
+| **[ETH-Mini-0404T](ETH-Mini-0404T.md)** | Bramka Ethernet z pomiarem temperatury | — | 4 przekaźniki | 4 × DS18B20 | Ethernet, RS-232 |
 
 
 
@@ -95,7 +95,7 @@ Osobną parą doprowadź **+12 V i 0 V do wejścia 12V DC każdego modułu**. Tr
 
 ETH0606T łączy sieć komputerową z modułami RS-232: **komputer / HA / RTI → Ethernet → ETH0606T → RS-232 → PORT 0 pierwszego modułu → kolejne moduły**. Wpisz rzeczywisty adres IP i port zgodny z konfiguracją bramki. [Opis ETH0606T](ETH0606T.md).
 
-[ETH Mini 0404T](ETH-Mini-0404T.md) ma stałe **ID 1**. Moduły podłączone za bramką przez RS-232 mają **ID 2–35**. Dla każdej bramki ustaw osobny adres IP. Do sterowania i konfiguracji używaj TCP 5002. Port TCP 5001 służy do wgrywania aplikacji przez bootloader.
+[ETH-Mini-0404T](ETH-Mini-0404T.md) ma stałe **ID 1**. Moduły podłączone za bramką przez RS-232 mają **ID 2–35**. Dla każdej bramki ustaw osobny adres IP. Do sterowania i konfiguracji używaj TCP 5002. Port TCP 5001 służy do wgrywania aplikacji przez bootloader.
 
 
 

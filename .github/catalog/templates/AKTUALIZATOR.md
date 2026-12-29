@@ -1,24 +1,33 @@
-## GRYFSMART-Programator 2.0.40
+## GRYFSMART-Programator 2.0.41
 
-Dla [ETH Mini 0404T](../SYSTEM/ETH-Mini-0404T.md) dostępny jest jeden profil. Wybierz **ETH Mini 0404T → GitHub — najnowszy HEX** albo wskaż pobrany plik [ETH-Mini-0404T-firmware.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/ETH-Mini-0404T-firmware.hex) na dysku. Po uruchomieniu moduł odpowiada na `AT+Find=1` ramką `AT+Find=1,12,ETH-Mini-0404T`.
+1. Najpierw zaktualizuj GRYFEXPERT, Programator oraz Instalator do aktualnego wydania. Oba narzędzia 2.0.41 są też dostępne w menu Narzędzia. Przed zamknięciem poprzedniej wersji zapisz projekt.
+2. Do szybkiego zapisu przez most zainstaluj GRYF Driver 2.38 w projekcie RTI albo integrację Home Assistant 0.3.27. Po zmianie sterownika RTI trzeba wysłać projekt do procesora. GRYF ETH 2.1 to osobny driver dla sterowania przez sieć.
+3. Aktualizacja bootloadera jest opcjonalna. Starsze zgodne wersje pozostają obsługiwane. Starsze narzędzia z zamkniętą listą wersji mogą odrzucić nowy bootloader. Przy pierwszej instalacji użyj USBasp dla AVR lub ST-LINK dla STM32.
+4. W obu programach wybieraj dokładny model płytki. S0804-OLD-1284 współdzieli bootloader z S0804, lecz aplikacja ma inne mapowanie przekaźników. Dla ETH-Mini-0404T zachowano starsze identyfikatory instalacji.
+5. Osiem sterowników RS-232 obsługuje CHAIN2 z powrotem do CHAIN1 przed zapisem. Konfigurator sprawdza trasę oraz odpowiedź Q. Skrót CHAIN1 w Discovery zachowuje zgodność ze starszymi klientami. Po rozpoczęciu zapisu tryb pozostaje stały. Przerwaną aktualizację dokończ na tym samym module. Nie odłączaj zasilania podczas zapisu.
+6. ETH0606T od FW 44 i ETH-Mini-0404T przekazują szybki zapis z TCP do kolejnych modułów. W programie Sieć wybierz właściwą bramkę. Dla aktualizacji samej Mini użyj osobnego trybu GFN1 przez RS-232 albo TCP 5001, port roboczy to TCP 5002. ETH0606T zachowuje STK500v2 i GFN1.
+7. Zakładka Informacje pokazuje ostatnią potwierdzoną wersję bootloadera i tryb zapisu w bieżącym połączeniu. Brak danych nie wywołuje przełączenia urządzenia do bootloadera.
 
-Mini z firmware 11 obsługuje wyszukiwanie przez UDP 5001. **ETH Mini 0404T z firmware 12** i **ETH0606T z firmware 46** obsługują także identyfikację diodą i autoryzowany zapis IP przez UDP. Wystarczy aktualizacja aplikacji, bootloader pozostaje bez zmian. Zapis przez UDP wymaga indywidualnego MAC oraz parowania przez kabel. W **GRYFEXPERT 0.5.134** wybierz **Narzędzia → Bramki Ethernet**. [Instrukcja konfiguracji](../GRYFSMART#bramki-ethernet) · [Nadawanie MAC w produkcji](../BOOTLOADER#nadawanie-adresu-mac-w-produkcji).
+
+Dla [ETH-Mini-0404T](../SYSTEM/ETH-Mini-0404T.md) dostępny jest jeden profil. Wybierz **ETH-Mini-0404T → GitHub — najnowszy HEX** albo wskaż pobrany plik [ETH-Mini-0404T-firmware.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/ETH-Mini-0404T-firmware.hex) na dysku. Po uruchomieniu moduł odpowiada na `AT+Find=1` ramką `AT+Find=1,12,ETH-Mini-0404T`.
+
+Mini z firmware 11 obsługuje wyszukiwanie przez UDP 5001. **ETH-Mini-0404T z firmware 12** i **ETH0606T z firmware 46** obsługują także identyfikację diodą i autoryzowany zapis IP przez UDP. Wystarczy aktualizacja aplikacji, bootloader pozostaje bez zmian. Zapis przez UDP wymaga indywidualnego MAC oraz parowania przez kabel. W **GRYFEXPERT 0.5.135** wybierz **Narzędzia → Bramki Ethernet**. [Instrukcja konfiguracji](../GRYFSMART#bramki-ethernet) · [Nadawanie MAC w produkcji](../BOOTLOADER#nadawanie-adresu-mac-w-produkcji).
 
 ### Aktualizacja sterowników w linii
 
 Przed rozpoczęciem zapisu GRYFEXPERT i Programator sprawdzają bootloader i drogę do modułu. CHAIN2 zmniejsza liczbę potwierdzeń i lokalnie czyści puste obszary aplikacji. Kontrola modelu i CRC całego obrazu pozostaje aktywna. Starsze bootloadery korzystają z CHAIN1. Instalacja nowego bootloadera jest opcjonalna.
 
-Przez TCP z ETH0606T najpierw zaktualizuj aplikację bramki do wersji 44. Starsze wersje bramki, RTI i HA zachowują CHAIN1 dla obsługiwanych modeli. Same bramki korzystają z dotychczasowych protokołów. Nowe bootloadery bramek pomijają ponowny zapis identycznych stron w trybie GFN1.
+Przez TCP z ETH0606T najpierw zaktualizuj aplikację bramki do wersji 44. Starsze wersje bramki i starsze mosty RTI oraz HA zachowują CHAIN1 dla obsługiwanych modeli. Same bramki korzystają z dotychczasowych protokołów. Nowe bootloadery bramek pomijają ponowny zapis identycznych stron w trybie GFN1.
 
-## GRYF LED 0812 STM
+## LED0812-STM
 
-Pierwsza instalacja na PCB LED v1 wymaga **GRYFSMART-Instalatora 2.0.40** oraz ST-LINK/SWD. Wybierz GRYF LED 0812 STM. Plik [LED0812-STM-bootloader.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/LED0812-STM-bootloader.hex) zawiera bootloader v1-stm32-led. R0808 STM ma inny układ wyprowadzeń i osobny bootloader. Przygotuj kopię Flash. Sprawdź sygnały przy resecie bez zasilania sekcji LED.
+Pierwsza instalacja na PCB LED v1 wymaga **GRYFSMART-Instalatora 2.0.41** oraz ST-LINK/SWD. Wybierz LED0812-STM. Plik [LED0812-STM-bootloader.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/LED0812-STM-bootloader.hex) zawiera bootloader v1-stm32-led. R0808-STM ma inny układ wyprowadzeń i osobny bootloader. Przygotuj kopię Flash. Sprawdź sygnały przy resecie bez zasilania sekcji LED.
 
-W drugim kroku użyj **GRYFSMART-Programatora 2.0.40** i portu RS‑232 J5, 115200 8N1. Wybierz [LED0812-STM-firmware.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/LED0812-STM-firmware.hex). Aktualizacje przez CHAIN1 zachowują adres i reguły. [Instrukcja oraz ograniczenia płytki v1](../SYSTEM/LED0812-STM.md).
+W drugim kroku użyj **GRYFSMART-Programatora 2.0.41** i portu RS‑232 J5, 115200 8N1. Wybierz [LED0812-STM-firmware.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/LED0812-STM-firmware.hex). Aktualizacje przez CHAIN1 zachowują adres i reguły. [Instrukcja oraz ograniczenia płytki v1](../SYSTEM/LED0812-STM.md).
 
-## S0804 OLD 1284
+## S0804-OLD-1284
 
-**GRYFEXPERT 0.5.102 i programator 2.0.35** dodają osobny wariant S0804 OLD 1284: ATmega1284P, kwarc 18,432 MHz, stare przypisanie przekaźników PC0/PC1 … PC6/PC7. Ma pełne funkcje S0804, 16 reguł i cztery sloty w każdej. Korzysta z dotychczasowego bootloadera S0804. Odrębny model i kontrola HEX chronią przed pomyleniem z S0804 oraz OLD na ATmega644PA. [Opis wariantu i wgrywanie](../SYSTEM/S0804-OLD-1284.md).
+**GRYFEXPERT 0.5.102 i programator 2.0.35** dodają osobny wariant S0804-OLD-1284: ATmega1284P, kwarc 18,432 MHz, stare przypisanie przekaźników PC0/PC1 … PC6/PC7. Ma pełne funkcje S0804, 16 reguł i cztery sloty w każdej. Korzysta z dotychczasowego bootloadera S0804. Odrębny model i kontrola HEX chronią przed pomyleniem z S0804 oraz OLD na ATmega644PA. [Opis wariantu i wgrywanie](../SYSTEM/S0804-OLD-1284.md).
 
 ## Aktualizacja aplikacji modułu
 
@@ -45,7 +54,7 @@ Od wersji **GRYFSMART-Programator 2.0.33** wybierz **Sieć — RS232 / ETH / RTI
 3. Program sprawdza model, pozycję w linii, bootloader i obsługę modelu przez driver przed zapisem. Seria jest wykonywana od końca linii. Zakończenie wymaga poprawnego CRC oraz potwierdzenia uruchomienia właściwego modułu.
 4. Jeśli połączenie zostanie przerwane, połącz ponownie i dokończ aktualizację tego samego modułu. RTI zachowuje blokadę niedokończonego celu; nie przechodź do następnego urządzenia.
 
-Flash przez RTI obsługuje **R0806T, R0808, S0804, S0804-OLD i R0806T-OLD** ze zgodnym bootloaderem CHAIN1. R0806T-OLD wymaga drivera 2.31 i bootloadera **v12–v15-old644p**. Aplikacja zajmuje 240 stron (0x0000–0xEFFF), a bootloader pozostaje chroniony od 0xF000. S0804-OLD ma osobny obszar aplikacji kończący się na 0xDFFF. ETH0606T, R0808-STM i ETH Mini 0404T nie są obsługiwane w tym trybie aktualizacji.
+Flash przez GRYF Driver 2.38 obsługuje osiem modeli RS-232. Dostępność CHAIN2 jest sprawdzana przed zapisem.
 
 Alternatywnie te same moduły można aktualizować przez RTI w **GRYFEXPERT 0.5.91 lub nowszym**, korzystając z zapisanego połączenia i zakładki Aktualizacja firmware. Nie trzeba instalować obu programów, jeżeli używasz tylko jednego z nich. Instalator bootloaderów nie wymaga aktualizacji w ramach tego wydania.
 
@@ -53,7 +62,7 @@ Alternatywnie te same moduły można aktualizować przez RTI w **GRYFEXPERT 0.5.
 
 Dla ETH0606T użyj **ETH przez Ethernet (v12)**. Port aplikacji i port bootloadera to różne usługi: programowanie ETH korzysta z TCP 5001. W oknie **Sieć — RS232 / ETH / RTI** dostępne są wykrywanie CHAIN1 i aktualizacja obsługiwanej linii; wybierz transport i sprawdź wykryte modele przed zapisem.
 
-W **ETH Mini 0404T** przed wgrywaniem przez Ethernet użyj przycisku RESET i portu **TCP 5001**. Bootloadery v2 i v3 używają adresu IP zapisanego w EEPROM. Przy braku poprawnej konfiguracji oraz ze starszym bootloaderem v1 użyj `192.168.1.201`. Przy pierwszym uruchomieniu podłączaj pojedynczą bramkę. Przez RS-232 funkcja AUTO działa od wersji 2 aplikacji.
+W **ETH-Mini-0404T** przed wgrywaniem przez Ethernet użyj przycisku RESET i portu **TCP 5001**. Bootloadery v2 i v3 używają adresu IP zapisanego w EEPROM. Przy braku poprawnej konfiguracji oraz ze starszym bootloaderem v1 użyj `192.168.1.201`. Przy pierwszym uruchomieniu podłączaj pojedynczą bramkę. Przez RS-232 funkcja AUTO działa od wersji 2 aplikacji.
 
 Po aktualizacji aplikacja korzysta z **TCP 5002** i udostępnia cztery wyjścia oraz cztery czujniki na ID 1. Aktualizacja HEX aplikacji pozostawia dotychczasową wersję bootloadera.
 
