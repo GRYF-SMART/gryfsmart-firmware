@@ -1,6 +1,6 @@
-ETH0812-STM • STM32F103RE • FW 2 • v2-stm32-eth • J6 CHAIN2/CHAIN1 • Ethernet GFN1 • CRC32 aplikacji 0x70000 bajtów 09658023. Szczegóły w ETH0812-STM.md.
+ETH0812-STM • STM32F103RE • FW 3 • v2-stm32-eth • J6 CHAIN2/CHAIN1 • Ethernet GFN1 • CRC32 aplikacji 0x70000 bajtów 9F128B93. Szczegóły w ETH0812-STM.md.
 
-# Kontrola zasilania w GRYFSMART-Instalatorze 2.0.41
+# Kontrola zasilania w GRYFSMART-Instalatorze 2.0.43
 
 Wybierz Narzędzia → GRYFSMART-Instalator. Przed serwisem zapisz projekt, zatrzymaj sterowane urządzenia i przygotuj stabilne zasilanie. Programator sprzętowy może zresetować moduł.
 
@@ -48,7 +48,7 @@ W GRYFEXPERT wybierz moduł → **Informacje** → **Sprawdź zasilanie** lub **
 |---|---|---|
 | `AT+Power=1` | `POWER=1,BOD=4300,EFUSE=FC` | AVR, próg w mV i nastawa EFUSE. Wartość 0 oznacza BOD wyłączony, −1 kod zarezerwowany. |
 | `AT+Power=1` | `POWER=1,BOD=FIXED` | STM32 z fabrycznym progiem resetu. R0808-STM może dodać np. `,SUPPLY_MV=12000` dla wejścia zasilania płytki. |
-| `AT+FlashCRC=1` | `FLASHCRC=1,FW=44,LEN=253952,CRC=97AB96A7` | R0808, wersja, liczba bajtów i CRC32 aplikacji. |
+| `AT+FlashCRC=1` | `FLASHCRC=1,FW=45,LEN=253952,CRC=0966A6E4` | R0808, wersja, liczba bajtów i CRC32 aplikacji. |
 
 Każde polecenie zakończ CR. Podstaw ID 1–35, dla samej ETH-Mini-0404T użyj ID 1. Dopasuj odpowiedź po typie, ID, wersji i długości. Poczekaj na wynik do 20 s. W trakcie obliczeń mogą nadejść inne raporty.
 
@@ -56,22 +56,23 @@ CRC32 (wariant ZIP) obejmuje obraz aplikacji z pustymi bajtami 0xFF do rozmiaru 
 
 Obsługa od wersji R0806T 46, R0808 44, S0804 i S0804-OLD-1284 45, R0806T-OLD 15, S0804-OLD 6, ETH0606T 45, ETH-Mini-0404T 10, R0808-STM 12 i LED 0812 STM 4.
 
-## Wzorce CRC32 do wydania GRYFEXPERT 0.5.135
+## Wzorce CRC32 do wydania GRYFEXPERT 0.5.138
 
 Te wartości dotyczą dokładnie aplikacji z tego wydania. W HA lub RTI integracja może porównać pole CRC ze wzorcem po zgodności modelu, wersji FW i długości LEN. Brak odpowiedzi albo właściwego wzorca oznacza brak wyniku. Do pamięci modułu zapisuj wyłącznie po świadomym potwierdzeniu operatora.
 
 | Model | FW | LEN w bajtach | CRC32 |
 |---|---:|---:|---|
-| ETH0606T | 46 | 253952 | `605BC7B0` |
-| R0808 | 44 | 253952 | `97AB96A7` |
-| R0806T | 46 | 122880 | `589BB730` |
-| S0804 | 45 | 122880 | `32B5BDDB` |
+| ETH0606T | 47 | 253952 | `C82D9F10` |
+| R0808 | 45 | 253952 | `0966A6E4` |
+| R0806T | 47 | 122880 | `B63ED197` |
+| S0804 | 46 | 122880 | `86B3392E` |
 | R0806T-OLD | 16 | 61440 | `C87D4FA5` |
-| ETH-Mini-0404T | 12 | 28672 | `939D4152` |
 | S0804-OLD | 6 | 57344 | `0F853164` |
-| R0808-STM | 13 | 458752 | `01778FD8` |
+| R0808-STM | 14 | 458752 | `C0F1CD19` |
 | S0804-OLD-1284 | 45 | 122880 | `901572DB` |
-| LED0812-STM | 5 | 458752 | `2FA56E4A` |
+| LED0812-STM | 6 | 458752 | `3F2AC0ED` |
+| ETH-Mini-0404T | 13 | 28672 | `4C4E35A6` |
+| ETH0812-STM | 3 | 458752 | `9F128B93` |
 
 ## Jak odróżnić błąd danych od awarii Flash
 

@@ -202,6 +202,42 @@ Polecenie `AT+SetOut=1,1,0,0,0` włącza wyjście 1 i pozostawia pozostałe bez 
 
 Polecenia `AT+NetFind` i `AT+Net=1` wyślij przez RS-232. [ETH-Mini-0404T](../SYSTEM/ETH-Mini-0404T.md) z bootloaderem v2 lub v3 korzysta z parametrów IP zapisanych w EEPROM. Portem bootloadera jest TCP 5001. Wersja 9 aplikacji zwracała wcześniejszy identyfikator modelu. Wersje 1–8 działają jako most bez lokalnych wyjść i czujników.
 
+#### Powiązania między gałęziami przez UDP 5003
+
+**Przykład**. Przycisk ID 10 z gałęzi A ma włączyć WY1 w R0808 o ID 5 w gałęzi B. Adresy bramek to `192.168.1.201` i `192.168.1.202`. Sterownik 10 zachowuje numer powiązania 27 w slocie reguły. Obie bramki muszą mieć zgodny wpis. Komputer może pozostać wyłączony po zakończeniu konfiguracji.
+
+| Moduł i minimalny firmware | Funkcja |
+|---|---|
+| R0808 45, R0806T 47, S0804 46, R0808-STM 14, LED0812-STM 6 | Wywołanie powiązania ze slotu typu 10. OLD nie wysyłają takich akcji. |
+| ETH0606T 47 i ETH0812-STM 3 | Do 64 wpisów TX i RX łącznie. GRYFEXPERT dopuszcza odpowiednio do 8 i 32 innych bramek. Źródłem może być również lokalna reguła bramki. |
+| ETH-Mini-0404T 13 | Cztery wpisy łącznie i jedna druga bramka. Nadawcą jest sterownik RS-232. Gdy po którejkolwiek stronie jest Mini, wybierz wyłącznie włączenie albo wyłączenie przekaźnika. |
+
+W GRYFEXPERT wybierz **Inne moduły → Między gałęziami** w regule. W **Narzędzia → Powiązania UDP** odczytaj, porównaj i zapisz osobno każdą bramkę, zaczynając od odbiorcy. Wyślij regułę po zapisie obu tabel. Zachowaj projekt. Odczyt samego sterownika zwraca jedynie numer powiązania. Zapis tabeli zastępuje także wpisy spoza projektu.
+
+Przykład ramek serwisowych dla powiązania 27, z sumą wszystkich poprzednich liczb dziesiętnych na końcu. Każde polecenie kończy się CR. Adres IP we wpisie należy do drugiej bramki.
+
+| Transport | Ramka |
+|---|---|
+| TCP serwisowy bramki B, wpis odbiorczy 1 | `AT+Route=1,1,2,27,10,5,8,1,1,192,168,1,201,618` |
+| TCP serwisowy bramki A, wpis nadawczy 1 | `AT+Route=1,1,1,27,10,5,8,1,1,192,168,1,202,618` |
+| Odczyt wpisu 1 na każdej bramce | `AT+GetRoute=1,1,2` |
+| Slot 1 w istniejącej regule 1 na sterowniku 10 | `AT+RuleRemote=10,1,1,1,10,27,50` |
+| Sterownik 10 do bramki A po wystąpieniu zdarzenia | `AT+Link=1,10,27,38` |
+| Bramka B do sterownika 5 | `AT+SetOut=5,1,0,0,0,0,0,0,0` |
+
+Kolejność pól `AT+Route` to ID bramki 1, pozycja w tabeli, kierunek (1 TX lub 2 RX), numer powiązania 1–255, ID źródła, ID celu, kod operacji, kanał, wartość, cztery oktety IPv4 partnera i suma. Pozycje w dwóch tabelach mogą być różne. Aby usunąć wpis, wyzeruj pola od kierunku do ostatniego oktetu i oblicz sumę ponownie. Zapis potwierdza `RouteOK=1,pozycja`, odczyt zwraca `Route=...` z sumą.
+
+| Kod operacji | Znaczenie |
+|---|---|
+| 4, 6, 8 lub 12 | Liczba wyjść przekaźnikowych odbiorcy. Wartość 1 włącza, 2 wyłącza, 3 przełącza. Docelowe ID 1 oznacza wyjście samej bramki. |
+| 20 lub 21 | PWM 0–100% na R0806T (kanał 1) lub LED0812-STM (kanały 1–12). |
+| 22 | Pozycja rolety 1–4, 0–100%. S0804 wymaga ustawienia czasu i znanej pozycji. |
+| 23 | Flaga 1–8 zgodnego odbiorcy. Wartość 1 ustawia, 2 kasuje, 3 przełącza. |
+
+Między bramkami płyną 16-bajtowe datagramy binarne UDP 5003. Zawierają kolejno dwa bajty ASCII `GU`, wersję 1, typ (1 żądanie, 2 odpowiedź odbiorcy, 3 wykonanie, 4 potwierdzenie), numer powiązania, ID źródła, ID celu, operację, kanał i wartość oraz trzy liczby 16-bitowe w kolejności sieciowej (generacja nadawcy, kolejny numer, generacja odbiorcy). Żądanie ma zerową generację odbiorcy. Odbiorca sprawdza adres partnera, kierunek i cały opis akcji, a na wykonanie czeka około 300 ms. Ponowienie po utracie potwierdzenia nie powtarza przyjętej akcji. Potwierdzenie dotyczy przyjęcia lokalnego polecenia lub umieszczenia go w kolejce RS-232. Stan urządzenia sprawdź osobnym odczytem. Przy braku łączności akcja może przepaść.
+
+**Sieć instalacji**. Ruch UDP 5003 jest jawny i nie ma uwierzytelnienia. Kontrola adresu IP i zgodności wpisów nie chroni przed podsłuchem ani podszyciem się pod bramkę. Klucz konfiguracji UDP 5001 nie zabezpiecza tych akcji. Używaj wydzielonej sieci z zaufanymi urządzeniami. Nie wystawiaj portów sterujących i serwisowych do Internetu.
+
 #### Wykrywanie i konfiguracja bramek Ethernet
 
 [ETH-Mini-0404T](../SYSTEM/ETH-Mini-0404T.md) od firmware 11 i [ETH0606T](../SYSTEM/ETH0606T.md) z obsługą UDP odpowiadają na `GRYF-DISCOVER`. Wyślij ten datagram ASCII bez CR i LF na adres rozgłoszeniowy UDP 5001 w sieci lokalnej. Odbieraj odpowiedzi rozgłoszeniowe na porcie źródłowym zapytania. Uruchom aplikację bramki, ponieważ bootloader na TCP 5001 nie realizuje wykrywania UDP.
@@ -212,7 +248,7 @@ Przykład odpowiedzi Mini z firmware 12 i produkcyjnym MAC
 MINI=1,MODEL=ETH-Mini-0404T,FW=12,MAC=02:14:25:36:47:58,IP=192.168.1.201,MASK=255.255.255.0,GW=192.168.1.1,DNS=192.168.1.1,LINK=1,IP_OK=1,SAVED=0,TCP=5002,FACTORY=1,N=00000000
 ```
 
-W Mini `FACTORY=1` oznacza MAC zapisany w EEPROM, a `FACTORY=0` adres wyliczany z IP. W ETH0606T odpowiedź zaczyna się od `NET=1,MAC=`. Pole `TCP` wskazuje port integracji, `SERVICE` port konfiguratora i `HTTP` port strony WWW. Na obu bramkach `SAVED` informuje o zapisie konfiguracji w EEPROM, `IP_OK` o zastosowaniu IP i `LINK` o aktywnym łączu. Test TCP wysyła `AT+Find=0<CR>` na port konfiguratora i sprawdza model oraz ID 1.
+W Mini `FACTORY=1` oznacza MAC zapisany w EEPROM, a `FACTORY=0` adres wyliczany z IP. W ETH0606T odpowiedź zaczyna się od `NET=1,MAC=`. Pole `TCP` wskazuje port integracji, `SERVICE` port konfiguratora i `HTTP` pole zgodności ze starszym firmware. Od wersji 47 ETH0606T nie uruchamia serwera HTTP. Na obu bramkach `SAVED` informuje o zapisie konfiguracji w EEPROM, `IP_OK` o zastosowaniu IP i `LINK` o aktywnym łączu. Test TCP wysyła `AT+Find=0<CR>` na port konfiguratora i sprawdza model oraz ID 1.
 
 **ETH-Mini-0404T od firmware 12 i ETH0606T od firmware 46** obsługują identyfikację diodą i autoryzowany zapis IP. Przed zapisem potwierdź, że bramka ma indywidualny, stały MAC. Dla Mini wymagane jest `FACTORY=1`, dla ETH0606T MAC inny niż wspólny `02:47:52:06:06:01`. Przy kolizji MAC podłączaj bramki pojedynczo.
 
@@ -222,7 +258,7 @@ W Mini `FACTORY=1` oznacza MAC zapisany w EEPROM, a `FACTORY=0` adres wyliczany 
 | Kabel, komenda zakończona CR | `AT+NetSet=1,<IP>,<maska>,<brama>,<DNS>` | Lokalny zapis IPv4 bez klucza UDP. Po zapisie odczytaj `AT+Net=1`. |
 | Kabel, komenda zakończona CR | `AT+NetPair=1,<klucz>` | `NETPAIR=1,OK` po zapisaniu klucza lub `NETERROR=1` po odrzuceniu. |
 | UDP 5001 | `GRYF-SET,<MAC>,<IP>,<maska>,<brama>,<DNS>,<N>,<podpis>` | Zapis statycznych parametrów IPv4. Po zmianie adresu połączenia TCP zostaną przerwane. |
-| UDP 5001, tylko ETH0606T | `GRYF-PORTS,<MAC>,<TCP>,<SERVICE>,<HTTP>,<N>,<podpis>` | Oddzielny zapis trzech różnych portów TCP. Port 5001 jest zarezerwowany. |
+| UDP 5001, tylko ETH0606T | `GRYF-PORTS,<MAC>,<TCP>,<SERVICE>,<HTTP>,<N>,<podpis>` | W ETH0606T od wersji 47 trzecią wartość zachowaj z odczytu. Wszystkie trzy wartości muszą się różnić. Port 5001 jest zarezerwowany. |
 
 Parowanie wykonaj bezpośrednio przez RS-232 lub w ETH0606T także przez USB. Użyj losowego klucza 16-bajtowego zapisanego jako 32 znaki szesnastkowe. Ponowne parowanie zastępuje poprzedni klucz. Klucz nie jest częścią datagramu. Chroń dostęp do złączy serwisowych i kopii EEPROM. [Parowanie w GRYFEXPERT](../GRYFSMART#bramki-ethernet).
 

@@ -1,3 +1,14 @@
+## GRYFEXPERT 0.5.138 · Sterowanie między gałęziami
+
+Przycisk sterownika ID 10 w jednej gałęzi może włączyć WY1 sterownika ID 5 w drugiej. Po konfiguracji obie bramki wymieniają akcje przez UDP 5003 bez udziału komputera. [Przykład i wymagane wersje](../PROTOKOL#powiązania-między-gałęziami-przez-udp-5003).
+
+1. Zapisz kopię projektu, zaktualizuj aplikacje bramek i sterowników oraz rozpoznaj je w odpowiednich gałęziach. Ustaw różne stałe adresy IPv4.
+2. W regule źródła wybierz **Inne moduły → Między gałęziami**, następnie gałąź, urządzenie docelowe i akcję. Przy Mini po dowolnej stronie program ogranicza akcje do włączenia lub wyłączenia wyjścia.
+3. Zapisz projekt. W **Narzędzia → Powiązania UDP** odczytaj i porównaj tabelę odbiorcy, po czym zapisz ją w bramce. Powtórz operację dla nadawcy. Zapis zastępuje tabelę w danej bramce, łącznie z wpisami spoza projektu.
+4. Wyślij regułę do sterownika nadawczego i sprawdź stan odbiornika. Po zmianie adresu, ID lub działania sprawdź ponownie obie tabele.
+
+Transmisja jest jawna. Używaj zaufanej, wydzielonej sieci. ETH0606T od firmware 47 działa bez serwera HTTP. Program zachowuje wcześniejsze ustawienia i obsługę starszych bramek.
+
 ## GRYFEXPERT 0.5.137 · ETH0812-STM
 
 Lista modeli w oknie **Dodaj moduł offline** ma kolejność alfabetyczną. Wybierz [ETH0812-STM](../SYSTEM/ETH0812-STM.md) na początku gałęzi z ID 1. Program obsługuje 8 wejść, 12 wyjść, 16 reguł po 4 sloty i 4 programy BASIC. W zakładce **Czas** włącz RTC i opcjonalnie synchronizację NTP.

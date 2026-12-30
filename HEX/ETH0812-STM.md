@@ -1,16 +1,16 @@
 # ETH0812-STM
 
-**Pierwsze uruchomienie** · firmware 2 · bootloader v2-stm32-eth · GRYFEXPERT 0.5.137 · narzędzia 2.0.43
+**Pierwsze uruchomienie** · firmware 3 · bootloader v2-stm32-eth · GRYFEXPERT 0.5.138 · narzędzia 2.0.43
 
-[Pobierz wydanie z GitHub](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.30-eth0812-stm) · [Mapa sprzętu](#sprzęt)
+[Pobierz wydanie z GitHub](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.30-udp-eth) · [Mapa sprzętu](#sprzęt)
 
 Moduł łączy lokalny sterownik z bramką Ethernet. Ustaw go jako **ID 1 na początku gałęzi**. Kolejny moduł łączysz przez RS-232 J6 do jego portu 0. R0808-STM, LED0812-STM i ETH0606T mają inne profile oraz inne obrazy pamięci.
 
-## Aktualizacja z wersji 1
+## Aktualizacja z wersji 1 lub 2
 
-W GRYFEXPERT 0.5.137 wybierz **Dodaj moduł offline → ETH0812-STM**. Na liście modeli wyszukaj go pod literą E. Zapisane wcześniej projekty i urządzenia zgłaszające dawną nazwę są rozpoznawane automatycznie. Kolejność urządzeń na magistrali i własne nazwy użytkownika pozostają bez zmian.
+W GRYFEXPERT 0.5.138 wybierz **Dodaj moduł offline → ETH0812-STM**. Na liście modeli wyszukaj go pod literą E. Zapisane wcześniej projekty i urządzenia zgłaszające dawną nazwę są rozpoznawane automatycznie. Kolejność urządzeń na magistrali i własne nazwy użytkownika pozostają bez zmian.
 
-Przy działającym bootloaderze w wersji 1 wystarczy aktualizacja aplikacji do wersji 2 przy użyciu nowych narzędzi. Zapytanie o bootloader zwróci wtedy `VERSION=1`. Zmiana samej nazwy na liście w GRYFEXPERT nie wymaga wymiany bootloadera. Jeśli chcesz wymienić też bootloader, wykonaj kopię Flash, zaktualizuj najpierw aplikację do wersji 2 i sprawdź jej działanie. Dopiero potem wgraj bootloader v2 przez SWD. Aplikacja w wersji 1 nie rozpozna nowego bootloadera.
+Przy działającym bootloaderze v1 lub v2 wystarczy aktualizacja aplikacji do wersji 3. Zapytanie o bootloader zwróci odpowiednio `VERSION=1` albo `VERSION=2`. Jeżeli wymieniasz też bootloader v1, wykonaj kopię Flash, zaktualizuj najpierw aplikację do wersji 3 i sprawdź jej działanie. Dopiero potem wgraj bootloader v2 przez SWD. Aplikacja w wersji 1 nie rozpozna nowego bootloadera.
 
 ## Uruchomienie nowej płytki
 
@@ -30,11 +30,22 @@ Przy działającym bootloaderze w wersji 1 wystarczy aktualizacja aplikacji do w
 | GRYFEXPERT | TCP 5002 |
 | Aktualizacja aplikacji bramki GFN1 | TCP 5001 |
 | Wykrywanie i konfiguracja | UDP 5001 |
+| Polecenia między gałęziami | UDP 5003 po skonfigurowaniu tras |
 | Panel lokalny | HTTP 80 |
 
-MAC jest wyznaczany z UID procesora. Dodając kilka nowych bramek, konfiguruj je pojedynczo, aby uniknąć konfliktu fabrycznego IP. W **Narzędzia → Bramki Ethernet** odczytaj bramkę przez J6, sparuj ją przewodowo i zapisz własny adres. Potwierdź zgodność MAC, adresu i portów w ponownym odczycie. Zmiany przez UDP wymagają podpisu HMAC. Identyfikacja zwiększa aktywność sieciową przez 10 sekund. Dioda RUN jest podłączona do zasilania.
+MAC jest wyznaczany z UID procesora. Dodając kilka nowych bramek, konfiguruj je pojedynczo, aby uniknąć konfliktu fabrycznego IP. W **Narzędzia → Bramki Ethernet** odczytaj bramkę przez J6, sparuj ją przewodowo i zapisz własny adres. Potwierdź zgodność MAC, adresu i portów w ponownym odczycie. Zmiany adresu i portów przez UDP 5001 wymagają podpisu HMAC. Identyfikacja zwiększa aktywność sieciową przez 10 sekund. Dioda RUN jest podłączona do zasilania.
 
-TCP oraz panel HTTP są przeznaczone do wydzielonej, zaufanej sieci lokalnej. Dostęp do panelu umożliwia przełączanie wyjść i edycję reguł. Parowanie UDP nie zabezpiecza dostępu do interfejsów sterujących. Nie wystawiaj portów publicznie.
+TCP, panel HTTP i UDP 5003 są przeznaczone do wydzielonej, zaufanej sieci lokalnej. Dostęp do panelu umożliwia przełączanie wyjść i edycję reguł. Polecenia między gałęziami są jawne i bez uwierzytelniania kryptograficznego. Osoba z dostępem do sieci może je odczytać i podrobić. Nie wystawiaj portów publicznie.
+
+## Trasy między gałęziami
+
+Bramka mieści 64 trasy łącznie dla obu kierunków. W GRYFEXPERT do tej gałęzi można przypisać do 32 innych bramek. Zapisz trasę nadawczą w pierwszej bramce i odbiorczą w drugiej. Po obu stronach muszą się zgadzać numer połączenia, ID sterowników, typ operacji, kanał i wartość. Każda bramka przechowuje adres IPv4 drugiej. Numery pozycji w tabelach mogą być różne. Przy pustej tabeli gniazdo UDP 5003 pozostaje zamknięte.
+
+Polecenia `AT+Route` i `AT+GetRoute` działają przez port serwisowy TCP (domyślnie 5002) oraz bezpośrednio przez J6. Bramka przyjmuje wyzwolenie `AT+Link` tylko z J6. Przykładowo sterownik ID 10 może uruchomić połączenie nr 27 poleceniem `AT+Link=1,10,27,38`. Bramka odbiorcza wysyła sterownikowi ID 5 lokalną komendę zapisaną w trasie. Potwierdzenie UDP oznacza przyjęcie polecenia do kolejki RS. Stan wyjścia sprawdź osobnym odczytem.
+
+Sama bramka też może być źródłem lub celem trasy. W regule ETH0812-STM ustaw slot typu 10 z ID 1 i numerem połączenia. Reguła wyzwala transmisję wewnętrznie. Dla celu ID 1 na drugiej bramce ETH0812-STM wybierz operację dla 12 wyjść i kanał WY1–WY12. Przekaźnik można włączyć, wyłączyć lub przełączyć. Nadal obowiązują lokalne blokady impulsów. Polecenie skierowane do własnego wyjścia bramki nie trafia na J6.
+
+Odbiorca oczekuje polecenia przez około 300 ms od zgłoszenia żądania. Gdy zginie potwierdzenie, powtórzona ramka wykonania z tym samym numerem nie przełączy drugi raz wyjścia. Po restarcie bramka używa nowego numeru sesji.
 
 ## Funkcje
 
@@ -48,7 +59,7 @@ TCP oraz panel HTTP są przeznaczone do wydzielonej, zaufanej sieci lokalnej. Do
 
 | Zapytanie | Oczekiwany wynik |
 |---|---|
-| `AT+Find=0` | `AT+Find=1,2,ETH0812-STM` dla firmware 2 |
+| `AT+Find=0` | `AT+Find=1,3,ETH0812-STM` dla firmware 3 |
 | `AT+NetBoot=1` | `NETBOOT=1,VERSION=2,PORT=5001` przy zgodnym bootloaderze |
 | `AT+Net=1` | MAC, model, wersja, IP, maska, brama, DNS, porty, numer do parowania i stan sieci |
 | `AT+Board=1` | Diagnostyka płytki, ADC, napięcie i NTC |
@@ -63,7 +74,7 @@ Sprawdzono aplikację i bootloader w emulatorze ARM oraz transmisję z rzeczywis
 
 ## Sprzęt
 
-Moduł ma stały adres **ID 1** i zajmuje pierwszą pozycję w instalacji. Odpowiedź na `AT+Find=1` to `AT+Find=1,2,ETH0812-STM`. Kod aplikacji i bootloadera współdzieli inicjalizację płytki. Przed przełączeniem GPIO na wyjścia firmware zeruje wszystkie 12 linii sterujących przekaźnikami. Po starcie reguły, termostaty i programy BASIC z autostartem mogą je ponownie włączyć.
+Moduł ma stały adres **ID 1** i zajmuje pierwszą pozycję w instalacji. Odpowiedź na `AT+Find=1` to `AT+Find=1,3,ETH0812-STM`. Kod aplikacji i bootloadera współdzieli inicjalizację płytki. Przed przełączeniem GPIO na wyjścia firmware zeruje wszystkie 12 linii sterujących przekaźnikami. Po starcie reguły, termostaty i programy BASIC z autostartem mogą je ponownie włączyć.
 
 ## Połączenia mikrokontrolera
 
@@ -135,7 +146,8 @@ PC1 mierzy napięcie na linii VDD_PROBE przez dzielnik 10 kΩ / 1 kΩ. Wartość
 
 Wirtualna EEPROM ma 5120 bajtów. Zawiera ustawienia, reguły, harmonogramy, diagnostykę restartów i 27 nazw. Numery nazw to 0 dla modułu, 1–8 dla wejść, 9–20 dla wyjść, 21–22 dla termostatów oraz 23–26 dla temperatur.
 
+Dziennik nazw kończy się pod adresem 0x1029. Od wersji 3 obszar 0x1040–0x12C9 jest zarezerwowany dla 64 rekordów tras po 10 bajtów, dwóch naprzemiennych kopii licznika sesji po 3 bajty i 4 bajtów rezerwy. Rozmiar obrazu i położenie banków pozostają takie jak w wersji 2. Pusta tabela po aktualizacji nie uruchamia UDP 5003. W5500 używa dla tras gniazda 5, niezależnego od HTTP, SNTP, wykrywania i obu usług TCP.
+
 ## Weryfikacja
 
-
-Symulacja sprawdza m.in. wszystkie kombinacje stanów wejść i wyjść, sesję konfiguracji, trwałość ustawień, komunikaty AT, obsługę przerwań UART4, przekazywanie CHAIN, CRC względem HEX, odpowiedzi czujników, SNTP, RTC i autostart BASIC. Wynik dotyczy działania programu przy symulowanych sygnałach. Na prototypie pozostają do potwierdzenia polaryzacja i kolejność kanałów, przebiegi 1-Wire i prąd CHARGE, odczyt napięcia względem miernika, charakterystyka NTC, start rezonatorów, podtrzymanie RTC oraz komunikacja przez W5500 i J6 pod obciążeniem.
+Dwie emulowane bramki obsłużyły polecenie z WE1 pierwszej bramki do WY12 drugiej. Ponowienie po utracie potwierdzenia nie przełączyło wyjścia drugi raz. Symulacja sprawdza też wszystkie kombinacje stanów wejść i wyjść, sesję konfiguracji, trwałość ustawień, komunikaty AT, obsługę przerwań UART4, przekazywanie CHAIN, CRC względem HEX, odpowiedzi czujników, SNTP, RTC i autostart BASIC. Wynik dotyczy działania programu przy symulowanych sygnałach. Na prototypie pozostają do potwierdzenia polaryzacja i kolejność kanałów, przebiegi 1-Wire i prąd CHARGE, odczyt napięcia względem miernika, charakterystyka NTC, start rezonatorów, podtrzymanie RTC oraz komunikacja przez W5500 i J6 pod obciążeniem.
