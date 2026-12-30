@@ -15,12 +15,18 @@ Każda bramka w tej samej sieci LAN musi mieć własny adres IPv4. Za każdą z 
 
 **XS7 pin 1 to wspólna masa GND.** Po restarcie wszystkie cztery wyjścia są wyłączone. Informacja zwrotna potwierdza stan sterowania przekaźnikiem. Stan fizycznych styków nie jest mierzony.
 
+## Akcje między gałęziami od firmware 13
+
+Mini współpracuje z jedną inną bramką i ma cztery wpisy łącznie dla obu kierunków. W GRYFEXPERT 0.5.138 wybierz akcję włączenia lub wyłączenia przekaźnika. Ograniczenie obowiązuje przy Mini po dowolnej stronie. W gałęzi Mini regułę wysyła sterownik RS-232 z nowym firmware. Polecenie może trafić zarówno do sterownika RS-232, jak i do WY1–WY4 samej Mini. Funkcje lokalne sterowników pozostają dostępne.
+
+W narzędziu **Powiązania UDP** zapisz najpierw tabelę odbiorcy, potem nadawcy. Na końcu wyślij regułę sterownika. Po tej operacji komputer może być odłączony. Udostępnij UDP 5003 w obu kierunkach tylko w zaufanej, wydzielonej sieci. Transmisja akcji jest jawna i nie uwierzytelnia nadawcy.
+
 ## Uruchomienie i aktualizacja
 
 1. Zapisz projekt i zanotuj parametry sieci. Sprawdź, czy żaden moduł za bramką nie używa już ID 1. Przy migracji zmień w projekcie odwołania do dawnych numerów, także w regułach i wizualizacjach.
-2. W **GRYFSMART-Programatorze 2.0.41** wybierz **ETH-Mini-0404T** i kliknij **Sprawdź bootloader**. Instalację bootloadera v3 przez USBasp wykonuj tylko przy pierwszym uruchomieniu bez bootloadera lub przy jego wymianie. **Instalacja bootloadera kasuje aplikację.** Po weryfikacji odłącz USBasp i wgraj aplikację.
-3. Wybierz **GitHub — najnowszy HEX** albo wskaż plik z komputera. Do aktualizacji aplikacji służy plik `ETH-Mini-0404T-firmware.hex`. Instalator używa pliku `ETH-Mini-0404T-bootloader.hex`. Do identyfikacji diodą i zapisu IP przez UDP wgraj firmware 12. Przy wgrywaniu przez Ethernet naciśnij RESET na płytce. Przez RS-232 użyj XS2, ustaw SW1 na RS-UART i wybierz 115200, 8N1. Zapewnij ciągłość zasilania do zakończenia weryfikacji.
-4. Otwórz **GRYFEXPERT 0.5.134 → Narzędzia → Bramki Ethernet**. Sprawdź adres i połączenie według instrukcji poniżej. Przed skanem zapisz projekt. **Rozpoznaj moduły tylko** pozostawia adresy sprzętowe bez zmian. **Rozpoznaj moduły i nadaj ID** zapisuje nowe numery w urządzeniach za bramką.
+2. W **GRYFSMART-Programatorze 2.0.43** wybierz **ETH-Mini-0404T** i kliknij **Sprawdź bootloader**. Instalację bootloadera v3 przez USBasp wykonuj tylko przy pierwszym uruchomieniu bez bootloadera lub przy jego wymianie. **Instalacja bootloadera kasuje aplikację.** Po weryfikacji odłącz USBasp i wgraj aplikację.
+3. Wybierz **GitHub — najnowszy HEX** albo wskaż plik z komputera. Do aktualizacji aplikacji służy plik `ETH-Mini-0404T-firmware.hex`. Instalator używa pliku `ETH-Mini-0404T-bootloader.hex`. Do identyfikacji diodą i zapisu IP przez UDP wgraj firmware 12 lub nowszy. Przy wgrywaniu przez Ethernet naciśnij RESET na płytce. Przez RS-232 użyj XS2, ustaw SW1 na RS-UART i wybierz 115200, 8N1. Zapewnij ciągłość zasilania do zakończenia weryfikacji.
+4. Otwórz **GRYFEXPERT 0.5.138 → Narzędzia → Bramki Ethernet**. Sprawdź adres i połączenie według instrukcji poniżej. Przed skanem zapisz projekt. **Rozpoznaj moduły tylko** pozostawia adresy sprzętowe bez zmian. **Rozpoznaj moduły i nadaj ID** zapisuje nowe numery w urządzeniach za bramką.
 5. Wybierz ID 1 i sprawdź stany wyjść oraz temperatury. Bramka obsługuje **jednego klienta TCP**. Przed serwisem zwolnij połączenie RTI lub Home Assistant. Po zakończeniu rozłącz GRYFEXPERT.
 
 | Tryb | Adres IPv4 | Port TCP |
@@ -45,7 +51,7 @@ Mini z firmware 11 odpowiada na wyszukiwanie UDP. **Firmware 12** dodaje identyf
 
 ### Nadawanie adresu MAC w produkcji
 
-W Instalatorze 2.0.41 wybierz **ETH-Mini-0404T** lub **ETH0606T** i zaznacz **Produkcja** przed pełną instalacją przez USBasp. Dla nowej płytki program losuje lokalny adres MAC typu unicast, rezerwuje go w rejestrze, zapisuje w EEPROM i sprawdza odczyt. Przy ponownej instalacji zachowuje prawidłowy adres. Na ETH0606T wspólny adres domyślny `02:47:52:06:06:01` jest w produkcji traktowany jako nieprzypisany. Po udanym zapisie sprawdź MAC w pliku `INSTALACJA-OK.txt`. Do zwykłego serwisu pozostaw opcję wyłączoną.
+W Instalatorze 2.0.43 wybierz **ETH-Mini-0404T** lub **ETH0606T** i zaznacz **Produkcja** przed pełną instalacją przez USBasp. Dla nowej płytki program losuje lokalny adres MAC typu unicast, rezerwuje go w rejestrze, zapisuje w EEPROM i sprawdza odczyt. Przy ponownej instalacji zachowuje prawidłowy adres. Na ETH0606T wspólny adres domyślny `02:47:52:06:06:01` jest w produkcji traktowany jako nieprzypisany. Po udanym zapisie sprawdź MAC w pliku `INSTALACJA-OK.txt`. Do zwykłego serwisu pozostaw opcję wyłączoną.
 
 Domyślny rejestr to `%LOCALAPPDATA%\GRYFSMART\MAC`. Dla kilku stanowisk ustaw na wszystkich `GRYFSMART_MAC_REGISTRY` na pełną ścieżkę do tego samego istniejącego, zapisywalnego katalogu. Rejestr chroni przed ponownym przydzieleniem zapisanego adresu. Nie kopiuj pełnego EEPROM między płytkami, bo skopiujesz również MAC.
 

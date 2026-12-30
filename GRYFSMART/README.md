@@ -1,16 +1,27 @@
 # 1. Aplikacja GRYFEXPERT
 
-**[Pobierz najnowszą wersję 0.5.137](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.30-eth0812-stm/GRYFEXPERT-0.5.137-win-x64.zip)**
+**[Pobierz najnowszą wersję 0.5.138](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.30-udp-eth/GRYFEXPERT-0.5.138-win-x64.zip)**
 
-ETH0812-STM i alfabetyczne listy modeli, również podczas dodawania modułu offline. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.30-eth0812-stm).
+GRYFEXPERT 0.5.138 · Akcje między gałęziami Ethernet • Nowy slot typu 10 łączy regułę sterownika z akcją w drugiej gałęzi. Po zapisaniu reguły i obu tabel sterowanie działa bez komputera. GRYFEXPERT dobiera akcje do obu bramek i urządzenia docelowego. • ETH0606T 47 i ETH0812-STM 3 obsługują po 64 wpisy nadawcze i odbiorcze łącznie. Dostępne są włączanie,… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.30-udp-eth).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **0.5.138** | 2026-12-30 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.30-udp-eth/GRYFEXPERT-0.5.138-win-x64.zip) | GRYFEXPERT 0.5.138 · Akcje między gałęziami Ethernet • Nowy slot typu 10 łączy regułę sterownika z akcją w drugiej gałęzi. Po zapisaniu reguły i obu tabel sterowanie działa bez komputera. GRYFEXPERT dobiera akcje do obu bramek i urządzenia docelowego. • ETH0606T 47 i ETH0812-STM 3 obsługują po 64 wpisy nadawcze i odbiorcze łącznie. Dostępne są włączanie,… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.30-udp-eth) |
 | **0.5.137** | 2026-12-30 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.30-eth0812-stm/GRYFEXPERT-0.5.137-win-x64.zip) | ETH0812-STM i alfabetyczne listy modeli, również podczas dodawania modułu offline. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.30-eth0812-stm) |
 | **0.5.136** | 2026-12-29 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/GRYFEXPERT-0.5.136-win-x64.zip) | ETH0812-STM jako bramka z 8 wejściami i 12 przekaźnikami, pomiarami temperatury oraz RTC i NTP. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812) |
-| **0.5.135** | 2026-12-29 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-rti-2.39/GRYFEXPERT-0.5.135-win-x64.zip) | CHAIN2 przez RTI i HA, ochrona importu HEX, eksport LED i wskazania bootloadera w Informacjach. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-compat-0.5.135) |
+
+## GRYFEXPERT 0.5.138 · Sterowanie między gałęziami
+
+Przycisk sterownika ID 10 w jednej gałęzi może włączyć WY1 sterownika ID 5 w drugiej. Po konfiguracji obie bramki wymieniają akcje przez UDP 5003 bez udziału komputera. [Przykład i wymagane wersje](../PROTOKOL#powiązania-między-gałęziami-przez-udp-5003).
+
+1. Zapisz kopię projektu, zaktualizuj aplikacje bramek i sterowników oraz rozpoznaj je w odpowiednich gałęziach. Ustaw różne stałe adresy IPv4.
+2. W regule źródła wybierz **Inne moduły → Między gałęziami**, następnie gałąź, urządzenie docelowe i akcję. Przy Mini po dowolnej stronie program ogranicza akcje do włączenia lub wyłączenia wyjścia.
+3. Zapisz projekt. W **Narzędzia → Powiązania UDP** odczytaj i porównaj tabelę odbiorcy, po czym zapisz ją w bramce. Powtórz operację dla nadawcy. Zapis zastępuje tabelę w danej bramce, łącznie z wpisami spoza projektu.
+4. Wyślij regułę do sterownika nadawczego i sprawdź stan odbiornika. Po zmianie adresu, ID lub działania sprawdź ponownie obie tabele.
+
+Transmisja jest jawna. Używaj zaufanej, wydzielonej sieci. ETH0606T od firmware 47 działa bez serwera HTTP. Program zachowuje wcześniejsze ustawienia i obsługę starszych bramek.
 
 ## GRYFEXPERT 0.5.137 · ETH0812-STM
 
