@@ -2,11 +2,11 @@
 
 | Program / integracja | Najnowsza wersja — pobierz | Instrukcja |
 |---|---|---|
-| 1. Aplikacja GRYFEXPERT | [**0.5.136 — pobierz**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/GRYFEXPERT-0.5.136-win-x64.zip) | [Otwórz](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/GRYFSMART) |
-| 2. GRYFSMART-Programator | [**2.0.42 — pobierz**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/GRYFSMART-Programator.exe) | [Otwórz](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/AKTUALIZATOR) |
+| 1. Aplikacja GRYFEXPERT | [**0.5.137 — pobierz**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.30-eth0812-stm/GRYFEXPERT-0.5.137-win-x64.zip) | [Otwórz](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/GRYFSMART) |
+| 2. GRYFSMART-Programator | [**2.0.43 — pobierz**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.30-eth0812-stm/GRYFSMART-Programator.exe) | [Otwórz](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/AKTUALIZATOR) |
 | 3. Driver Home Assistant | [**0.3.27 — pobierz**](https://github.com/GRYF-SMART/ha-gryfsmart/releases/download/v0.3.27/GRYFSMART-HomeAssistant-0.3.27.zip) | [Otwórz](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/HOME-ASSISTANT) |
 | 4. Driver RTI | [**GRYF Driver 2.39**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-rti-2.39/GRYF.rtidriver)<br>[**GRYF ETH Driver**](https://github.com/GRYF-SMART/gryfsmart-firmware/raw/main/RTI/GRYF-ETH.rtidriver) | [GRYF Driver](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/RTI)<br>[GRYF ETH Driver](https://github.com/GRYF-SMART/gryfsmart-firmware/blob/main/RTI/GRYF-ETH.md) |
-| 5. Instalator Bootloader | [**2.0.42 — pobierz**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/GRYFSMART-Instalator.zip) | [Otwórz](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/BOOTLOADER) |
+| 5. Instalator Bootloader | [**2.0.43 — pobierz**](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.30-eth0812-stm/GRYFSMART-Instalator.zip) | [Otwórz](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/BOOTLOADER) |
 | 6. Protokół GRYFSMART | [**Opis i przykłady**](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/PROTOKOL) | [Komendy i konfiguracja](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/PROTOKOL) |
 | 7. System i moduły GRYFSMART | [**Opis systemu i tabela modułów**](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/SYSTEM) | [Peryferia i połączenia](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/SYSTEM) |
 

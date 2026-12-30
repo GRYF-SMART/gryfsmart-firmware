@@ -1,20 +1,20 @@
 # 5. Instalator Bootloader
 
-**[Pobierz najnowszą wersję 2.0.42](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/GRYFSMART-Instalator.zip)**
+**[Pobierz najnowszą wersję 2.0.43](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.30-eth0812-stm/GRYFSMART-Instalator.zip)**
 
-Instalacja ETH-0812 v1 przez ST-LINK. Aktualizacje przez CHAIN1, CHAIN2 i Ethernet GFN1. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812).
+Bootloader ETH0812-STM v2 i uporządkowany wybór sterownika w Instalatorze. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.30-eth0812-stm).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
-| **2.0.42** | 2026-12-29 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/GRYFSMART-Instalator.zip) | Instalacja ETH-0812 v1 przez ST-LINK. Aktualizacje przez CHAIN1, CHAIN2 i Ethernet GFN1. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812) |
+| **2.0.43** | 2026-12-30 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.30-eth0812-stm/GRYFSMART-Instalator.zip) | Bootloader ETH0812-STM v2 i uporządkowany wybór sterownika w Instalatorze. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.30-eth0812-stm) |
+| **2.0.42** | 2026-12-29 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/GRYFSMART-Instalator.zip) | Instalacja ETH0812-STM v1 przez ST-LINK. Aktualizacje przez CHAIN1, CHAIN2 i Ethernet GFN1. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812) |
 | **2.0.41** | 2026-12-29 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-rti-2.39/GRYFSMART-Instalator.zip) | Osobny wybór S0804-OLD-1284, nowe oznaczenia bootloaderów AVR i STM oraz zgodność z CHAIN1. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-compat-0.5.135) |
-| **2.0.40** | 2026-12-28 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-bramki-ethernet/GRYFSMART-Instalator.zip) | Produkcja ETH Mini 0404T i ETH0606T z rezerwacją i sprawdzeniem MAC w EEPROM. Bootloader v3 Mini korzysta z MAC nadanego w produkcji. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.28-mini-udp-11) |
 
-## GRYFSMART-Instalator 2.0.42 · GRYF ETH-0812
+## GRYFSMART-Instalator 2.0.43 · ETH0812-STM
 
-Pierwszą instalację [ETH-0812](../SYSTEM/ETH-0812.md) wykonaj przez ST-LINK i SWD. Wybierz dedykowany profil STM32F103RE z kwarcem 12 MHz. Bootloader v1-stm32-eth obsługuje J6 oraz Ethernet.
+Pierwszą instalację [ETH0812-STM](../SYSTEM/ETH0812-STM.md) wykonaj przez ST-LINK i SWD. Wybierz dedykowany profil STM32F103RE z kwarcem 12 MHz. Bootloader v2-stm32-eth obsługuje J6 oraz Ethernet.
 
 ## GRYFSMART-Instalator 2.0.41 — ETH-Mini-0404T
 
@@ -39,7 +39,7 @@ Domyślny rejestr to `%LOCALAPPDATA%\GRYFSMART\MAC`. Dla kilku stanowisk ustaw n
 
 ### Parowanie bramki z GRYFEXPERT
 
-Do zmiany IP przez UDP użyj **ETH-Mini-0404T z firmware 12** lub **ETH0606T z firmware 46** z indywidualnym MAC. Funkcja działa w aplikacji modułu. Nie wymaga wymiany bootloadera. Po wgraniu aplikacji wybierz **Narzędzia → Bramki Ethernet → RS-232 / USB** w GRYFEXPERT 0.5.135. Podłącz jedną bramkę, odczytaj ustawienia i kliknij **Sparuj przez kabel**. Skopiuj klucz do menedżera haseł. Projekt go nie przechowuje. Chroń kopie EEPROM, które mogą zawierać ten klucz. [Konfiguracja bramek Ethernet](../GRYFSMART#bramki-ethernet).
+Do zmiany IP przez UDP użyj **ETH-Mini-0404T z firmware 22** lub **ETH0606T z firmware 46** z indywidualnym MAC. Funkcja działa w aplikacji modułu. Nie wymaga wymiany bootloadera. Po wgraniu aplikacji wybierz **Narzędzia → Bramki Ethernet → RS-232 / USB** w GRYFEXPERT 0.5.135. Podłącz jedną bramkę, odczytaj ustawienia i kliknij **Sparuj przez kabel**. Skopiuj klucz do menedżera haseł. Projekt go nie przechowuje. Chroń kopie EEPROM, które mogą zawierać ten klucz. [Konfiguracja bramek Ethernet](../GRYFSMART#bramki-ethernet).
 
 ## GRYFEXPERT 0.5.135 — kontrola zasilania
 
