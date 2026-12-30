@@ -1,6 +1,6 @@
-## GRYFSMART-Instalator 2.0.42 · GRYF ETH-0812
+## GRYFSMART-Instalator 2.0.43 · ETH0812-STM
 
-Pierwszą instalację [ETH-0812](../SYSTEM/ETH-0812.md) wykonaj przez ST-LINK i SWD. Wybierz dedykowany profil STM32F103RE z kwarcem 12 MHz. Bootloader v1-stm32-eth obsługuje J6 oraz Ethernet.
+Pierwszą instalację [ETH0812-STM](../SYSTEM/ETH0812-STM.md) wykonaj przez ST-LINK i SWD. Wybierz dedykowany profil STM32F103RE z kwarcem 12 MHz. Bootloader v2-stm32-eth obsługuje J6 oraz Ethernet.
 
 ## GRYFSMART-Instalator 2.0.41 — ETH-Mini-0404T
 
@@ -25,7 +25,7 @@ Domyślny rejestr to `%LOCALAPPDATA%\GRYFSMART\MAC`. Dla kilku stanowisk ustaw n
 
 ### Parowanie bramki z GRYFEXPERT
 
-Do zmiany IP przez UDP użyj **ETH-Mini-0404T z firmware 12** lub **ETH0606T z firmware 46** z indywidualnym MAC. Funkcja działa w aplikacji modułu. Nie wymaga wymiany bootloadera. Po wgraniu aplikacji wybierz **Narzędzia → Bramki Ethernet → RS-232 / USB** w GRYFEXPERT 0.5.135. Podłącz jedną bramkę, odczytaj ustawienia i kliknij **Sparuj przez kabel**. Skopiuj klucz do menedżera haseł. Projekt go nie przechowuje. Chroń kopie EEPROM, które mogą zawierać ten klucz. [Konfiguracja bramek Ethernet](../GRYFSMART#bramki-ethernet).
+Do zmiany IP przez UDP użyj **ETH-Mini-0404T z firmware 22** lub **ETH0606T z firmware 46** z indywidualnym MAC. Funkcja działa w aplikacji modułu. Nie wymaga wymiany bootloadera. Po wgraniu aplikacji wybierz **Narzędzia → Bramki Ethernet → RS-232 / USB** w GRYFEXPERT 0.5.135. Podłącz jedną bramkę, odczytaj ustawienia i kliknij **Sparuj przez kabel**. Skopiuj klucz do menedżera haseł. Projekt go nie przechowuje. Chroń kopie EEPROM, które mogą zawierać ten klucz. [Konfiguracja bramek Ethernet](../GRYFSMART#bramki-ethernet).
 
 ## GRYFEXPERT 0.5.135 — kontrola zasilania
 

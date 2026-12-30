@@ -1,17 +1,23 @@
-# GRYF ETH-0812
+# ETH0812-STM
 
-**Pierwsze uruchomienie** · firmware 1 · bootloader v1-stm32-eth · GRYFEXPERT 0.5.136 · narzędzia 2.0.42
+**Pierwsze uruchomienie** · firmware 2 · bootloader v2-stm32-eth · GRYFEXPERT 0.5.137 · narzędzia 2.0.43
 
-[Pobierz wydanie z GitHub](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812) · [Mapa sprzętu](#sprzęt)
+[Pobierz wydanie z GitHub](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.30-eth0812-stm) · [Mapa sprzętu](#sprzęt)
 
 Moduł łączy lokalny sterownik z bramką Ethernet. Ustaw go jako **ID 1 na początku gałęzi**. Kolejny moduł łączysz przez RS-232 J6 do jego portu 0. R0808-STM, LED0812-STM i ETH0606T mają inne profile oraz inne obrazy pamięci.
+
+## Aktualizacja z wersji 1
+
+W GRYFEXPERT 0.5.137 wybierz **Dodaj moduł offline → ETH0812-STM**. Na liście modeli wyszukaj go pod literą E. Zapisane wcześniej projekty i urządzenia zgłaszające dawną nazwę są rozpoznawane automatycznie. Kolejność urządzeń na magistrali i własne nazwy użytkownika pozostają bez zmian.
+
+Przy działającym bootloaderze w wersji 1 wystarczy aktualizacja aplikacji do wersji 2 przy użyciu nowych narzędzi. Zapytanie o bootloader zwróci wtedy `VERSION=1`. Zmiana samej nazwy na liście w GRYFEXPERT nie wymaga wymiany bootloadera. Jeśli chcesz wymienić też bootloader, wykonaj kopię Flash, zaktualizuj najpierw aplikację do wersji 2 i sprawdź jej działanie. Dopiero potem wgraj bootloader v2 przez SWD. Aplikacja w wersji 1 nie rozpozna nowego bootloadera.
 
 ## Uruchomienie nowej płytki
 
 1. Sprawdź zgodność płytki z mapą pinów, oznaczenie STM32F103RET6 oraz rezonatory. Pierwsze próby wykonaj bez obciążenia styków i bez podłączonych napędów.
-2. W GRYFEXPERT wybierz **Narzędzia → GRYFSMART-Instalator**, a następnie **ETH-0812**. Podłącz ST-LINK do SWD według schematu. Skorzystaj z kopii pełnej Flash przed zapisem. Instalator używa STM32CubeProgrammer. Pierwszy zapis dotyczy pliku `ETH-0812-bootloader.hex`.
-3. Otwórz **GRYFSMART-Programator**, wskaż **ETH-0812** i `ETH-0812-firmware.hex`. Wybierz bezpośrednio port J6 (UART4, 115200, 8N1) albo Ethernet. Dla pustej aplikacji łącz się z działającym bootloaderem. Po programowaniu sprawdź CRC, start aplikacji i rozpoznanie modelu oraz wersji.
-4. Dodaj moduł do projektu, wybierając **GRYF ETH-0812** jako pierwszy w gałęzi. W **Online** porównaj WE1–WE8 i WY1–WY12 z płytką. Zweryfikuj kolejno każdy kanał, w tym WY9 na PA4. Po podłączeniu kolejnych sterowników odczytaj listę urządzeń oraz sprawdź kolejność ID.
+2. W GRYFEXPERT wybierz **Narzędzia → GRYFSMART-Instalator**, a następnie **ETH0812-STM**. Podłącz ST-LINK do SWD według schematu. Skorzystaj z kopii pełnej Flash przed zapisem. Instalator używa STM32CubeProgrammer. Pierwszy zapis dotyczy pliku `ETH0812-STM-bootloader.hex`.
+3. Otwórz **GRYFSMART-Programator**, wskaż **ETH0812-STM** i `ETH0812-STM-firmware.hex`. Wybierz bezpośrednio port J6 (UART4, 115200, 8N1) albo Ethernet. Dla pustej aplikacji łącz się z działającym bootloaderem. Po programowaniu sprawdź CRC, start aplikacji i rozpoznanie modelu oraz wersji.
+4. Dodaj moduł do projektu, wybierając **ETH0812-STM** jako pierwszy w gałęzi. W **Online** porównaj WE1–WE8 i WY1–WY12 z płytką. Zweryfikuj kolejno każdy kanał, w tym WY9 na PA4. Po podłączeniu kolejnych sterowników odczytaj listę urządzeń oraz sprawdź kolejność ID.
 5. Przy następnych aktualizacjach aplikacji pozostaw istniejący bootloader. Wybierz ten sam profil. Kopia aplikacji STM w Programatorze zaczyna się od 0x08008000. Zachowaj też projekt, programy BASIC i konfigurację sieci. Sama kopia aplikacji ich nie zawiera.
 
 ## Sieć
@@ -42,8 +48,8 @@ TCP oraz panel HTTP są przeznaczone do wydzielonej, zaufanej sieci lokalnej. Do
 
 | Zapytanie | Oczekiwany wynik |
 |---|---|
-| `AT+Find=0` | `AT+Find=1,1,ETH-0812` dla firmware 1 |
-| `AT+NetBoot=1` | `NETBOOT=1,VERSION=1,PORT=5001` przy zgodnym bootloaderze |
+| `AT+Find=0` | `AT+Find=1,2,ETH0812-STM` dla firmware 2 |
+| `AT+NetBoot=1` | `NETBOOT=1,VERSION=2,PORT=5001` przy zgodnym bootloaderze |
 | `AT+Net=1` | MAC, model, wersja, IP, maska, brama, DNS, porty, numer do parowania i stan sieci |
 | `AT+Board=1` | Diagnostyka płytki, ADC, napięcie i NTC |
 | `AT+Ntp=1` | Stan OFF, WAIT, OK lub ERROR oraz IPv4 serwera |
@@ -53,11 +59,11 @@ Zapytanie NetBoot jedynie sprawdza wersję. Wejście do bootloadera na czas aktu
 
 ## Kontrola przed oddaniem instalacji
 
-Sprawdzono aplikację i bootloader w emulatorze ARM oraz transmisję z rzeczywistym Programatorem na lokalnym połączeniu TCP. Do potwierdzenia na prototypie pozostają kolejność i polaryzacja wszystkich kanałów, poziomy BOOST i CHARGE, pomiary ADC, stabilność RTC po zaniku zasilania, komunikacja W5500, UART4 i zapis przez ST-LINK. Drivery zewnętrzne RTI i HA nie dostały osobnego profilu ETH-0812 w tym wydaniu.
+Sprawdzono aplikację i bootloader w emulatorze ARM oraz transmisję z rzeczywistym Programatorem na lokalnym połączeniu TCP. Do potwierdzenia na prototypie pozostają kolejność i polaryzacja wszystkich kanałów, poziomy BOOST i CHARGE, pomiary ADC, stabilność RTC po zaniku zasilania, komunikacja W5500, UART4 i zapis przez ST-LINK. Drivery zewnętrzne RTI i HA nie dostały osobnego profilu ETH0812-STM w tym wydaniu.
 
 ## Sprzęt
 
-Moduł ma stały adres **ID 1** i zajmuje pierwszą pozycję w instalacji. Odpowiedź na `AT+Find=1` to `AT+Find=1,1,ETH-0812`. Kod aplikacji i bootloadera współdzieli inicjalizację płytki. Przed przełączeniem GPIO na wyjścia firmware zeruje wszystkie 12 linii sterujących przekaźnikami. Po starcie reguły, termostaty i programy BASIC z autostartem mogą je ponownie włączyć.
+Moduł ma stały adres **ID 1** i zajmuje pierwszą pozycję w instalacji. Odpowiedź na `AT+Find=1` to `AT+Find=1,2,ETH0812-STM`. Kod aplikacji i bootloadera współdzieli inicjalizację płytki. Przed przełączeniem GPIO na wyjścia firmware zeruje wszystkie 12 linii sterujących przekaźnikami. Po starcie reguły, termostaty i programy BASIC z autostartem mogą je ponownie włączyć.
 
 ## Połączenia mikrokontrolera
 
@@ -109,7 +115,7 @@ PC1 mierzy napięcie na linii VDD_PROBE przez dzielnik 10 kΩ / 1 kΩ. Wartość
 - Dwa termostaty obsługują do 4 wyjść każdy. W AUTO utrata ważnego pomiaru wstrzymuje zmianę stanu na podstawie temperatury. Poprzedni stan może pozostać aktywny. Trzeba sprawdzić, czy takie zachowanie jest dopuszczalne w konkretnej instalacji.
 - Cztery programy GRYF BASIC mają niezależne stany wykonania i pamięć na maksymalnie 14 000 znaków źródła oraz 32 704 bajty kodu wynikowego na program. Mogą uruchamiać się po starcie lub z reguł. WAIT jednego programu pozostawia pozostałe zadania aktywne.
 - RTC przechowuje sekundy UTC. Klient SNTP wymaga włączonego, gotowego RTC i skonfigurowanego adresu serwera IPv4. Dawca czasu wysyła `Time=` co 10 s i dodatkowo po zmianie czasu. Utrzymanie wskazania po odłączeniu zasilania zależy od podtrzymania domeny VBAT.
-- `AT+Search=0,1` identyfikuje bramkę. Dla pozycji 2–35 z sieci przesyłane jest `AT+Search=1,n`. Ramki Discovery, ModuleInfo i CHAIN przechodzą z LAN do J6 z niezmienionym HOPS. HOPS 0 po LAN wskazuje pierwszy sterownik za bramką. Na bezpośrednim J6 HOPS 0 oznacza ETH-0812.
+- `AT+Search=0,1` identyfikuje bramkę. Dla pozycji 2–35 z sieci przesyłane jest `AT+Search=1,n`. Ramki Discovery, ModuleInfo i CHAIN przechodzą z LAN do J6 z niezmienionym HOPS. HOPS 0 po LAN wskazuje pierwszy sterownik za bramką. Na bezpośrednim J6 HOPS 0 oznacza ETH0812-STM.
 - J6 obsługuje CHAIN1 i CHAIN2. Samą bramkę można aktualizować po Ethernet przez GFN1. `AT+BootInfo=1` wykrywa sygnaturę bootloadera. `AT+BOOT=1` wygasza przekaźniki i zleca restart po wysłaniu potwierdzenia. Nie używać tej komendy jako odczytu diagnostycznego.
 - `AT+FlashCRC=1` zwraca CRC32 obrazu transmisyjnego o długości 0x70000 bajtów. W miejscu programów użytkownika przy obliczaniu CRC podstawiane jest 0xFF. Zgodność potwierdza zgodność zawartości aplikacji z obrazem odniesienia. Test nie diagnozuje mechanicznej sprawności przekaźników ani trwałości komórek Flash.
 
@@ -117,7 +123,7 @@ PC1 mierzy napięcie na linii VDD_PROBE przez dzielnik 10 kΩ / 1 kΩ. Wartość
 
 | Początek | Koniec włącznie | Zastosowanie |
 |---|---|---|
-| 0x08000000 | 0x08007FFF | Bootloader v1-stm32-eth |
+| 0x08000000 | 0x08007FFF | Bootloader v2-stm32-eth |
 | 0x08008000 | 0x08037FFF | Kod aplikacji, maks. 192 KiB |
 | 0x08038000 | 0x08077FFF | 4 programy BASIC, po dwa banki po 32 KiB |
 | 0x08078000 | 0x080787FF | Metadane aplikacji |
@@ -133,6 +139,3 @@ Wirtualna EEPROM ma 5120 bajtów. Zawiera ustawienia, reguły, harmonogramy, dia
 
 
 Symulacja sprawdza m.in. wszystkie kombinacje stanów wejść i wyjść, sesję konfiguracji, trwałość ustawień, komunikaty AT, obsługę przerwań UART4, przekazywanie CHAIN, CRC względem HEX, odpowiedzi czujników, SNTP, RTC i autostart BASIC. Wynik dotyczy działania programu przy symulowanych sygnałach. Na prototypie pozostają do potwierdzenia polaryzacja i kolejność kanałów, przebiegi 1-Wire i prąd CHARGE, odczyt napięcia względem miernika, charakterystyka NTC, start rezonatorów, podtrzymanie RTC oraz komunikacja przez W5500 i J6 pod obciążeniem.
-
-
-[1. Aplikacja GRYFEXPERT](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/GRYFSMART) · [2. GRYFSMART-Programator](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/AKTUALIZATOR) · [3. Driver Home Assistant](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/HOME-ASSISTANT) · [4. Driver RTI](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/RTI) · [GRYF ETH Driver](https://github.com/GRYF-SMART/gryfsmart-firmware/blob/main/RTI/GRYF-ETH.md) · [5. Instalator Bootloader](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/BOOTLOADER) · [6. Protokół GRYFSMART](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/PROTOKOL) · [7. System i moduły GRYFSMART](https://github.com/GRYF-SMART/gryfsmart-firmware/tree/main/SYSTEM)

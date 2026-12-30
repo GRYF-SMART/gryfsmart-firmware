@@ -1,6 +1,6 @@
-## GRYFEXPERT 0.5.136 · GRYF ETH-0812
+## GRYFEXPERT 0.5.137 · ETH0812-STM
 
-Wybierz [GRYF ETH-0812](../SYSTEM/ETH-0812.md) na początku gałęzi z ID 1. Program obsługuje 8 wejść, 12 wyjść, 16 reguł po 4 sloty i 4 programy BASIC. W zakładce **Czas** włącz RTC i opcjonalnie synchronizację NTP.
+Lista modeli w oknie **Dodaj moduł offline** ma kolejność alfabetyczną. Wybierz [ETH0812-STM](../SYSTEM/ETH0812-STM.md) na początku gałęzi z ID 1. Program obsługuje 8 wejść, 12 wyjść, 16 reguł po 4 sloty i 4 programy BASIC. W zakładce **Czas** włącz RTC i opcjonalnie synchronizację NTP.
 
 ## GRYFEXPERT 0.5.135 — bramki Ethernet i gałęzie instalacji
 
@@ -33,13 +33,13 @@ Przykładowy projekt **Dom**
 
 W oknie **Dodaj moduł offline** wybierz **ETH-Mini-0404T**. Bramka ma stałe **ID 1**. Kolejne sterowniki w tej linii otrzymują **ID 2–35**. W ustawieniach połączenia TCP/IP podaj adres IP wybranej bramki oraz port **5002**. Dodanie urządzenia do projektu nie zmienia konfiguracji sprzętowej.
 
-Na płytce 328_v10 [ETH-Mini-0404T](../SYSTEM/ETH-Mini-0404T.md) obsługuje cztery wyjścia i cztery czujniki DS18B20. Otwórz **Wyjścia i temperatury** dla ID 1, aby sprawdzić stany i pomiary. Nazwy i grupy są zapisywane w projekcie. Od firmware 10 bramka zgłasza się jako `ETH-Mini-0404T`. Wersja 9 używa wcześniejszego identyfikatora. Wersje 1–8 działają jako most bez lokalnego sterowania.
+Na płytce 328_v10 [ETH-Mini-0404T](../SYSTEM/ETH-Mini-0404T.md) obsługuje cztery wyjścia i cztery czujniki DS18B20. Otwórz **Wyjścia i temperatury** dla ID 1, aby sprawdzić stany i pomiary. Nazwy i grupy są zapisywane w projekcie. Od firmware 20 bramka zgłasza się jako `ETH-Mini-0404T`. Wersja 9 używa wcześniejszego identyfikatora. Wersje 1–8 działają jako most bez lokalnego sterowania.
 
 Przed skanem zapisz projekt. Użyj **Rozpoznaj moduły tylko**, aby sprawdzić adresy. Jeśli wcześniej pierwszy sterownik za bramką miał ID 1, zaplanuj zmianę adresów i popraw odwołania w regułach oraz RTI. Funkcja **Rozpoznaj moduły i nadaj ID** zapisuje kolejne ID w urządzeniach za bramką. ETH-Mini-0404T przyjmuje jednego klienta TCP. Przed serwisem zwolnij połączenie z RTI lub Home Assistant. Po serwisie rozłącz GRYFEXPERT.
 
 ### Bramki Ethernet
 
-Wybierz **Narzędzia → Bramki Ethernet**. Zapisz projekt i rozłącz główne połączenie. Do identyfikacji diodą i zapisu IP przez UDP użyj **ETH-Mini-0404T z firmware 12** lub **ETH0606T z firmware 46** z indywidualnym, stałym MAC. W Mini z firmware 11 przez UDP działa tylko wyszukiwanie.
+Wybierz **Narzędzia → Bramki Ethernet**. Zapisz projekt i rozłącz główne połączenie. Do identyfikacji diodą i zapisu IP przez UDP użyj **ETH-Mini-0404T z firmware 22** lub **ETH0606T z firmware 46** z indywidualnym, stałym MAC. W Mini z firmware 21 przez UDP działa tylko wyszukiwanie.
 
 #### Wykrywanie i identyfikacja
 

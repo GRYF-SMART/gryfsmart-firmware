@@ -1,11 +1,11 @@
 {
-  "model": "ETH-0812",
-  "version": 1,
+  "model": "ETH0812-STM",
+  "version": 2,
   "mcu": "STM32F103RET6",
   "hse_hz": 12000000,
   "cpu_hz": 72000000,
-  "source_sha256": "9dc767c107bbe41065e1e5906353ee8d5425c0002162f2f20e5b10fe0f71379d",
-  "built_utc": "2026-12-29T22:17:44Z",
+  "source_sha256": "d6740345c47388d16505baa499df0a40f5a494c9a9a52bcd333322fb8d10bff3",
+  "built_utc": "2026-12-30T07:37:47Z",
   "boot_base": "0x08000000",
   "boot_limit": "0x08008000",
   "app_base": "0x08008000",
@@ -13,11 +13,11 @@
   "transport_size": "0x70000",
   "basic_base": "0x08038000",
   "basic_end": "0x08078000",
-  "boot_version": "v1-stm32-eth",
+  "boot_version": "v2-stm32-eth",
   "transport": "CHAIN1+CHAIN2+GFN1",
   "sha256": {
-    "firmware": "a9beb8c8f9413370c733109d4b26f12fff0934d24310b48222a401ef7b95fbb2",
-    "bootloader": "e7088b05f71e6b70a1137fe7310210dcb00bbc6ca5a91e2618c75c1595c3312a"
+    "firmware": "409b9b2b3780029f9de49a7ba5a25afe0211ce675fa72362243229bc3d32ff80",
+    "bootloader": "c99c0fa3708685510e7d44b9a4719cd57e6f8c3fbf935f04e39314cca9698f5b"
   },
   "hardware_programmed": false
 }

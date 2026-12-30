@@ -1,6 +1,6 @@
-## GRYFSMART-Programator 2.0.42 · GRYF ETH-0812
+## GRYFSMART-Programator 2.0.43 · ETH0812-STM
 
-Wybierz [ETH-0812](../SYSTEM/ETH-0812.md) i bezpośrednio J6 lub Ethernet. Port serwisowy aplikacji to domyślnie TCP 5002, a transfer bootloadera używa TCP 5001. Kopia aplikacji STM zachowuje adres 0x08008000. BASIC i ustawienia sieci są oddzielne.
+Wybierz [ETH0812-STM](../SYSTEM/ETH0812-STM.md) i bezpośrednio J6 lub Ethernet. Port serwisowy aplikacji to domyślnie TCP 5002, a transfer bootloadera używa TCP 5001. Kopia aplikacji STM zachowuje adres 0x08008000. BASIC i ustawienia sieci są oddzielne.
 
 ## GRYFSMART-Programator 2.0.41
 
@@ -15,7 +15,7 @@ Wybierz [ETH-0812](../SYSTEM/ETH-0812.md) i bezpośrednio J6 lub Ethernet. Port 
 
 Dla [ETH-Mini-0404T](../SYSTEM/ETH-Mini-0404T.md) dostępny jest jeden profil. Wybierz **ETH-Mini-0404T → GitHub — najnowszy HEX** albo wskaż pobrany plik [ETH-Mini-0404T-firmware.hex](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/latest/download/ETH-Mini-0404T-firmware.hex) na dysku. Po uruchomieniu moduł odpowiada na `AT+Find=1` ramką `AT+Find=1,12,ETH-Mini-0404T`.
 
-Mini z firmware 11 obsługuje wyszukiwanie przez UDP 5001. **ETH-Mini-0404T z firmware 12** i **ETH0606T z firmware 46** obsługują także identyfikację diodą i autoryzowany zapis IP przez UDP. Wystarczy aktualizacja aplikacji, bootloader pozostaje bez zmian. Zapis przez UDP wymaga indywidualnego MAC oraz parowania przez kabel. W **GRYFEXPERT 0.5.135** wybierz **Narzędzia → Bramki Ethernet**. [Instrukcja konfiguracji](../GRYFSMART#bramki-ethernet) · [Nadawanie MAC w produkcji](../BOOTLOADER#nadawanie-adresu-mac-w-produkcji).
+Mini z firmware 21 obsługuje wyszukiwanie przez UDP 5001. **ETH-Mini-0404T z firmware 22** i **ETH0606T z firmware 46** obsługują także identyfikację diodą i autoryzowany zapis IP przez UDP. Wystarczy aktualizacja aplikacji, bootloader pozostaje bez zmian. Zapis przez UDP wymaga indywidualnego MAC oraz parowania przez kabel. W **GRYFEXPERT 0.5.135** wybierz **Narzędzia → Bramki Ethernet**. [Instrukcja konfiguracji](../GRYFSMART#bramki-ethernet) · [Nadawanie MAC w produkcji](../BOOTLOADER#nadawanie-adresu-mac-w-produkcji).
 
 ### Aktualizacja sterowników w linii
 

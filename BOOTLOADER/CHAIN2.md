@@ -1,4 +1,4 @@
-GRYF ETH-0812 • STM32F103RE • FW 1 • v1-stm32-eth • J6 CHAIN2/CHAIN1 • Ethernet GFN1 • CRC32 aplikacji 0x70000 bajtów 01A6BF4A. Szczegóły w ETH-0812.md.
+ETH0812-STM • STM32F103RE • FW 2 • v2-stm32-eth • J6 CHAIN2/CHAIN1 • Ethernet GFN1 • CRC32 aplikacji 0x70000 bajtów 09658023. Szczegóły w ETH0812-STM.md.
 
 GRYFEXPERT 0.5.135 · CHAIN2 i zgodność dziesięciu modeli
 
