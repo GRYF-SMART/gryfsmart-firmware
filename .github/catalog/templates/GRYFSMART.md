@@ -1,3 +1,15 @@
+## GRYFEXPERT 0.5.139 · Konflikt MAC w ETH0606T
+
+Wybierz bramkę ID 1 i otwórz **Informacje → Sieć**. W sekcji widać adres MAC, IP i port serwisowy. Przycisk **Odśwież dane** odczytuje je przez bezpośrednie połączenie TCP/IP lub COM. Dane z powiązania w projekcie są oznaczone oddzielnie. Odświeżenie nie zmienia ustawień sieci.
+
+**Czas nadania MAC** dla nowych adresów ETH0606T i ETH-Mini-0404T jest wyświetlany w czasie polskim, z sekundami i zmianą czasu letniego. Wskaż wartość, aby odczytać UTC. **Ostatni odczyt sieci** pokazuje czas odświeżenia w tej sesji. Zmiana IP lub aktualizacja firmware nie zmienia daty zakodowanej w MAC. Starsze adresy i ETH0812-STM nie udostępniają daty w tym formacie.
+
+Gdy dwie bramki ETH0606T zgłaszają `02:47:52:06:06:01`, zmiana IP nie usuwa konfliktu. W GRYFEXPERT 0.5.139 podłącz bezpośrednio jedną bramkę przez USB lub RS-232. Odłącz dalszą linię szeregową. Wybierz **Narzędzia → Bramki Ethernet → RS-232 / USB → Odczytaj bramkę**. Sprawdź port COM i adres IP, wybierz **Nadaj indywidualny MAC** i potwierdź. Po kontroli zapisu powtórz czynność dla drugiej bramki, a następnie ponów wyszukiwanie UDP. Każda bramka potrzebuje też własnego IP.
+
+Program zachowuje IP i porty. Jeżeli nie otrzymasz potwierdzenia, odczytaj ponownie ustawienia przez kabel. Wykrywanie UDP nie zmienia MAC. Przy już nadanym indywidualnym adresie przycisk nadawania jest niedostępny. Jeśli w routerze masz rezerwację adresu dla starego MAC, sprawdź jej przypisanie.
+
+[Format MAC i rejestr stanowisk](../BOOTLOADER#nadawanie-adresu-mac-w-produkcji).
+
 ## GRYFEXPERT 0.5.138 · Sterowanie między gałęziami
 
 Przycisk sterownika ID 10 w jednej gałęzi może włączyć WY1 sterownika ID 5 w drugiej. Po konfiguracji obie bramki wymieniają akcje przez UDP 5003 bez udziału komputera. [Przykład i wymagane wersje](../PROTOKOL#powiązania-między-gałęziami-przez-udp-5003).

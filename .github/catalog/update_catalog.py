@@ -16,6 +16,9 @@ SECTIONS = [('GRYFSMART', '1. Aplikacja GRYFEXPERT'), ('AKTUALIZATOR', '2. GRYFS
             ('BOOTLOADER', '5. Instalator Bootloader'), ('PROTOKOL', '6. Protokół GRYFSMART'),
             ('SYSTEM', '7. System i moduły GRYFSMART')]
 NOTES = {
+    ('GRYFSMART', '0.5.139'): 'Informacje → Sieć z datą nadania MAC i odczytem ustawień. Naprawa wspólnego MAC w ETH0606T przez kabel.',
+    ('AKTUALIZATOR', '2.0.44'): 'Wspólny pakiet z Instalatorem nadającym MAC. Aktualizacja aplikacji zachowuje adres bramki.',
+    ('BOOTLOADER', '2.0.44'): 'MAC z datą i godziną UTC dla ETH0606T i ETH-Mini-0404T. Każda pełna instalacja nadaje nowy adres.',
     ('GRYFSMART', '0.5.137'): 'ETH0812-STM i alfabetyczne listy modeli, również podczas dodawania modułu offline.',
     ('AKTUALIZATOR', '2.0.43'): 'Alfabetyczny wybór modeli i rozpoznawanie ETH0812-STM także pod wcześniejszą nazwą.',
     ('BOOTLOADER', '2.0.43'): 'Bootloader ETH0812-STM v2 i uporządkowany wybór sterownika w Instalatorze.',
