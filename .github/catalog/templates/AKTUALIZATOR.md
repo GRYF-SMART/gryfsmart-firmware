@@ -1,6 +1,6 @@
-## GRYFSMART-Programator 2.0.44
+## GRYFSMART-Programator 2.0.45
 
-Zapis firmware zachowuje adres MAC. Nowym bramkom AVR nadaje go automatycznie [Instalator 2.0.44](../BOOTLOADER#nadawanie-adresu-mac-w-produkcji). W działających ETH0606T ze wspólnym MAC użyj [GRYFEXPERT 0.5.139](../GRYFSMART) przez USB lub RS-232.
+W tym wydaniu poprawiono [kontrolę kopii EEPROM w Instalatorze](../BOOTLOADER). Funkcje Programatora i wsady modułów pozostają bez zmian. Aktualizacja aplikacji modułu zachowuje jego adres MAC. W działających ETH0606T ze wspólnym MAC użyj [GRYFEXPERT 0.5.140](../GRYFSMART) przez USB lub RS-232.
 
 ## GRYFSMART-Programator 2.0.43 · ETH0812-STM
 

@@ -1,6 +1,10 @@
-## GRYFSMART-Instalator 2.0.44 · Automatyczny MAC
+## GRYFSMART-Instalator 2.0.45 · Kontrola kopii EEPROM
 
-Wybierz model i pełną instalację. Każda pełna instalacja ETH0606T i ETH-Mini-0404T nadaje nowy adres. [Jak działa przydzielanie MAC](#nadawanie-adresu-mac-w-produkcji).
+Przy pełnej instalacji przez USBasp na **ETH0606T** i **ETH-Mini-0404T** Instalator dwukrotnie odczytuje całą pamięć EEPROM w jednej sesji ISP. Dzięki temu aplikacja modułu nie uruchamia się między odczytami i nie może wtedy zmienić danych.
+
+Instalator porównuje każdy bajt obu kopii. Jeśli odczyty nadal się różnią, zatrzymuje instalację przed kasowaniem Flash. Zachowaj log i obie kopie EEPROM. Przed kolejną próbą sprawdź zasilanie płytki i połączenie ISP.
+
+Zasady [nadawania adresu MAC](#nadawanie-adresu-mac-w-produkcji) pozostają bez zmian. W obu tych modelach każda pełna instalacja nadaje nowy MAC i kasuje aplikację. Sama aktualizacja narzędzi nie wymaga ponownego wgrania bootloadera.
 
 ## GRYFSMART-Instalator 2.0.43 · ETH0812-STM
 

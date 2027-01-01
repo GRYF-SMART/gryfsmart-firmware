@@ -1,3 +1,7 @@
+## GRYFEXPERT 0.5.140 · Kontrola kopii EEPROM
+
+Wybierz **Narzędzia → GRYFSMART-Instalator**, aby uruchomić [Instalator 2.0.45](../BOOTLOADER). Dla ETH0606T i ETH-Mini-0404T oba odczyty EEPROM odbywają się teraz w jednej sesji ISP. Jeśli moduł już działa, sama aktualizacja GRYFEXPERT nie wymaga ponownej instalacji bootloadera ani wgrywania firmware.
+
 ## GRYFEXPERT 0.5.139 · Konflikt MAC w ETH0606T
 
 Wybierz bramkę ID 1 i otwórz **Informacje → Sieć**. W sekcji widać adres MAC, IP i port serwisowy. Przycisk **Odśwież dane** odczytuje je przez bezpośrednie połączenie TCP/IP lub COM. Dane z powiązania w projekcie są oznaczone oddzielnie. Odświeżenie nie zmienia ustawień sieci.

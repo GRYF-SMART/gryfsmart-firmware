@@ -16,6 +16,9 @@ SECTIONS = [('GRYFSMART', '1. Aplikacja GRYFEXPERT'), ('AKTUALIZATOR', '2. GRYFS
             ('BOOTLOADER', '5. Instalator Bootloader'), ('PROTOKOL', '6. Protokół GRYFSMART'),
             ('SYSTEM', '7. System i moduły GRYFSMART')]
 NOTES = {
+    ('GRYFSMART', '0.5.140'): 'W menu Narzędzia znajdziesz Instalator 2.0.45 z poprawioną kontrolą kopii EEPROM bramek AVR.',
+    ('AKTUALIZATOR', '2.0.45'): 'Pakiet zawiera poprawiony Instalator. Funkcje Programatora i wsady modułów pozostają bez zmian.',
+    ('BOOTLOADER', '2.0.45'): 'Instalator porównuje dwa pełne odczyty EEPROM w jednej sesji ISP na ETH0606T i ETH-Mini-0404T.',
     ('GRYFSMART', '0.5.139'): 'Informacje → Sieć z datą nadania MAC i odczytem ustawień. Naprawa wspólnego MAC w ETH0606T przez kabel.',
     ('AKTUALIZATOR', '2.0.44'): 'Wspólny pakiet z Instalatorem nadającym MAC. Aktualizacja aplikacji zachowuje adres bramki.',
     ('BOOTLOADER', '2.0.44'): 'MAC z datą i godziną UTC dla ETH0606T i ETH-Mini-0404T. Każda pełna instalacja nadaje nowy adres.',
