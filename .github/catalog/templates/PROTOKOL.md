@@ -212,7 +212,7 @@ Polecenia `AT+NetFind` i `AT+Net=1` wyślij przez RS-232. [ETH-Mini-0404T](../SY
 | ETH0606T 47 i ETH0812-STM 3 | Do 64 wpisów TX i RX łącznie. GRYFEXPERT dopuszcza odpowiednio do 8 i 32 innych bramek. Źródłem może być również lokalna reguła bramki. |
 | ETH-Mini-0404T 13 | Cztery wpisy łącznie i jedna druga bramka. Nadawcą jest sterownik RS-232. Gdy po którejkolwiek stronie jest Mini, wybierz wyłącznie włączenie albo wyłączenie przekaźnika. |
 
-W GRYFEXPERT wybierz **Inne moduły → Między gałęziami** w regule. W **Narzędzia → Powiązania UDP** odczytaj, porównaj i zapisz osobno każdą bramkę, zaczynając od odbiorcy. Wyślij regułę po zapisie obu tabel. Zachowaj projekt. Odczyt samego sterownika zwraca jedynie numer powiązania. Zapis tabeli zastępuje także wpisy spoza projektu.
+W GRYFEXPERT 0.5.141 wybierz **Inne moduły → Między gałęziami** w regule. Po dodaniu akcji zapisz projekt i wybierz **Podgląd i wyślij**. Po potwierdzeniu program sprawdzi bramki przez TCP, dopisze brakujące wpisy RX i TX i zweryfikuje je przed wysłaniem reguły. Zachowa istniejące wpisy. Przy konflikcie numeru zatrzyma wysyłkę. Odczyt samego sterownika zwraca jedynie numer powiązania. Ręczny zapis w **Narzędzia → Powiązania UDP** zastępuje całą tabelę i może usunąć wpisy spoza projektu.
 
 Przykład ramek serwisowych dla powiązania 27, z sumą wszystkich poprzednich liczb dziesiętnych na końcu. Każde polecenie kończy się CR. Adres IP we wpisie należy do drugiej bramki.
 

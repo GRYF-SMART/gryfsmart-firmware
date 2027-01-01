@@ -1,3 +1,9 @@
+## GRYFEXPERT 0.5.141 · Powiązania UDP z poziomu reguły
+
+W regule wybierz **Inne moduły → Między gałęziami**, ustaw gałąź, sterownik, działanie i kanał. Kliknij **Dodaj do reguły** i sprawdź cel w podsumowaniu. Połącz się przez TCP z bramką nadawczą i wybierz **Podgląd i wyślij**. Po potwierdzeniu GRYFEXPERT odczyta tabele, uzupełni brakujące wpisy u odbiorców i nadawcy, sprawdzi odczyt zwrotny i wyśle regułę.
+
+Obie bramki muszą być dostępne przez TCP. Zgodne wpisy można wykorzystywać w kolejnych regułach tego samego sterownika. Konflikt numeru lub brak miejsca zatrzyma wysyłkę. Po przerwaniu operacji dodane wpisy pozostają w bramkach. Przy ponowieniu program sprawdza ich stan. ETH0606T nadal wymaga firmware od 47.
+
 ## GRYFEXPERT 0.5.140 · Kontrola kopii EEPROM
 
 Wybierz **Narzędzia → GRYFSMART-Instalator**, aby uruchomić [Instalator 2.0.45](../BOOTLOADER). Dla ETH0606T i ETH-Mini-0404T oba odczyty EEPROM odbywają się teraz w jednej sesji ISP. Jeśli moduł już działa, sama aktualizacja GRYFEXPERT nie wymaga ponownej instalacji bootloadera ani wgrywania firmware.
@@ -20,8 +26,8 @@ Przycisk sterownika ID 10 w jednej gałęzi może włączyć WY1 sterownika ID 5
 
 1. Zapisz kopię projektu, zaktualizuj aplikacje bramek i sterowników oraz rozpoznaj je w odpowiednich gałęziach. Ustaw różne stałe adresy IPv4.
 2. W regule źródła wybierz **Inne moduły → Między gałęziami**, następnie gałąź, urządzenie docelowe i akcję. Przy Mini po dowolnej stronie program ogranicza akcje do włączenia lub wyłączenia wyjścia.
-3. Zapisz projekt. W **Narzędzia → Powiązania UDP** odczytaj i porównaj tabelę odbiorcy, po czym zapisz ją w bramce. Powtórz operację dla nadawcy. Zapis zastępuje tabelę w danej bramce, łącznie z wpisami spoza projektu.
-4. Wyślij regułę do sterownika nadawczego i sprawdź stan odbiornika. Po zmianie adresu, ID lub działania sprawdź ponownie obie tabele.
+3. Zapisz projekt. Od wersji 0.5.141 użyj **Podgląd i wyślij** w gałęzi źródłowej. Sprawdź działanie przycisku.
+4. Starsze wersje wymagają ręcznego zapisu najpierw u odbiorcy, następnie u nadawcy. **Narzędzia → Powiązania UDP** pozwalają nadal porównać obie tabele. Ręczny zapis może usunąć wpisy spoza projektu.
 
 Transmisja jest jawna. Używaj zaufanej, wydzielonej sieci. ETH0606T od firmware 47 działa bez serwera HTTP. Program zachowuje wcześniejsze ustawienia i obsługę starszych bramek.
 
