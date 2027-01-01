@@ -1,16 +1,20 @@
 # 5. Instalator Bootloader
 
-**[Pobierz najnowszą wersję 2.0.43](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.30-udp-eth/GRYFSMART-Instalator.zip)**
+**[Pobierz najnowszą wersję 2.0.44](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2027.01.01-mac/GRYFSMART-Instalator.zip)**
 
-Bootloader ETH0812-STM v2 i uporządkowany wybór sterownika w Instalatorze. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.30-eth0812-stm).
+MAC z datą i godziną UTC dla ETH0606T i ETH-Mini-0404T. Każda pełna instalacja nadaje nowy adres. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2027.01.01-mac).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **2.0.44** | 2027-01-01 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2027.01.01-mac/GRYFSMART-Instalator.zip) | MAC z datą i godziną UTC dla ETH0606T i ETH-Mini-0404T. Każda pełna instalacja nadaje nowy adres. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2027.01.01-mac) |
 | **2.0.43** | 2026-12-30 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.30-udp-eth/GRYFSMART-Instalator.zip) | Bootloader ETH0812-STM v2 i uporządkowany wybór sterownika w Instalatorze. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.30-eth0812-stm) |
 | **2.0.42** | 2026-12-29 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/GRYFSMART-Instalator.zip) | Instalacja ETH0812-STM v1 przez ST-LINK. Aktualizacje przez CHAIN1, CHAIN2 i Ethernet GFN1. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812) |
-| **2.0.41** | 2026-12-29 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-rti-2.39/GRYFSMART-Instalator.zip) | Osobny wybór S0804-OLD-1284, nowe oznaczenia bootloaderów AVR i STM oraz zgodność z CHAIN1. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-compat-0.5.135) |
+
+## GRYFSMART-Instalator 2.0.44 · Automatyczny MAC
+
+Wybierz model i pełną instalację. Każda pełna instalacja ETH0606T i ETH-Mini-0404T nadaje nowy adres. [Jak działa przydzielanie MAC](#nadawanie-adresu-mac-w-produkcji).
 
 ## GRYFSMART-Instalator 2.0.43 · ETH0812-STM
 
@@ -33,7 +37,13 @@ Bootloader v4 odczytuje z EEPROM adres IP i produkcyjny MAC. Od wersji 11 aplika
 
 ### Nadawanie adresu MAC w produkcji
 
-W Instalatorze 2.0.41 wybierz **ETH-Mini-0404T** lub **ETH0606T** i zaznacz **Produkcja** przed pełną instalacją przez USBasp. Dla nowej płytki program losuje lokalny adres MAC typu unicast, rezerwuje go w rejestrze, zapisuje w EEPROM i sprawdza odczyt. Przy ponownej instalacji zachowuje prawidłowy adres. Na ETH0606T wspólny adres domyślny `02:47:52:06:06:01` jest w produkcji traktowany jako nieprzypisany. Po udanym zapisie sprawdź MAC w pliku `INSTALACJA-OK.txt`. Do zwykłego serwisu pozostaw opcję wyłączoną.
+Od wersji 2.0.44 **każda pełna instalacja bootloadera przez USBasp** w ETH0606T i ETH-Mini-0404T automatycznie nadaje nowy MAC z datą i godziną UTC. Dotyczy to również bramek z własnym adresem. Nie trzeba zaznaczać pola „Produkcja”. Instalator rezerwuje adres, sprawdza oba rekordy EEPROM i zapisuje wynik w `INSTALACJA-OK.txt`. W przypadku niespójnych danych zatrzymuje instalację. Sama kontrola BOD i zwykła aktualizacja firmware zachowują MAC. ETH0812-STM nadal korzysta z identyfikatora mikrokontrolera.
+
+**Pełna instalacja AVR kasuje aplikację bez kopii Flash.** Po niej wgraj właściwy HEX. Ponownie wykryj bramkę, sprawdź przypisanie do gałęzi w projekcie, rezerwacje DHCP i reguły dostępu oparte na poprzednim adresie. Zapisany adres IP oraz porty pozostają bez zmian.
+
+Nowy lokalny adres unicast ma format `D2:TT:TT:TT:TT:RR`. Cztery środkowe bajty to liczba sekund od 1 stycznia 2020, godz. 00:00:00 UTC, od najstarszego bajtu. Ostatni bajt jest losowany z kontrolą powtórzeń w rejestrze. Przykładowy `D2:0D:2B:B4:40:57` zawiera datę 1 stycznia 2027, godz. 12:00:00 UTC. W GRYFEXPERT sprawdź opis przy odczytanym MAC. Czas pochodzi z zegara komputera w chwili przydzielenia adresu. Sam prefiks D2 nie potwierdza pochodzenia. Ze starszych adresów nie można odtworzyć daty tym sposobem.
+
+W jednej sekundzie rejestr pozwala nadać 256 różnych adresów. Po wyczerpaniu puli ponów próbę w następnej sekundzie. Kilka niezależnych rejestrów może przydzielić ten sam adres.
 
 Domyślny rejestr to `%LOCALAPPDATA%\GRYFSMART\MAC`. Dla kilku stanowisk ustaw na wszystkich `GRYFSMART_MAC_REGISTRY` na pełną ścieżkę do tego samego istniejącego, zapisywalnego katalogu. Rejestr chroni przed ponownym przydzieleniem zapisanego adresu. Nie kopiuj pełnego EEPROM między płytkami, bo skopiujesz również MAC.
 

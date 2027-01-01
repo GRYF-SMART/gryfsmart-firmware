@@ -1,16 +1,28 @@
 # 1. Aplikacja GRYFEXPERT
 
-**[Pobierz najnowszą wersję 0.5.138](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.30-udp-eth/GRYFEXPERT-0.5.138-win-x64.zip)**
+**[Pobierz najnowszą wersję 0.5.139](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2027.01.01-mac/GRYFEXPERT-0.5.139-win-x64.zip)**
 
-GRYFEXPERT 0.5.138 · Akcje między gałęziami Ethernet • Nowy slot typu 10 łączy regułę sterownika z akcją w drugiej gałęzi. Po zapisaniu reguły i obu tabel sterowanie działa bez komputera. GRYFEXPERT dobiera akcje do obu bramek i urządzenia docelowego. • ETH0606T 47 i ETH0812-STM 3 obsługują po 64 wpisy nadawcze i odbiorcze łącznie. Dostępne są włączanie,… [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.30-udp-eth).
+Informacje → Sieć z datą nadania MAC i odczytem ustawień. Naprawa wspólnego MAC w ETH0606T przez kabel. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2027.01.01-mac).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **0.5.139** | 2027-01-01 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2027.01.01-mac/GRYFEXPERT-0.5.139-win-x64.zip) | Informacje → Sieć z datą nadania MAC i odczytem ustawień. Naprawa wspólnego MAC w ETH0606T przez kabel. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2027.01.01-mac) |
 | **0.5.138** | 2026-12-30 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.30-udp-eth/GRYFEXPERT-0.5.138-win-x64.zip) | GRYFEXPERT 0.5.138 · Akcje między gałęziami Ethernet • Nowy slot typu 10 łączy regułę sterownika z akcją w drugiej gałęzi. Po zapisaniu reguły i obu tabel sterowanie działa bez komputera. GRYFEXPERT dobiera akcje do obu bramek i urządzenia docelowego. • ETH0606T 47 i ETH0812-STM 3 obsługują po 64 wpisy nadawcze i odbiorcze łącznie. Dostępne są włączanie,… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.30-udp-eth) |
 | **0.5.137** | 2026-12-30 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.30-eth0812-stm/GRYFEXPERT-0.5.137-win-x64.zip) | ETH0812-STM i alfabetyczne listy modeli, również podczas dodawania modułu offline. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.30-eth0812-stm) |
-| **0.5.136** | 2026-12-29 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/GRYFEXPERT-0.5.136-win-x64.zip) | ETH0812-STM jako bramka z 8 wejściami i 12 przekaźnikami, pomiarami temperatury oraz RTC i NTP. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812) |
+
+## GRYFEXPERT 0.5.139 · Konflikt MAC w ETH0606T
+
+Wybierz bramkę ID 1 i otwórz **Informacje → Sieć**. W sekcji widać adres MAC, IP i port serwisowy. Przycisk **Odśwież dane** odczytuje je przez bezpośrednie połączenie TCP/IP lub COM. Dane z powiązania w projekcie są oznaczone oddzielnie. Odświeżenie nie zmienia ustawień sieci.
+
+**Czas nadania MAC** dla nowych adresów ETH0606T i ETH-Mini-0404T jest wyświetlany w czasie polskim, z sekundami i zmianą czasu letniego. Wskaż wartość, aby odczytać UTC. **Ostatni odczyt sieci** pokazuje czas odświeżenia w tej sesji. Zmiana IP lub aktualizacja firmware nie zmienia daty zakodowanej w MAC. Starsze adresy i ETH0812-STM nie udostępniają daty w tym formacie.
+
+Gdy dwie bramki ETH0606T zgłaszają `02:47:52:06:06:01`, zmiana IP nie usuwa konfliktu. W GRYFEXPERT 0.5.139 podłącz bezpośrednio jedną bramkę przez USB lub RS-232. Odłącz dalszą linię szeregową. Wybierz **Narzędzia → Bramki Ethernet → RS-232 / USB → Odczytaj bramkę**. Sprawdź port COM i adres IP, wybierz **Nadaj indywidualny MAC** i potwierdź. Po kontroli zapisu powtórz czynność dla drugiej bramki, a następnie ponów wyszukiwanie UDP. Każda bramka potrzebuje też własnego IP.
+
+Program zachowuje IP i porty. Jeżeli nie otrzymasz potwierdzenia, odczytaj ponownie ustawienia przez kabel. Wykrywanie UDP nie zmienia MAC. Przy już nadanym indywidualnym adresie przycisk nadawania jest niedostępny. Jeśli w routerze masz rezerwację adresu dla starego MAC, sprawdź jej przypisanie.
+
+[Format MAC i rejestr stanowisk](../BOOTLOADER#nadawanie-adresu-mac-w-produkcji).
 
 ## GRYFEXPERT 0.5.138 · Sterowanie między gałęziami
 

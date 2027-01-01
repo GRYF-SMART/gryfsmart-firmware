@@ -51,7 +51,13 @@ Mini z firmware 11 odpowiada na wyszukiwanie UDP. **Firmware 12** dodaje identyf
 
 ### Nadawanie adresu MAC w produkcji
 
-W Instalatorze 2.0.43 wybierz **ETH-Mini-0404T** lub **ETH0606T** i zaznacz **Produkcja** przed pełną instalacją przez USBasp. Dla nowej płytki program losuje lokalny adres MAC typu unicast, rezerwuje go w rejestrze, zapisuje w EEPROM i sprawdza odczyt. Przy ponownej instalacji zachowuje prawidłowy adres. Na ETH0606T wspólny adres domyślny `02:47:52:06:06:01` jest w produkcji traktowany jako nieprzypisany. Po udanym zapisie sprawdź MAC w pliku `INSTALACJA-OK.txt`. Do zwykłego serwisu pozostaw opcję wyłączoną.
+Od wersji 2.0.44 **każda pełna instalacja bootloadera przez USBasp** w ETH0606T i ETH-Mini-0404T automatycznie nadaje nowy MAC z datą i godziną UTC. Dotyczy to również bramek z własnym adresem. Nie trzeba zaznaczać pola „Produkcja”. Instalator rezerwuje adres, sprawdza oba rekordy EEPROM i zapisuje wynik w `INSTALACJA-OK.txt`. W przypadku niespójnych danych zatrzymuje instalację. Sama kontrola BOD i zwykła aktualizacja firmware zachowują MAC. ETH0812-STM nadal korzysta z identyfikatora mikrokontrolera.
+
+**Pełna instalacja AVR kasuje aplikację bez kopii Flash.** Po niej wgraj właściwy HEX. Ponownie wykryj bramkę, sprawdź przypisanie do gałęzi w projekcie, rezerwacje DHCP i reguły dostępu oparte na poprzednim adresie. Zapisany adres IP oraz porty pozostają bez zmian.
+
+Nowy lokalny adres unicast ma format `D2:TT:TT:TT:TT:RR`. Cztery środkowe bajty to liczba sekund od 1 stycznia 2020, godz. 00:00:00 UTC, od najstarszego bajtu. Ostatni bajt jest losowany z kontrolą powtórzeń w rejestrze. Przykładowy `D2:0D:2B:B4:40:57` zawiera datę 1 stycznia 2027, godz. 12:00:00 UTC. W GRYFEXPERT sprawdź opis przy odczytanym MAC. Czas pochodzi z zegara komputera w chwili przydzielenia adresu. Sam prefiks D2 nie potwierdza pochodzenia. Ze starszych adresów nie można odtworzyć daty tym sposobem.
+
+W jednej sekundzie rejestr pozwala nadać 256 różnych adresów. Po wyczerpaniu puli ponów próbę w następnej sekundzie. Kilka niezależnych rejestrów może przydzielić ten sam adres.
 
 Domyślny rejestr to `%LOCALAPPDATA%\GRYFSMART\MAC`. Dla kilku stanowisk ustaw na wszystkich `GRYFSMART_MAC_REGISTRY` na pełną ścieżkę do tego samego istniejącego, zapisywalnego katalogu. Rejestr chroni przed ponownym przydzieleniem zapisanego adresu. Nie kopiuj pełnego EEPROM między płytkami, bo skopiujesz również MAC.
 
