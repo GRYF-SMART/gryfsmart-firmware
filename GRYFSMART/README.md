@@ -1,16 +1,22 @@
 # 1. Aplikacja GRYFEXPERT
 
-**[Pobierz najnowszą wersję 0.5.140](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2027.01.01-isp/GRYFEXPERT-0.5.140-win-x64.zip)**
+**[Pobierz najnowszą wersję 0.5.141](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2027.01.01-gryfexpert-0.5.141/GRYFEXPERT-0.5.141-win-x64.zip)**
 
-W menu Narzędzia znajdziesz Instalator 2.0.45 z poprawioną kontrolą kopii EEPROM bramek AVR. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2027.01.01-isp).
+Wybierz cel w regule. Po potwierdzeniu wysyłki GRYFEXPERT uzupełni i sprawdzi powiązania UDP w obu bramkach. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2027.01.01-gryfexpert-0.5.141).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **0.5.141** | 2027-01-01 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2027.01.01-gryfexpert-0.5.141/GRYFEXPERT-0.5.141-win-x64.zip) | Wybierz cel w regule. Po potwierdzeniu wysyłki GRYFEXPERT uzupełni i sprawdzi powiązania UDP w obu bramkach. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2027.01.01-gryfexpert-0.5.141) |
 | **0.5.140** | 2027-01-01 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2027.01.01-isp/GRYFEXPERT-0.5.140-win-x64.zip) | W menu Narzędzia znajdziesz Instalator 2.0.45 z poprawioną kontrolą kopii EEPROM bramek AVR. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2027.01.01-isp) |
 | **0.5.139** | 2027-01-01 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2027.01.01-mac/GRYFEXPERT-0.5.139-win-x64.zip) | Informacje → Sieć z datą nadania MAC i odczytem ustawień. Naprawa wspólnego MAC w ETH0606T przez kabel. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2027.01.01-mac) |
-| **0.5.138** | 2026-12-30 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.30-udp-eth/GRYFEXPERT-0.5.138-win-x64.zip) | GRYFEXPERT 0.5.138 · Akcje między gałęziami Ethernet • Nowy slot typu 10 łączy regułę sterownika z akcją w drugiej gałęzi. Po zapisaniu reguły i obu tabel sterowanie działa bez komputera. GRYFEXPERT dobiera akcje do obu bramek i urządzenia docelowego. • ETH0606T 47 i ETH0812-STM 3 obsługują po 64 wpisy nadawcze i odbiorcze łącznie. Dostępne są włączanie,… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.30-udp-eth) |
+
+## GRYFEXPERT 0.5.141 · Powiązania UDP z poziomu reguły
+
+W regule wybierz **Inne moduły → Między gałęziami**, ustaw gałąź, sterownik, działanie i kanał. Kliknij **Dodaj do reguły** i sprawdź cel w podsumowaniu. Połącz się przez TCP z bramką nadawczą i wybierz **Podgląd i wyślij**. Po potwierdzeniu GRYFEXPERT odczyta tabele, uzupełni brakujące wpisy u odbiorców i nadawcy, sprawdzi odczyt zwrotny i wyśle regułę.
+
+Obie bramki muszą być dostępne przez TCP. Zgodne wpisy można wykorzystywać w kolejnych regułach tego samego sterownika. Konflikt numeru lub brak miejsca zatrzyma wysyłkę. Po przerwaniu operacji dodane wpisy pozostają w bramkach. Przy ponowieniu program sprawdza ich stan. ETH0606T nadal wymaga firmware od 47.
 
 ## GRYFEXPERT 0.5.140 · Kontrola kopii EEPROM
 
@@ -34,8 +40,8 @@ Przycisk sterownika ID 10 w jednej gałęzi może włączyć WY1 sterownika ID 5
 
 1. Zapisz kopię projektu, zaktualizuj aplikacje bramek i sterowników oraz rozpoznaj je w odpowiednich gałęziach. Ustaw różne stałe adresy IPv4.
 2. W regule źródła wybierz **Inne moduły → Między gałęziami**, następnie gałąź, urządzenie docelowe i akcję. Przy Mini po dowolnej stronie program ogranicza akcje do włączenia lub wyłączenia wyjścia.
-3. Zapisz projekt. W **Narzędzia → Powiązania UDP** odczytaj i porównaj tabelę odbiorcy, po czym zapisz ją w bramce. Powtórz operację dla nadawcy. Zapis zastępuje tabelę w danej bramce, łącznie z wpisami spoza projektu.
-4. Wyślij regułę do sterownika nadawczego i sprawdź stan odbiornika. Po zmianie adresu, ID lub działania sprawdź ponownie obie tabele.
+3. Zapisz projekt. Od wersji 0.5.141 użyj **Podgląd i wyślij** w gałęzi źródłowej. Sprawdź działanie przycisku.
+4. Starsze wersje wymagają ręcznego zapisu najpierw u odbiorcy, następnie u nadawcy. **Narzędzia → Powiązania UDP** pozwalają nadal porównać obie tabele. Ręczny zapis może usunąć wpisy spoza projektu.
 
 Transmisja jest jawna. Używaj zaufanej, wydzielonej sieci. ETH0606T od firmware 47 działa bez serwera HTTP. Program zachowuje wcześniejsze ustawienia i obsługę starszych bramek.
 
