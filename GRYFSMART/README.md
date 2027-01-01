@@ -1,16 +1,20 @@
 # 1. Aplikacja GRYFEXPERT
 
-**[Pobierz najnowszą wersję 0.5.139](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2027.01.01-mac/GRYFEXPERT-0.5.139-win-x64.zip)**
+**[Pobierz najnowszą wersję 0.5.140](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2027.01.01-isp/GRYFEXPERT-0.5.140-win-x64.zip)**
 
-Informacje → Sieć z datą nadania MAC i odczytem ustawień. Naprawa wspólnego MAC w ETH0606T przez kabel. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2027.01.01-mac).
+W menu Narzędzia znajdziesz Instalator 2.0.45 z poprawioną kontrolą kopii EEPROM bramek AVR. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2027.01.01-isp).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **0.5.140** | 2027-01-01 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2027.01.01-isp/GRYFEXPERT-0.5.140-win-x64.zip) | W menu Narzędzia znajdziesz Instalator 2.0.45 z poprawioną kontrolą kopii EEPROM bramek AVR. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2027.01.01-isp) |
 | **0.5.139** | 2027-01-01 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2027.01.01-mac/GRYFEXPERT-0.5.139-win-x64.zip) | Informacje → Sieć z datą nadania MAC i odczytem ustawień. Naprawa wspólnego MAC w ETH0606T przez kabel. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2027.01.01-mac) |
 | **0.5.138** | 2026-12-30 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.30-udp-eth/GRYFEXPERT-0.5.138-win-x64.zip) | GRYFEXPERT 0.5.138 · Akcje między gałęziami Ethernet • Nowy slot typu 10 łączy regułę sterownika z akcją w drugiej gałęzi. Po zapisaniu reguły i obu tabel sterowanie działa bez komputera. GRYFEXPERT dobiera akcje do obu bramek i urządzenia docelowego. • ETH0606T 47 i ETH0812-STM 3 obsługują po 64 wpisy nadawcze i odbiorcze łącznie. Dostępne są włączanie,… [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.30-udp-eth) |
-| **0.5.137** | 2026-12-30 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.30-eth0812-stm/GRYFEXPERT-0.5.137-win-x64.zip) | ETH0812-STM i alfabetyczne listy modeli, również podczas dodawania modułu offline. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.30-eth0812-stm) |
+
+## GRYFEXPERT 0.5.140 · Kontrola kopii EEPROM
+
+Wybierz **Narzędzia → GRYFSMART-Instalator**, aby uruchomić [Instalator 2.0.45](../BOOTLOADER). Dla ETH0606T i ETH-Mini-0404T oba odczyty EEPROM odbywają się teraz w jednej sesji ISP. Jeśli moduł już działa, sama aktualizacja GRYFEXPERT nie wymaga ponownej instalacji bootloadera ani wgrywania firmware.
 
 ## GRYFEXPERT 0.5.139 · Konflikt MAC w ETH0606T
 

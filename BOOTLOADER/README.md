@@ -1,20 +1,24 @@
 # 5. Instalator Bootloader
 
-**[Pobierz najnowszą wersję 2.0.44](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2027.01.01-mac/GRYFSMART-Instalator.zip)**
+**[Pobierz najnowszą wersję 2.0.45](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2027.01.01-isp/GRYFSMART-Instalator.zip)**
 
-MAC z datą i godziną UTC dla ETH0606T i ETH-Mini-0404T. Każda pełna instalacja nadaje nowy adres. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2027.01.01-mac).
+Instalator porównuje dwa pełne odczyty EEPROM w jednej sesji ISP na ETH0606T i ETH-Mini-0404T. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2027.01.01-isp).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **2.0.45** | 2027-01-01 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2027.01.01-isp/GRYFSMART-Instalator.zip) | Instalator porównuje dwa pełne odczyty EEPROM w jednej sesji ISP na ETH0606T i ETH-Mini-0404T. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2027.01.01-isp) |
 | **2.0.44** | 2027-01-01 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2027.01.01-mac/GRYFSMART-Instalator.zip) | MAC z datą i godziną UTC dla ETH0606T i ETH-Mini-0404T. Każda pełna instalacja nadaje nowy adres. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2027.01.01-mac) |
 | **2.0.43** | 2026-12-30 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.30-udp-eth/GRYFSMART-Instalator.zip) | Bootloader ETH0812-STM v2 i uporządkowany wybór sterownika w Instalatorze. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.30-eth0812-stm) |
-| **2.0.42** | 2026-12-29 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/GRYFSMART-Instalator.zip) | Instalacja ETH0812-STM v1 przez ST-LINK. Aktualizacje przez CHAIN1, CHAIN2 i Ethernet GFN1. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812) |
 
-## GRYFSMART-Instalator 2.0.44 · Automatyczny MAC
+## GRYFSMART-Instalator 2.0.45 · Kontrola kopii EEPROM
 
-Wybierz model i pełną instalację. Każda pełna instalacja ETH0606T i ETH-Mini-0404T nadaje nowy adres. [Jak działa przydzielanie MAC](#nadawanie-adresu-mac-w-produkcji).
+Przy pełnej instalacji przez USBasp na **ETH0606T** i **ETH-Mini-0404T** Instalator dwukrotnie odczytuje całą pamięć EEPROM w jednej sesji ISP. Dzięki temu aplikacja modułu nie uruchamia się między odczytami i nie może wtedy zmienić danych.
+
+Instalator porównuje każdy bajt obu kopii. Jeśli odczyty nadal się różnią, zatrzymuje instalację przed kasowaniem Flash. Zachowaj log i obie kopie EEPROM. Przed kolejną próbą sprawdź zasilanie płytki i połączenie ISP.
+
+Zasady [nadawania adresu MAC](#nadawanie-adresu-mac-w-produkcji) pozostają bez zmian. W obu tych modelach każda pełna instalacja nadaje nowy MAC i kasuje aplikację. Sama aktualizacja narzędzi nie wymaga ponownego wgrania bootloadera.
 
 ## GRYFSMART-Instalator 2.0.43 · ETH0812-STM
 

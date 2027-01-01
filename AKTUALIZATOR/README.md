@@ -1,20 +1,20 @@
 # 2. GRYFSMART-Programator
 
-**[Pobierz najnowszą wersję 2.0.44](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2027.01.01-mac/GRYFSMART-Programator.exe)**
+**[Pobierz najnowszą wersję 2.0.45](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2027.01.01-isp/GRYFSMART-Programator.exe)**
 
-Wspólny pakiet z Instalatorem nadającym MAC. Aktualizacja aplikacji zachowuje adres bramki. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2027.01.01-mac).
+Pakiet zawiera poprawiony Instalator. Funkcje Programatora i wsady modułów pozostają bez zmian. [Pełny opis wydania](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2027.01.01-isp).
 
 ## Trzy ostatnie wersje
 
 | Wersja | Data publikacji | Pobieranie | Zmiany |
 |---|---|---|---|
+| **2.0.45** | 2027-01-01 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2027.01.01-isp/GRYFSMART-Programator.exe) | Pakiet zawiera poprawiony Instalator. Funkcje Programatora i wsady modułów pozostają bez zmian. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2027.01.01-isp) |
 | **2.0.44** | 2027-01-01 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2027.01.01-mac/GRYFSMART-Programator.exe) | Wspólny pakiet z Instalatorem nadającym MAC. Aktualizacja aplikacji zachowuje adres bramki. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2027.01.01-mac) |
 | **2.0.43** | 2026-12-30 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.30-eth0812-stm/GRYFSMART-Programator.exe) | Alfabetyczny wybór modeli i rozpoznawanie ETH0812-STM także pod wcześniejszą nazwą. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.30-eth0812-stm) |
-| **2.0.42** | 2026-12-29 | [Pobierz](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/download/v2026.12.29-eth-0812/GRYFSMART-Programator.exe) | ETH0812-STM przez J6 i Ethernet. Kopia aplikacji STM zachowuje adres początkowy 0x08008000. [Pełny opis](https://github.com/GRYF-SMART/gryfsmart-firmware/releases/tag/v2026.12.29-eth-0812) |
 
-## GRYFSMART-Programator 2.0.44
+## GRYFSMART-Programator 2.0.45
 
-Zapis firmware zachowuje adres MAC. Nowym bramkom AVR nadaje go automatycznie [Instalator 2.0.44](../BOOTLOADER#nadawanie-adresu-mac-w-produkcji). W działających ETH0606T ze wspólnym MAC użyj [GRYFEXPERT 0.5.139](../GRYFSMART) przez USB lub RS-232.
+W tym wydaniu poprawiono [kontrolę kopii EEPROM w Instalatorze](../BOOTLOADER). Funkcje Programatora i wsady modułów pozostają bez zmian. Aktualizacja aplikacji modułu zachowuje jego adres MAC. W działających ETH0606T ze wspólnym MAC użyj [GRYFEXPERT 0.5.140](../GRYFSMART) przez USB lub RS-232.
 
 ## GRYFSMART-Programator 2.0.43 · ETH0812-STM
 
